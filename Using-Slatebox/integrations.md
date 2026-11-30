@@ -1,0 +1,90 @@
+# The Integrations page
+
+## Agent prompt
+
+```text
+Help me complete my task in Slatebox using the official app guide. Ask which outcome I want, then walk me through the relevant steps and verify it on my slate.
+
+Read https://docs.slatebox.com/Using-Slatebox/integrations.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
+
+If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/integrations.md.
+```
+
+Choose **Integrations** in the side menu of the app to see everything you have connected and connect something new. Each tool shows its own logo beside its name, or a plain tile with its initials where its maker does not allow its logo to be shown. Integrations are free for everyone, on Slatebox Cloud and on a self-hosted Slatebox.
+
+## What is on the page
+
+| Section | What it does |
+| --- | --- |
+| Google Drive and Docs | Save slates to Drive, export to Docs, bring Docs and Sheets in as notes. Choose **Connect Google** |
+| Linear projects and issues | A live roadmap and cycle board from Linear. [Linear boards](linear-boards.md) |
+| Your agents | Every agent you connected from the gallery, its sign-in and what it may change. [Invite an outside agent onto a slate](invite-agents.md) |
+| Vanta evidence | Send a signed-off diagram to a Vanta document. Shows once your server's admin has set up Vanta |
+| Compliance tools | Send a signed-off diagram to the control it is evidence for. [Signed-off diagram versions](signed-off-versions.md) |
+| Recipes your connections power | For each tool you connected, the recipes it can run, each with **Set up**. [Recipes](recipes.md) |
+
+## Tools you connect in one click
+
+| Tool | What it brings onto a slate |
+| --- | --- |
+| Slack | Messages and threads; posts only the messages you approve. [Slack decision log](slack-decision-log.md) |
+| Linear | Issues, projects and cycles |
+| GitHub | Repositories, pull requests and releases. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Google Drive | Files you pick |
+| Zoom | Calls Slatebox Live listens to, once Zoom has reviewed the Slatebox app |
+| Asana | Tasks and projects |
+| HubSpot | Contacts, companies and deals |
+| Box | Files and folders |
+| Microsoft 365 | Outlook, Teams, SharePoint and OneDrive, once your Microsoft 365 admin turns it on |
+
+A tool that shows **Not set up on this server yet** needs its app added once by the server's admin, in **Admin › AI control › Integration apps**. On a self-hosted Slatebox the admin registers each app with the vendor first.
+
+## Compliance tools
+
+| Tool | How you connect it |
+| --- | --- |
+| Drata | A key you make in Drata |
+| Sprinto | A key you make in Sprinto |
+| Strike Graph | A key you make in Strike Graph |
+| Oneleet | A key you make in Oneleet |
+| TrustCloud | A key you make in TrustCloud |
+| Comp AI | A key you make in Comp AI |
+| Probo | A key from Probo Cloud or your own Probo server |
+| Vanta | One click, where your server's admin has set up a Vanta app; otherwise download the PDF and upload it in Vanta |
+
+Hyperproof, OneTrust, AuditBoard and Thoropass are built and are switched on once each is checked against a real account.
+
+## Diagrams you can import
+
+Choose **Import a diagram** in the slate menu. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+
+| Tool | File |
+| --- | --- |
+| diagrams.net | `.drawio`, `.xml`, `.drawio.svg`, `.drawio.png` |
+| Lucid | Lucidchart and Lucidspark `.vsdx` or `.csv` exports |
+| Visio | `.vsdx` |
+| Excalidraw | `.excalidraw`, or a share link |
+| Mermaid | `.mmd`, or Markdown with a Mermaid block |
+| tldraw | `.tldr` |
+| Graphviz | `.dot`, `.gv` |
+| PlantUML | `.puml`, `.plantuml` |
+| XMind | `.xmind` |
+| FreeMind | `.mm` (also Freeplane) |
+
+OPML outlines come in too.
+
+Import from Miro appears in the same dialog where the server's admin has added the Miro app.
+
+## Logos
+
+Each logo is its maker's trademark, shown only to say Slatebox works with that tool. Slatebox is not affiliated with or endorsed by them. Where a maker does not allow its logo to be used, or publishes none, Slatebox shows a plain tile with the tool's initials instead.
+
+## Questions
+
+### Is connecting a tool free?
+
+Yes. Every integration is free, on Slatebox Cloud and on a self-hosted Slatebox. Agent work an integration starts uses agent requests like any other.
+
+### Why does a tool show initials instead of its logo?
+
+Its maker does not allow its logo in other apps without a license (Slack and Microsoft, for example), or publishes no logo files to use. The tool works the same.

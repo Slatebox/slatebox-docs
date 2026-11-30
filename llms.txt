@@ -53,6 +53,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Signed-off diagram versions](https://docs.slatebox.com/Using-Slatebox/signed-off-versions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/signed-off-versions.md)
 - [Slack decision log](https://docs.slatebox.com/Using-Slatebox/slack-decision-log.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/slack-decision-log.md)
 - [Slatebox user guide](https://docs.slatebox.com/Using-Slatebox/readme.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/readme.md)
+- [The Integrations page](https://docs.slatebox.com/Using-Slatebox/integrations.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/integrations.md)
 - [The shared library](https://docs.slatebox.com/Using-Slatebox/library.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/library.md)
 - [Turn a Zoom, Meet or Teams call into a slate](https://docs.slatebox.com/Using-Slatebox/call-to-slate.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/call-to-slate.md)
 - [Use Slatebox from your agent](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
