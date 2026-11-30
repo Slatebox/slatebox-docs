@@ -70,7 +70,7 @@ test('personal and team connections work on Cloud and self-hosted; on Cloud they
   const text = page()
   const intro = text.split(/^## /m)[0]
   assert.match(intro, /^Slatebox uses the AI you choose:/m, 'the intro says Slatebox uses the AI you choose, on every server')
-  assert.match(intro, /On Slatebox Cloud, your own connections are optional: without them, AI comes with Slatebox Pro credits and top-ups, and a request on your own spends no Slatebox credits\. \*\*Profile → AI\*\* shows which AI each feature uses\./)
+  assert.match(intro, /On Slatebox Cloud, your own connections are optional: without them, AI comes with a few free agent requests a day, then Slatebox Pro credits and top-ups, and a request on your own spends no Slatebox credits\. \*\*Profile → AI\*\* shows which AI each feature uses\./)
   assert.doesNotMatch(text, /for self-hosted Slatebox only|Not offered: own AI|nobody has personal or team connections|Own AI and call keys are for self-hosted Slatebox/, 'own AI is not self-hosted only')
   const agent = text.split(/^## /m).find(s => s.startsWith('Set it up with an agent')) ?? ''
   assert.match(agent, /Levels `me` and `team` work on Slatebox Cloud and on a self-hosted Slatebox\. On Cloud, an address must be public `https`/)

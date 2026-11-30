@@ -74,7 +74,7 @@ const section = (source, heading) => source.split(/^## /m).find(s => s.startsWit
 // work on every Slatebox server, and the docs say the old refusal nowhere (OLD_REFUSAL). The MCP listing line is the app's
 // README and packages/slatebox-mcp/README.md, quoted word for word in mcp.md; check:cross compares both with the app.
 const OLD_REFUSAL = 'Own AI and call keys are for self-hosted Slatebox'
-const LISTING = "The canvas is free. On Slatebox Cloud, agent features come with Slatebox Pro, or use your own AI key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on."
+const LISTING = "The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own AI key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on."
 const git = (dir, ...args) => { try { return execFileSync('git', ['-C', dir, ...args], {stdio: 'pipe'}).toString().trim() } catch { return null } }
 // Why an app checkout cannot be compared with (null: it can): it must be a git checkout that holds community/main.
 const staleApp = dir => {
@@ -171,6 +171,8 @@ const priceFigures = [
   [/\b\d[\d,]*\s+(AI\s+)?drafts\b|\bup to \d+ a day|\b\d+ a day for each/i, 'a number of drafts'],
   [/\b[\d,½]+\s+(participant-)?minutes of (voice|video)|[\d,]+ participant-minutes|\b[\d½]+ hours? of four-person/i, 'call hours or minutes'],
   [/two months free|\b(a|per|each) (person|member|user|seat|head),? (a|per|each) (month|year)\b|a member a (month|year)/i, 'a price'],
+  // the free agent allowance's daily numbers (FIGURES.freeAgent) are the pricing page's too
+  [/\b\d+ (free )?agent requests? a day\b|\b\d+ once you save your work\b|\b\d+ as a guest\b/i, 'a numbered free agent allowance'],
 ]
 const prose = line => line.replace(/\]\([^)]*\)/g, '] ').replace(/https?:\/\/\S+/g, ' ') // a link's address is not prose (%20)
 const priceHits = (file, text) => text.split('\n').map(prose).flatMap((line, index) => priceFigures
@@ -418,4 +420,41 @@ test('own keys and the MCP listing line are as the app has them', t => {
   assert.ok(!source.includes(OLD_REFUSAL), 'the app at ' + app + ' still refuses own keys on Cloud, which the docs no longer say')
   for (const readme of ['README.md', 'packages/slatebox-mcp/README.md'])
     assert.ok(read(join(app, readme)).includes(LISTING), app + '/' + readme + ' does not carry the listing line the docs quote')
+})
+
+// THE FREE AGENT ALLOWANCE (owner, 2026-11-30: "yes free agent allowance for everyone"; the app's
+// web/app/server/metering/agent-allowance.mjs, its figures in scripts/pro-figures.json freeAgent). On Slatebox Cloud everyone
+// without Pro credits, guests included, gets a few agent requests a day: a guest a few, more once they save their work, more
+// again once they confirm their email; past them, Slatebox Pro, a balance or an own key. The docs say "a few" and link the
+// pricing page, which states the numbers; no page still says the agent does not run at all without Pro or a balance.
+test('the free agent allowance: a few agent requests a day on Cloud, the numbers on the pricing page only', () => {
+  const fa = FIGURES.freeAgent
+  assert.ok(fa && [fa.guestPerDay, fa.unconfirmedPerDay, fa.memberPerDay].every(n => Number.isInteger(n) && n > 0) && fa.guestPerDay < fa.unconfirmedPerDay && fa.unconfirmedPerDay < fa.memberPerDay,
+    'scripts/pro-figures.json: freeAgent (the app\'s scripts/pro-figures.mjs) gives a guest, a saved account and a confirmed member their requests a day, each more than the last')
+  const pricing = read('Using-Slatebox/pricing.md')
+  const day = section(pricing, 'Free agent requests every day')
+  assert.ok(day, 'pricing.md has a "Free agent requests every day" section')
+  for (const words of ['everyone without Pro credits gets a few agent requests a day', 'saving your work brings more at once', 'confirming your email brings more again', SEE_PRICING,
+    'asking the agent on a slate, drawing on the canvas, board drafts and their conversations, and custom shapes', 'Slatebox Live', 'start again at 00:00 UTC',
+    'Slatebox Pro, a balance or your own key', 'with no count', 'On a self-hosted Slatebox there is no meter'])
+    assert.ok(day.includes(words), 'pricing.md, Free agent requests every day, does not say: ' + words)
+  assert.match(pricing, /On Slatebox Cloud everyone, guests included, gets a few \[free agent requests a day\]\(#free-agent-requests-every-day\); past them, the agent and calls you start come with Slatebox Pro/, 'pricing.md: a few free agent requests a day, then Pro or a balance')
+  assert.match(read('Using-Slatebox/slatebox-pro.md'), /without Pro everyone still gets \[a few free agent requests a day\]\(pricing\.md#free-agent-requests-every-day\)/, 'slatebox-pro.md: without Pro, a few free agent requests a day')
+  // the old words: the agent needs Pro or a balance outright
+  const OLD = [/Without Pro or a balance, AI does not run/, /^Only the agent and the calls you start cost money\. On Slatebox Cloud they come with Slatebox Pro, or from a balance you top up\./m,
+    /Slatebox Cloud is free\. AI and calls come with Slatebox Pro/, /(^|\. )AI drafts and calls you start come with Slatebox Pro, or from a balance\./m, /without them, AI comes with Slatebox Pro credits and top-ups/,
+    /without them, the agent and calls come with Slatebox Pro credits and top-ups/, /(^|\. )On Slatebox Cloud, agent features come with Slatebox Pro/m]
+  for (const file of docs) for (const old of OLD) assert.doesNotMatch(read(file), old, file + ' says the agent needs Slatebox Pro or a balance, with no word of the free agent requests a day')
+  // the guard catches a numbered free agent allowance and lets "a few" through
+  assert.notDeepEqual(priceHits('Using-Slatebox/pricing.md', '15 free agent requests a day once you confirm your email.'), [], 'the guard misses a numbered free agent allowance')
+  assert.deepEqual(priceHits('Using-Slatebox/pricing.md', 'Everyone gets a few free agent requests a day.'), [], '"a few" is not a number')
+  // the central pricing page states the app's numbers
+  const site = beside(process.env.SITE_DIR, ['../site', '../../slatebox-home'], 'plans/index.html')
+  if (!site) {
+    assert.notEqual(process.env.REQUIRE_SITE, '1', 'REQUIRE_SITE=1 and no marketing site found: set SITE_DIR')
+    return console.log('SKIPPED: no marketing site beside the docs (set SITE_DIR)')
+  }
+  const text = read(join(site, 'plans/index.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+  assert.ok(text.includes(fa.memberPerDay + ' free agent requests a day once you confirm your email, ' + fa.unconfirmedPerDay + ' once you save your work, and ' + fa.guestPerDay + ' as a guest'),
+    'the site pricing page at ' + site + ' does not state the app\'s free agent requests a day')
 })

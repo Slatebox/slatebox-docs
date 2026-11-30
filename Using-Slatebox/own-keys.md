@@ -7,7 +7,7 @@ description: Connect your own AI, a cloud key or any OpenAI-compatible endpoint,
 
 Own AI and call keys work on every Slatebox server. Your own AI connection is free: the provider bills you directly, or nobody does for a model you run. Slatebox charges nothing for it and sets no limit on it.
 
-On Slatebox Cloud they are optional: without them, the agent and calls come with Slatebox Pro credits and top-ups. On a self-hosted Slatebox, your keys or the ones its administrator adds turn the agent on. [Slatebox Pro](slatebox-pro.md) · [Top-ups and refunds](top-ups.md)
+On Slatebox Cloud they are optional: without them, the agent comes with a few free requests a day, and past them the agent and calls come with Slatebox Pro credits and top-ups. On a self-hosted Slatebox, your keys or the ones its administrator adds turn the agent on. [Slatebox Pro](slatebox-pro.md) · [Top-ups and refunds](top-ups.md)
 
 ## On Slatebox Cloud
 
