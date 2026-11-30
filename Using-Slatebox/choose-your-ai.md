@@ -12,7 +12,7 @@ If your client cannot fetch the documentation, read the same published file at h
 
 Slatebox uses the AI you choose: a cloud provider with your key, or any model behind an OpenAI-compatible endpoint, on your computer, your network or a host. Mix them freely, one model for conversation and another for images. Your own AI is free.
 
-On Slatebox Cloud, your own connections are optional: without them, AI comes with Slatebox Pro credits and top-ups, and a request on your own spends no Slatebox credits. **Profile → AI** shows which AI each feature uses. [Use your own keys](own-keys.md#on-slatebox-cloud) · [Pricing](pricing.md)
+On Slatebox Cloud, your own connections are optional: without them, AI comes with a few free agent requests a day, then Slatebox Pro credits and top-ups, and a request on your own spends no Slatebox credits. **Profile → AI** shows which AI each feature uses. [Use your own keys](own-keys.md#on-slatebox-cloud) · [Pricing](pricing.md)
 
 ## Connect a model
 

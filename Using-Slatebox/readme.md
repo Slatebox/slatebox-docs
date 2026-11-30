@@ -147,13 +147,13 @@ Choose **Publish presentation** on a saved workshop. Readers step through its sc
 
 ## Choose where to work
 
-Slatebox Cloud is free. AI and calls come with Slatebox Pro, or a balance you top up. [Pricing](pricing.md) · [Slatebox Pro](slatebox-pro.md) · [Run your own Slatebox](../Installation/install-with-docker.md) · [Slatebox Business for teams](slatebox-business.md)
+Slatebox Cloud is free, with a few free agent requests a day. Past them, AI and calls come with Slatebox Pro, or a balance you top up. [Pricing](pricing.md) · [Slatebox Pro](slatebox-pro.md) · [Run your own Slatebox](../Installation/install-with-docker.md) · [Slatebox Business for teams](slatebox-business.md)
 
 ## Questions
 
 ### Is Slatebox free?
 
-Yes. Slatebox Cloud is free for individuals and companies alike: unlimited slates, live editing, guests without an account, smart components, presenting, publishing, the API and the MCP server. AI drafts and calls you start come with Slatebox Pro, or from a balance. [See pricing](https://slatebox.com/plans/)
+Yes. Slatebox Cloud is free for individuals and companies alike: unlimited slates, live editing, guests without an account, smart components, presenting, publishing, the API and the MCP server. A few agent requests a day are free for everyone; past them, AI drafts and calls you start come with Slatebox Pro, or from a balance. [See pricing](https://slatebox.com/plans/)
 
 ### Is Slatebox open source?
 

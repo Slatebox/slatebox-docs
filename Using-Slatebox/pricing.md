@@ -18,7 +18,20 @@ The app's `enterprise/` folder, which holds integrations such as outside agents,
 
 On Slatebox Cloud, every feature is free, with no limit on people or slates: unlimited slates, live editing, guests, teams of any size, comments, smart components, presenting, publishing, the API, the CLI, the MCP server and integrations, such as inviting outside agents onto your slates. [Invite an outside agent](invite-agents.md) No feature is ever sold separately.
 
-Only the agent and the calls you start cost money. On Slatebox Cloud they come with Slatebox Pro, or from a balance you top up. Your own AI or call key is optional there: a request on it spends no Slatebox credits and needs no Pro. On a self-hosted Slatebox, the keys you connect turn the agent and calls on. [Use your own keys](own-keys.md)
+Only the agent and the calls you start cost money. On Slatebox Cloud everyone, guests included, gets a few [free agent requests a day](#free-agent-requests-every-day); past them, the agent and calls you start come with Slatebox Pro, or from a balance you top up. Your own AI or call key is optional there: a request on it spends no Slatebox credits and needs no Pro. On a self-hosted Slatebox, the keys you connect turn the agent and calls on. [Use your own keys](own-keys.md)
+
+## Free agent requests every day
+
+On Slatebox Cloud everyone without Pro credits gets a few agent requests a day, paid by Slatebox, on Slatebox's own models. A guest gets a few; saving your work brings more at once, so the request you saved your work for runs; confirming your email brings more again. The pricing page on slatebox.com has today's numbers. [See pricing](https://slatebox.com/plans/)
+
+- **What they cover:** asking the agent on a slate, drawing on the canvas, board drafts and their conversations, and custom shapes.
+- **What they don't:** talking with the agent by voice, image search and image generation, presentation plans (they have their own, below), calls, recipes, outside agents and Slatebox Live.
+- **The day** is the UTC day: they start again at 00:00 UTC. One count a person a day, whatever the account becomes that day.
+- **When few are left,** the conversation says how many: "You have 2 free agent requests left today." **Credits**, in your profile, shows the same.
+- **Past them,** Slatebox Pro, a balance or your own key. A guest saves their work first.
+- **Fair use:** guests and new accounts in one place share a count, so making more accounts brings no more. Free agent requests can pause for the rest of a day (UTC) when all of Slatebox Cloud has used its share, and while the shared budget is paused. The message then says so, with no count.
+- A request your own key serves never uses them. People with Pro credits use their credits.
+- On a self-hosted Slatebox there is no meter, so none of this applies there.
 
 ## Slatebox Pro
 
@@ -54,7 +67,7 @@ Each row is its own amount for the month: what you do not use of one does not ad
 
 ## Who pays
 
-- **AI:** the person who asks. A feature they chose their own connection for uses it and spends no Slatebox credits. Otherwise their Pro credits are used, then their balance, then their team's balance.
+- **AI:** the person who asks. A feature they chose their own connection for uses it and spends no Slatebox credits. Otherwise, without Pro, the day's free agent requests are used first; then their Pro credits, then their balance, then their team's balance.
 - **Calls:** the person who starts the call. Joining a call uses nothing of yours. Guests never pay and need no account.
 - Everyone else on the slate pays nothing.
 
@@ -67,7 +80,7 @@ We never charge a card for anything you did not choose: a top-up you made, or Pr
 
 ## Without Pro
 
-Everything above stays free. Your balance pays for AI and calls you start. Without Pro or a balance, AI does not run and a call does not start. A message says how to go on: get Pro or top up.
+Everything above stays free, and so are [a few agent requests a day](#free-agent-requests-every-day). Your balance pays for the agent and calls you start past them. Without Pro or a balance, the agent runs only within the day's free agent requests, and a call does not start. A message says what was free and how to go on: get Pro, top up or use your own key.
 
 - Joining a call is always free.
 - Presentation plans, the AI that lays out a slate for Present, stay free without Pro, up to a daily number for each person. Present still lays out a slate without AI when they run out.
@@ -78,7 +91,7 @@ Such a call holds up to 20 people and runs up to 3 hours. It ends when one perso
 
 ## The shared budget
 
-Free presentation plans come from a shared monthly budget. If free use passes it, free presentation plans pause until the 1st of the next month; Present still lays out a slate without AI. Pro credits never shrink or pause because of it, and your balance works at every stage.
+Free agent requests and free presentation plans come from a shared monthly budget. If free use passes it, they pause until the 1st of the next month; Present still lays out a slate without AI. Pro credits never shrink or pause because of it, and your balance works at every stage.
 
 ## Price changes
 

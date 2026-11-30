@@ -67,7 +67,7 @@ A self-hosted Slatebox serves the same endpoint at `/mcp` on its own address. Gi
 
 ### Is the Slatebox MCP server free?
 
-Yes. The MCP server, the command line and the HTTP API are free on Slatebox Cloud and on a self-hosted Slatebox. Tools that use Slatebox's own AI, such as `create_presentation` and `generate_shape`, come with Slatebox Pro or a balance on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+Yes. The MCP server, the command line and the HTTP API are free on Slatebox Cloud and on a self-hosted Slatebox. Tools that use Slatebox's own AI, such as `create_presentation` and `generate_shape`, come with Slatebox Pro or a balance on Slatebox Cloud; `generate_shape` can also be one of the [few free agent requests a day](pricing.md#free-agent-requests-every-day). [See pricing](https://slatebox.com/plans/)
 
 ### Which agents work with Slatebox?
 
