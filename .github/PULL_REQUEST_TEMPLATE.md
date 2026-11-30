@@ -20,4 +20,4 @@ Thanks for contributing! A few things that help this land quickly (CONTRIBUTING.
 - [ ] Commands, flags and field names match the current app or engine source.
 - [ ] A moved or deleted page has an entry in `scripts/redirects.json`.
 - [ ] No keys, tokens or personal data are included.
-- [ ] I have the right to submit this under the MIT license (CONTRIBUTING.md).
+- [ ] Every commit is signed off (`git commit -s`) under the [Developer Certificate of Origin](https://developercertificate.org).

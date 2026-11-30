@@ -78,6 +78,23 @@ Write to [STYLE.md](STYLE.md). The short version:
 - No prices, percentages or numbered allowances on a page: link to https://slatebox.com/plans/.
 - Bold for labels in the app (**Share**), code font for code, paths and field names.
 
+## Sign your commits
+
+Every commit in a pull request carries a `Signed-off-by` line with your name and the email of the
+commit's author. It says you agree to the [Developer Certificate of Origin](https://developercertificate.org)
+(DCO 1.1): that you wrote the change, or otherwise have the right to submit it under the project's
+license. Git adds the line for you:
+
+```sh
+git commit -s -m "fix: ..."
+git rebase --signoff main   # signs off commits you already made, then push with --force-with-lease
+```
+
+The `Sign-off (DCO)` check runs on each pull request. It is not a required check, but a maintainer
+will ask for the sign-off before landing a change. There is no separate agreement (CLA) to sign.
+Pull requests from Dependabot are exempt. This is the same rule as the
+[Slatebox app repository](https://github.com/Slatebox/slatebox/blob/main/CONTRIBUTING.md#sign-your-commits).
+
 ## Pull requests
 
 - Branch from the latest `main` and keep your branch rebased on it (no merge commits from `main`).
@@ -88,7 +105,8 @@ Write to [STYLE.md](STYLE.md). The short version:
 - [CI](.github/workflows/ci.yml) runs `npm ci`, `npm run build` and `npm test` on every pull
   request. A maintainer reads the result before landing the change.
 
-We aim to give every pull request and issue a first response within 5 business days.
+We aim to give every new issue and pull request a first reply within a week. If you hear nothing
+after two weeks, a comment on the pull request is welcome.
 
 ## How changes land
 
@@ -112,6 +130,10 @@ Third-party files keep their own licenses, stated next to them (for example
 `assets/ArchivoNarrow-LICENSE.txt`, under the SIL Open Font License).
 
 You contribute under the MIT license ("inbound = outbound", as GitHub's Terms of Service,
-section D.6, also provide) and keep your copyright. There is no CLA and no DCO sign-off, the same
-as the [app repository](https://github.com/Slatebox/slatebox/blob/main/CONTRIBUTING.md#licensing-of-contributions).
-By opening a pull request you confirm that you have the right to submit the work under these terms.
+section D.6, also provide) and keep your copyright.
+
+**DCO sign-off, no CLA.** Your `Signed-off-by` line ([Sign your commits](#sign-your-commits))
+certifies, under the Developer Certificate of Origin, that you have the right to submit the change
+under these terms, the same as in the
+[Slatebox app repository](https://github.com/Slatebox/slatebox/blob/main/CONTRIBUTING.md#licensing-of-contributions).
+There is no separate contributor license agreement.
