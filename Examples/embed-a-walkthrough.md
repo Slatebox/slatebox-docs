@@ -24,7 +24,7 @@ The link is unlisted. To list it publicly, turn on **Make presentation public** 
 
 A slate with a workshop publishes the same way. Its lanes open the presentation in their set order, each framed with its cards, and the slate's other notes follow. The next shift can open it any time.
 
-Try it with the [theatre cue sheet](https://slatebox.com/use-cases/creative-handoffs/#rehearsal): move **Warm sidelight up** to **Door opens** and select **Open this rehearsal in Slatebox**.
+Try it with the [theatre cue sheet](/assets/examples/entrance-rehearsal.html): move **Warm sidelight up** to **Door opens** and select **Open this rehearsal in Slatebox**.
 
 1. On your slate, send `Present Door opens first` in the side conversation and keep the change.
 2. Choose **Present** and step through the scenes.

@@ -10,7 +10,7 @@ Read https://docs.slatebox.com/Examples/theatre-cues.md first. Ask for the input
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Examples/theatre-cues.md.
 ```
 
-The director wants the doorway lit for the actor’s entrance. Move **Warm sidelight up** to **Door opens** and the stage monitor shows the doorway lit. Move it away and the doorway goes dark. [Try the rehearsal](https://slatebox.com/use-cases/creative-handoffs/#rehearsal)
+The director wants the doorway lit for the actor’s entrance. Move **Warm sidelight up** to **Door opens** and the stage monitor shows the doorway lit. Move it away and the doorway goes dark. [Try the rehearsal](/assets/examples/entrance-rehearsal.html)
 
 ## Run the rehearsal yourself
 

@@ -10,7 +10,9 @@ Read https://docs.slatebox.com/Using-Slatebox/readme.md first. Ask for the input
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/readme.md.
 ```
 
-Slatebox is free and open source: one live canvas for you, your team and your agents. To have your agent draw for you, start with [Use Slatebox from your agent](use-from-your-agent.md).
+Slatebox is free and [open source](https://slatebox.com/open-source/): one live canvas for you, your team and your agents. To have your agent draw for you, start with [Use Slatebox from your agent](use-from-your-agent.md).
+
+Moving your team from Miro? See [Slatebox, the open-source Miro alternative](https://slatebox.com/compare/open-source-miro-alternative/). To wire Slatebox into the tools your team already uses, start from a [recipe](https://slatebox.com/recipes/).
 
 ## Start your first slate
 
