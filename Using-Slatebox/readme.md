@@ -67,7 +67,7 @@ Give a teammate an [edit link](#work-with-a-team) to move cards together.
 
 Give a move a consequence. In the theatre example, send `Set outcome Entrance call for Warm sidelight up in Door opens: Bring up the sidelight | Hold the actor in shadow`, keep it, and move the cue to hear the new call in the presentation. [Try the theatre cue](../Examples/theatre-cues.md)
 
-For a budget, try moving $200 of the $600 pilot from a newsletter placement to concierge onboarding and watch assisted imports change. Open it as a slate to keep and share it. [Try the pilot budget](https://slatebox.com/product/workshops/#example)
+For a budget, try moving $200 of the $600 pilot from a newsletter placement to concierge onboarding and watch assisted imports change. Open it as a slate to keep and share it. [Try the pilot budget](https://slatebox.com/product/smart-components/)
 
 ## Work with a team
 

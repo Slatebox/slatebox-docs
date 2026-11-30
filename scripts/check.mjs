@@ -88,5 +88,10 @@ for (const [page, hrefs] of [['index.html',['https://slatebox.com/open-source/']
   const doc=await readFile(join(root,page),'utf8')
   for (const href of hrefs) if(!doc.includes('href="'+href+'"')) errors.push(page+' does not link '+href)
 }
+// slatebox.com retired its /use-cases/ pages (they now 301 to unrelated recipes), so no built page, Markdown mirror
+// or agent index may link there. Point at a docs example under /assets/examples/, a matching recipe or the app instead.
+for (const file of (await walk(root)).filter(f=>/\.(html|md|txt|xml|json)$/.test(f))) {
+  if(/slatebox\.com\/use-cases\//.test(await readFile(file,'utf8'))) errors.push(file+' links to slatebox.com/use-cases/, which no longer exists')
+}
 if(errors.length)throw Error([...new Set(errors)].join('\n'))
 console.log(files.length+' HTML files passed internal link and anchor checks.')
