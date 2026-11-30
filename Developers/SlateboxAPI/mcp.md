@@ -132,6 +132,10 @@ The hosted server and the local package also list the shared library's tools, ge
 
 `submit_to_library` and `approve_library_item` wait for your confirmation: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
 
+### Smart components, recipes, imports and Live
+
+Agents can also build smart components from plain words, add and schedule recipes, import boards from other tools, read sign-offs and bring in past calls. [What else agents can do](agent-actions.md)
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."
@@ -222,6 +226,11 @@ A client without sign-in sends a personal token instead. Create one in **Profile
 | **See my projects and the slates in them** | `projects:read` |
 | **Organize my projects** | `projects:write` |
 | **Share projects I manage** | `projects:share` |
+| **See the recipes in my projects and their runs** | `recipes:read` |
+| **Add, change, pause and delete recipes, and their webhooks** | `recipes:write` |
+| **Run and preview recipes, with my data** | `recipes:run` |
+| **See my call listening: minutes, recent calls, their transcripts and my Zoom meetings** | `live:read` |
+| **Turn a past Zoom meeting into a slate I can edit** | `live:write` |
 
 An app that asks for nothing in particular gets **Read slates** and **Create and edit slates**. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on `/mcp` only and never open `/api/v1`.
 
@@ -236,5 +245,7 @@ An account can have 25 connected apps; they do not count against your personal t
 ## Run it on your machine
 
 Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.5.1` and `slatebox@0.3.4` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+
+With a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list.
 
 To run Slatebox itself on your own machine, with its own address, use `npx slatebox install`. [Run your own Slatebox](../../Installation/self-hosting.md) · [The `slatebox` command](terminal-and-agents.md#the-slatebox-command)

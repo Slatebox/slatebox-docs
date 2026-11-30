@@ -15,6 +15,9 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | `POST /api/v1/slates/{shareId}/invite` | Issue an unlisted invitation link, or change its role | Owner, `slates:share` and an `Idempotency-Key` |
 | `DELETE /api/v1/slates/{shareId}/invite/{inviteId}` | Withdraw that invitation | Owner, `slates:share` and an `Idempotency-Key` |
 | `GET /api/v1/library` | Browse the shared library of smart components, slates and presentations; use, build, submit and review items ([The shared library](library.md)) | Nothing to browse; `slates:write` to use or build |
+| `POST /api/v1/smart-components/drafts` | Build a smart component from plain words, on a new builder slate ([What else agents can do](agent-actions.md)) | `slates:write` |
+| `GET /api/v1/projects/{projectId}/recipes` | List a project's recipes; `/api/v1/recipes/*` adds, schedules, pauses and runs them ([What else agents can do](agent-actions.md)) | `recipes:read`, `recipes:write` or `recipes:run` |
+| `GET /api/v1/live/status` | Call listening, past calls and Zoom meeting import ([What else agents can do](agent-actions.md)) | `live:read`; `live:write` to import |
 | `GET /api/v1/me` | Read your account | A token |
 | `GET /api/v1/instance` | Describe the instance: version, limits and routes | Nothing; a token adds your account |
 | `GET /api/v1/tokens` | List the token you call with | That token |
@@ -24,7 +27,7 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | `POST /mcp` | The MCP endpoint: `exec`, `describe` and one typed tool per client method ([Connect an assistant](mcp.md)) | Sign-in (OAuth) or a bearer token |
 | `GET https://api.slatebox.com/embed/{publishedSlateId}` | Show a published presentation image (the embed host) | A published board |
 
-Every instance serves its OpenAPI 3.1 document, with request bodies, response schemas and operation IDs, at `/api/v1/openapi.json`. No token is needed. [OpenAPI for Slatebox Cloud](https://app.slatebox.com/api/v1/openapi.json)
+Every instance serves its OpenAPI 3.1 document, with request bodies, response schemas and operation IDs, at `/api/v1/openapi.json`. No token is needed. It also lists the methods a token may call there at `/api/v1/client.json`, for the MCP server and the CLI. [OpenAPI for Slatebox Cloud](https://app.slatebox.com/api/v1/openapi.json)
 
 <!-- tabs -->
 
