@@ -31,7 +31,7 @@ const features = JSON.parse(await readFile('scripts/features.json','utf8'))
 const vendorCredits = JSON.parse(await readFile('assets/integration-logos/credits.json','utf8'))
 const vendorByName = new Map()
 for (const m of vendorCredits.monograms) vendorByName.set(m.title, '<span class="vendor-tile is-plain" aria-hidden="true">'+m.initials+'</span>')
-for (const m of vendorCredits.marks) if (!m.wordmark) vendorByName.set(m.title, '<span class="vendor-tile'+(m.tile==='dark'?' is-dark':'')+'"><img src="/assets/integration-logos/'+m.slug+'.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>')
+for (const m of vendorCredits.marks) if (!m.wordmark) vendorByName.set(m.title, '<span class="vendor-tile'+(m.tile==='dark'?' is-dark':'')+(m.tileHex?' is-brand':'')+'"'+(m.tileHex?' data-tile="'+m.tileHex.replace(/[^#0-9A-Fa-f]/g,'')+'"':'')+'><img src="/assets/integration-logos/'+m.file+'" alt="" width="16" height="16" loading="lazy" decoding="async"></span>')
 vendorByName.set('Google Drive and Docs', vendorByName.get('Google Drive'))
 const vendorTiles = body => body.replace(/<td>([^<]{2,40})<\/td>/g, (cell, name) => vendorByName.has(name) ? '<td><span class="vendor-name">'+vendorByName.get(name)+name+'</span></td>' : cell)
 const switched = (spec, file) => {
