@@ -5,7 +5,7 @@ Read https://docs.slatebox.com/Using-Slatebox/import-diagrams.md first. Ask for 
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/import-diagrams.md.</pre></details><span class="agent-status" role="status"></span></section><div class="prose"><p>Bring a diagram from another tool into a slate. Its shapes become notes you can edit, with their words and colors, where they were drawn. Its connectors become lines with their labels, arrows and dashes. Containers, swimlanes, groups and clusters become frames. It is free, and no agent is involved.</p>
 <p>To move a diagram onto a slate your team edits together, step by step: <a href="/using-slatebox/import-drawio-into-a-shared-canvas/">Import draw.io or Visio into a shared canvas</a></p>
 <p>Pictures come in too, as photo notes where they were drawn and at their size. Free-hand strokes and embeds are left out, and the import tells you how many.</p>
-<h2 id="pictures">Pictures</h2><p>A picture the file holds comes in as a photo note: draw.io image shapes, Excalidraw images, tldraw images, pictures in a Visio file, XMind topic images and Miro images. A picture the file links to over <code>https</code> is fetched from its public address. Each picture is stored the way a photo from the phone app is: its location and other metadata are removed, and it is shrunk to fit 2,560 pixels. A picture the file uses more than once is stored once.</p>
+<h2 id="pictures">Pictures</h2><p>A picture the file holds comes in as a photo note: draw.io image shapes, Excalidraw images from a <code>.excalidraw</code> file, tldraw images, pictures in a Visio file and XMind topic images. An excalidraw.com share link brings the drawing without its pictures, and the import says how many it left out: to bring them, export the drawing from Excalidraw as a <code>.excalidraw</code> file and import that. A picture the file links to over <code>https</code> is fetched from its public address. Each picture is stored the way a photo from the phone app is: its location and other metadata are removed, and it is shrunk to fit 2,560 pixels. A picture the file uses more than once is stored once.</p>
 <table>
 <thead>
 <tr>
@@ -20,6 +20,10 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td>SVG</td>
 <td>No. It can carry a script, so it is left out</td>
+</tr>
+<tr>
+<td>A picture in an excalidraw.com share link</td>
+<td>No. Export a <code>.excalidraw</code> file instead</td>
 </tr>
 <tr>
 <td>A linked picture over plain <code>http</code>, on a private address, or in the drawing tool&#39;s own library</td>
@@ -66,7 +70,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td>Excalidraw</td>
 <td><code>.excalidraw</code>, or an excalidraw.com share link</td>
-<td>Shapes with their fill and stroke, arrow labels, arrowheads, dashed and dotted lines, frames, images as photo notes. The link&#39;s key stays in your browser</td>
+<td>Shapes with their fill and stroke, arrow labels, arrowheads, dashed and dotted lines, frames, images as photo notes. A share link brings no pictures. The link&#39;s key stays in your browser</td>
 </tr>
 <tr>
 <td>tldraw</td>
