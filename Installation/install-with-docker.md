@@ -462,9 +462,10 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_AI_CONFIG` | Any mix of AI as JSON: several connections, and which one each feature uses. [Set the server's AI](../Using-Slatebox/choose-your-ai.md#set-the-servers-ai) |
 | `SLATEBOX_AI_OWN_PROVIDERS` | `off` keeps everyone on the AI set here. Default `on`: people and teams may connect their own in **Profile → AI**, and their choice wins. |
 | `SLATEBOX_AI_PRIVATE_ENDPOINTS` | `off` lets people and teams connect models at public addresses only. Default `on`: they may also use your network and `host.docker.internal`. Your own connections are not affected. |
-| `SLATEBOX_SSO` | `keycloak` turns on [single sign-on](single-sign-on.md). Off by default. |
+| `SLATEBOX_SSO` | `keycloak` turns on the bundled Keycloak, for [single sign-on](single-sign-on.md) across the whole server. Off by default. A team's own single sign-on and SCIM need no option. |
 | `SLATEBOX_SSO_ONLY` | `true`, with `SLATEBOX_SSO=keycloak`: single sign-on is the only way in. |
 | `SLATEBOX_SSO_ADMIN` | `open` (default) or `closed`, with `SLATEBOX_SSO=keycloak`. `closed` takes the Keycloak admin console off the published port. |
+| `SLATEBOX_AUDIT_RETENTION_DAYS` | How many days the [activity log](single-sign-on.md#activity-log) keeps its entries: a whole number of 30 or more, or `0` to keep them until you remove them. Default `365`. 2.2.1 and later. |
 | `SLATEBOX_KEY_ENCRYPTION_KEY` | 32 random bytes in base64, made with `openssl rand -base64 32`. Lets people and teams save their own AI and call keys, encrypted. Keep it for the life of the server and store it with your backups: after a change, saved keys must be added again. |
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
