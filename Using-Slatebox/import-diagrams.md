@@ -13,12 +13,13 @@ Pictures come in too, as photo notes where they were drawn and at their size. Fr
 
 ## Pictures
 
-A picture the file holds comes in as a photo note: draw.io image shapes, Excalidraw images, tldraw images, pictures in a Visio file, XMind topic images and Miro images. A picture the file links to over `https` is fetched from its public address. Each picture is stored the way a photo from the phone app is: its location and other metadata are removed, and it is shrunk to fit 2,560 pixels. A picture the file uses more than once is stored once.
+A picture the file holds comes in as a photo note: draw.io image shapes, Excalidraw images from a `.excalidraw` file, tldraw images, pictures in a Visio file<!-- feature:miro-import -->, XMind topic images and Miro images<!-- /feature:miro-import --><!-- feature:!miro-import --> and XMind topic images<!-- /feature:!miro-import -->. An excalidraw.com share link brings the drawing without its pictures, and the import says how many it left out: to bring them, export the drawing from Excalidraw as a `.excalidraw` file and import that. A picture the file links to over `https` is fetched from its public address. Each picture is stored the way a photo from the phone app is: its location and other metadata are removed, and it is shrunk to fit 2,560 pixels. A picture the file uses more than once is stored once.
 
 | What | Comes in |
 | --- | --- |
 | PNG, JPEG, GIF and WebP | Yes. A GIF comes in as its first frame |
 | SVG | No. It can carry a script, so it is left out |
+| A picture in an excalidraw.com share link | No. Export a `.excalidraw` file instead |
 | A linked picture over plain `http`, on a private address, or in the drawing tool's own library | No |
 | More than 50 pictures, a picture over 8 MB or 40 megapixels, or more than 16 MB of pictures in one import | The rest are left out |
 
@@ -42,7 +43,7 @@ Slatebox finds the format from the file's name, or from what the file holds.
 | draw.io and diagrams.net | `.drawio`, `.xml`, `.drawio.svg`, `.drawio.png` | Every page side by side, compressed or not. Shapes with their fill, border and text colors, containers and swimlanes as frames, edge labels, arrows and dashes, image shapes as photo notes. From a `.svg` or `.png`, only the diagram saved inside it, so export with **Include a copy of my diagram** |
 | Visio | `.vsdx` | Every page. Shapes with their master's size and colors, groups as frames, connectors glued at both ends, pictures as photo notes |
 | Lucidchart and Lucidspark | `.vsdx` or `.csv` | Export as Visio (`.vsdx`) to keep where shapes are. The CSV export (**File › Export › CSV of shape data**) has no positions, so its shapes are laid out again, with containers as frames |
-| Excalidraw | `.excalidraw`, or an excalidraw.com share link | Shapes with their fill and stroke, arrow labels, arrowheads, dashed and dotted lines, frames, images as photo notes. The link's key stays in your browser |
+| Excalidraw | `.excalidraw`, or an excalidraw.com share link | Shapes with their fill and stroke, arrow labels, arrowheads, dashed and dotted lines, frames, images as photo notes. A share link brings no pictures. The link's key stays in your browser |
 | tldraw | `.tldr` | Shapes, sticky notes, text and frames with tldraw's colors, arrows bound at both ends, images as photo notes, every page side by side |
 | Graphviz | `.dot`, `.gv` | Nodes with their label, shape, fill and font color, edges with their label, direction and style, clusters as frames. Laid out again in the graph's `rankdir` |
 | PlantUML | `.puml`, `.plantuml` | Component, use case, deployment, state and step-by-step activity diagrams, mind maps and work breakdowns. Laid out again. Sequence, class and Gantt diagrams are refused by name |
