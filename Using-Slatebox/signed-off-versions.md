@@ -29,7 +29,7 @@ To sign off an imported diagram at once, choose **Mark as reviewed after the imp
 - who changed the slate since its last sign-off, and **Reviewed own change** when the reviewer changed it too;
 - for an imported diagram, the file's name and its hash.
 
-Each record's hash covers the record before it, so a changed or removed record breaks the chain, and Versions and the check page say so. Each sign-off is also written to the activity log as `diagram.attested`.
+Each record's hash covers the record before it, so a changed or removed record breaks the chain, and Versions and the check page say so. Each sign-off is also written to the activity log as `diagram.attested`, where your plan includes the activity log.
 
 ## Versions and the evidence bundle
 

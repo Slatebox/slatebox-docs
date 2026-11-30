@@ -66,7 +66,7 @@ Open a slate, choose **Listen to a call**, pick the Zoom tab with **Share tab au
 
 ### Does a bot join the call?
 
-No. The agent listens through your browser tab or microphone, and only after you post the notice in the call's chat.
+No. The agent listens through your browser tab or microphone, and only after you choose **Tell the room**, which copies a notice to post in the call's chat.
 
 ### Does it work with Google Meet and Microsoft Teams?
 

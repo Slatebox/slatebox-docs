@@ -56,11 +56,11 @@ Connect Slack on the **Integrations** page, then add the **Decision log** recipe
 
 ### Does it read private channels or DMs?
 
-It reads only the channels you pick, and only those you are in. A channel you leave is skipped from then on.
+Private channels you are in and pick: yes. Direct messages: no. It reads only the channels you pick, and only those you are in. A channel you leave is skipped from then on.
 
 ### Is it free?
 
-Yes. The Slack recipes are free on Slatebox Cloud and on a self-hosted Slatebox. Reading decisions uses the agent, through Slatebox Pro credits, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+Turning the recipe on is free on Slatebox Cloud and on a self-hosted Slatebox. Reading decisions uses the agent, through Slatebox Pro credits, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
 
 ### Can my own tools hear about new decisions?
 

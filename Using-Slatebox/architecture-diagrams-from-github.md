@@ -1,6 +1,6 @@
 ---
 title: "Architecture diagrams from GitHub that update themselves"
-description: "Keep an architecture diagram current from your GitHub repository. Slatebox redraws the service map on every push, draws what each pull request changes, and keeps Mermaid files in the repo in step with the canvas. Free, open source."
+description: "Keep an architecture diagram current from your GitHub repository. Slatebox redraws the service map on every push, draws what each pull request changes, and keeps Mermaid files in the repo in step with the canvas. Free. The extractor and the GitHub Action are MIT open source."
 agentPrompt: >-
   Help me keep an architecture diagram of my GitHub repository up to date with Slatebox.
   Ask whether I want it in Slatebox (the Living architecture and Pull request impact recipes, which need the Slatebox GitHub App on my repositories)

@@ -78,7 +78,7 @@ A small agent you turn on in a project. It watches a repository, a Linear team, 
 
 ### Do recipes cost anything?
 
-No. Recipes are free on Slatebox Cloud and on a self-hosted Slatebox. Steps that ask the agent, such as naming modules or a weekly summary, use Slatebox Pro credits, a balance or your own key on Slatebox Cloud, and the administrator's keys on a self-hosted Slatebox. A recipe that never asks the agent needs none of these. [See pricing](https://slatebox.com/plans/)
+Turning a recipe on is free on Slatebox Cloud and on a self-hosted Slatebox. Steps that ask the agent, such as naming modules or a weekly summary, use Slatebox Pro credits, a balance or your own key on Slatebox Cloud, and the administrator's keys on a self-hosted Slatebox. A recipe that never asks the agent needs none of these. [See pricing](https://slatebox.com/plans/)
 
 ### Does a recipe change anything outside Slatebox by itself?
 

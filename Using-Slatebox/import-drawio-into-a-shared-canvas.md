@@ -10,7 +10,7 @@ agentPrompt: >-
 
 # Import draw.io or Visio into a shared canvas
 
-Move a diagram out of a single-person file and onto a slate your team edits together, live. Shapes become notes, connectors become lines, and containers become frames, where they were drawn. The import is free and uses no agent.
+Move a draw.io, Visio or Lucidchart diagram onto a slate your team edits together, live. Shapes become notes, connectors become lines, and containers become frames, where they were drawn. The import is free and uses no agent.
 
 ## 1. Export the file
 
@@ -26,7 +26,7 @@ Move a diagram out of a single-person file and onto a slate your team edits toge
 1. Open **Import a diagram** from the slate menu, the **+** menu, or **Create slate**.
 2. Drop the file on the dialog.
 3. Choose **New slate**, or **Add to this slate** on a slate you can edit.
-4. Choose **Import**.
+4. Choose **Import**. With **Mark as reviewed after the import** ticked, the button reads **Import and sign off**.
 
 You get a slate with every page side by side, each shape a note with its words and colors, and each connector a line with its label, arrows and dashes. Pictures are left out, and the dialog says how many. One file can be up to 5 MB and hold up to 1,000 shapes.
 

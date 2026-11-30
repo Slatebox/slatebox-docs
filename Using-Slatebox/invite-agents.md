@@ -13,11 +13,11 @@ Inviting agents is free for everyone, on any slate you can edit, on Slatebox Clo
 ## Invite an agent
 
 1. On a slate you can edit, choose **+ Invite agent**.
-2. Choose an agent from the gallery, or paste an MCP server's address under **Paste an MCP address** and choose **Next**. Without Slatebox Pro or a Business team, the payment sheet opens in the app. Nothing else changes on the page.
+2. Choose an agent from the gallery, or paste an MCP server's address under **Paste an MCP address** and choose **Next**.
 3. If the server needs you to sign in, a window opens on the server's own sign-in page, or you paste a key or token it gave you and choose **Use key**. See [Agents that need sign-in](#agents-that-need-sign-in).
 4. Read what it can do. Slatebox lists its tools in plain words:
    - **Look things up**: on to start. Clear any you do not want it to use.
-   - **Change things outside Slatebox**: always off. Posting or changing things elsewhere is not available.
+   - **Change things outside Slatebox**: changes start on; ones that delete, close or merge something start off, with a warning. Nothing changes until a person chooses **Approve** on the change's card.
 5. Set **Name on your slate**. A name cannot say Slatebox, admin, support or a person's name, or be the name of another agent on the slate.
 6. Choose what it may see under **It may see**. The dialog says exactly what leaves Slatebox for each choice.
 7. Choose **Invite**. The agent's cursor arrives on the slate and says hello.

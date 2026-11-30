@@ -30,21 +30,17 @@ npx slatebox install --domain boards.example.com --sso
 
 It shows a plan of everything it will write and run, and installs once you say yes. You get Slatebox at `https://boards.example.com` with certificates renewed automatically, and a **Sign in with SSO** button on the sign-in page. To install on a server over SSH or on Kubernetes, or to write Compose files or a Helm chart instead: [Install guide](install-with-docker.md)
 
-Already running Slatebox with Docker? Back up, then start it again with `SLATEBOX_SSO=keycloak`:
+Already running Slatebox? Take a backup first, and check that the command printed `Backup complete` and that the file is not empty:
 
 <!-- tabs -->
 
 ```sh Docker
 docker exec slatebox slatebox backup > slatebox-backup.gz
-docker rm -f slatebox
-docker run -d --name slatebox --restart unless-stopped \
-  -p 80:80 -p 443:443 \
-  -e SLATEBOX_URL=https://boards.example.com \
-  -e SLATEBOX_SSO=keycloak \
-  -v slatebox-data:/data ghcr.io/slatebox/slatebox
 ```
 
 <!-- /tabs -->
+
+If you installed with `npx slatebox install`, run it again with the same address options and `--sso`, for example `npx slatebox install --domain boards.example.com --sso`. Your data and your other settings stay. If you started the container yourself, start it again with `SLATEBOX_SSO=keycloak` added to the options you already use: [Turn it on](single-sign-on.md#turn-it-on)
 
 ## 2. Create the first account
 
@@ -86,7 +82,9 @@ Rather connect one team's provider with nothing set on the server? A team owner 
 
 ## 4. Add and remove people automatically
 
-With a team's sign-in connected and a domain verified, open **Team settings › Sign-in & security › SCIM**, make a token, and give your identity provider:
+SCIM works with a team's own sign-in connection and a verified domain, not with the server-wide Keycloak from step 3. If you only did step 3, first connect the team's provider and verify its domain: [Single sign-on for a team](single-sign-on.md#single-sign-on-for-a-team)
+
+Then open **Team settings › Sign-in & security › SCIM**, make a token, and give your identity provider:
 
 | Setting | Value |
 | --- | --- |
