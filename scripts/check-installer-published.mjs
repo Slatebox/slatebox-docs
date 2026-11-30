@@ -30,8 +30,16 @@ if (!/install/i.test(manifest.description || '')) {
 }
 // The guides lead with `npx slatebox install` and a team address (https://<name>.slatebox.team): the published
 // installer must be the one that claims team addresses (slatebox 0.2.0 or newer), or the first command fails.
+// npm cuts a package description at 255 characters (slatebox 0.3.6's ends mid-address), so the team address is
+// looked for in the published package's README too: the same published words, never this repo's.
 const [major, minor] = String(manifest.version).split('.').map(Number)
-if (!(major > 0 || minor >= 2) || !/slatebox\.team/.test(manifest.description || '')) {
+let saysTeam = /slatebox\.team/.test(manifest.description || '')
+if (!saysTeam) {
+  const packument = await fetch('https://registry.npmjs.org/slatebox')
+  const published = packument.ok ? await packument.json() : {}
+  saysTeam = published['dist-tags']?.latest === manifest.version && /slatebox\.team/.test(published.readme || '')
+}
+if (!(major > 0 || minor >= 2) || !saysTeam) {
   console.error(`npm: slatebox@${manifest.version} does not give team addresses (needs 0.2.0 or newer). Publish the installer before the guides that use npx slatebox install.`)
   process.exit(1)
 }
