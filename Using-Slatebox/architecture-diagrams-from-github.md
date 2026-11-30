@@ -17,16 +17,24 @@ Slatebox reads your repository and keeps its architecture diagram current: a ser
 | --- | --- |
 | A map that redraws on every merge | **Living architecture** recipe |
 | A diagram of what each pull request changes | **Pull request impact** recipe, or the free GitHub Action |
-| Mermaid files in the repo, in step with the canvas | **Diagrams as code** recipe |
+| The map as Mermaid files in the repo too | **Keep the diagrams in the repo too**, a switch in Living architecture |
+| Mermaid files in the repo, in step with slates you pick | **Diagrams as code** recipe |
 
 ## Redraw the map on every push
 
 1. Open a project, then **Recipes → Add a recipe → Living architecture**.
 2. Choose **Install Slatebox on GitHub** and pick the repositories.
 3. Optional: turn off **Name modules with the agent**. Modules are then named by folder and the recipe asks the agent nothing.
-4. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+4. Optional: turn on **Keep the diagrams in the repo too** (below).
+5. Optional: under **On a schedule**, pick when it also runs, in your time zone. It starts at 03:00 and runs at most every 15 minutes.
+6. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+7. The slate asks once: **Apply future updates automatically?** **Yes** lets later runs save on their own, each one undo. **Not now** keeps them as suggestions. Closing the question asks again later.
 
-You get three slates per repository: **Service map**, **Modules** and **API surface**, plus a **What changed** board. Every push to the default branch redraws them after a two-minute quiet time, and again each night.
+You get three slates per repository: **Service map**, **Modules** and **API surface**, plus a **What changed** board. Every push to the default branch redraws them after a two-minute quiet time, and again on the schedule. Change the schedule any time in the recipe's **Settings**.
+
+### On a self-hosted Slatebox
+
+Your server needs its own GitHub App first. An admin sets it up once in **Admin › AI control › Integration apps › GitHub App**. Until then, the recipe's setup shows admins **Set up the GitHub App**, and tells everyone else: “Ask your admin to set up GitHub for Slatebox.”
 
 It reads Docker Compose, Kubernetes, Helm, Terraform, serverless, JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes and CODEOWNERS, and flags dependency cycles. A note a person renames or restyles is theirs: later runs leave it as it is.
 
@@ -64,14 +72,32 @@ jobs:
 
 Every input is in the Action's README.
 
-## Keep Mermaid files in the repo
+## Keep the map in the repo too
+
+Turn on **Keep the diagrams in the repo too** in Living architecture's setup or **Settings**. For each repository, Slatebox adds a **Diagrams as code · owner/repo** recipe that keeps these files:
+
+| Slate | File |
+| --- | --- |
+| Service map | `docs/architecture/service-map.mmd` |
+| Modules | `docs/architecture/modules.mmd` |
+| API surface | `docs/architecture/api.mmd` |
+| Each module's own slate | `docs/architecture/modules/<name>.mmd` |
+
+- **How it lands:** one open pull request from the `slatebox/architecture` branch. Slatebox updates it after each run. A person merges it. Nothing is written to your default branch.
+- **The permission:** turning the switch on yourself lets Slatebox open and update that pull request on its own, only on that branch and only in `docs/architecture/`. Take it back in the Diagrams as code's **Settings** and each update waits as an approval card with the `.mmd` files to download.
+- **When it starts:** after you keep the first diagrams. A slate with no notes is never written.
+- **One way:** the files are a copy of the slates. Change the code, not the files: an edit merged into one of them is replaced by the next update.
+- **Limits:** at most 40 files per repository: the Service map, Modules and API surface first, then the busiest modules.
+- **Off:** turning the switch off, or dropping a repository, removes its Diagrams as code. Its pull request stays on GitHub for a person to merge or close.
+
+## Keep Mermaid files for slates you pick
 
 **Diagrams as code** keeps the slates you map as Mermaid files, by default in `docs/architecture/`:
 
 1. **Add a recipe → Diagrams as code**, pick the repository, and map each slate to a file.
 2. Under **Changes outside Slatebox**, grant **Open pull requests on slatebox/ branches**. Without it, each change waits as an approval card with the `.mmd` files to download.
 
-Ten minutes after the last edit to a mapped slate, or on **Save to repo now**, the slate is committed to one open pull request on `slatebox/architecture`. Slatebox never pushes to the default branch, never merges and never force-pushes. A merged edit to the file updates the slate in place. Flowcharts sync; moving notes changes nothing in the file.
+Ten minutes after the last edit to a mapped slate, or on **Save to repo now**, the slate is committed to one open pull request on its branch (`slatebox/architecture` unless you pick another). Two Diagrams as code never share a branch in one repository: pick another branch, such as `slatebox/proposed`, when Living architecture already keeps its files there. Slatebox never pushes to the default branch, never merges and never force-pushes. A merged edit to the file updates the slate in place. Flowcharts sync; moving notes changes nothing in the file.
 
 Coding agents such as Claude Code and Cursor then read the map before a change: the committed `.mmd` files, or `export_mermaid` over the Slatebox MCP server. [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
 
@@ -83,7 +109,11 @@ Turn on the **Living architecture** recipe in a Slatebox project and install Sla
 
 ### Does it push to my repository?
 
-Not by itself. A pull request comment, a check and a Mermaid pull request each need a permission you grant on the recipe. Mermaid files only ever go to a pull request on a `slatebox/` branch.
+Never to your default branch. A pull request comment, a check and a Mermaid pull request each need a permission you grant on the recipe; turning on **Keep the diagrams in the repo too** is that permission for the `slatebox/architecture` pull request and `docs/architecture/`. Mermaid files only ever go to a pull request on a `slatebox/` branch, and a person merges it.
+
+### Can I change when it runs?
+
+Yes. Pick another schedule in the recipe's setup or **Settings**, in your time zone, at most every 15 minutes. Pushes to the default branch still run it.
 
 ### Is it free?
 

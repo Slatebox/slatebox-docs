@@ -19,13 +19,13 @@ A recipe is a small agent you turn on in a project. It watches something your te
 3. Pick a recipe, or describe one in your own words (below).
 4. Connect the tool it reads: **Install Slatebox on GitHub**, or **Connect** Linear, Slack or Google. One click, then you come back.
 5. Choose **Preview the first run**, then **Turn on**.
-6. Keep the first run. It only suggests: ghost notes with **Keep all**. Once you keep a run, **Apply future updates automatically** appears.
+6. Keep the first run. It only suggests: ghost notes with **Keep all**. Right after you keep it, the slate asks once: **Apply future updates automatically?** **Yes** is the default; the switch also stays on the recipe's card.
 
 ## The recipes
 
 | Recipe | Reads | Keeps |
 | --- | --- | --- |
-| Living architecture | Every push to a GitHub repository's default branch | A service map, a module graph and an API surface. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Living architecture | Every push to a GitHub repository's default branch, and a schedule you set | A service map, a module graph and an API surface, and with **Keep the diagrams in the repo too** the same as `.mmd` files through a pull request you merge. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
 | Pull request impact | Pull requests | One slate per pull request: what it adds, removes and touches |
 | Diagrams as code | Edits to the slates you map | Mermaid files in your repository, through one pull request |
 | Live roadmap from Linear | Linear projects | A roadmap board by target date, a dependencies map and project health. [Linear boards](linear-boards.md) |
@@ -46,13 +46,15 @@ Say what should stay up to date, such as “Every Monday at 9, put open Linear b
 
 **Try it** runs it once for real and shows the slate it would make and what it would post, without saving or posting anything. **Turn on** adds it to the project.
 
+A recipe from your words can also keep its diagram in a repository as one `.mmd` or `.md` file, such as `docs/architecture/overview.mmd`. It opens a pull request from its own branch, `slatebox/recipe-<its id>`, that a person merges. It only writes a new file of its own, never a file people keep such as a README or an agents file. Each pull request waits for your **Approve** until you allow it on its own; changing the recipe's words takes that permission back.
+
 ## What a recipe never does on its own
 
 - **People's edits win.** A note a person moves, rewords, restyles or deletes is theirs. The recipe never changes it again.
 - **Suggest first.** The first run is always suggestions. Each later run is one undo.
 - **Nothing outside Slatebox changes without you.** A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app. Without one, each change waits on the recipe's status slate with **Approve** and **Decline**.
 
-Every recipe has switches: pause it, pause all your recipes (Profile), pause a project's recipes, or turn recipes off for a team (Team settings). On a self-hosted Slatebox, an admin turns recipes on in **Admin › Recipes**; they are off until then.
+Every recipe has switches: pause it, pause all your recipes (Profile), pause a project's recipes, or turn recipes off for a team (Team settings). A built-in recipe's schedule is yours to change in its **Settings**, in your time zone, at most every 15 minutes. On a self-hosted Slatebox, an admin turns recipes on in **Admin › Recipes**; they are off until then. The GitHub recipes also need the server's own GitHub App, which an admin sets up in **Admin › AI control › Integration apps**.
 
 ## From an agent or a script
 
