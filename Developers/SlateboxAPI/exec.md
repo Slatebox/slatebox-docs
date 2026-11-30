@@ -247,7 +247,7 @@ To run a whole script from your code, send it to `POST /api/v1/exec`. [Run a scr
 
 `slatebox exec` runs a file, standard input (`-`) or one line (`-e`). `--preview` saves nothing; `--remote` runs the script in your instance's sealed runner. [CLI reference](terminal-and-agents.md#run-a-script-from-the-terminal)
 
-With `SLATEBOX_API_TOKEN` set, `slatebox exec` and `slatebox describe` use the methods your Slatebox serves (`GET /api/v1/client.json`), including recipes, board imports, sign-offs and Live where it runs them.
+From `slatebox` 0.3.7 (which runs `slatebox-mcp` 0.6.0), with `SLATEBOX_API_TOKEN` set, `slatebox exec` and `slatebox describe` use the methods your Slatebox serves (`GET /api/v1/client.json`), including recipes, board imports, sign-offs and Live where it runs them.
 
 <!-- tabs -->
 

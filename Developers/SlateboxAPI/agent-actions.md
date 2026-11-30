@@ -13,8 +13,8 @@ Agents can do what people do in these areas too. The tools come from the same co
 
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
-| `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft`. Uses AI |
-| `recipes_draft` | Reads | `recipes:write` | Turn plain words into a recipe: what it reads, what it keeps up to date, and when it runs |
+| `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft`. Uses your agent allowance and is refused first when today's smart components are used up; one draft a minute, shared with your own board builder |
+| `recipes_draft` | Drafts (saves nothing) | `recipes:write` | Turn plain words into a recipe: what it reads, what it keeps up to date, and when it runs |
 | `recipes_create` | Writes | `recipes:write` | Add a recipe to a project you edit, as a draft |
 | `recipes_update` | Writes | `recipes:write` | Change a recipe, including when it runs (its schedule) |
 | `recipes_activate` | Writes | `recipes:write` | Turn a recipe on. If it would change anything outside Slatebox, you approve that yourself in the app first |
@@ -27,6 +27,8 @@ Agents can do what people do in these areas too. The tools come from the same co
 | `live_status`, `live_usage` | Reads | `live:read` | Whether the agent may listen to your calls here, and your listening minutes this month |
 | `list_listened_calls`, `get_call_transcript` | Reads | `live:read` | The calls the agent listened to, and a call's kept transcript |
 | `list_zoom_meetings`, `import_zoom_meeting` | Reads, Writes | `live:read`, `live:write` and `slates:write` | List your recent Zoom meetings and turn a past one into a slate you can edit |
+
+Calls, transcripts and your Zoom meetings are read only by you, your agents and your own tokens. An app connected to Slatebox (signed in with OAuth) is refused them, even with `live:read` or `live:write`; it may still ask `live_status`.
 
 Recipes, Miro, sign-offs and Slatebox Live are on Slatebox Cloud and on self-hosted servers where they are turned on. `describe` lists every method your Slatebox serves.
 
