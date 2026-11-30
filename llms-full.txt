@@ -837,7 +837,7 @@ Give a teammate an [edit link](#work-with-a-team) to move cards together.
 
 Give a move a consequence. In the theatre example, send `Set outcome Entrance call for Warm sidelight up in Door opens: Bring up the sidelight | Hold the actor in shadow`, keep it, and move the cue to hear the new call in the presentation. [Try the theatre cue](../Examples/theatre-cues.md)
 
-For a budget, try moving $200 of the $600 pilot from a newsletter placement to concierge onboarding and watch assisted imports change. Open it as a slate to keep and share it. [Try the pilot budget](https://slatebox.com/product/workshops/#example)
+For a budget, try moving $200 of the $600 pilot from a newsletter placement to concierge onboarding and watch assisted imports change. Open it as a slate to keep and share it. [Try the pilot budget](https://slatebox.com/product/smart-components/)
 
 ## Work with a team
 
@@ -5456,7 +5456,7 @@ Source: https://docs.slatebox.com/Examples/research-cue-sheet.md · Page: https:
 
 ## Try it
 
-Drag the microphone note into **Next sound check** and hold it. The producer’s cue sheet already shows the second cue. Press Escape to keep the original sheet, or drop the note to keep both cues when you open the workshop in Slatebox. [Try the community radio sound check](https://slatebox.com/use-cases/research-synthesis/#sound-check)
+Run the component below, then drag the microphone note into **Next sound check** and hold it. The producer’s cue sheet already shows the second cue. Press Escape to keep the original sheet, or drop the note to keep both cues when you open the workshop in Slatebox. To try the same preview-while-dragging interaction before you build, move a cue in the [theatre rehearsal example](/assets/examples/entrance-rehearsal.html).
 
 ## Build it in React
 
@@ -6216,11 +6216,13 @@ Source: https://docs.slatebox.com/Examples/startup-experiments.md · Page: https
 
 ## Turn interviews into a test
 
-In the [research example](https://slatebox.com/use-cases/research-synthesis/), one customer wants a sample file and another wants to undo an import. Both arrows lead to a shared concern, and the last note proposes a reversible preview.
+Say one customer wants a sample file and another wants to undo an import. Both quotes point at a shared concern: trying an import feels risky. One test answers it: a reversible preview.
 
-1. Choose **Open the research slate**.
-2. Replace one sample quote with words from your own interview. Move it and check where its connector leads.
-3. Invite your designer to edit the proposed test, then present the drawing together.
+1. [Start a slate](https://app.slatebox.com/) and put each interview quote on its own note.
+2. Add a note for the shared concern and connect each quote to it. Move a quote and check where its connector leads.
+3. Add the proposed test as the last note, invite your designer to edit it, then present the drawing together.
+
+Your agent can draw this for you from your notes. See [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md).
 
 [Share a slate](../Using-Slatebox/readme.md#work-with-a-team)
 
@@ -6228,7 +6230,7 @@ In the [research example](https://slatebox.com/use-cases/research-synthesis/), o
 
 A founder has $600 for onboarding research. $200 buys a newsletter placement in front of a partner’s audience, or two assisted imports where the team watches customers use the product.
 
-1. On the [workshop page](https://slatebox.com/product/workshops/), choose **Open the $600 pilot budget**. Your private slate opens with $400 unallocated.
+1. On the [smart components page](https://slatebox.com/product/smart-components/), choose **Open the $600 pilot budget**. Your private slate opens with $400 unallocated.
 2. Drag **Second $200** to **Concierge onboarding**. From the keyboard: focus **Second $200**, press Enter, focus **Concierge onboarding**, press Enter. The lane now funds two assisted imports.
 3. Invite your cofounder to edit. Move an allocation together, then choose **Present** to review what each channel funds.
 4. After the first customer session, reopen the slate and decide where the next $200 goes.

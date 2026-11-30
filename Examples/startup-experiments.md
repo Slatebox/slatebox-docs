@@ -12,11 +12,13 @@ If your client cannot fetch the documentation, read the same published file at h
 
 ## Turn interviews into a test
 
-In the [research example](https://slatebox.com/use-cases/research-synthesis/), one customer wants a sample file and another wants to undo an import. Both arrows lead to a shared concern, and the last note proposes a reversible preview.
+Say one customer wants a sample file and another wants to undo an import. Both quotes point at a shared concern: trying an import feels risky. One test answers it: a reversible preview.
 
-1. Choose **Open the research slate**.
-2. Replace one sample quote with words from your own interview. Move it and check where its connector leads.
-3. Invite your designer to edit the proposed test, then present the drawing together.
+1. [Start a slate](https://app.slatebox.com/) and put each interview quote on its own note.
+2. Add a note for the shared concern and connect each quote to it. Move a quote and check where its connector leads.
+3. Add the proposed test as the last note, invite your designer to edit it, then present the drawing together.
+
+Your agent can draw this for you from your notes. See [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md).
 
 [Share a slate](../Using-Slatebox/readme.md#work-with-a-team)
 
@@ -24,7 +26,7 @@ In the [research example](https://slatebox.com/use-cases/research-synthesis/), o
 
 A founder has $600 for onboarding research. $200 buys a newsletter placement in front of a partner’s audience, or two assisted imports where the team watches customers use the product.
 
-1. On the [workshop page](https://slatebox.com/product/workshops/), choose **Open the $600 pilot budget**. Your private slate opens with $400 unallocated.
+1. On the [smart components page](https://slatebox.com/product/smart-components/), choose **Open the $600 pilot budget**. Your private slate opens with $400 unallocated.
 2. Drag **Second $200** to **Concierge onboarding**. From the keyboard: focus **Second $200**, press Enter, focus **Concierge onboarding**, press Enter. The lane now funds two assisted imports.
 3. Invite your cofounder to edit. Move an allocation together, then choose **Present** to review what each channel funds.
 4. After the first customer session, reopen the slate and decide where the next $200 goes.

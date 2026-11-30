@@ -12,7 +12,7 @@ If your client cannot fetch the documentation, read the same published file at h
 
 ## Try it
 
-Drag the microphone note into **Next sound check** and hold it. The producer’s cue sheet already shows the second cue. Press Escape to keep the original sheet, or drop the note to keep both cues when you open the workshop in Slatebox. [Try the community radio sound check](https://slatebox.com/use-cases/research-synthesis/#sound-check)
+Run the component below, then drag the microphone note into **Next sound check** and hold it. The producer’s cue sheet already shows the second cue. Press Escape to keep the original sheet, or drop the note to keep both cues when you open the workshop in Slatebox. To try the same preview-while-dragging interaction before you build, move a cue in the [theatre rehearsal example](/assets/examples/entrance-rehearsal.html).
 
 ## Build it in React
 
