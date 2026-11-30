@@ -52,6 +52,9 @@ Beside them, the server lists one typed tool per client method, generated from t
 | `check_board_move` | Reads | `slates:read` | Check whether a card may move to a lane, and why not, without moving it |
 | `show_slate` | Reads | `slates:read` | Show a slate to you in the conversation, with a link that opens it in Slatebox |
 | `send_feedback` | Writes | Any token | Send your idea, problem or question to the Slatebox team (on a self-hosted server, to its admin). Waits for your confirmation |
+| `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft` |
+| `list_signed_off_versions` | Reads | `slates:read` | List a slate's signed-off versions: who signed each off and when, and whether the slate as saved now is signed off |
+| `get_signed_off_version` | Reads | `slates:read` | Check one signed-off version: its hash, who signed it off and when, and whether its chain of sign-offs checks out |
 | `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them |
 | `draw_security_slate` | Writes | `slates:write` | Draw a threat model with STRIDE prompts, an EU Cyber Resilience Act Annex VII documentation slate, FDA premarket security architecture views, or a component architecture from a repository's model |
 | `get_slate_security` | Reads | `slates:read` | Read what each note and line on a slate is in security terms, with plain checks, STRIDE prompts and tables |
@@ -63,6 +66,12 @@ Beside them, the server lists one typed tool per client method, generated from t
 | `update_project` | Writes | `projects:write` | Rename a project or folder, move a folder within its project, or pause its recipes |
 | `move_slate_to_project` | Writes | `projects:write` | Put one of your slates in a project or folder, move it between them, or take it out |
 | `delete_project` | Writes | `projects:write` | Delete a folder, or a whole project you own. It cannot be undone |
+| `move_slates` | Writes | `projects:write` | Move up to 100 slates between the folders of one of your projects, all or none |
+| `set_project_view` | Writes | `projects:write` | Choose grid, list or large pictures, the sort and the folder tree for one of your projects |
+| `propose_project_organization` | Writes | `projects:write` | Ask the agent to propose folders and moves for one of your projects. Nothing moves until a person keeps it |
+| `get_project_organization` | Reads | `projects:read` | Read a project's Auto-organize proposals, and whether a kept one can still be undone |
+| `apply_project_organization` | Writes | `projects:write` | Keep all or some of an Auto-organize proposal: make its folders and move its slates. Waits for your yes |
+| `undo_project_organization` | Writes | `projects:write` | Put back the slates a kept Auto-organize moved, within 30 days, and remove the folders it made if empty |
 | `get_project_sharing` | Reads | `projects:share` | See who can open a project, with each person's, team's and the link's role |
 | `share_project` | Writes | `projects:share` | Share a project with a person, your team or anyone with the link, at a role, or take access away |
 | `list_profile_facts` | Reads | `profile:read` | Read your About you facts, each with where it came from, and whether personalization is on |
