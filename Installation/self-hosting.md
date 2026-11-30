@@ -41,7 +41,7 @@ Pick a team address and approve a code in your browser. Slatebox runs at `https:
 - **Free**, with no limits from us. AI is whatever you connect. [Who pays for what](self-host-costs.md)
 - **Single sign-on, free.** [Single sign-on](single-sign-on.md)
 - **Move to Cloud and back** with `npx slatebox migrate`. [Move your team](move-your-team.md)
-- **Outside agents** (GitHub, Linear, Exa) unlock with an on-prem license. [Contact Slatebox](https://slatebox.com/contact/)
+- **Outside agents** (GitHub, Linear, Exa), free, with no license. [Invite agents](../Using-Slatebox/invite-agents.md)
 
 ## Install
 
@@ -80,7 +80,7 @@ Until then, [use Slatebox Cloud](https://app.slatebox.com/start). It is free.
 
 ## What a self-hosted Slatebox is
 
-- **The same app.** Every feature of Slatebox Cloud. Outside-agent connections (inviting agents such as GitHub, Linear or Exa onto a slate) are in the image, switched off, until an on-prem license from Slatebox switches them on. The app, the SlateboxJS engine and the relay are MIT licensed, except the app's `enterprise/` folder, which holds those connections.
+- **The same app.** Every feature of Slatebox Cloud, integrations included: inviting agents such as GitHub, Linear or Exa onto a slate is on, with no license. The app, the SlateboxJS engine and the relay are MIT licensed, except the app's `enterprise/` folder, which holds the integrations and is free to use in any Slatebox install.
 - **Single sign-on, SCIM 2.0 and the activity log, free.** No license needed.
 - **Free, with your own AI and calls.** No limits from us. AI is whatever you and your people connect, local or cloud, or none; calls use your own Daily account. [Who pays for what on your own server](self-host-costs.md) · [Choose your AI](../Using-Slatebox/choose-your-ai.md)
 - **Your agents too.** The image runs exec, so agents work with your own slates the same way. [Exec: how agents work with Slatebox](../Developers/SlateboxAPI/exec.md)

@@ -5,7 +5,7 @@ description: Slatebox Pro is one optional purchase for one person, monthly or ye
 
 # Slatebox Pro
 
-Slatebox Pro is an optional personal subscription on Slatebox Cloud, paid monthly or yearly, plus tax where applicable. It includes Pro credits each month for the AI and calls Slatebox pays for, sized to what the AI provider and Daily charge us. The pricing page on slatebox.com has the current price and what Pro credits hold. [See pricing](https://slatebox.com/plans/). When they run out, top up. Everything else in Slatebox is free, with or without Pro. On Slatebox Cloud, nobody brings their own AI or call key: own keys are for self-hosted Slatebox. [Pricing](pricing.md)
+Slatebox Pro is an optional personal subscription on Slatebox Cloud, paid monthly or yearly, plus tax where applicable. It includes Pro credits each month for the AI and calls Slatebox pays for, sized to what the AI provider and Daily charge us. The pricing page on slatebox.com has the current price and what Pro credits hold. [See pricing](https://slatebox.com/plans/). When they run out, top up. Everything else in Slatebox is free, with or without Pro. On Slatebox Cloud, your own AI or call key is optional: a request on it spends no Pro credits, and you need no Pro for it. [Use your own keys](own-keys.md) · [Pricing](pricing.md)
 
 ## What Pro credits include
 

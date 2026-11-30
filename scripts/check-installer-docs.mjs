@@ -143,7 +143,9 @@ test('Run your own Slatebox, published: short, npx slatebox first, the MCP route
   assert.match(body, /Connect an assistant\]\(\.\.\/Developers\/SlateboxAPI\/mcp\.md\)/)
   assert.match(body, /\(install-with-docker\.md#troubleshooting\)/)
   assert.match(body, /Single sign-on, free/)
-  assert.match(body, /on-prem license/)
+  // Restated (owner, 2026-11-26: integrations are free everywhere): outside agents are free on every install, with no license.
+  assert.match(body, /\*\*Outside agents\*\* \(GitHub, Linear, Exa\), free, with no license\./)
+  assert.doesNotMatch(body, /on-prem licen[cs]e/)
   assert.doesNotMatch(body, /\$\d/, 'no prices: the pricing page holds them')
   assert.match(on, /^agentPrompt:/m)
 })

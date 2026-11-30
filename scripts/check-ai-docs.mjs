@@ -63,19 +63,20 @@ test('a model that cannot do something is named, never swapped for another', () 
   assert.match(text, /cannot make images\. Choose another model for generating images in your AI settings\./)
 })
 
-test('personal and team connections are self-hosted only; on Cloud the AI tab shows what each feature uses', () => {
+// Restated (owner, 2026-11-26; the app's 1dcf4a08 "bring your own AI keys on Slatebox Cloud too"): personal and team
+// connections work on Slatebox Cloud too, optional, and a request on one spends no Slatebox credits; on Cloud an own address
+// must be public https (endpoint-policy.mjs). The old Cloud refusal is gone, so the page never quotes it.
+test('personal and team connections work on Cloud and self-hosted; on Cloud they are optional and spend no credits', () => {
   const text = page()
   const intro = text.split(/^## /m)[0]
-  assert.match(intro, /On a self-hosted Slatebox/, 'the intro says own AI is for a self-hosted Slatebox')
-  assert.match(intro, /On Slatebox Cloud, AI comes with Slatebox Pro credits and top-ups\. Personal and team connections are for self-hosted Slatebox only\. \*\*Profile → AI\*\* shows which AI each feature uses\./)
-  assert.doesNotMatch(text, /^description: .*Your own AI costs nothing on Slatebox/m, 'the description does not promise own AI on Cloud')
-  // ai-settings-core.mjs: levels me and team refused on Cloud (403, OWN_KEYS_CLOUD); a remove-only change still works
+  assert.match(intro, /^Slatebox uses the AI you choose:/m, 'the intro says Slatebox uses the AI you choose, on every server')
+  assert.match(intro, /On Slatebox Cloud, your own connections are optional: without them, AI comes with Slatebox Pro credits and top-ups, and a request on your own spends no Slatebox credits\. \*\*Profile → AI\*\* shows which AI each feature uses\./)
+  assert.doesNotMatch(text, /for self-hosted Slatebox only|Not offered: own AI|nobody has personal or team connections|Own AI and call keys are for self-hosted Slatebox/, 'own AI is not self-hosted only')
   const agent = text.split(/^## /m).find(s => s.startsWith('Set it up with an agent')) ?? ''
-  assert.match(agent, /Levels `me` and `team` are for self-hosted Slatebox\. Slatebox Cloud answers `403`/)
-  assert.ok(agent.includes('Own AI and call keys are for self-hosted Slatebox. On Slatebox Cloud, AI and calls come with Slatebox Pro credits and top-ups.'), 'quote the refusal')
-  assert.match(agent, /only `remove` still works/)
+  assert.match(agent, /Levels `me` and `team` work on Slatebox Cloud and on a self-hosted Slatebox\. On Cloud, an address must be public `https`/)
+  assert.doesNotMatch(agent, /answers `403`/, 'Cloud no longer refuses levels me and team')
   const metered = text.split(/^## /m).find(s => s.startsWith('What is metered')) ?? ''
-  assert.match(metered, /^\| Your connections and your team's \| Not offered: own AI is for self-hosted Slatebox \| Free/m, 'what is metered: own AI is not on Cloud, free on your own server')
+  assert.match(metered, /^\| Your connections and your team's \| Free, with no Slatebox credits spent\.[^|]*public `https`[^|]*\| Free/m, 'what is metered: own AI is free on Cloud, with a public address, and free on your own server')
 })
 
 test('the page says what is metered: only the AI Slatebox pays for', () => {
