@@ -22,6 +22,8 @@ Give your agent one address, `https://app.slatebox.com/mcp`, and sign in to Slat
 | Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
 | Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token instead. |
 
+More on Claude and Claude Code, including a shared project `.mcp.json`: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
+
 Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
 
 <!-- tabs -->

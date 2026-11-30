@@ -23,6 +23,8 @@ Let people sign in to your own Slatebox with their company account. From version
 - **Single sign-on for a team.** A team owner or admin connects the company's identity provider in the app, with nothing to set on the server: Microsoft Entra ID, Okta, Google Workspace, or any OpenID Connect or SAML 2.0 provider. The same team settings hold [SCIM 2.0](#provisioning-with-scim) and the team's [activity log](#activity-log). See [Single sign-on for a team](#single-sign-on-for-a-team).
 - **Keycloak for the whole server.** The image includes Keycloak, an open-source identity server, which connects to a SAML 2.0 or OpenID Connect provider, or to an LDAP or Active Directory server, and gives every page one **Sign in with SSO** button. It is off by default, and Keycloak does not run while it is off. The rest of this page, from [Turn it on](#turn-it-on), is about it.
 
+New install? Install, sign-in, SCIM and agents in seven steps: [Self-host a whiteboard with single sign-on](self-hosted-whiteboard-with-sso.md)
+
 ## Single sign-on for a team
 
 Open **Team settings** › **Sign-in & security** as the team's owner or an admin.

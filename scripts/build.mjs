@@ -64,6 +64,21 @@ const entries = [
     ? {url:'/installation/self-hosting/', title:'Host Slatebox',desc:'Run your own Slatebox with one command, npx slatebox install, at https://<name>.slatebox.team or your own domain.'}
     : {url:'/installation/self-hosting/', title:'Host Slatebox',desc:'Run your own Slatebox on your own server. The installer is being published; until then, use Slatebox Cloud.'}
 ]
+// Task-shaped guides, phrased as the questions people and agents ask. They lead the docs home under "Common tasks" and
+// the agent index under the same heading. A task whose page is held by a feature switch is left out.
+const tasks = [
+  ['Using-Slatebox/connect-claude-to-a-whiteboard.md', 'How do I connect Claude or Claude Code to a shared whiteboard?'],
+  ['Developers/SlateboxAPI/mcp-diagram-server.md', 'Which MCP server draws editable diagrams for my agent?'],
+  ['Using-Slatebox/import-drawio-into-a-shared-canvas.md', 'How do I import a draw.io, Visio or Lucidchart file into a collaborative canvas?'],
+  ['Installation/self-hosted-whiteboard-with-sso.md', 'How do I self-host a whiteboard with single sign-on?'],
+  ['Using-Slatebox/architecture-diagrams-from-github.md', 'How do I keep an architecture diagram up to date from GitHub?'],
+  ['Using-Slatebox/slack-decision-log.md', 'How do I keep a decision log from Slack?'],
+  ['Using-Slatebox/linear-boards.md', 'How do I put my Linear roadmap or cycle on a board?'],
+  ['Using-Slatebox/call-to-slate.md', 'How do I turn a Zoom, Meet or Teams call into a mind map?'],
+  ['Using-Slatebox/zapier-and-n8n.md', 'How do I connect Zapier or n8n?'],
+  ['Using-Slatebox/signed-off-versions.md', 'How do I prove which version of a diagram was reviewed?'],
+  ['Using-Slatebox/recipes.md', 'How do I keep a slate up to date from my team\'s tools?'],
+].map(([file, question]) => ({page: pages.find(p => p.file === file), question})).filter(t => t.page)
 const demos = {
   river:['Play the three-room river exhibition','canvas?mode=present&story=river'],
   telescope:['Try the original telescope test','workshop-demo?mode=planet-map'],
@@ -204,6 +219,7 @@ agentIndex.push('## Agents / MCP', '',
   '- [Connect an assistant: Agents and MCP]('+base+'/Developers/SlateboxAPI/mcp.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/mcp.md)',
   '- [Exec: how agents work with Slatebox]('+base+'/Developers/SlateboxAPI/exec.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/exec.md)',
   '- Local server and CLI: the slatebox-mcp package. [Install it]('+base+'/Developers/SlateboxAPI/terminal-and-agents.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/terminal-and-agents.md)', '')
+agentIndex.push('## Common tasks', '', ...tasks.map(t => '- '+t.question+' ['+t.page.title+']('+base+'/'+t.page.file+') · [GitHub mirror]('+publishedFiles+'/'+t.page.file+')'), '')
 // Slatebox is free: what Slatebox Cloud sells (Slatebox Pro, Slatebox Business, top-ups) is listed last, under its own
 // heading, so "Using Slatebox" reads as what everyone gets.
 const paid = new Set(['Using-Slatebox/pricing.md','Using-Slatebox/slatebox-pro.md','Using-Slatebox/slatebox-business.md','Using-Slatebox/top-ups.md'])
@@ -222,7 +238,7 @@ const browsePrompt = 'Read the official Slatebox documentation index at '+base+'
 
 const outagePreview = '<figure class="outage-preview"><figcaption><h2>What still works when sign-in goes down?</h2></figcaption><div class="outage-map" role="img" aria-label="New customers are blocked at sign-in. Existing sessions can open saved work. Support sends a status link."><div data-outage-preview inert></div><p data-outage-fallback>New customers need the status link. Customers who are already signed in can open their saved work.</p></div>'+link('/examples/sign-in-outage/','Open the outage whiteboard example →')+'<script type="module" src="/assets/outage-preview.mjs"></script></figure>'
 const teamExamples = ['refund-approval','sign-in-outage','startup-experiments','incident-handoff'].map(name => examples.find(p => p.url === '/examples/'+name+'/'))
-const home='<section class="hero"><div><p class="eyebrow">Slatebox documentation</p><h1 id="slatebox-documentation">Build with<br> the canvas.</h1><p class="intro">Slatebox is the free, '+link('https://slatebox.com/open-source/','open-source')+' visual intelligence platform for your team and agents. Bring an idea to a slate, connect your agent, or build the canvas into your own app.</p><div class="actions">'+link('/examples/','Explore examples','class="primary"')+link('/using-slatebox/','Start your first slate →')+'</div>'+agentTools(browsePrompt,'/llms.txt','Read agent index')+'</div>'+outagePreview+'</section><section class="directory"><h2>Find your guide</h2>'+list(entries)+'</section><section class="directory tinted"><div><h2>Canvas examples</h2>'+link('/examples/','Browse all examples →')+'</div>'+list(teamExamples)+'</section>'
+const home='<section class="hero"><div><p class="eyebrow">Slatebox documentation</p><h1 id="slatebox-documentation">Build with<br> the canvas.</h1><p class="intro">Slatebox is the free, '+link('https://slatebox.com/open-source/','open-source')+' visual intelligence platform for your team and agents. Bring an idea to a slate, connect your agent, or build the canvas into your own app.</p><div class="actions">'+link('/examples/','Explore examples','class="primary"')+link('/using-slatebox/','Start your first slate →')+'</div>'+agentTools(browsePrompt,'/llms.txt','Read agent index')+'</div>'+outagePreview+'</section><section class="directory"><h2>Find your guide</h2>'+list(entries)+'</section><section class="directory"><h2>Common tasks</h2>'+list(tasks.map(t=>({url:t.page.url,title:t.question,desc:t.page.title})))+'</section><section class="directory tinted"><div><h2>Canvas examples</h2>'+link('/examples/','Browse all examples →')+'</div>'+list(teamExamples)+'</section>'
 await write('/',layout('Slatebox documentation','Guides and runnable examples for Slatebox, the free, open-source canvas for your team and agents: the app, MCP for agents, the API and the self-hosted app.','/',home,true))
 await write('/examples/',layout('Canvas examples','Hands-on guides for using Slatebox and building with SlateboxJS.','/examples/','<section class="examples"><div class="crumb">'+link('/','Docs')+' / Examples</div><h1>Canvas examples.</h1><p class="intro">Try a working example, then follow the steps in the app or build it with SlateboxJS.</p>'+agentTools('Read '+base+'/llms.txt. Ask what my team wants to do, choose a runnable example and help me try it on my own slate.','/llms.txt','Read agent index')+['Interactions','Canvas','Integrations'].map(group=>'<section class="recipe-group"><h2>'+group+'</h2>'+list(examples.filter(p=>p.group===group))+'</section>').join('')+'</section>'))
 // search.json: one entry per page for the search box in the header, /search/ and support.slatebox.com (which reads it
