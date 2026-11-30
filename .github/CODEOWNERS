@@ -1,0 +1,5 @@
+# Code owners are asked to review pull requests that touch their paths. Review is not a
+# merge gate here: a maintainer lands changes by pushing main (CONTRIBUTING.md).
+*            @TimHeckel
+/.github/    @TimHeckel
+/scripts/    @TimHeckel

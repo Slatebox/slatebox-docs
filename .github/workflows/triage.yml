@@ -1,0 +1,45 @@
+# Labels pull requests by the paths they change (.github/labeler.yml) and welcomes
+# first-time contributors.
+#
+# pull_request_target runs in the context of this repository so it can label pull requests
+# from forks. It is safe here because nothing from the pull request is checked out or run:
+# actions/labeler reads only the list of changed files through the API, and
+# first-interaction only posts a comment. Never add a checkout of the pull request's code
+# to this workflow.
+name: Triage
+
+on:
+  pull_request_target:
+    types: [opened, reopened, synchronize]
+  issues:
+    types: [opened]
+
+permissions: {}
+
+jobs:
+  label:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/labeler@bf12e9b00b37c5c0ca2b87b79b2daf7891dbda13  # v7.0.0
+        with:
+          sync-labels: false
+
+  welcome:
+    if: github.event.action == 'opened'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/first-interaction@1c4688942c71f71d4f5502a26ea67c331730fa4d  # v3.1.0
+        with:
+          issue_message: |
+            Thanks for your first issue in the Slatebox docs! A maintainer will take a look, usually within a few business days. If it is a question about using Slatebox rather than a docs problem, [Slatebox support](https://support.slatebox.com) is the quickest place to get an answer.
+          pr_message: |
+            Thanks for your first pull request to the Slatebox docs! A maintainer will review it, usually within a few business days. [CONTRIBUTING.md](https://github.com/Slatebox/slatebox-docs/blob/main/CONTRIBUTING.md) explains how changes land: accepted changes are rebased onto `main` with your authorship kept, and the site publishes within minutes.

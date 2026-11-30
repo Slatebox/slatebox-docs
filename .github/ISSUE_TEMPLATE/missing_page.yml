@@ -1,0 +1,27 @@
+name: Missing page or topic
+description: A guide, example or reference you looked for and couldn't find.
+labels: ["enhancement", "documentation", "needs-triage"]
+body:
+  - type: textarea
+    id: goal
+    attributes:
+      label: What you were trying to do
+      description: The task or question, in your own words. We write task pages around the questions people and agents ask.
+    validations:
+      required: true
+  - type: textarea
+    id: looked
+    attributes:
+      label: Where you looked
+      description: Pages you checked, or what you searched for.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: Optional. A rough outline, an example, or a link to a similar page elsewhere.
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to write this page (see CONTRIBUTING.md)

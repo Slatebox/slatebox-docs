@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ask a question about Slatebox
+    url: https://github.com/Slatebox/slatebox/discussions/categories/q-a
+    about: Questions and how-tos go to Slatebox support (support.slatebox.com), our GitHub Discussions.
+  - name: Report a bug in the app
+    url: https://github.com/Slatebox/slatebox/issues/new/choose
+    about: Something in Slatebox itself isn't working. This repository is only the docs.
+  - name: Share an idea
+    url: https://github.com/Slatebox/slatebox/discussions/categories/ideas
+    about: Feature ideas and feedback that are still taking shape.
+  - name: Report a security vulnerability
+    url: https://github.com/Slatebox/slatebox/security/advisories/new
+    about: Privately, through a GitHub security advisory. Never in a public issue.

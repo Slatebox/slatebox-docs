@@ -4,13 +4,21 @@ on:
   push:
     branches: [main]
 permissions:
-  contents: write
+  contents: read
+# One publish at a time; a newer push waits rather than racing on the retype branch.
+concurrency:
+  group: publish
+  cancel-in-progress: false
 jobs:
   publish:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Only this job can write: it pushes the built site to the retype branch.
+    permissions:
+      contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020  # v4.4.0
         with:
           node-version: 22
           cache: npm

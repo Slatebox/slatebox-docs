@@ -1,0 +1,19 @@
+# Pull request labels by changed path (.github/workflows/triage.yml, actions/labeler).
+"area: guides":
+  - changed-files:
+      - any-glob-to-any-file: "Using-Slatebox/**"
+"area: self-host":
+  - changed-files:
+      - any-glob-to-any-file: "Installation/**"
+"area: developers":
+  - changed-files:
+      - any-glob-to-any-file: "Developers/**"
+"area: examples":
+  - changed-files:
+      - any-glob-to-any-file: "Examples/**"
+"area: build":
+  - changed-files:
+      - any-glob-to-any-file: ["scripts/**", "assets/**", "retype.yml", "package.json", "package-lock.json"]
+github-actions:
+  - changed-files:
+      - any-glob-to-any-file: ".github/**"

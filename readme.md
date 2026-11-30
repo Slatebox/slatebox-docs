@@ -1,5 +1,16 @@
 # Slatebox documentation
 
+[![Publish](https://github.com/Slatebox/slatebox-docs/actions/workflows/build-for-retype.yml/badge.svg)](https://github.com/Slatebox/slatebox-docs/actions/workflows/build-for-retype.yml)
+[![CI](https://github.com/Slatebox/slatebox-docs/actions/workflows/ci.yml/badge.svg)](https://github.com/Slatebox/slatebox-docs/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/Slatebox/slatebox-docs/badge)](https://scorecard.dev/viewer/?uri=github.com/Slatebox/slatebox-docs)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+[Slatebox](https://slatebox.com) is the free, open-source visual intelligence platform for your team and agents: a live whiteboard where people and agents work together. This repository is the source of its documentation. The app is [Slatebox/slatebox](https://github.com/Slatebox/slatebox) and the canvas engine is [Slatebox/slateboxjs](https://github.com/Slatebox/slateboxjs).
+
+Found a mistake or a missing page? [Open a docs issue](https://github.com/Slatebox/slatebox-docs/issues/new/choose) or send a pull request: [CONTRIBUTING.md](CONTRIBUTING.md) explains how, and [SUPPORT.md](SUPPORT.md) where to ask questions about Slatebox itself. The docs follow the live app: `main` is what is published.
+
+## Working on the docs
+
 Source for https://docs.slatebox.com. Guides live in `Using-Slatebox`, `Installation` and `Developers`; runnable recipes in `Examples`. Folder and file names set the public URLs. Write to [STYLE.md](STYLE.md).
 
 | Task | Command |
@@ -27,3 +38,7 @@ A page with `feature: <name>` in its front matter is built only while that switc
 The publish workflow runs `scripts/check-image-published.mjs` and `scripts/check-installer-published.mjs` after the tests. While `"self-host"` is off they pass without a network call, since the guide is not built. To publish the guide, set `"self-host": true` once `slatebox` is on npm and `ghcr.io/slatebox/slatebox:latest` can be pulled without signing in (amd64 and arm64). That one change builds both guides, drops the coming-soon page and its redirects, and re-arms both checks: the Action then fails unless the installer and the image are really published. The guides lead with `npx slatebox install` and a team address (`Installation/team-addresses.md`), so both checks also need the releases that give one: `slatebox` 0.2.0 or newer on npm (its description names slatebox.team) and the image tag `0.2.0`. Publish the docs only after those, and after Slatebox Cloud opens team-address claims.
 
 After changing a downloadable HTML example, run `node scripts/check-downloads.mjs` with Playwright installed. It downloads each file through the public guide, serves it from localhost, and checks editing, saving and workshop handoff. Set `PLAYWRIGHT_MODULE` to use an existing Playwright, or pass a documentation origin as the first argument to check a preview.
+
+## License
+
+[MIT](LICENSE), the same as the app and the engine. Third-party files keep their own licenses, stated next to them: the Archivo Narrow font is under the SIL Open Font License (`assets/ArchivoNarrow-LICENSE.txt`) and the bundled engine under its MIT license (`assets/vendor/slateboxjs-LICENSE.txt`). Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md); security reports go through [SECURITY.md](SECURITY.md).
