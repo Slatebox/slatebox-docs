@@ -70,3 +70,6 @@
   .find { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
   .find kbd { display: none; }
 }
+
+/* Header GitHub link: "Star on GitHub" on wide screens, "GitHub" on phones. */
+@media (max-width: 540px) { .mast .star-long { display: none; } }
