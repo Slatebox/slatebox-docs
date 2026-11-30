@@ -85,6 +85,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Read and edit a slate](https://docs.slatebox.com/Developers/SlateboxAPI/slates.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/slates.md)
 - [Slatebox HTTP API](https://docs.slatebox.com/Developers/SlateboxAPI/readme.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/readme.md)
 - [The shared library](https://docs.slatebox.com/Developers/SlateboxAPI/library.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/library.md)
+- [What else agents can do](https://docs.slatebox.com/Developers/SlateboxAPI/agent-actions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/agent-actions.md)
 
 ## Self-hosting
 

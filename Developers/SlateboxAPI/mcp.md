@@ -22,6 +22,7 @@ Beside them, the server lists one typed tool per client method, generated from t
 | --- | --- | --- | --- |
 | `create_slate` | Writes | `slates:write` | Create a private flowchart from steps written as `A -> B`, or a decision map from a one-line question, and return its link |
 | `import_mermaid` | Writes | `slates:write` | Draw a mind map, flowchart or project plan (Gantt chart) written in Mermaid as editable notes and lines |
+| `import_diagram` | Writes | `slates:write` | Turn a diagram file from draw.io, Visio, Lucidchart, Excalidraw and other tools into editable notes, lines and frames on a slate, keeping where its shapes were drawn |
 | `list_slates` | Reads | `slates:read` | List your slates, or your team's that you may open, newest first, with each one's link |
 | `get_slate` | Reads | `slates:read` | Read a slate's notes, lines, boards, comments and revision |
 | `edit_slate` | Writes | `slates:write` | Add, change, connect, lay out or remove notes and lines, and edit boards; `mode: "preview"` saves nothing |
@@ -51,6 +52,10 @@ Beside them, the server lists one typed tool per client method, generated from t
 | `get_component` | Reads | `slates:read` | Read one board or starter in full |
 | `check_board_move` | Reads | `slates:read` | Check whether a card may move to a lane, and why not, without moving it |
 | `show_slate` | Reads | `slates:read` | Show a slate to you in the conversation, with a link that opens it in Slatebox |
+| `send_feedback` | Writes | Any token | Send your idea, problem or question to the Slatebox team (on a self-hosted server, to its admin). Waits for your confirmation |
+| `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft` |
+| `list_signed_off_versions` | Reads | `slates:read` | List a slate's signed-off versions: who signed each off and when, and whether the slate as saved now is signed off |
+| `get_signed_off_version` | Reads | `slates:read` | Check one signed-off version: its hash, who signed it off and when, and whether its chain of sign-offs checks out |
 | `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them |
 | `draw_security_slate` | Writes | `slates:write` | Draw a threat model with STRIDE prompts, an EU Cyber Resilience Act Annex VII documentation slate, FDA premarket security architecture views, or a component architecture from a repository's model |
 | `get_slate_security` | Reads | `slates:read` | Read what each note and line on a slate is in security terms, with plain checks, STRIDE prompts and tables |
@@ -62,6 +67,12 @@ Beside them, the server lists one typed tool per client method, generated from t
 | `update_project` | Writes | `projects:write` | Rename a project or folder, move a folder within its project, or pause its recipes |
 | `move_slate_to_project` | Writes | `projects:write` | Put one of your slates in a project or folder, move it between them, or take it out |
 | `delete_project` | Writes | `projects:write` | Delete a folder, or a whole project you own. It cannot be undone |
+| `move_slates` | Writes | `projects:write` | Move up to 100 slates between the folders of one of your projects, all or none |
+| `set_project_view` | Writes | `projects:write` | Choose grid, list or large pictures, the sort and the folder tree for one of your projects |
+| `propose_project_organization` | Writes | `projects:write` | Ask the agent to propose folders and moves for one of your projects. Nothing moves until a person keeps it |
+| `get_project_organization` | Reads | `projects:read` | Read a project's Auto-organize proposals, and whether a kept one can still be undone |
+| `apply_project_organization` | Writes | `projects:write` | Keep all or some of an Auto-organize proposal: make its folders and move its slates. Waits for your yes |
+| `undo_project_organization` | Writes | `projects:write` | Put back the slates a kept Auto-organize moved, within 30 days, and remove the folders it made if empty |
 | `get_project_sharing` | Reads | `projects:share` | See who can open a project, with each person's, team's and the link's role |
 | `share_project` | Writes | `projects:share` | Share a project with a person, your team or anyone with the link, at a role, or take access away |
 | `list_profile_facts` | Reads | `profile:read` | Read your About you facts, each with where it came from, and whether personalization is on |
@@ -119,6 +130,7 @@ The hosted server and the local package also list the shared library's tools, ge
 | `branch_library_component` | Writes | `slates:write` | Start your own component on a private builder slate, from scratch or from a copy of another |
 | `save_library_draft` | Writes | `slates:write` | Save the board on your builder slate as your own component |
 | `submit_to_library` | Writes | `slates:share` | Send a component, slate or presentation for review. Waits for your confirmation |
+| `library_set_audience` | Writes | `slates:share` | Keep a library item to yourself, share it with your team, or send it for review. Waits for your confirmation |
 | `withdraw_library_item` | Writes | `slates:write` | Take back a submission, or take your published item out |
 | `discard_library_draft` | Writes | `slates:write` | Delete one of your own drafts |
 | `comment_on_library_item` | Writes | `slates:write` | Write in an item's review thread, as its author or a reviewer |
@@ -132,6 +144,10 @@ The hosted server and the local package also list the shared library's tools, ge
 | `unpublish_library_item` | Writes | `library:review` | For administrators: take a published item out of the library, with a message |
 
 `submit_to_library` and `approve_library_item` wait for your confirmation: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
+
+### Smart components, recipes, imports and Live
+
+Agents can also build smart components from plain words, add and schedule recipes, import boards from other tools, read sign-offs and bring in past calls. [What else agents can do](agent-actions.md)
 
 ## See the slate in the conversation
 
@@ -223,6 +239,11 @@ A client without sign-in sends a personal token instead. Create one in **Profile
 | **See my projects and the slates in them** | `projects:read` |
 | **Organize my projects** | `projects:write` |
 | **Share projects I manage** | `projects:share` |
+| **See the recipes in my projects and their runs** | `recipes:read` |
+| **Add, change, pause and delete recipes, and their webhooks** | `recipes:write` |
+| **Run and preview recipes, with my data** | `recipes:run` |
+| **See my listening minutes, the calls the agent heard and their transcripts, and my recent Zoom meetings** | `live:read` |
+| **Turn a past Zoom meeting into a slate I can edit** | `live:write` |
 
 An app that asks for nothing in particular gets **Read slates** and **Create and edit slates**. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on `/mcp` only and never open `/api/v1`.
 
@@ -236,6 +257,8 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.5.1` and `slatebox@0.3.4` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.6.0` and `slatebox@0.3.7` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+
+From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
 To run Slatebox itself on your own machine, with its own address, use `npx slatebox install`. [Run your own Slatebox](../../Installation/self-hosting.md) · [The `slatebox` command](terminal-and-agents.md#the-slatebox-command)
