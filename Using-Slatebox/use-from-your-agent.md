@@ -20,6 +20,7 @@ Give your agent one address, `https://app.slatebox.com/mcp`, and sign in to Slat
 | Claude Code | Run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp`, then sign in from the `/mcp` menu. |
 | ChatGPT | In settings, turn on developer mode for apps and connectors. Create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication. |
 | Cursor | Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to your MCP settings (`mcp.json`), then sign in when Cursor asks. |
+| Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
 | Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token instead. |
 
 Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
@@ -68,7 +69,7 @@ Yes. The MCP server, the command line and the HTTP API are free on Slatebox Clou
 
 ### Which agents work with Slatebox?
 
-Any MCP client that supports remote servers, such as Claude, Claude Code, ChatGPT and Cursor. A client without OAuth sign-in can send a personal token from **Profile → Developer access**.
+Any MCP client that supports remote servers, such as Claude, Claude Code, ChatGPT and Cursor, and the app builders Lovable, Replit and Bolt. A client without OAuth sign-in can send a personal token from **Profile → Developer access**.
 
 ### Is Slatebox open source?
 

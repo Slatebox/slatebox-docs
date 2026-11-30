@@ -1025,6 +1025,7 @@ Give your agent one address, `https://app.slatebox.com/mcp`, and sign in to Slat
 | Claude Code | Run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp`, then sign in from the `/mcp` menu. |
 | ChatGPT | In settings, turn on developer mode for apps and connectors. Create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication. |
 | Cursor | Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to your MCP settings (`mcp.json`), then sign in when Cursor asks. |
+| Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
 | Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token instead. |
 
 Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
@@ -1073,7 +1074,7 @@ Yes. The MCP server, the command line and the HTTP API are free on Slatebox Clou
 
 ### Which agents work with Slatebox?
 
-Any MCP client that supports remote servers, such as Claude, Claude Code, ChatGPT and Cursor. A client without OAuth sign-in can send a personal token from **Profile → Developer access**.
+Any MCP client that supports remote servers, such as Claude, Claude Code, ChatGPT and Cursor, and the app builders Lovable, Replit and Bolt. A client without OAuth sign-in can send a personal token from **Profile → Developer access**.
 
 ### Is Slatebox open source?
 
@@ -1082,6 +1083,59 @@ Yes. The app, the SlateboxJS engine and the relay are MIT licensed, except the a
 ### How do I disconnect an agent?
 
 Open **Profile → Developer access** and choose **Disconnect** beside the app under **Connected apps**. Its next request is refused.
+
+---
+
+# Use Slatebox in Lovable, Replit or Bolt
+
+Source: https://docs.slatebox.com/Using-Slatebox/app-builders.md · Page: https://docs.slatebox.com/using-slatebox/app-builders/
+
+Lovable, Replit and Bolt each let you add a remote MCP server to their agent. Add Slatebox's, `https://app.slatebox.com/mcp`, and sign in to Slatebox: while the builder's agent works on your app, it can read the plan your team keeps on a slate, and draw flows, screen maps and project plans back onto a slate your team edits with you, live. Slatebox and its MCP server are free and open source.
+
+## Connect your builder
+
+| Builder | Steps |
+| --- | --- |
+| Lovable | Open **Connectors**, choose **Add custom**, then **MCP server**. Name it Slatebox, enter `https://app.slatebox.com/mcp`, keep **OAuth** and choose **Add & authorize**. |
+| Replit | Open the **Integrations** page and add an MCP server under **MCP Servers for Replit Agent**: display name Slatebox, endpoint `https://app.slatebox.com/mcp`. Or open the [Add to Replit link](https://replit.com/integrations?mcp=eyJkaXNwbGF5TmFtZSI6IlNsYXRlYm94IiwiYmFzZVVybCI6Imh0dHBzOi8vYXBwLnNsYXRlYm94LmNvbS9tY3AifQ==), which fills both in. |
+| Bolt | Open **Settings → Connectors (MCP)** and choose **Custom MCP server**. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose transport **HTTP** and authentication **MCP OAuth**, then **Connect**. |
+
+Each builder opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. Leave any header or API key field empty: Slatebox uses sign-in, never a token pasted into the builder. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
+
+| Setting | Value |
+| --- | --- |
+| Server URL | `https://app.slatebox.com/mcp`, or `/mcp` on your own Slatebox |
+| Transport | Streamable HTTP |
+| Authentication | OAuth with dynamic client registration and PKCE |
+
+On Lovable, a workspace admin can also add the public MCP registry, `https://registry.modelcontextprotocol.io/v0/servers`, under **MCP registries**. Slatebox is listed there as `com.slatebox/slatebox`, so members find it without pasting the address.
+
+## Ask while you build
+
+| Ask | You get |
+| --- | --- |
+| “Read the slate for this project and build the screens it lists.” | The agent reads the notes and lines on your slate and works from them. |
+| “Draw the sign-up flow you just built as a flowchart on a new slate.” | Connected notes on a private slate, and its link to share. |
+| “Plan the next two weeks of this app as a Gantt chart in Slatebox.” | A project plan your team can move and present. |
+| “Add a comment to the Checkout note saying the payment step is done.” | A comment under your name on that note. |
+
+When the agent changes a slate someone else is on, its edits arrive as suggestions anyone who can edit keeps or discards. [Keep or discard what agents suggest](agent-suggestions.md)
+
+## Good to know
+
+- The connection belongs to you: the agent reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation.
+- The builders use Slatebox while you chat with their agent. The app you publish does not get your Slatebox connection.
+- To disconnect, remove Slatebox in the builder's connector settings, and choose **Disconnect** beside it in Slatebox under **Profile → Developer access → Connected apps**.
+
+## Questions
+
+### Is Slatebox free in Lovable, Replit and Bolt?
+
+Yes. The canvas and the MCP server are free. Tools that use Slatebox's own AI, such as `create_presentation` and `generate_shape`, come with Slatebox Pro or a balance on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+
+### Does Slatebox work with other app builders?
+
+Any builder or agent that can add a remote MCP server with OAuth sign-in connects the same way. [Use Slatebox from your agent](use-from-your-agent.md)
 
 ---
 

@@ -31,6 +31,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Slatebox user guide](https://docs.slatebox.com/Using-Slatebox/readme.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/readme.md)
 - [The shared library](https://docs.slatebox.com/Using-Slatebox/library.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/library.md)
 - [Use Slatebox from your agent](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
+- [Use Slatebox in Lovable, Replit or Bolt](https://docs.slatebox.com/Using-Slatebox/app-builders.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/app-builders.md)
 - [Use your own keys on a self-hosted Slatebox](https://docs.slatebox.com/Using-Slatebox/own-keys.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/own-keys.md)
 
 ## SlateboxJS
