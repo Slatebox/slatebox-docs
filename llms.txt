@@ -49,6 +49,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Keep or discard what agents suggest](https://docs.slatebox.com/Using-Slatebox/agent-suggestions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/agent-suggestions.md)
 - [Linear roadmap and cycle boards](https://docs.slatebox.com/Using-Slatebox/linear-boards.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/linear-boards.md)
 - [Recipes that keep slates up to date](https://docs.slatebox.com/Using-Slatebox/recipes.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/recipes.md)
+- [Send feedback](https://docs.slatebox.com/Using-Slatebox/send-feedback.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/send-feedback.md)
 - [Signed-off diagram versions](https://docs.slatebox.com/Using-Slatebox/signed-off-versions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/signed-off-versions.md)
 - [Slack decision log](https://docs.slatebox.com/Using-Slatebox/slack-decision-log.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/slack-decision-log.md)
 - [Slatebox user guide](https://docs.slatebox.com/Using-Slatebox/readme.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/readme.md)

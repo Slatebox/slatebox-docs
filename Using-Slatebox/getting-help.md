@@ -24,6 +24,7 @@ The community runs on [GitHub Discussions](https://github.com/Slatebox/slatebox/
 
 | You want to | Go to |
 | --- | --- |
+| Tell us an idea, a problem or a question from the app | [Send feedback](send-feedback.md) |
 | Ask how to do something | [Ask a question](https://github.com/Slatebox/slatebox/discussions/new?category=q-a) |
 | Suggest a feature | [Share an idea](https://github.com/Slatebox/slatebox/discussions/new?category=ideas) |
 | Report something that does not work | [Report a bug](https://github.com/Slatebox/slatebox/issues/new?template=bug_report.yml) |
@@ -32,7 +33,9 @@ The community runs on [GitHub Discussions](https://github.com/Slatebox/slatebox/
 
 ## From the app
 
-Open the menu and choose **Help and support**. It opens these docs, the community, a bug report or the contact form. **Report a bug** fills in the app's version and your browser for you, and nothing else about you.
+Choose **Feedback** in the header to send an idea, a problem or a question in one click. [Send feedback](send-feedback.md)
+
+Open the menu and choose **Help and support**. It opens **Send feedback**, these docs, the community, a bug report or the contact form. **Report a bug** fills in the app's version and your browser for you, and nothing else about you.
 
 ## Report a bug well
 
