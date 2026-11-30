@@ -73,3 +73,5 @@
 
 /* Header GitHub link: "Star on GitHub" on wide screens, "GitHub" on phones. */
 @media (max-width: 540px) { .mast .star-long { display: none; } }
+/* Vendor tiles beside a vendor's name in a table (scripts/build.mjs vendorTiles): its mark on a white tile, or the neutral initials tile. */
+.vendor-name{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}.vendor-tile{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #dfe3d6}.vendor-tile img{display:block;width:16px;height:16px}.vendor-tile.is-dark{background:#1d2420;box-shadow:none}.vendor-tile.is-plain{background:#eef1ea;color:#34433a;font:700 11px/1 system-ui,sans-serif;letter-spacing:.02em}

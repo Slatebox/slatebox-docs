@@ -25,6 +25,15 @@ const legacy = JSON.parse(await readFile('scripts/legacy-routes.json','utf8'))
 // <!-- feature:!<name> --> and <!-- /feature:!<name> --> only while it is off. A held page whose front matter has
 // `whileHeld: /address/` keeps its own address as a redirect to that page while it is held. See readme.md.
 const features = JSON.parse(await readFile('scripts/features.json','utf8'))
+// Vendor tiles (owner 2026-11-30: "all logos for all vendors"): a table cell that is exactly a vendor's name gets
+// that vendor's mark from the app's one shared set (assets/integration-logos/, scripts/sync-vendor-logos.mjs), or
+// Slatebox's neutral initials tile where there is no mark Slatebox may use. The Markdown stays plain words.
+const vendorCredits = JSON.parse(await readFile('assets/integration-logos/credits.json','utf8'))
+const vendorByName = new Map()
+for (const m of vendorCredits.monograms) vendorByName.set(m.title, '<span class="vendor-tile is-plain" aria-hidden="true">'+m.initials+'</span>')
+for (const m of vendorCredits.marks) if (!m.wordmark) vendorByName.set(m.title, '<span class="vendor-tile'+(m.tile==='dark'?' is-dark':'')+'"><img src="/assets/integration-logos/'+m.slug+'.svg" alt="" width="16" height="16" loading="lazy" decoding="async"></span>')
+vendorByName.set('Google Drive and Docs', vendorByName.get('Google Drive'))
+const vendorTiles = body => body.replace(/<td>([^<]{2,40})<\/td>/g, (cell, name) => vendorByName.has(name) ? '<td><span class="vendor-name">'+vendorByName.get(name)+name+'</span></td>' : cell)
 const switched = (spec, file) => {
   const name = String(spec).replace(/^!/,'')
   if (typeof features[name] !== 'boolean') throw Error(file+': feature "'+name+'" is not switched in scripts/features.json')
@@ -187,7 +196,7 @@ function render(p) {
       return '<a href="'+html(target)+'">'+this.parser.parseInline(tokens)+'</a>'
     }
   }})
-  let body=parser.parse(p.body)
+  let body=vendorTiles(parser.parse(p.body))
   const oldTitle = legacy[p.url]?.[0]
   const titleId = oldTitle && !body.includes('id="'+html(oldTitle)+'"') ? ' id="'+html(oldTitle)+'"' : ''
   const aliases = (legacy[p.url] || []).filter(id=>id !== oldTitle && !body.includes('id="'+html(id)+'"'))

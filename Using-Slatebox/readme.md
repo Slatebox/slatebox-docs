@@ -47,6 +47,8 @@ To keep an auditable record of a reviewed diagram, choose **Mark as reviewed** i
 
 When an agent edits your slate, such as Claude through Slatebox's MCP server or a script, its changes appear as ghost notes everyone on the slate sees. Choose **Keep** or **Discard** on each, or **Keep all** on the agent's chip, and undo any agent action. [Keep or discard what agents suggest](agent-suggestions.md)
 <!-- feature:agents-invite -->
+See and connect every tool from **Integrations** in the side menu: Google Drive, Linear, Slack, GitHub, compliance tools and the recipes they power. [The Integrations page](integrations.md)
+
 Invite an outside agent, such as Exa, Linear or GitHub, onto a slate with **+ Invite agent**, and ask it on its chip or by `@name` in Ask Slatebox. Free for everyone, on Slatebox Cloud and on a self-hosted Slatebox. [Invite an outside agent onto a slate](invite-agents.md)
 <!-- /feature:agents-invite -->
 ## Add a video

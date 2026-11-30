@@ -1,0 +1,704 @@
+{
+ "about": "Vendor marks in the Slatebox docs, copied unchanged from the app's one shared set (app.slatebox.com web/app/public/integration-logos, sources and licenses in ATTRIBUTION.md beside this file) by scripts/sync-vendor-logos.mjs. Simple Icons marks are CC0 1.0 path data in the brand's own color (pathSha256: the first 16 hex of the SHA-256 of the path data, so a changed mark shows); brand-kit marks are the vendor's own file (fileSha256). The marks are trademarks of their owners, shown only to say Slatebox works with each tool (nominative use): never on a sticky note, never shadowed, rotated or recolored, and never with \"partner\", \"official\", \"certified\" or \"endorsed\". A vendor with no mark Slatebox may use shows .is-plain: Slatebox's neutral tile with the vendor's initials (monograms, each with its reason).",
+ "simpleIcons": "16.39.0",
+ "marks": [
+  {
+   "slug": "huggingface",
+   "title": "Hugging Face",
+   "kind": "simple-icons",
+   "hex": "#FFD21E",
+   "pathSha256": "df6a026ec71c2c91",
+   "tile": "dark"
+  },
+  {
+   "slug": "github",
+   "title": "GitHub",
+   "kind": "simple-icons",
+   "hex": "#181717",
+   "pathSha256": "d82e21f6c9bfbfd8"
+  },
+  {
+   "slug": "linear",
+   "title": "Linear",
+   "kind": "simple-icons",
+   "hex": "#5E6AD2",
+   "pathSha256": "e9fe51f6d8d461d5"
+  },
+  {
+   "slug": "wolfram",
+   "title": "Wolfram",
+   "kind": "simple-icons",
+   "hex": "#DD1100",
+   "pathSha256": "4a7fcaf21b9078f9"
+  },
+  {
+   "slug": "notion",
+   "title": "Notion",
+   "kind": "simple-icons",
+   "hex": "#000000",
+   "pathSha256": "8d2846b9e4306118"
+  },
+  {
+   "slug": "atlassian",
+   "title": "Atlassian",
+   "kind": "simple-icons",
+   "hex": "#0052CC",
+   "pathSha256": "7225ad96bb04c8ba"
+  },
+  {
+   "slug": "sentry",
+   "title": "Sentry",
+   "kind": "simple-icons",
+   "hex": "#362D59",
+   "pathSha256": "59e3e802ebb6b3df"
+  },
+  {
+   "slug": "gmail",
+   "title": "Gmail",
+   "kind": "simple-icons",
+   "hex": "#EA4335",
+   "pathSha256": "46333fca9d75b04e"
+  },
+  {
+   "slug": "googlecalendar",
+   "title": "Google Calendar",
+   "kind": "simple-icons",
+   "hex": "#4285F4",
+   "pathSha256": "3bd73edaacc852d5"
+  },
+  {
+   "slug": "googledocs",
+   "title": "Google Docs",
+   "kind": "simple-icons",
+   "hex": "#4285F4",
+   "pathSha256": "de34e36a699ca31f"
+  },
+  {
+   "slug": "googlesheets",
+   "title": "Google Sheets",
+   "kind": "simple-icons",
+   "hex": "#34A853",
+   "pathSha256": "c2a21120d7656c36"
+  },
+  {
+   "slug": "googlechat",
+   "title": "Google Chat",
+   "kind": "simple-icons",
+   "hex": "#34A853",
+   "pathSha256": "44ac3555eb7148d5"
+  },
+  {
+   "slug": "googledrive",
+   "title": "Google Drive",
+   "kind": "simple-icons",
+   "hex": "#4285F4",
+   "pathSha256": "583dfed4b5d2e771"
+  },
+  {
+   "slug": "miro",
+   "title": "Miro",
+   "kind": "simple-icons",
+   "hex": "#050038",
+   "pathSha256": "b4aa7e95f4830860"
+  },
+  {
+   "slug": "replit",
+   "title": "Replit",
+   "kind": "simple-icons",
+   "hex": "#F26207",
+   "pathSha256": "2fd4f0a1b837b112"
+  },
+  {
+   "slug": "asana",
+   "title": "Asana",
+   "kind": "simple-icons",
+   "hex": "#F06A6A",
+   "pathSha256": "f0560f90dad4f6b6"
+  },
+  {
+   "slug": "clickup",
+   "title": "ClickUp",
+   "kind": "simple-icons",
+   "hex": "#7B68EE",
+   "pathSha256": "f3b8b01574fe9663"
+  },
+  {
+   "slug": "trello",
+   "title": "Trello",
+   "kind": "simple-icons",
+   "hex": "#0052CC",
+   "pathSha256": "b69ec24f53d84123"
+  },
+  {
+   "slug": "airtable",
+   "title": "Airtable",
+   "kind": "simple-icons",
+   "hex": "#18BFFF",
+   "pathSha256": "238e272e60de087d"
+  },
+  {
+   "slug": "zapier",
+   "title": "Zapier",
+   "kind": "simple-icons",
+   "hex": "#FF4F00",
+   "pathSha256": "de741069e20385d9"
+  },
+  {
+   "slug": "hubspot",
+   "title": "HubSpot",
+   "kind": "simple-icons",
+   "hex": "#FF7A59",
+   "pathSha256": "c39310a2b6f28eba"
+  },
+  {
+   "slug": "stripe",
+   "title": "Stripe",
+   "kind": "simple-icons",
+   "hex": "#635BFF",
+   "pathSha256": "e3b2e90079bcdca9"
+  },
+  {
+   "slug": "posthog",
+   "title": "PostHog",
+   "kind": "simple-icons",
+   "hex": "#000000",
+   "pathSha256": "d733041e0446210b"
+  },
+  {
+   "slug": "gitlab",
+   "title": "GitLab",
+   "kind": "simple-icons",
+   "hex": "#FC6D26",
+   "pathSha256": "d5cc7c0ac24b9d91"
+  },
+  {
+   "slug": "vercel",
+   "title": "Vercel",
+   "kind": "simple-icons",
+   "hex": "#000000",
+   "pathSha256": "0dc0b69255c4e477"
+  },
+  {
+   "slug": "netlify",
+   "title": "Netlify",
+   "kind": "simple-icons",
+   "hex": "#000000",
+   "pathSha256": "24039d743a39a1aa"
+  },
+  {
+   "slug": "supabase",
+   "title": "Supabase",
+   "kind": "simple-icons",
+   "hex": "#3FCF8E",
+   "pathSha256": "39b425751693c354"
+  },
+  {
+   "slug": "neon",
+   "title": "Neon",
+   "kind": "simple-icons",
+   "hex": "#34D59A",
+   "pathSha256": "bfdf99a1da0f14c9"
+  },
+  {
+   "slug": "cloudflare",
+   "title": "Cloudflare",
+   "kind": "simple-icons",
+   "hex": "#F38020",
+   "pathSha256": "4f9af9da05c9e489"
+  },
+  {
+   "slug": "datadog",
+   "title": "Datadog",
+   "kind": "simple-icons",
+   "hex": "#632CA6",
+   "pathSha256": "d9c09ff2589ace4b"
+  },
+  {
+   "slug": "pagerduty",
+   "title": "PagerDuty",
+   "kind": "simple-icons",
+   "hex": "#06AC38",
+   "pathSha256": "48d443846388bc3d"
+  },
+  {
+   "slug": "postman",
+   "title": "Postman",
+   "kind": "simple-icons",
+   "hex": "#FF6C37",
+   "pathSha256": "0df5b1b0e8209f2f"
+  },
+  {
+   "slug": "v0",
+   "title": "v0",
+   "kind": "simple-icons",
+   "hex": "#000000",
+   "pathSha256": "111e9acd87f1496f"
+  },
+  {
+   "slug": "lucid",
+   "title": "Lucid",
+   "kind": "simple-icons",
+   "hex": "#282C33",
+   "pathSha256": "015aafb2b7e46c80"
+  },
+  {
+   "slug": "webflow",
+   "title": "Webflow",
+   "kind": "simple-icons",
+   "hex": "#146EF5",
+   "pathSha256": "e5390ff7f727867e"
+  },
+  {
+   "slug": "framer",
+   "title": "Framer",
+   "kind": "simple-icons",
+   "hex": "#0055FF",
+   "pathSha256": "c3de205fdde44444"
+  },
+  {
+   "slug": "dropbox",
+   "title": "Dropbox",
+   "kind": "simple-icons",
+   "hex": "#0061FF",
+   "pathSha256": "9b18b15afd62ff7d"
+  },
+  {
+   "slug": "wix",
+   "title": "Wix",
+   "kind": "simple-icons",
+   "hex": "#0C6EFC",
+   "pathSha256": "4ae8920b60f98022"
+  },
+  {
+   "slug": "calendly",
+   "title": "Calendly",
+   "kind": "simple-icons",
+   "hex": "#006BFF",
+   "pathSha256": "0136383d16ea581e"
+  },
+  {
+   "slug": "todoist",
+   "title": "Todoist",
+   "kind": "simple-icons",
+   "hex": "#E44332",
+   "pathSha256": "5ea62d62c3610143"
+  },
+  {
+   "slug": "zoom",
+   "title": "Zoom",
+   "kind": "simple-icons",
+   "hex": "#0B5CFF",
+   "pathSha256": "ae58130a5d3e9bb2"
+  },
+  {
+   "slug": "box",
+   "title": "Box",
+   "kind": "simple-icons",
+   "hex": "#0061D5",
+   "pathSha256": "ef8b3123658718d7"
+  },
+  {
+   "slug": "make",
+   "title": "Make",
+   "kind": "simple-icons",
+   "hex": "#6D00CC",
+   "pathSha256": "a4332e304fcdd302"
+  },
+  {
+   "slug": "n8n",
+   "title": "n8n",
+   "kind": "simple-icons",
+   "hex": "#FF91AC",
+   "pathSha256": "037dc29e74c0bbfd",
+   "tile": "dark"
+  },
+  {
+   "slug": "paypal",
+   "title": "PayPal",
+   "kind": "simple-icons",
+   "hex": "#002991",
+   "pathSha256": "7cc6307edca84e36"
+  },
+  {
+   "slug": "diagramsdotnet",
+   "title": "diagrams.net",
+   "kind": "simple-icons",
+   "hex": "#F08705",
+   "pathSha256": "6600f8653bbac4ad"
+  },
+  {
+   "slug": "excalidraw",
+   "title": "Excalidraw",
+   "kind": "simple-icons",
+   "hex": "#6965DB",
+   "pathSha256": "ec8196b489ce59f2"
+  },
+  {
+   "slug": "mermaid",
+   "title": "Mermaid",
+   "kind": "simple-icons",
+   "hex": "#FF3670",
+   "pathSha256": "f7902be46ba7cd77"
+  },
+  {
+   "slug": "figma",
+   "title": "Figma",
+   "kind": "simple-icons",
+   "hex": "#F24E1E",
+   "pathSha256": "ff258fb37af96a56"
+  },
+  {
+   "slug": "jira",
+   "title": "Jira",
+   "kind": "simple-icons",
+   "hex": "#0052CC",
+   "pathSha256": "f3ebd508ff3e2847"
+  },
+  {
+   "slug": "confluence",
+   "title": "Confluence",
+   "kind": "simple-icons",
+   "hex": "#172B4D",
+   "pathSha256": "fdd30331a4b8a718"
+  },
+  {
+   "slug": "typeform",
+   "title": "Typeform",
+   "kind": "simple-icons",
+   "hex": "#262627",
+   "pathSha256": "db0f7f635dce9a47",
+   "wordmark": true
+  },
+  {
+   "slug": "claude",
+   "title": "Claude",
+   "kind": "simple-icons",
+   "hex": "#D97757",
+   "pathSha256": "0442033dcc3824e5"
+  },
+  {
+   "slug": "cursor",
+   "title": "Cursor",
+   "kind": "simple-icons",
+   "hex": "#000000",
+   "pathSha256": "85eaa79be69a55d7"
+  },
+  {
+   "slug": "attio",
+   "title": "Attio",
+   "kind": "kit",
+   "source": "https://attio.com/brand",
+   "file": "attio-logo-pack.zip › svg/attio-logomark-dark.svg",
+   "guidelines": "https://attio.com/brand",
+   "fileSha256": "058b25f4e5e4ff9b"
+  },
+  {
+   "slug": "canva",
+   "title": "Canva",
+   "kind": "kit",
+   "source": "https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/",
+   "file": "Canva-logos.zip › svg/Canva Icon logo.svg",
+   "guidelines": "https://www.canva.dev/docs/apps/rest-apis/brand-guidelines/",
+   "fileSha256": "8470b89a0417ba71"
+  },
+  {
+   "slug": "exa",
+   "title": "Exa",
+   "kind": "kit",
+   "source": "https://exa.ai/brand",
+   "file": "Exa Brand Assets.zip › Logo/SVGs/Logomark/Exa Logomark Blue.svg",
+   "guidelines": "https://exa.ai/brand",
+   "fileSha256": "4a1b0b2cc18c7bbb"
+  },
+  {
+   "slug": "firecrawl",
+   "title": "Firecrawl",
+   "kind": "kit",
+   "source": "https://www.firecrawl.dev/press-brand",
+   "file": "brand-assets.zip › firecrawl-logo.svg",
+   "guidelines": "https://www.firecrawl.dev/press-brand",
+   "fileSha256": "25e7c8de0596c629"
+  },
+  {
+   "slug": "parallel",
+   "title": "Parallel",
+   "kind": "kit",
+   "source": "https://parallel.ai/brand",
+   "file": "parallel-brand-kit.zip › 1. Logos/1.2. Symbol/SVG/1.2.1 Parallel Symbol 270.svg",
+   "guidelines": "https://parallel.ai/brand",
+   "fileSha256": "e4cb6c78ed6d71fb"
+  },
+  {
+   "slug": "probo",
+   "title": "Probo",
+   "kind": "kit",
+   "source": "https://www.probo.com/brand",
+   "file": "probo-logo-only.svg",
+   "guidelines": "https://www.probo.com/brand",
+   "fileSha256": "fea579c9e7845282"
+  }
+ ],
+ "monograms": [
+  {
+   "id": "drata",
+   "title": "Drata",
+   "initials": "D",
+   "reason": "Not in Simple Icons; drata.com refuses automated visits, so its press kit could not be checked. The press kit is the source to add next."
+  },
+  {
+   "id": "sprinto",
+   "title": "Sprinto",
+   "initials": "S",
+   "reason": "Not in Simple Icons; sprinto.com refuses automated visits, so its press kit could not be checked. The press kit is the source to add next."
+  },
+  {
+   "id": "strikegraph",
+   "title": "Strike Graph",
+   "initials": "SG",
+   "reason": "Not in Simple Icons; the logo download on strikegraph.com/press answers 404 (checked 2026-11-30)."
+  },
+  {
+   "id": "oneleet",
+   "title": "Oneleet",
+   "initials": "O",
+   "reason": "Not in Simple Icons. No public brand or press kit to take the mark from (checked 2026-11-30)."
+  },
+  {
+   "id": "trustcloud",
+   "title": "TrustCloud",
+   "initials": "T",
+   "reason": "Not in Simple Icons. No public brand or press kit to take the mark from (checked 2026-11-30)."
+  },
+  {
+   "id": "compai",
+   "title": "Comp AI",
+   "initials": "CA",
+   "reason": "Not in Simple Icons. No public brand or press kit to take the mark from (checked 2026-11-30)."
+  },
+  {
+   "id": "vanta",
+   "title": "Vanta",
+   "initials": "V",
+   "reason": "Vanta's brand book says its wordmark is its only logo, which cannot be read at tile size."
+  },
+  {
+   "id": "hyperproof",
+   "title": "Hyperproof",
+   "initials": "H",
+   "reason": "Not in Simple Icons. No public brand or press kit to take the mark from (checked 2026-11-30)."
+  },
+  {
+   "id": "onetrust",
+   "title": "OneTrust",
+   "initials": "OT",
+   "reason": "Not in Simple Icons. No public brand or press kit to take the mark from (checked 2026-11-30)."
+  },
+  {
+   "id": "auditboard",
+   "title": "AuditBoard",
+   "initials": "AB",
+   "reason": "Not in Simple Icons. No public brand or press kit to take the mark from (checked 2026-11-30)."
+  },
+  {
+   "id": "thoropass",
+   "title": "Thoropass",
+   "initials": "T",
+   "reason": "Not in Simple Icons; Thoropass sends its media kit only on request."
+  },
+  {
+   "id": "slack",
+   "title": "Slack",
+   "initials": "S",
+   "reason": "Slack's brand terms say not to use its logo without a written license, which Slatebox does not have."
+  },
+  {
+   "id": "microsoft",
+   "title": "Microsoft",
+   "initials": "M",
+   "reason": "Microsoft allows its logo only under a written trademark license, which Slatebox does not have."
+  },
+  {
+   "id": "microsoft365",
+   "title": "Microsoft 365",
+   "initials": "M",
+   "reason": "Microsoft allows its logo only under a written trademark license, which Slatebox does not have."
+  },
+  {
+   "id": "microsoftlearn",
+   "title": "Microsoft Learn",
+   "initials": "ML",
+   "reason": "Microsoft allows its logo only under a written trademark license, which Slatebox does not have."
+  },
+  {
+   "id": "visio",
+   "title": "Visio",
+   "initials": "V",
+   "reason": "Microsoft allows its logo only under a written trademark license, which Slatebox does not have."
+  },
+  {
+   "id": "adobefirefly",
+   "title": "Adobe Firefly",
+   "initials": "AF",
+   "reason": "Adobe allows its marks only with its written permission."
+  },
+  {
+   "id": "salesforce",
+   "title": "Salesforce",
+   "initials": "S",
+   "reason": "Not in Simple Icons; Salesforce's logo files sit behind a download portal that needs a browser and its own terms (brand.salesforce.com). The cloud symbol is the source to add next."
+  },
+  {
+   "id": "coda",
+   "title": "Superhuman Docs",
+   "initials": "SD",
+   "reason": "Coda is Superhuman Docs now, and Superhuman publishes no mark yet."
+  },
+  {
+   "id": "deepwiki",
+   "title": "DeepWiki",
+   "initials": "D",
+   "reason": "No official mark or brand kit published."
+  },
+  {
+   "id": "context7",
+   "title": "Context7",
+   "initials": "C",
+   "reason": "No brand kit published (only an icon in its code repository)."
+  },
+  {
+   "id": "jina",
+   "title": "Jina",
+   "initials": "J",
+   "reason": "Not in Simple Icons and no brand kit published."
+  },
+  {
+   "id": "granola",
+   "title": "Granola",
+   "initials": "G",
+   "reason": "No brand kit published."
+  },
+  {
+   "id": "monday",
+   "title": "monday.com",
+   "initials": "M",
+   "reason": "monday.com asks for its full wordmark, which does not fit a square tile."
+  },
+  {
+   "id": "lovable",
+   "title": "Lovable",
+   "initials": "L",
+   "reason": "No brand kit published."
+  },
+  {
+   "id": "whimsical",
+   "title": "Whimsical",
+   "initials": "W",
+   "reason": "No brand kit published."
+  },
+  {
+   "id": "pitch",
+   "title": "Pitch",
+   "initials": "P",
+   "reason": "No brand kit published."
+  },
+  {
+   "id": "pipedrive",
+   "title": "Pipedrive",
+   "initials": "P",
+   "reason": "Not in Simple Icons; Pipedrive's press page is gone (404, checked 2026-11-30)."
+  },
+  {
+   "id": "apollo",
+   "title": "Apollo.io",
+   "initials": "A",
+   "reason": "No brand kit published."
+  },
+  {
+   "id": "bolt",
+   "title": "Bolt",
+   "initials": "B",
+   "reason": "Not in Simple Icons and no brand kit published."
+  },
+  {
+   "id": "typeform",
+   "title": "Typeform",
+   "initials": "T",
+   "reason": "Its mark is the full wordmark, which cannot be read in a square tile (slatebox.com shows it at its own width)."
+  },
+  {
+   "id": "chatgpt",
+   "title": "ChatGPT",
+   "initials": "C",
+   "reason": "Not in Simple Icons; OpenAI's brand rules were not checked for app use yet."
+  },
+  {
+   "id": "tldraw",
+   "title": "tldraw",
+   "initials": "T",
+   "reason": "tldraw's trademark guidelines allow its name to say a product works with tldraw, not its logo."
+  },
+  {
+   "id": "graphviz",
+   "title": "Graphviz",
+   "initials": "G",
+   "reason": "Not in Simple Icons and no brand kit published."
+  },
+  {
+   "id": "plantuml",
+   "title": "PlantUML",
+   "initials": "PU",
+   "reason": "Not in Simple Icons and no brand kit published."
+  },
+  {
+   "id": "xmind",
+   "title": "XMind",
+   "initials": "X",
+   "reason": "Not in Simple Icons and no brand kit published."
+  },
+  {
+   "id": "freemind",
+   "title": "FreeMind",
+   "initials": "F",
+   "reason": "Not in Simple Icons and no brand kit published."
+  }
+ ],
+ "plain": [
+  "Drata",
+  "Sprinto",
+  "Strike Graph",
+  "Oneleet",
+  "TrustCloud",
+  "Comp AI",
+  "Vanta",
+  "Hyperproof",
+  "OneTrust",
+  "AuditBoard",
+  "Thoropass",
+  "Slack",
+  "Microsoft",
+  "Microsoft 365",
+  "Microsoft Learn",
+  "Visio",
+  "Adobe Firefly",
+  "Salesforce",
+  "Superhuman Docs",
+  "DeepWiki",
+  "Context7",
+  "Jina",
+  "Granola",
+  "monday.com",
+  "Lovable",
+  "Whimsical",
+  "Pitch",
+  "Pipedrive",
+  "Apollo.io",
+  "Bolt",
+  "Typeform",
+  "ChatGPT",
+  "tldraw",
+  "Graphviz",
+  "PlantUML",
+  "XMind",
+  "FreeMind"
+ ]
+}
