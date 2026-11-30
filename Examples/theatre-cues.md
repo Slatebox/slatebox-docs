@@ -4,7 +4,7 @@ description: Give a cue two outcomes, preview the light during a drag, and publi
 group: Interactions
 ---
 
-The director wants the doorway lit for the actor’s entrance. Move **Warm sidelight up** to **Door opens** and the stage monitor shows the doorway lit. Move it away and the doorway goes dark. [Try the rehearsal](https://slatebox.com/use-cases/creative-handoffs/#rehearsal)
+The director wants the doorway lit for the actor’s entrance. Move **Warm sidelight up** to **Door opens** and the stage monitor shows the doorway lit. Move it away and the doorway goes dark. [Try the rehearsal](/assets/examples/entrance-rehearsal.html)
 
 ## Run the rehearsal yourself
 

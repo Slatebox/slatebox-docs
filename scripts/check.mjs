@@ -83,8 +83,8 @@ for (const loc of sitemap) {
   if(page===null) errors.push('sitemap lists '+loc+', which was not built')
   else if(/<meta name="robots" content="[^"]*noindex/.test(page) || /http-equiv="refresh"/.test(page) || canonicalOf(page)!==loc) errors.push('sitemap lists '+loc+', which is a redirect, noindex or names another canonical')
 }
-// The overview pages point readers at slatebox.com's open-source page and the Miro comparison.
-for (const [page, hrefs] of [['index.html',['https://slatebox.com/open-source/']],['using-slatebox/index.html',['https://slatebox.com/open-source/','https://slatebox.com/compare/open-source-miro-alternative/']]]) {
+// The overview pages point readers at slatebox.com's open-source page, the Miro comparison and the recipes.
+for (const [page, hrefs] of [['index.html',['https://slatebox.com/open-source/']],['using-slatebox/index.html',['https://slatebox.com/open-source/','https://slatebox.com/compare/open-source-miro-alternative/','https://slatebox.com/recipes/']]]) {
   const doc=await readFile(join(root,page),'utf8')
   for (const href of hrefs) if(!doc.includes('href="'+href+'"')) errors.push(page+' does not link '+href)
 }
