@@ -2,16 +2,26 @@
   Link: <https://docs.slatebox.com/using-slatebox/agent-suggestions/>; rel="canonical"
 /Using-Slatebox/app-builders.md
   Link: <https://docs.slatebox.com/using-slatebox/app-builders/>; rel="canonical"
+/Using-Slatebox/architecture-diagrams-from-github.md
+  Link: <https://docs.slatebox.com/using-slatebox/architecture-diagrams-from-github/>; rel="canonical"
+/Using-Slatebox/call-to-slate.md
+  Link: <https://docs.slatebox.com/using-slatebox/call-to-slate/>; rel="canonical"
 /Using-Slatebox/choose-your-ai.md
   Link: <https://docs.slatebox.com/using-slatebox/choose-your-ai/>; rel="canonical"
+/Using-Slatebox/connect-claude-to-a-whiteboard.md
+  Link: <https://docs.slatebox.com/using-slatebox/connect-claude-to-a-whiteboard/>; rel="canonical"
 /Using-Slatebox/getting-help.md
   Link: <https://docs.slatebox.com/using-slatebox/getting-help/>; rel="canonical"
 /Using-Slatebox/import-diagrams.md
   Link: <https://docs.slatebox.com/using-slatebox/import-diagrams/>; rel="canonical"
+/Using-Slatebox/import-drawio-into-a-shared-canvas.md
+  Link: <https://docs.slatebox.com/using-slatebox/import-drawio-into-a-shared-canvas/>; rel="canonical"
 /Using-Slatebox/invite-agents.md
   Link: <https://docs.slatebox.com/using-slatebox/invite-agents/>; rel="canonical"
 /Using-Slatebox/library.md
   Link: <https://docs.slatebox.com/using-slatebox/library/>; rel="canonical"
+/Using-Slatebox/linear-boards.md
+  Link: <https://docs.slatebox.com/using-slatebox/linear-boards/>; rel="canonical"
 /Using-Slatebox/mermaid.md
   Link: <https://docs.slatebox.com/using-slatebox/mermaid/>; rel="canonical"
 /Using-Slatebox/own-keys.md
@@ -20,6 +30,12 @@
   Link: <https://docs.slatebox.com/using-slatebox/pricing/>; rel="canonical"
 /Using-Slatebox/readme.md
   Link: <https://docs.slatebox.com/using-slatebox/>; rel="canonical"
+/Using-Slatebox/recipes.md
+  Link: <https://docs.slatebox.com/using-slatebox/recipes/>; rel="canonical"
+/Using-Slatebox/signed-off-versions.md
+  Link: <https://docs.slatebox.com/using-slatebox/signed-off-versions/>; rel="canonical"
+/Using-Slatebox/slack-decision-log.md
+  Link: <https://docs.slatebox.com/using-slatebox/slack-decision-log/>; rel="canonical"
 /Using-Slatebox/slatebox-business.md
   Link: <https://docs.slatebox.com/using-slatebox/slatebox-business/>; rel="canonical"
 /Using-Slatebox/slatebox-pro.md
@@ -30,6 +46,8 @@
   Link: <https://docs.slatebox.com/using-slatebox/use-from-your-agent/>; rel="canonical"
 /Using-Slatebox/video-notes.md
   Link: <https://docs.slatebox.com/using-slatebox/video-notes/>; rel="canonical"
+/Using-Slatebox/zapier-and-n8n.md
+  Link: <https://docs.slatebox.com/using-slatebox/zapier-and-n8n/>; rel="canonical"
 /Examples/agent-spend-cap.md
   Link: <https://docs.slatebox.com/examples/agent-spend-cap/>; rel="canonical"
 /Examples/connected-notes.md
@@ -92,6 +110,8 @@
   Link: <https://docs.slatebox.com/developers/slateboxapi/exec/>; rel="canonical"
 /Developers/SlateboxAPI/library.md
   Link: <https://docs.slatebox.com/developers/slateboxapi/library/>; rel="canonical"
+/Developers/SlateboxAPI/mcp-diagram-server.md
+  Link: <https://docs.slatebox.com/developers/slateboxapi/mcp-diagram-server/>; rel="canonical"
 /Developers/SlateboxAPI/mcp.md
   Link: <https://docs.slatebox.com/developers/slateboxapi/mcp/>; rel="canonical"
 /Developers/SlateboxAPI/readme.md
@@ -110,6 +130,8 @@
   Link: <https://docs.slatebox.com/installation/move-your-team/>; rel="canonical"
 /Installation/self-host-costs.md
   Link: <https://docs.slatebox.com/installation/self-host-costs/>; rel="canonical"
+/Installation/self-hosted-whiteboard-with-sso.md
+  Link: <https://docs.slatebox.com/installation/self-hosted-whiteboard-with-sso/>; rel="canonical"
 /Installation/self-hosting.md
   Link: <https://docs.slatebox.com/installation/self-hosting/>; rel="canonical"
 /Installation/single-sign-on.md

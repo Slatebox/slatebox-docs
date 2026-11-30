@@ -39,6 +39,20 @@ Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, o
 
 Choose **Import a diagram** in the slate menu or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
 
+## Keep slates up to date from your tools
+
+Turn on a recipe in a project and a small agent keeps a slate current from your team's tools. Free, suggest first, and people's edits win. [Recipes](recipes.md)
+
+| From | You get |
+| --- | --- |
+| GitHub | A service map redrawn on every push, a slate per pull request, Mermaid files kept in the repo. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Slack | A decision log, commitments with dates, a glossary and a weekly digest. [Slack decision log](slack-decision-log.md) |
+| Linear | A live roadmap, a dependencies map and a cycle board. [Linear roadmap and cycle boards](linear-boards.md) |
+| A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |
+| Zapier or n8n | Slates your flows create and keep current, and your workflows run from a slate. [Connect Zapier and n8n](zapier-and-n8n.md) |
+
+To keep an auditable record of a reviewed diagram, choose **Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
+
 ## Keep or discard what agents suggest
 
 When an agent edits your slate, such as Claude through Slatebox's MCP server or a script, its changes appear as ghost notes everyone on the slate sees. Choose **Keep** or **Discard** on each, or **Keep all** on the agent's chip, and undo any agent action. [Keep or discard what agents suggest](agent-suggestions.md)

@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Zapier and n8n · Slatebox Docs</title><meta name="description" content="Create slates from Zapier or n8n with one HTTP request, keep a slate current from a signed webhook, hear back when recipes run, and run your n8n workflows and Zapier actions from a slate. Free."><link rel="canonical" href="https://docs.slatebox.com/using-slatebox/zapier-and-n8n/"><link rel="icon" href="/assets/slatebox.svg"><link rel="alternate" type="text/markdown" href="https://docs.slatebox.com/Using-Slatebox/zapier-and-n8n.md"><link rel="stylesheet" href="/assets/docs.css"><script defer src="/assets/docs.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://docs.slatebox.com/#website","name":"Slatebox documentation","url":"https://docs.slatebox.com/","publisher":{"@type":"Organization","@id":"https://slatebox.com/#organization","name":"Slatebox","url":"https://slatebox.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://docs.slatebox.com/"},{"@type":"ListItem","position":2,"name":"Connect Zapier and n8n","item":"https://docs.slatebox.com/using-slatebox/zapier-and-n8n/"}]},{"@type":"TechArticle","headline":"Connect Zapier and n8n","description":"Create slates from Zapier or n8n with one HTTP request, keep a slate current from a signed webhook, hear back when recipes run, and run your n8n workflows and Zapier actions from a slate. Free.","url":"https://docs.slatebox.com/using-slatebox/zapier-and-n8n/","inLanguage":"en","isPartOf":{"@id":"https://docs.slatebox.com/#website"},"publisher":{"@id":"https://slatebox.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I connect n8n to Slatebox?","acceptedAnswer":{"@type":"Answer","text":"Three ways, all free. Create slates with an HTTP Request node to POST /api/v1/slates/mermaid. Keep a slate current by posting to a Render from a webhook recipe's signed hook. Run your workflows from a slate by inviting n8n with your MCP Server Trigger's address."}},{"@type":"Question","name":"Is there a Slatebox Zapier integration?","acceptedAnswer":{"@type":"Answer","text":"Use Webhooks by Zapier to call Slatebox's API, and a Catch Hook to hear Slatebox's webhooks. To run Zapier actions from a slate, invite the Zapier agent with + Invite agent. There is no Slatebox app in Zapier's directory yet."}},{"@type":"Question","name":"Can my flow change a slate people are editing?","acceptedAnswer":{"@type":"Answer","text":"Yes. A post to the webhook recipe updates the slate by key, and the notes people moved, renamed or deleted stay as they left them."}},{"@type":"Question","name":"Does it work on a self-hosted Slatebox?","acceptedAnswer":{"@type":"Answer","text":"Yes. Use your own Slatebox's address instead of https://app.slatebox.com. An admin turns recipes on in Admin › Recipes first."}}]}]}</script></head><body><a class="skip" href="#content">Skip to content</a><header class="mast"><a class="brand" href="/"><img src="/assets/slatebox.svg" alt="" width="31" height="31">Slatebox <small>Docs</small></a><form class="find" role="search" action="/search/" method="get" data-find><label for="find-q">Search the docs</label><input id="find-q" name="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-controls="find-results" aria-expanded="false" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd><ul id="find-results" class="find-results" role="listbox" aria-label="Search results" hidden></ul></form><nav aria-label="Main"><a href="/examples/">Examples</a><a href="/using-slatebox/getting-help/">Help</a><a class="app" href="https://app.slatebox.com/new">Open app ↗</a></nav></header><main id="content"><div class="manual"><details class="toc"><summary>Browse documentation</summary><nav aria-label="Documentation sections"><details open><summary>Using Slatebox</summary><a href="/using-slatebox/" >Slatebox user guide</a><a href="/using-slatebox/video-notes/" >Add a video to a slate</a><a href="/using-slatebox/architecture-diagrams-from-github/" >Architecture diagrams from GitHub that update themselves</a><a href="/using-slatebox/choose-your-ai/" >Choose your AI</a><a href="/using-slatebox/connect-claude-to-a-whiteboard/" >Connect Claude to a shared whiteboard</a><a href="/using-slatebox/zapier-and-n8n/" aria-current="page">Connect Zapier and n8n</a><a href="/using-slatebox/mermaid/" >Export and import Mermaid</a><a href="/using-slatebox/getting-help/" >Getting help</a><a href="/using-slatebox/import-drawio-into-a-shared-canvas/" >Import draw.io or Visio into a shared canvas</a><a href="/using-slatebox/import-diagrams/" >Import from draw.io, Visio, Lucidchart and more</a><a href="/using-slatebox/invite-agents/" >Invite an outside agent onto a slate</a><a href="/using-slatebox/agent-suggestions/" >Keep or discard what agents suggest</a><a href="/using-slatebox/linear-boards/" >Linear roadmap and cycle boards</a><a href="/using-slatebox/pricing/" >Pricing</a><a href="/using-slatebox/recipes/" >Recipes that keep slates up to date</a><a href="/using-slatebox/signed-off-versions/" >Signed-off diagram versions</a><a href="/using-slatebox/slack-decision-log/" >Slack decision log</a><a href="/using-slatebox/slatebox-business/" >Slatebox Business</a><a href="/using-slatebox/slatebox-pro/" >Slatebox Pro</a><a href="/using-slatebox/library/" >The shared library</a><a href="/using-slatebox/top-ups/" >Top-ups and refunds</a><a href="/using-slatebox/call-to-slate/" >Turn a Zoom, Meet or Teams call into a slate</a><a href="/using-slatebox/use-from-your-agent/" >Use Slatebox from your agent</a><a href="/using-slatebox/app-builders/" >Use Slatebox in Lovable, Replit or Bolt</a><a href="/using-slatebox/own-keys/" >Use your own keys</a></details><details ><summary>SlateboxJS</summary><a href="/developers/" >Build with Slatebox</a><a href="/developers/development/" >Local development</a><a href="/developers/javascriptlibrary/" >SlateboxJS</a><a href="/developers/javascriptlibrary/themeexample/" >Apply a canvas theme</a><a href="/developers/javascriptlibrary/association-properties/" >Association properties</a><a href="/developers/javascriptlibrary/easing/" >Motion and easing</a><a href="/developers/javascriptlibrary/node-methods/" >Node methods</a><a href="/developers/javascriptlibrary/node-properties/" >Node properties</a><a href="/developers/javascriptlibrary/association-methods/" >Relationship methods</a><a href="/developers/javascriptlibrary/slate-methods/" >Slate methods</a><a href="/developers/javascriptlibrary/slate-properties/" >Slate options</a><a href="/developers/javascriptlibrary/creative-slates/" >Use the interactive boards</a></details><details ><summary>HTTP API</summary><a href="/developers/slateboxapi/" >Slatebox HTTP API</a><a href="/developers/slateboxapi/agents-on-the-canvas/" >Agents on the canvas: suggestions, video notes and invited agents</a><a href="/developers/slateboxapi/mcp/" >Connect an assistant: Agents and MCP</a><a href="/developers/slateboxapi/mcp-diagram-server/" >Draw diagrams over MCP</a><a href="/developers/slateboxapi/terminal-and-agents/" >Edit a shared slate from a terminal or an agent</a><a href="/developers/slateboxapi/exec/" >Exec: how agents work with Slatebox</a><a href="/developers/slateboxapi/slates/" >Read and edit a slate</a><a href="/developers/slateboxapi/library/" >The shared library</a></details><details ><summary>Self-hosting</summary><a href="/installation/install-with-docker/" >Install guide: every option</a><a href="/installation/move-your-team/" >Move to Cloud or to your own server</a><a href="/installation/self-hosting/" >Run your own Slatebox</a><a href="/installation/self-hosted-whiteboard-with-sso/" >Self-host a whiteboard with single sign-on</a><a href="/installation/single-sign-on/" >Single sign-on</a><a href="/installation/team-addresses/" >Team addresses</a><a href="/installation/versions-and-updates/" >Versions and updates</a><a href="/installation/self-host-costs/" >Who pays for what on your own server</a></details><details ><summary>Examples</summary><a href="/examples/research-cue-sheet/" >Build a community radio cue sheet</a><a href="/examples/museum-loans/" >Choose two objects for a loan case</a><a href="/examples/review-a-backfill/" >Decide what a reviewer needs before a backfill</a><a href="/examples/agent-spend-cap/" >Decide what happens when an agent hits its budget</a><a href="/examples/telescope-retest/" >Give the planetarium crew a second try</a><a href="/examples/incident-handoff/" >Hand an incident timeline to the next shift</a><a href="/examples/gallery-prerequisite/" >Hang the coast before the moon</a><a href="/examples/connected-notes/" >Keep a connection when you reopen a slate</a><a href="/examples/listening-room/" >Mix two sound sculptures</a><a href="/examples/refund-approval/" >Move a refund decision from a terminal</a><a href="/examples/startup-experiments/" >Plan a design partner experiment</a><a href="/examples/preview-api-edit/" >Preview a triangle before editing the slate</a><a href="/examples/embed-a-walkthrough/" >Put a walkthrough in your team handbook</a><a href="/examples/focus-return/" >Return focus to the print that opened the viewer</a><a href="/examples/field-note-handoff/" >Review two conflicting field notes</a><a href="/examples/theatre-cues/" >Show what changes when a cue moves</a><a href="/examples/sign-in-outage/" >Trace who can still use your product during a sign-in outage</a><a href="/examples/present-the-evidence/" >Walk through evidence in a chosen order</a></details></nav></details><article><div class="crumb"><a href="/" >Docs</a> / Using Slatebox</div><h1>Connect Zapier and n8n</h1><section class="agent-tools" id="agent-prompt" aria-label="Use this guide with an agent"><div><button type="button" data-copy-agent hidden>Copy agent prompt</button><a href="/Using-Slatebox/zapier-and-n8n.md" >Read Markdown</a></div><details><summary>View agent prompt</summary><pre tabindex="0" data-agent-prompt>Help me connect Slatebox to my Zapier or n8n automations. Ask which direction I need: create a slate from my flow, keep one slate current from my flow, hear from Slatebox when something changes, or run my workflows from a slate. Give me the exact request from the guide, with the token as a placeholder I fill in from Profile, Developer access, and set it up as an n8n HTTP Request node or a Zapier Custom Request step. Never ask me to paste a token or a hook secret into chat.
+
+Read https://docs.slatebox.com/Using-Slatebox/zapier-and-n8n.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
+
+If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/zapier-and-n8n.md.</pre></details><span class="agent-status" role="status"></span></section><div class="prose"><p>Wire Slatebox into the automations your team already runs. Your flow creates slates or keeps one current, Slatebox tells your flow when something changes, and your n8n workflows and Zapier actions run from a slate with a person approving each. All of it is free.</p>
+<table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A new slate from a form, a ticket or meeting notes</td>
+<td><a href="#create-a-slate-from-your-flow">One HTTP request</a></td>
+</tr>
+<tr>
+<td>One slate your flow keeps current, such as an incident board</td>
+<td><a href="#send-data-in-with-a-signed-webhook">The Render from a webhook recipe</a></td>
+</tr>
+<tr>
+<td>Your flow to hear when a recipe runs or a decision is logged</td>
+<td><a href="#hear-back-from-slatebox">Outbound webhooks</a></td>
+</tr>
+<tr>
+<td>Your workflows to run from a slate</td>
+<td><a href="#run-your-workflows-from-a-slate">Invite n8n, Zapier or Make</a></td>
+</tr>
+</tbody></table>
+<p>There is no Slatebox app in Zapier&#39;s directory yet: use <strong>Webhooks by Zapier</strong> and <strong>Code by Zapier</strong> with the requests below. In n8n, use the <strong>HTTP Request</strong> node.</p>
+<h2 id="create-a-slate-from-your-flow">Create a slate from your flow</h2><p>Make a token in <strong>Profile → Developer access</strong> with <strong>Create and edit slates</strong> (<code>slates:write</code>). Send an outline, one item per line, indented for children, and get a mind map back:</p>
+<div class="code-tabs" data-tabs><div class="code" data-label="curl"><div class="code-label">curl</div><pre><code class="language-sh">curl -X POST &quot;https://app.slatebox.com/api/v1/slates/mermaid&quot; \
+  -H &quot;Authorization: Bearer $SLATEBOX_API_TOKEN&quot; -H &#39;Content-Type: application/json&#39; \
+  -d &#39;{&quot;name&quot;:&quot;Kickoff with Acme&quot;,&quot;outline&quot;:&quot;Kickoff with Acme\n  Goals\n    Launch by March\n  Risks\n    SSO setup&quot;}&#39;</code></pre></div></div><p>The answer holds the new slate&#39;s <code>url</code>, to post to Slack or email in the next step. Send <code>mermaid</code> instead of <code>outline</code> for a flowchart or a Gantt chart. Add <code>projectId</code> to put the slate in a project.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Set up</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>n8n</td>
+<td><strong>HTTP Request</strong> node: Method <code>POST</code>, the URL above, Authentication <strong>Generic Credential Type → Header Auth</strong> with name <code>Authorization</code> and value <code>Bearer &lt;token&gt;</code>, Body <strong>JSON</strong></td>
+</tr>
+<tr>
+<td>Zapier</td>
+<td><strong>Webhooks by Zapier → Custom Request</strong>: Method <code>POST</code>, the URL above, Data as the JSON body, Headers <code>Authorization: Bearer &lt;token&gt;</code> and <code>Content-Type: application/json</code></td>
+</tr>
+</tbody></table>
+<h2 id="send-data-in-with-a-signed-webhook">Send data in with a signed webhook</h2><p>To keep one slate current from each post, rather than make a new one each time:</p>
+<ol>
+<li>In a project, <strong>Recipes → Add a recipe → Render from a webhook</strong>, then <strong>Turn on</strong>.</li>
+<li>On its <strong>Webhooks</strong> tab, add an inbound hook. Copy its address and its secret (<code>whsec_…</code>); the secret is shown once.</li>
+<li>Post a graph, Mermaid, a board or text, with a <code>key</code>. Each post with the same key updates the same slate, and a card a person moved or renamed stays theirs.</li>
+</ol>
+<p>Sign each body with the secret: <code>Slatebox-Signature: t=&lt;unix seconds&gt;,v1=&lt;hex HMAC-SHA256(secret, t + &quot;.&quot; + body)&gt;</code>. In n8n compute it with the <strong>Crypto</strong> node or a <strong>Code</strong> node; in Zapier, with <strong>Code by Zapier</strong>. The same request from a shell:</p>
+<div class="code-tabs" data-tabs><div class="code" data-label="curl"><div class="code-label">curl</div><pre><code class="language-sh">BODY=&#39;{&quot;reason&quot;:&quot;build 812&quot;,&quot;data&quot;:{&quot;key&quot;:&quot;deps&quot;,&quot;graph&quot;:{&quot;nodes&quot;:[{&quot;key&quot;:&quot;web&quot;,&quot;label&quot;:&quot;web&quot;},{&quot;key&quot;:&quot;api&quot;,&quot;label&quot;:&quot;api&quot;}],&quot;edges&quot;:[{&quot;from&quot;:&quot;web&quot;,&quot;to&quot;:&quot;api&quot;}]}}}&#39;
+T=$(date +%s)
+SIG=$(printf &#39;%s.%s&#39; &quot;$T&quot; &quot;$BODY&quot; | openssl dgst -sha256 -hmac &quot;$SECRET&quot; -hex | sed &#39;s/.* //&#39;)
+curl -X POST &quot;$HOOK_URL&quot; -H &#39;Content-Type: application/json&#39; \
+  -H &quot;Slatebox-Signature: t=$T,v1=$SIG&quot; -H &quot;Slatebox-Delivery: build-812&quot; -d &quot;$BODY&quot;</code></pre></div></div><p>You get <code>202</code> with a <code>runId</code>. A signature more than five minutes old is refused, a repeated <code>Slatebox-Delivery</code> runs once, and a body can be up to 256 KB.</p>
+<p>No signing step? Send the same <code>{ reason, data }</code> to <code>POST /api/v1/recipes/{instanceId}/run</code> with a token that has <strong>Run and preview recipes, with my data</strong> (<code>recipes:run</code>).</p>
+<h2 id="hear-back-from-slatebox">Hear back from Slatebox</h2><p>On a recipe&#39;s <strong>Webhooks</strong> tab, add an outbound hook with your flow&#39;s address: an n8n <strong>Webhook</strong> node&#39;s production URL, or a <strong>Catch Hook</strong> from Webhooks by Zapier. Pick the events, or leave the list empty for all.</p>
+<table>
+<thead>
+<tr>
+<th>Event</th>
+<th>Sent when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>run.finished</code>, <code>run.failed</code></td>
+<td>A recipe run ends</td>
+</tr>
+<tr>
+<td><code>slate.updated</code></td>
+<td>A slate the recipe keeps changed; <code>data.url</code> is its link</td>
+</tr>
+<tr>
+<td><code>approval.needed</code></td>
+<td>A change outside Slatebox waits for someone&#39;s <strong>Approve</strong></td>
+</tr>
+<tr>
+<td><code>decision.recorded</code>, <code>decision.reversed</code></td>
+<td>The Slack decision log logged or reversed a decision</td>
+</tr>
+<tr>
+<td><code>timeline.slipped</code></td>
+<td>A commitment&#39;s date moved later</td>
+</tr>
+<tr>
+<td><code>architecture.new_dependency</code></td>
+<td>The architecture recipe found a new dependency</td>
+</tr>
+</tbody></table>
+<p>Each delivery is signed the same way and carries <code>Slatebox-Delivery</code>: dedupe on it, because a failed delivery is retried. Answer <code>410 Gone</code> to turn the hook off.</p>
+<h2 id="run-your-workflows-from-a-slate">Run your workflows from a slate</h2><p>Invite an automation tool onto a slate with <strong>+ Invite agent</strong>, then ask it by <code>@name</code>. Each action it proposes waits on a card with <strong>Approve</strong> and <strong>Decline</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Connect</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>n8n</td>
+<td>In n8n, add an <strong>MCP Server Trigger</strong> to a workflow, attach the workflows it may run, set its authentication to <strong>Bearer auth</strong>, and copy its production URL. In Slatebox, choose the <strong>n8n</strong> card, paste the URL, then the token</td>
+</tr>
+<tr>
+<td>Zapier</td>
+<td>Choose the <strong>Zapier</strong> card and sign in to Zapier</td>
+</tr>
+<tr>
+<td>Make</td>
+<td>Choose the <strong>Make</strong> card and sign in to Make</td>
+</tr>
+</tbody></table>
+<p>Then ask “@n8n run the postmortem workflow for these action items”. <a href="/using-slatebox/invite-agents/">Invite an outside agent</a></p>
+<h2 id="questions">Questions</h2><h3 id="how-do-i-connect-n8n-to-slatebox">How do I connect n8n to Slatebox?</h3><p>Three ways, all free. Create slates with an <strong>HTTP Request</strong> node to <code>POST /api/v1/slates/mermaid</code>. Keep a slate current by posting to a <strong>Render from a webhook</strong> recipe&#39;s signed hook. Run your workflows from a slate by inviting n8n with your <strong>MCP Server Trigger</strong>&#39;s address.</p>
+<h3 id="is-there-a-slatebox-zapier-integration">Is there a Slatebox Zapier integration?</h3><p>Use <strong>Webhooks by Zapier</strong> to call Slatebox&#39;s API, and a <strong>Catch Hook</strong> to hear Slatebox&#39;s webhooks. To run Zapier actions from a slate, invite the <strong>Zapier</strong> agent with <strong>+ Invite agent</strong>. There is no Slatebox app in Zapier&#39;s directory yet.</p>
+<h3 id="can-my-flow-change-a-slate-people-are-editing">Can my flow change a slate people are editing?</h3><p>Yes. A post to the webhook recipe updates the slate by key, and the notes people moved, renamed or deleted stay as they left them.</p>
+<h3 id="does-it-work-on-a-self-hosted-slatebox">Does it work on a self-hosted Slatebox?</h3><p>Yes. Use your own Slatebox&#39;s address instead of <code>https://app.slatebox.com</code>. An admin turns recipes on in <strong>Admin › Recipes</strong> first.</p>
+</div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a><a href="#create-a-slate-from-your-flow" >Create a slate from your flow</a><a href="#send-data-in-with-a-signed-webhook" >Send data in with a signed webhook</a><a href="#hear-back-from-slatebox" >Hear back from Slatebox</a><a href="#run-your-workflows-from-a-slate" >Run your workflows from a slate</a><a href="#questions" >Questions</a></nav></div></main><footer class="foot"><a href="https://slatebox.com">Slatebox</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a></footer></body></html>

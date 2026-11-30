@@ -12,6 +12,8 @@ If your client cannot fetch the documentation, read the same published file at h
 
 Bring a diagram from another tool into a slate. Its shapes become notes you can edit, with their words and colors, where they were drawn. Its connectors become lines with their labels, arrows and dashes. Containers, swimlanes, groups and clusters become frames. It is free, and no agent is involved.
 
+To move a diagram onto a slate your team edits together, step by step: [Import draw.io or Visio into a shared canvas](import-drawio-into-a-shared-canvas.md)
+
 Pictures are never brought in as pictures. Images, free-hand strokes and embeds are left out, and the import tells you how many.
 
 ## Import a file

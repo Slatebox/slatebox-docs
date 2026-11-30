@@ -1,0 +1,97 @@
+# Connect Claude to a shared whiteboard
+
+## Agent prompt
+
+```text
+Help me connect Claude to Slatebox, the free, open-source shared whiteboard. Ask whether I use Claude (web or desktop) or Claude Code. For Claude, walk me through Settings, Connectors, Add custom connector with https://app.slatebox.com/mcp. For Claude Code, give me the exact claude mcp add command from the guide, then tell me to sign in from the /mcp menu. Once connected, draw one small flowchart of a process I name and give me the slate link. Never ask me to paste a token into chat.
+
+Read https://docs.slatebox.com/Using-Slatebox/connect-claude-to-a-whiteboard.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
+
+If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/connect-claude-to-a-whiteboard.md.
+```
+
+Give Claude one address, `https://app.slatebox.com/mcp`, and sign in to Slatebox. Claude then draws mind maps, flowcharts, architecture diagrams and project plans on a slate, replies with its link, and your team edits the same slate with Claude, live. Slatebox and its MCP server are free and open source.
+
+## Claude on the web or the desktop app
+
+1. Open **Settings → Connectors** and choose **Add custom connector**.
+2. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**.
+3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first.
+
+You get the Slatebox tools in every conversation. Ask “Draw a flowchart of our refund process” and Claude replies with the slate link. In Claude, `show_slate` also draws the slate inside the conversation. [See the slate in the conversation](../Developers/SlateboxAPI/mcp.md#see-the-slate-in-the-conversation)
+
+## Claude Code
+
+Add the server, then sign in from the `/mcp` menu:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http slatebox https://app.slatebox.com/mcp
+```
+
+<!-- /tabs -->
+
+To share the server with everyone who works in a repository, add it to the project's `.mcp.json` instead. Each person signs in as themselves:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http --scope project slatebox https://app.slatebox.com/mcp
+```
+
+<!-- /tabs -->
+
+On a machine with no browser, such as CI, send a personal token from **Profile → Developer access** instead of signing in. Keep the token in your secret store:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http slatebox https://app.slatebox.com/mcp \
+  --header "Authorization: Bearer $SLATEBOX_API_TOKEN"
+```
+
+<!-- /tabs -->
+
+## Ask for a diagram
+
+| Ask Claude | You get |
+| --- | --- |
+| “Make a mind map of our Q1 launch ideas.” | A mind map on a new private slate, and its link |
+| “Draw the services in this repo and what each one talks to.” | A flowchart of connected notes you can rearrange |
+| “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart |
+| “Import `docs/payments.drawio` onto a new slate.” | The draw.io diagram as editable notes, lines and frames (`import_diagram`) |
+| “Read the slate I just shared and list the open questions.” | Claude reads the notes, lines, boards and comments (`get_slate`) |
+| “Export that slate as Mermaid into `docs/architecture.md`.” | The slate as Mermaid text (`export_mermaid`), ready to commit |
+
+## Work on it with your team
+
+Open the link and share the slate. Teammates edit it with Claude at the same time. Claude shows up as a named pointer with its plan as a checklist. When Claude changes a slate someone else has open, its changes arrive as suggestions that anyone who can edit keeps or discards. [Keep or discard what agents suggest](agent-suggestions.md)
+
+Claude acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation.
+
+On your own Slatebox, use `/mcp` on its address instead, such as `https://boards.example.com/mcp`. [Self-host a whiteboard with single sign-on](../Installation/self-hosted-whiteboard-with-sso.md)
+
+Using ChatGPT, Cursor or another client? [Use Slatebox from your agent](use-from-your-agent.md)
+
+## Questions
+
+### How do I connect Claude to a whiteboard?
+
+Add `https://app.slatebox.com/mcp` as a custom connector in Claude (**Settings → Connectors → Add custom connector**), or run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` in Claude Code. Then sign in to Slatebox and choose **Allow**.
+
+### Is it free?
+
+Yes. Slatebox, its MCP server and every drawing tool are free and open source (MIT). Tools that use Slatebox's own agent, such as `create_presentation`, come with Slatebox Pro, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+
+### Can my team watch and edit while Claude draws?
+
+Yes. A slate is a live canvas: everyone with the link and access sees Claude's notes arrive and edits beside it. Claude's changes to a slate someone else has open arrive as suggestions to keep or discard.
+
+### Can Claude Code keep an architecture diagram up to date?
+
+Claude Code can read a slate with `get_slate` or `export_mermaid` before a change and redraw it after. To redraw the map on every merge with no prompt at all, turn on the architecture recipe. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md)
+
+### Can I run the server myself?
+
+Yes. Install `slatebox-mcp` from npm to run it on your machine, or run your own Slatebox, which serves the same endpoint at `/mcp`. [Draw diagrams over MCP](../Developers/SlateboxAPI/mcp-diagram-server.md)

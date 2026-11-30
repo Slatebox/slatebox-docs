@@ -63,6 +63,98 @@ Agents and scripts add the same note with one call: `slates.addMedia` in an exec
 
 ---
 
+# Architecture diagrams from GitHub that update themselves
+
+Source: https://docs.slatebox.com/Using-Slatebox/architecture-diagrams-from-github.md · Page: https://docs.slatebox.com/using-slatebox/architecture-diagrams-from-github/
+
+Slatebox reads your repository and keeps its architecture diagram current: a service map, a module graph and an API surface, redrawn on every push to the default branch. Each pull request gets a slate of what it changes. The diagrams are real notes and lines your team marks up, and the recipes are free.
+
+| You want | Use |
+| --- | --- |
+| A map that redraws on every merge | **Living architecture** recipe |
+| A diagram of what each pull request changes | **Pull request impact** recipe, or the free GitHub Action |
+| Mermaid files in the repo, in step with the canvas | **Diagrams as code** recipe |
+
+## Redraw the map on every push
+
+1. Open a project, then **Recipes → Add a recipe → Living architecture**.
+2. Choose **Install Slatebox on GitHub** and pick the repositories.
+3. Optional: turn off **Name modules with the agent**. Modules are then named by folder and the recipe asks the agent nothing.
+4. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+
+You get three slates per repository: **Service map**, **Modules** and **API surface**, plus a **What changed** board. Every push to the default branch redraws them after a two-minute quiet time, and again each night.
+
+It reads Docker Compose, Kubernetes, Helm, Terraform, serverless, JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes and CODEOWNERS, and flags dependency cycles. A note a person renames or restyles is theirs: later runs leave it as it is.
+
+## Draw each pull request
+
+Add **Pull request impact** the same way. Each pull request gets a slate in the **Pull requests** folder: what it adds, removes and touches. To keep one diagram comment on the pull request, edited in place on each push, grant **Comment on pull requests** under **Changes outside Slatebox** on the recipe.
+
+### Or use the GitHub Action, with no account
+
+[Slatebox/architecture-action](https://github.com/Slatebox/architecture-action) is a free, MIT-licensed GitHub Action. On every pull request it posts one comment with a Mermaid diagram of what changes: services, data stores, queues, ingresses and their connections, plus modules, dependencies and endpoints. Save this as `.github/workflows/architecture.yml`:
+
+<!-- tabs -->
+
+```yaml YAML
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: Slatebox/architecture-action@v1
+```
+
+<!-- /tabs -->
+
+| Input | Does |
+| --- | --- |
+| `review-check: true` | Adds the status **Slatebox architecture review**, waiting until someone with write access who is not the author comments `/architecture reviewed` or `/architecture no-change <why>`. Needs `statuses: write` and the `issue_comment` and `pull_request_review` events |
+| `slatebox-token` | Also draws the diagram on a private slate, kept up to date on later pushes. A token with `slates:write` from **Profile → Developer access** |
+| `slatebox-url` | Your own Slatebox's address, for a self-hosted Slatebox |
+
+Every input is in the Action's README.
+
+## Keep Mermaid files in the repo
+
+**Diagrams as code** keeps the slates you map as Mermaid files, by default in `docs/architecture/`:
+
+1. **Add a recipe → Diagrams as code**, pick the repository, and map each slate to a file.
+2. Under **Changes outside Slatebox**, grant **Open pull requests on slatebox/ branches**. Without it, each change waits as an approval card with the `.mmd` files to download.
+
+Ten minutes after the last edit to a mapped slate, or on **Save to repo now**, the slate is committed to one open pull request on `slatebox/architecture`. Slatebox never pushes to the default branch, never merges and never force-pushes. A merged edit to the file updates the slate in place. Flowcharts sync; moving notes changes nothing in the file.
+
+Coding agents such as Claude Code and Cursor then read the map before a change: the committed `.mmd` files, or `export_mermaid` over the Slatebox MCP server. [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
+
+## Questions
+
+### How do I keep an architecture diagram up to date automatically?
+
+Turn on the **Living architecture** recipe in a Slatebox project and install Slatebox on your GitHub repositories. Every push to the default branch redraws the service map, module graph and API surface from your code.
+
+### Does it push to my repository?
+
+Not by itself. A pull request comment, a check and a Mermaid pull request each need a permission you grant on the recipe. Mermaid files only ever go to a pull request on a `slatebox/` branch.
+
+### Is it free?
+
+Yes. The recipes and the GitHub Action are free, on Slatebox Cloud and on a self-hosted Slatebox. Naming modules with the agent is optional and uses Slatebox Pro credits, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+
+### Is the extractor open source?
+
+Yes. The code that reads a repository and compares two versions is in the MIT-licensed core of [Slatebox/slatebox](https://github.com/Slatebox/slatebox), and the GitHub Action uses the same code.
+
+### Which languages and files does it read?
+
+Docker Compose, Kubernetes, Helm, Terraform, serverless, JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes and CODEOWNERS.
+
+---
+
 # Choose your AI
 
 Source: https://docs.slatebox.com/Using-Slatebox/choose-your-ai.md · Page: https://docs.slatebox.com/using-slatebox/choose-your-ai/
@@ -366,6 +458,207 @@ You get `200` and the settings as `GET /api/v1/ai` returns them. `effective` nam
 
 ---
 
+# Connect Claude to a shared whiteboard
+
+Source: https://docs.slatebox.com/Using-Slatebox/connect-claude-to-a-whiteboard.md · Page: https://docs.slatebox.com/using-slatebox/connect-claude-to-a-whiteboard/
+
+Give Claude one address, `https://app.slatebox.com/mcp`, and sign in to Slatebox. Claude then draws mind maps, flowcharts, architecture diagrams and project plans on a slate, replies with its link, and your team edits the same slate with Claude, live. Slatebox and its MCP server are free and open source.
+
+## Claude on the web or the desktop app
+
+1. Open **Settings → Connectors** and choose **Add custom connector**.
+2. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**.
+3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first.
+
+You get the Slatebox tools in every conversation. Ask “Draw a flowchart of our refund process” and Claude replies with the slate link. In Claude, `show_slate` also draws the slate inside the conversation. [See the slate in the conversation](../Developers/SlateboxAPI/mcp.md#see-the-slate-in-the-conversation)
+
+## Claude Code
+
+Add the server, then sign in from the `/mcp` menu:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http slatebox https://app.slatebox.com/mcp
+```
+
+<!-- /tabs -->
+
+To share the server with everyone who works in a repository, add it to the project's `.mcp.json` instead. Each person signs in as themselves:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http --scope project slatebox https://app.slatebox.com/mcp
+```
+
+<!-- /tabs -->
+
+On a machine with no browser, such as CI, send a personal token from **Profile → Developer access** instead of signing in. Keep the token in your secret store:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http slatebox https://app.slatebox.com/mcp \
+  --header "Authorization: Bearer $SLATEBOX_API_TOKEN"
+```
+
+<!-- /tabs -->
+
+## Ask for a diagram
+
+| Ask Claude | You get |
+| --- | --- |
+| “Make a mind map of our Q1 launch ideas.” | A mind map on a new private slate, and its link |
+| “Draw the services in this repo and what each one talks to.” | A flowchart of connected notes you can rearrange |
+| “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart |
+| “Import `docs/payments.drawio` onto a new slate.” | The draw.io diagram as editable notes, lines and frames (`import_diagram`) |
+| “Read the slate I just shared and list the open questions.” | Claude reads the notes, lines, boards and comments (`get_slate`) |
+| “Export that slate as Mermaid into `docs/architecture.md`.” | The slate as Mermaid text (`export_mermaid`), ready to commit |
+
+## Work on it with your team
+
+Open the link and share the slate. Teammates edit it with Claude at the same time. Claude shows up as a named pointer with its plan as a checklist. When Claude changes a slate someone else has open, its changes arrive as suggestions that anyone who can edit keeps or discards. [Keep or discard what agents suggest](agent-suggestions.md)
+
+Claude acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation.
+
+On your own Slatebox, use `/mcp` on its address instead, such as `https://boards.example.com/mcp`. [Self-host a whiteboard with single sign-on](../Installation/self-hosted-whiteboard-with-sso.md)
+
+Using ChatGPT, Cursor or another client? [Use Slatebox from your agent](use-from-your-agent.md)
+
+## Questions
+
+### How do I connect Claude to a whiteboard?
+
+Add `https://app.slatebox.com/mcp` as a custom connector in Claude (**Settings → Connectors → Add custom connector**), or run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` in Claude Code. Then sign in to Slatebox and choose **Allow**.
+
+### Is it free?
+
+Yes. Slatebox, its MCP server and every drawing tool are free and open source (MIT). Tools that use Slatebox's own agent, such as `create_presentation`, come with Slatebox Pro, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+
+### Can my team watch and edit while Claude draws?
+
+Yes. A slate is a live canvas: everyone with the link and access sees Claude's notes arrive and edits beside it. Claude's changes to a slate someone else has open arrive as suggestions to keep or discard.
+
+### Can Claude Code keep an architecture diagram up to date?
+
+Claude Code can read a slate with `get_slate` or `export_mermaid` before a change and redraw it after. To redraw the map on every merge with no prompt at all, turn on the architecture recipe. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md)
+
+### Can I run the server myself?
+
+Yes. Install `slatebox-mcp` from npm to run it on your machine, or run your own Slatebox, which serves the same endpoint at `/mcp`. [Draw diagrams over MCP](../Developers/SlateboxAPI/mcp-diagram-server.md)
+
+---
+
+# Connect Zapier and n8n
+
+Source: https://docs.slatebox.com/Using-Slatebox/zapier-and-n8n.md · Page: https://docs.slatebox.com/using-slatebox/zapier-and-n8n/
+
+Wire Slatebox into the automations your team already runs. Your flow creates slates or keeps one current, Slatebox tells your flow when something changes, and your n8n workflows and Zapier actions run from a slate with a person approving each. All of it is free.
+
+| You want | Use |
+| --- | --- |
+| A new slate from a form, a ticket or meeting notes | [One HTTP request](#create-a-slate-from-your-flow) |
+| One slate your flow keeps current, such as an incident board | [The Render from a webhook recipe](#send-data-in-with-a-signed-webhook) |
+| Your flow to hear when a recipe runs or a decision is logged | [Outbound webhooks](#hear-back-from-slatebox) |
+| Your workflows to run from a slate | [Invite n8n, Zapier or Make](#run-your-workflows-from-a-slate) |
+
+There is no Slatebox app in Zapier's directory yet: use **Webhooks by Zapier** and **Code by Zapier** with the requests below. In n8n, use the **HTTP Request** node.
+
+## Create a slate from your flow
+
+Make a token in **Profile → Developer access** with **Create and edit slates** (`slates:write`). Send an outline, one item per line, indented for children, and get a mind map back:
+
+<!-- tabs -->
+
+```sh curl
+curl -X POST "https://app.slatebox.com/api/v1/slates/mermaid" \
+  -H "Authorization: Bearer $SLATEBOX_API_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"name":"Kickoff with Acme","outline":"Kickoff with Acme\n  Goals\n    Launch by March\n  Risks\n    SSO setup"}'
+```
+
+<!-- /tabs -->
+
+The answer holds the new slate's `url`, to post to Slack or email in the next step. Send `mermaid` instead of `outline` for a flowchart or a Gantt chart. Add `projectId` to put the slate in a project.
+
+| Tool | Set up |
+| --- | --- |
+| n8n | **HTTP Request** node: Method `POST`, the URL above, Authentication **Generic Credential Type → Header Auth** with name `Authorization` and value `Bearer <token>`, Body **JSON** |
+| Zapier | **Webhooks by Zapier → Custom Request**: Method `POST`, the URL above, Data as the JSON body, Headers `Authorization: Bearer <token>` and `Content-Type: application/json` |
+
+## Send data in with a signed webhook
+
+To keep one slate current from each post, rather than make a new one each time:
+
+1. In a project, **Recipes → Add a recipe → Render from a webhook**, then **Turn on**.
+2. On its **Webhooks** tab, add an inbound hook. Copy its address and its secret (`whsec_…`); the secret is shown once.
+3. Post a graph, Mermaid, a board or text, with a `key`. Each post with the same key updates the same slate, and a card a person moved or renamed stays theirs.
+
+Sign each body with the secret: `Slatebox-Signature: t=<unix seconds>,v1=<hex HMAC-SHA256(secret, t + "." + body)>`. In n8n compute it with the **Crypto** node or a **Code** node; in Zapier, with **Code by Zapier**. The same request from a shell:
+
+<!-- tabs -->
+
+```sh curl
+BODY='{"reason":"build 812","data":{"key":"deps","graph":{"nodes":[{"key":"web","label":"web"},{"key":"api","label":"api"}],"edges":[{"from":"web","to":"api"}]}}}'
+T=$(date +%s)
+SIG=$(printf '%s.%s' "$T" "$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | sed 's/.* //')
+curl -X POST "$HOOK_URL" -H 'Content-Type: application/json' \
+  -H "Slatebox-Signature: t=$T,v1=$SIG" -H "Slatebox-Delivery: build-812" -d "$BODY"
+```
+
+<!-- /tabs -->
+
+You get `202` with a `runId`. A signature more than five minutes old is refused, a repeated `Slatebox-Delivery` runs once, and a body can be up to 256 KB.
+
+No signing step? Send the same `{ reason, data }` to `POST /api/v1/recipes/{instanceId}/run` with a token that has **Run and preview recipes, with my data** (`recipes:run`).
+
+## Hear back from Slatebox
+
+On a recipe's **Webhooks** tab, add an outbound hook with your flow's address: an n8n **Webhook** node's production URL, or a **Catch Hook** from Webhooks by Zapier. Pick the events, or leave the list empty for all.
+
+| Event | Sent when |
+| --- | --- |
+| `run.finished`, `run.failed` | A recipe run ends |
+| `slate.updated` | A slate the recipe keeps changed; `data.url` is its link |
+| `approval.needed` | A change outside Slatebox waits for someone's **Approve** |
+| `decision.recorded`, `decision.reversed` | The Slack decision log logged or reversed a decision |
+| `timeline.slipped` | A commitment's date moved later |
+| `architecture.new_dependency` | The architecture recipe found a new dependency |
+
+Each delivery is signed the same way and carries `Slatebox-Delivery`: dedupe on it, because a failed delivery is retried. Answer `410 Gone` to turn the hook off.
+
+## Run your workflows from a slate
+
+Invite an automation tool onto a slate with **+ Invite agent**, then ask it by `@name`. Each action it proposes waits on a card with **Approve** and **Decline**.
+
+| Tool | Connect |
+| --- | --- |
+| n8n | In n8n, add an **MCP Server Trigger** to a workflow, attach the workflows it may run, set its authentication to **Bearer auth**, and copy its production URL. In Slatebox, choose the **n8n** card, paste the URL, then the token |
+| Zapier | Choose the **Zapier** card and sign in to Zapier |
+| Make | Choose the **Make** card and sign in to Make |
+
+Then ask “@n8n run the postmortem workflow for these action items”. [Invite an outside agent](invite-agents.md)
+
+## Questions
+
+### How do I connect n8n to Slatebox?
+
+Three ways, all free. Create slates with an **HTTP Request** node to `POST /api/v1/slates/mermaid`. Keep a slate current by posting to a **Render from a webhook** recipe's signed hook. Run your workflows from a slate by inviting n8n with your **MCP Server Trigger**'s address.
+
+### Is there a Slatebox Zapier integration?
+
+Use **Webhooks by Zapier** to call Slatebox's API, and a **Catch Hook** to hear Slatebox's webhooks. To run Zapier actions from a slate, invite the **Zapier** agent with **+ Invite agent**. There is no Slatebox app in Zapier's directory yet.
+
+### Can my flow change a slate people are editing?
+
+Yes. A post to the webhook recipe updates the slate by key, and the notes people moved, renamed or deleted stay as they left them.
+
+### Does it work on a self-hosted Slatebox?
+
+Yes. Use your own Slatebox's address instead of `https://app.slatebox.com`. An admin turns recipes on in **Admin › Recipes** first.
+
+---
+
 # Export and import Mermaid
 
 Source: https://docs.slatebox.com/Using-Slatebox/mermaid.md · Page: https://docs.slatebox.com/using-slatebox/mermaid/
@@ -620,11 +913,88 @@ Open the menu and choose **Help and support**. It opens these docs, the communit
 
 ---
 
+# Import draw.io or Visio into a shared canvas
+
+Source: https://docs.slatebox.com/Using-Slatebox/import-drawio-into-a-shared-canvas.md · Page: https://docs.slatebox.com/using-slatebox/import-drawio-into-a-shared-canvas/
+
+Move a draw.io, Visio or Lucidchart diagram onto a slate your team edits together, live. Shapes become notes, connectors become lines, and containers become frames, where they were drawn. The import is free and uses no agent.
+
+## 1. Export the file
+
+| From | Export |
+| --- | --- |
+| draw.io or diagrams.net | **File → Save as** a `.drawio` file. An `.svg` or `.png` works only if you chose **Include a copy of my diagram** |
+| Visio | Save as `.vsdx`. Open an `.vsd` or `.vdx` file in Visio and save it as `.vsdx` first |
+| Lucidchart or Lucidspark | **File → Export → Visio (.vsdx)** keeps where shapes are. The CSV of shape data has no positions, so its shapes are laid out again |
+| Excalidraw, tldraw, Graphviz, PlantUML, Mermaid, XMind | Their own files. [Every format](import-diagrams.md) |
+
+## 2. Import it
+
+1. Open **Import a diagram** from the slate menu, the **+** menu, or **Create slate**.
+2. Drop the file on the dialog.
+3. Choose **New slate**, or **Add to this slate** on a slate you can edit.
+4. Choose **Import**. With **Mark as reviewed after the import** ticked, the button reads **Import and sign off**.
+
+You get a slate with every page side by side, each shape a note with its words and colors, and each connector a line with its label, arrows and dashes. Pictures are left out, and the dialog says how many. One file can be up to 5 MB and hold up to 1,000 shapes.
+
+## 3. Edit it together
+
+Share the slate: **Share → Private**, then **edit** beside each teammate's name, or **Share → Create edit link** for anyone with the link. Everyone sees each other's changes as they make them. [Work with a team](readme.md#work-with-a-team)
+
+To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.slatebox.com/mcp`. It reads the diagram with `get_slate`, changes it with `edit_slate`, and its changes arrive as suggestions people keep or discard. [Use Slatebox from your agent](use-from-your-agent.md)
+
+## 4. Keep a reviewed version
+
+Choose **Mark as reviewed after the import** in the import dialog, or later **Mark as reviewed** in the slate menu. The record names the reviewer, the time, the file's name and its SHA-256 hash. [Signed-off diagram versions](signed-off-versions.md)
+
+## Import from an agent or a script
+
+An agent connected over MCP calls `import_diagram` with the file's name and contents. A script sends the file over HTTP, as base64, with a token from **Profile → Developer access** that has `slates:write`:
+
+<!-- tabs -->
+
+```sh curl
+jq -n --arg data "$(base64 < payments.drawio | tr -d '\n')" '{fileName: "payments.drawio", data: $data}' |
+curl --fail-with-body --silent --show-error \
+  -H "Authorization: Bearer $SLATEBOX_API_TOKEN" -H 'Content-Type: application/json' \
+  --data @- "https://app.slatebox.com/api/v1/slates/import-diagram"
+```
+
+<!-- /tabs -->
+
+The answer holds the new slate's `url`, how many notes and lines were drawn, and what was left out. [Import over HTTP](import-diagrams.md#import-over-http)
+
+## Questions
+
+### Can I import a draw.io file into a collaborative whiteboard for free?
+
+Yes. **Import a diagram** turns a `.drawio` file into notes, lines and frames on a slate. It is free on Slatebox Cloud and on a self-hosted Slatebox, and your team edits the result together, live.
+
+### Can I import Visio files?
+
+Yes, `.vsdx` files, every page, with groups as frames and connectors glued at both ends. Save a `.vsd` file as `.vsdx` in Visio first.
+
+### Can I import from Lucidchart?
+
+Yes. Export from Lucidchart as Visio (`.vsdx`) to keep the layout, or as a CSV of shape data to have the shapes laid out again.
+
+### Is the imported diagram editable or a picture?
+
+Editable. Every shape is a note and every connector is a line. Pictures inside the diagram are left out.
+
+### Can I export it back?
+
+A slate exports as Mermaid (**Mermaid** in the slate menu, or `export_mermaid`), and a signed-off version downloads as PNG, PDF and JSON. Slatebox does not write `.drawio` or `.vsdx` files. [Export and import Mermaid](mermaid.md)
+
+---
+
 # Import from draw.io, Visio, Lucidchart and more
 
 Source: https://docs.slatebox.com/Using-Slatebox/import-diagrams.md · Page: https://docs.slatebox.com/using-slatebox/import-diagrams/
 
 Bring a diagram from another tool into a slate. Its shapes become notes you can edit, with their words and colors, where they were drawn. Its connectors become lines with their labels, arrows and dashes. Containers, swimlanes, groups and clusters become frames. It is free, and no agent is involved.
+
+To move a diagram onto a slate your team edits together, step by step: [Import draw.io or Visio into a shared canvas](import-drawio-into-a-shared-canvas.md)
 
 Pictures are never brought in as pictures. Images, free-hand strokes and embeds are left out, and the import tells you how many.
 
@@ -743,11 +1113,11 @@ Inviting agents is free for everyone, on any slate you can edit, on Slatebox Clo
 ## Invite an agent
 
 1. On a slate you can edit, choose **+ Invite agent**.
-2. Choose an agent from the gallery, or paste an MCP server's address under **Paste an MCP address** and choose **Next**. Without Slatebox Pro or a Business team, the payment sheet opens in the app. Nothing else changes on the page.
+2. Choose an agent from the gallery, or paste an MCP server's address under **Paste an MCP address** and choose **Next**.
 3. If the server needs you to sign in, a window opens on the server's own sign-in page, or you paste a key or token it gave you and choose **Use key**. See [Agents that need sign-in](#agents-that-need-sign-in).
 4. Read what it can do. Slatebox lists its tools in plain words:
    - **Look things up**: on to start. Clear any you do not want it to use.
-   - **Change things outside Slatebox**: always off. Posting or changing things elsewhere is not available.
+   - **Change things outside Slatebox**: changes start on; ones that delete, close or merge something start off, with a warning. Nothing changes until a person chooses **Approve** on the change's card.
 5. Set **Name on your slate**. A name cannot say Slatebox, admin, support or a person's name, or be the name of another agent on the slate.
 6. Choose what it may see under **It may see**. The dialog says exactly what leaves Slatebox for each choice.
 7. Choose **Invite**. The agent's cursor arrives on the slate and says hello.
@@ -878,6 +1248,291 @@ On a self-hosted Slatebox, the operator allows the switch with `settings.public.
 
 ---
 
+# Linear roadmap and cycle boards
+
+Source: https://docs.slatebox.com/Using-Slatebox/linear-boards.md · Page: https://docs.slatebox.com/using-slatebox/linear-boards/
+
+Put your Linear roadmap and current cycle on a canvas your team can plan on. The boards follow Linear by themselves. Move a card to propose the change back to Linear, and nothing changes there until you allow it. The Linear recipes are free.
+
+## Turn one on
+
+1. Open a project, then **Recipes → Add a recipe**, and pick a Linear recipe.
+2. Choose **Connect Linear**. Linear opens its own page: choose **Authorize**. Slatebox reads Linear as you, with your access there.
+3. Pick the teams.
+4. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+
+## Live roadmap
+
+Three slates, kept current when a project, a project update or an initiative changes in Linear, and each night:
+
+| Slate | Shows |
+| --- | --- |
+| **Roadmap** | A board per team, initiative or project lead, with lanes Overdue, This quarter, Next quarter, Later and No target date. Each open project is a card: “Checkout v2 · Dec 19 · at risk · slipped +9d” |
+| **Dependencies** | Each project colored by health, inside a frame for its team, with a line to each project it blocks |
+| **Project health** | Each project's latest update, worst health first, marked **Stale update** after two weeks |
+
+When a target date moves in Linear, that one card moves and says by how much it slipped. Move a card yourself to plan on the slate; it stays there until Linear changes that project again.
+
+## Cycle board
+
+Pick up to five teams. Each team's current cycle is a slate in the **Cycles** folder, such as “ENG cycle 48 (Nov 24 – Dec 7)”:
+
+- a board with lanes To do, In progress, Done and Canceled, one card per issue: “ENG-212 Fix refunds · Ana · 3 pts · blocked”;
+- each blocked issue in amber, with a line from each issue blocking it;
+- a scope note: issues planned at the start, added after and removed.
+
+A status change in Linear moves that one card. When the next cycle starts it gets its own slate.
+
+## Release map
+
+Pick GitHub repositories and Linear teams. Each published GitHub release becomes a frame holding the Linear issues its commits name (such as `ENG-123` in a commit message or a branch), with a board of what shipped but is still open in Linear. It never changes Linear or GitHub.
+
+## Change Linear from the board
+
+Moving a card proposes one change in Linear: the issue's status on the cycle board, or the project's target date on the roadmap. Without a permission, each proposal waits as an approval card on the recipe's status slate. To let it happen at once, grant **Move Linear issues to another status**, or **Change a project's target date**, on the recipe. For dates, first allow them once in **Integrations → Linear → Let recipes change project target dates**. Nothing but that one field ever changes, and Linear wins when both change.
+
+## Questions
+
+### How do I put my Linear roadmap on a whiteboard?
+
+Add the **Live roadmap from Linear** recipe in a Slatebox project, choose **Connect Linear**, and pick your teams. You get a roadmap board by target date, a dependencies map and project health, kept current from Linear.
+
+### Does moving a card change Linear?
+
+Only with your approval. Each move waits as an approval card unless you granted the recipe permission to change issue status or project dates.
+
+### Can I ask Linear questions from a slate?
+
+Yes. Invite Linear's own agent from **+ Invite agent** on a slate, and ask it there. That is separate from the recipes, which run with nobody there. [Invite an outside agent](invite-agents.md)
+
+### Is it free?
+
+Yes. The Linear recipes are free on Slatebox Cloud and on a self-hosted Slatebox. The roadmap's optional weekly summary uses the agent, through Slatebox Pro credits, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+
+---
+
+# Recipes that keep slates up to date
+
+Source: https://docs.slatebox.com/Using-Slatebox/recipes.md · Page: https://docs.slatebox.com/using-slatebox/recipes/
+
+A recipe is a small agent you turn on in a project. It watches something your team already uses, such as a repository, a Linear team, a Slack channel, a Google Sheet or your own webhook, and keeps a slate current: real notes, lines and boards that anyone can edit. Recipes are free on Slatebox Cloud and on a self-hosted Slatebox.
+
+## Add a recipe
+
+1. Open **Projects** in the sidebar, then **New project**, or open one you have.
+2. Open the project's **Recipes** tab and choose **Add a recipe**.
+3. Pick a recipe, or describe one in your own words (below).
+4. Connect the tool it reads: **Install Slatebox on GitHub**, or **Connect** Linear, Slack or Google. One click, then you come back.
+5. Choose **Preview the first run**, then **Turn on**.
+6. Keep the first run. It only suggests: ghost notes with **Keep all**. Once you keep a run, **Apply future updates automatically** appears.
+
+## The recipes
+
+| Recipe | Reads | Keeps |
+| --- | --- | --- |
+| Living architecture | Every push to a GitHub repository's default branch | A service map, a module graph and an API surface. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Pull request impact | Pull requests | One slate per pull request: what it adds, removes and touches |
+| Diagrams as code | Edits to the slates you map | Mermaid files in your repository, through one pull request |
+| Live roadmap from Linear | Linear projects | A roadmap board by target date, a dependencies map and project health. [Linear boards](linear-boards.md) |
+| Cycle board from Linear | Linear issues and cycles | One board per team cycle, with blockers and scope changes |
+| Release map from Linear and GitHub | GitHub releases and Linear issues | A frame per release with the issues it shipped |
+| Decision log | Slack channels | A board of decisions: Maybe, Decided, Revisited, Reversed. [Slack decision log](slack-decision-log.md) |
+| Project timeline | Slack channels | A launch plan with owners and dates, and every commitment |
+| Concept map | Slack channels | The channels' vocabulary as a mind map |
+| Weekly channel digest | Slack channels, and Linear if you pick teams | Last week on one slate and a presentation |
+| Sheet-backed live board | A Google Sheet | An org chart, kanban, hiring plan, pipeline or timeline |
+| Design doc to diagram | A Google Doc | The doc's diagrams, outline and components |
+| Render from a webhook | What your systems post | A graph, Mermaid diagram, board or text. [Zapier and n8n](zapier-and-n8n.md) |
+| Project index | The project | One slate listing every slate and which agent keeps it |
+
+## Build a recipe from your words
+
+Say what should stay up to date, such as “Every Monday at 9, put open Linear bugs for the Web team on a triage board and post the link in #eng.” Start from **Add a recipe**, from Ask Slatebox on a slate in a project, or from **Make this a recipe** in a slate's menu. You get a card with four lines you can change: **When**, **Reads**, **Keeps** and **Posts**.
+
+**Try it** runs it once for real and shows the slate it would make and what it would post, without saving or posting anything. **Turn on** adds it to the project.
+
+## What a recipe never does on its own
+
+- **People's edits win.** A note a person moves, rewords, restyles or deletes is theirs. The recipe never changes it again.
+- **Suggest first.** The first run is always suggestions. Each later run is one undo.
+- **Nothing outside Slatebox changes without you.** A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app. Without one, each change waits on the recipe's status slate with **Approve** and **Decline**.
+
+Every recipe has switches: pause it, pause all your recipes (Profile), pause a project's recipes, or turn recipes off for a team (Team settings). On a self-hosted Slatebox, an admin turns recipes on in **Admin › Recipes**; they are off until then.
+
+## From an agent or a script
+
+Agents connected over MCP get `recipes_draft`, `recipes_preview`, `recipes_create` and `recipes_copy_to`. An agent may draft, try and add a recipe; a recipe built from words is turned on only by its person, signed in. Scripts use `/api/v1` with a token that has `recipes:read`, `recipes:write` or `recipes:run`:
+
+<!-- tabs -->
+
+```sh curl
+curl -X POST "https://app.slatebox.com/api/v1/recipes/$INSTANCE/run" \
+  -H "Authorization: Bearer $SLATEBOX_API_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"reason":"nightly build"}'
+```
+
+<!-- /tabs -->
+
+Recipes also send signed webhooks when they run and accept signed posts from your systems. [Zapier and n8n](zapier-and-n8n.md#send-data-in-with-a-signed-webhook)
+
+## Questions
+
+### What is a Slatebox recipe?
+
+A small agent you turn on in a project. It watches a repository, a Linear team, a Slack channel, a Google file or a webhook and keeps a slate of real notes, boards and diagrams current.
+
+### Do recipes cost anything?
+
+Turning a recipe on is free on Slatebox Cloud and on a self-hosted Slatebox. Steps that ask the agent, such as naming modules or a weekly summary, use Slatebox Pro credits, a balance or your own key on Slatebox Cloud, and the administrator's keys on a self-hosted Slatebox. A recipe that never asks the agent needs none of these. [See pricing](https://slatebox.com/plans/)
+
+### Does a recipe change anything outside Slatebox by itself?
+
+Only with a permission you grant for that recipe. Without one, each pull request, post or Linear change waits as a card with **Approve** and **Decline**.
+
+### What happens when someone edits a slate a recipe keeps?
+
+Their edit wins. The recipe works around notes people changed and never moves a note a person placed.
+
+---
+
+# Signed-off diagram versions
+
+Source: https://docs.slatebox.com/Using-Slatebox/signed-off-versions.md · Page: https://docs.slatebox.com/using-slatebox/signed-off-versions/
+
+Mark a diagram as reviewed, and Slatebox freezes that version with a record of the review: who reviewed it, when, what they checked, and a hash that proves the file an auditor sees is the one that was reviewed. Signed-off versions are free, on Slatebox Cloud and on a self-hosted Slatebox.
+
+## Sign off a version
+
+1. Open the slate menu (the cog beside the slate's name) and choose **Mark as reviewed**.
+2. Write the review note: what you checked and why this version is right. It is required.
+3. Add source links if you have them: a commit, a pull request, a ticket. Commit links on the slate's notes are added for you.
+4. Choose **Sign off this version**.
+
+People who can edit the slate can sign off, and so can people in the slate's team who can open it, such as a security lead with view access. Guests, agents and tokens cannot: a sign-off is a person's review.
+
+To sign off an imported diagram at once, choose **Mark as reviewed after the import** in **Import a diagram**. Its record names the file and its SHA-256 hash. [Import draw.io or Visio into a shared canvas](import-drawio-into-a-shared-canvas.md)
+
+## What the record holds
+
+- the reviewer's name, the date and time, the note and the source links;
+- the slate's revision, and the SHA-256 hash of the version's canonical JSON;
+- who changed the slate since its last sign-off, and **Reviewed own change** when the reviewer changed it too;
+- for an imported diagram, the file's name and its hash.
+
+Each record's hash covers the record before it, so a changed or removed record breaks the chain, and Versions and the check page say so. Each sign-off is also written to the activity log as `diagram.attested`, where your plan includes the activity log.
+
+## Versions and the evidence bundle
+
+**Versions** in the slate menu lists the signed-off versions, newest first. For each one:
+
+| Download or action | What you get |
+| --- | --- |
+| **Check page** | A public page at `/verify/<id>` with the hash, the reviewer, the date and whether the chain is unbroken |
+| **evidence.zip** | `report.pdf`, `slate.json`, `picture.png`, `record.json`, `review-history.json` and a README on checking the hash |
+| **PDF** | The record and the diagram |
+| **PNG** | The diagram, drawn by the server from `slate.json` |
+| **Restore** | Puts that version back on the canvas, for people who can edit |
+
+Download links work for an hour; open Versions again for new ones.
+
+## Check a version
+
+`slate.json` is canonical JSON, so its SHA-256 is the hash in the record:
+
+<!-- tabs -->
+
+```sh Shell
+shasum -a 256 slate.json
+```
+
+<!-- /tabs -->
+
+Or drop `slate.json` on the check page: it is checked in your browser and not uploaded. Scripts read `/verify/<id>.json` for the hash, the reviewer, the date and whether the chain checks out.
+
+Records are kept for at least 24 months. On a self-hosted Slatebox, `SLATEBOX_REVIEW_RETENTION_DAYS` sets the days (730 or more), or `0` to keep them until you remove them. When a slate is deleted, its records stay without the frozen JSON, so a copy of the file can still be checked.
+
+## Questions
+
+### How do I prove which version of an architecture diagram was reviewed?
+
+Choose **Mark as reviewed** in the slate menu and write what you checked. Slatebox freezes that version with a SHA-256 hash, the reviewer and the time, and gives it a public check page and an evidence bundle with a PDF.
+
+### Can an agent sign off a diagram?
+
+No. Agents and tokens can draw and edit, but a sign-off is a person's review in the app. Signing off is not on the API, MCP or exec.
+
+### Is it free?
+
+Yes, on Slatebox Cloud and on a self-hosted Slatebox.
+
+### Can I sign off a diagram imported from Visio or draw.io?
+
+Yes. Choose **Mark as reviewed after the import**, and the record names the imported file and its SHA-256 hash.
+
+---
+
+# Slack decision log
+
+Source: https://docs.slatebox.com/Using-Slatebox/slack-decision-log.md · Page: https://docs.slatebox.com/using-slatebox/slack-decision-log/
+
+Keep a board of what your Slack channels decided. Each card says what was decided, who decided and when, and links to the thread: “Use Adyen as the EU PSP · Ana · Nov 20”. When a thread reopens or walks a decision back, the card moves. The recipe is free.
+
+## Turn it on
+
+1. Open **Integrations** and **Connect** Slack. Recipes read Slack as you: only channels you are in.
+2. Open a project, then **Recipes → Add a recipe → Decision log**.
+3. Pick up to ten channels and your time zone.
+4. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+
+The first run reads the last two weeks of each channel. After that it looks for new messages every half hour on weekdays during the working day, and once each evening.
+
+## What you get
+
+A board per channel, “Decision log — #proj-checkout”, with these lanes:
+
+| Lane | A card goes here when |
+| --- | --- |
+| **Maybe** | The agent is less sure than your confidence setting |
+| **Decided** | Someone made the decision |
+| **Revisited** | The thread reopened |
+| **Reversed** | The same thread walked it back; the card shows the new wording |
+
+Move or rename a card and it is yours: the agent never moves it again, and a card you delete never comes back. After 30 days, decisions move to that month's slate in the **Decision archive** folder. With two or more channels you also get **All decisions**.
+
+## Other Slack recipes
+
+Add them the same way. Recipes that read the same channel share each look, so a second one costs Slack no more calls.
+
+| Recipe | Keeps |
+| --- | --- |
+| **Project timeline** | The dates people commit to (“API frozen by Dec 5”) on a launch plan with owners, and a **Commitments** board of Open, Done and Slipped. A moved date shows the slip |
+| **Concept map** | Every Monday, the channels' vocabulary as a mind map, each term linked to where it was defined |
+| **Weekly channel digest** | Every Monday, last week on one slate and a presentation: decided, slipped, open questions. It can post the link to a channel you allow |
+
+## What it keeps from Slack
+
+Short extracts, never whole messages: decisions, dated commitments, open questions and terms, each linked to its message, kept for 180 days. Deleting the recipe deletes its extracts; its slates stay in the project. A recipe posts to Slack only with a permission you grant for one channel; without it, each post waits for your **Approve**.
+
+## Questions
+
+### How do I keep a decision log from Slack?
+
+Connect Slack on the **Integrations** page, then add the **Decision log** recipe in a Slatebox project and pick your channels. A board of Maybe, Decided, Revisited and Reversed keeps itself current, each card linked to its thread.
+
+### Does it read private channels or DMs?
+
+Private channels you are in and pick: yes. Direct messages: no. It reads only the channels you pick, and only those you are in. A channel you leave is skipped from then on.
+
+### Is it free?
+
+Turning the recipe on is free on Slatebox Cloud and on a self-hosted Slatebox. Reading decisions uses the agent, through Slatebox Pro credits, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+
+### Can my own tools hear about new decisions?
+
+Yes. The recipe sends signed `decision.recorded`, `decision.revisited` and `decision.reversed` webhooks to an address you add on its **Webhooks** tab. [Zapier and n8n](zapier-and-n8n.md)
+
+---
+
 # Slatebox user guide
 
 Source: https://docs.slatebox.com/Using-Slatebox/readme.md · Page: https://docs.slatebox.com/using-slatebox/
@@ -910,6 +1565,20 @@ Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, o
 ## Import a diagram from another tool
 
 Choose **Import a diagram** in the slate menu or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+
+## Keep slates up to date from your tools
+
+Turn on a recipe in a project and a small agent keeps a slate current from your team's tools. Free, suggest first, and people's edits win. [Recipes](recipes.md)
+
+| From | You get |
+| --- | --- |
+| GitHub | A service map redrawn on every push, a slate per pull request, Mermaid files kept in the repo. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Slack | A decision log, commitments with dates, a glossary and a weekly digest. [Slack decision log](slack-decision-log.md) |
+| Linear | A live roadmap, a dependencies map and a cycle board. [Linear roadmap and cycle boards](linear-boards.md) |
+| A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |
+| Zapier or n8n | Slates your flows create and keep current, and your workflows run from a slate. [Connect Zapier and n8n](zapier-and-n8n.md) |
+
+To keep an auditable record of a reviewed diagram, choose **Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
 
 ## Keep or discard what agents suggest
 
@@ -1127,6 +1796,83 @@ To take a published item down, choose **Take it out of the library**; copies peo
 
 ---
 
+# Turn a Zoom, Meet or Teams call into a slate
+
+Source: https://docs.slatebox.com/Using-Slatebox/call-to-slate.md · Page: https://docs.slatebox.com/using-slatebox/call-to-slate/
+
+Slatebox Live has the Slatebox agent listen to a call and build the slate as people talk: a mind map of the call's topics, a decision log, action items with owners and dates, open questions, pros and cons, and a recap when the call ends. Everything it makes is a real note or board that people edit during the call, and their edits always win.
+
+## Start listening
+
+1. Open a slate you can edit and choose **Listen to a call**.
+2. Pick the sound: a call in another browser tab (Zoom, Google Meet or Microsoft Teams in the browser, with **Share tab audio** on), your microphone, or both.
+3. Choose **Tell the room**. It copies a short notice to paste into the call's chat: the agent is listening, who started it, and how to opt out. **Start listening** stays off until you do.
+4. Choose **Start listening**.
+
+The **Listening bar** appears with **Pause**, **Stop**, **Undo last**, the speakers heard, and a box to steer the agent. Everyone else on the slate sees that the agent is listening and who started it.
+
+In a Slatebox huddle, choose **Listen to this huddle** instead.
+
+## Turn a past Zoom meeting into a slate
+
+Connect Zoom on the **Integrations** page. Then choose **Turn a past Zoom meeting into a slate** in the **+** menu and pick a meeting. The slate is built from its transcript or Zoom's summary of it. Starting the agent from inside a Zoom meeting is not available yet; use **Listen to a call** with Zoom in the browser.
+
+## What you get
+
+| On the slate | What it holds |
+| --- | --- |
+| Mind map | The call's topic in the center, themes as branches, each idea, decision, action, question, pro and con with who said it and when |
+| Decision log | Lanes Proposed, Agreed and Final. Only a person moves a decision to Final |
+| Action items | To do, Doing and Done, each with its owner and due date when the call said them |
+| Open questions | Open, Parked and Answered |
+| Pros and cons | For a topic the call weighed, or one you asked for |
+| Recap | When the call ends: a two-sentence summary and a board of decisions, actions and open questions |
+
+Notes are short paraphrases, never quotes.
+
+## Steer, undo and opt out
+
+- **Steer:** type “make pricing a pro/con” or “group the venue notes” in the Listening bar. Only what you type there is read as an instruction; what people say is read as data.
+- **Undo last** takes back the agent's newest update. **Undo everything from this call** takes back each update, and stays available after the call.
+- **Opt out:** anyone in the call says “Slatebox opt out”, or uses the opt-out page linked from the notice. Their later words are dropped before anything reads them. This needs the agent to tell speakers apart: when it cannot, it says so and offers **Pause** and **Stop** instead. “Slatebox stop” ends the session for everyone.
+
+## Privacy
+
+- Audio is never stored. It goes to the speech-to-text service while the agent listens.
+- Transcripts are kept 30 days by default, for the person who started the agent and the team's admins. A team admin can set 0, and then no transcript is written.
+- Slatebox never trains models on calls, keeps no voiceprints, and never guesses at feelings or tone.
+- **Team settings › Listening to calls** sets who may start the agent, how long transcripts are kept, and calls the agent stays out of.
+
+## Where it runs
+
+On Slatebox Cloud, listening comes with Slatebox Pro and Slatebox Business. [See pricing](https://slatebox.com/plans/)
+
+On a self-hosted Slatebox, it is on for every signed-in account once the administrator picks a speech-to-text service in **Admin › AI control**.
+
+## Questions
+
+### How do I turn a Zoom call into a whiteboard or mind map?
+
+Open a slate, choose **Listen to a call**, pick the Zoom tab with **Share tab audio** on, choose **Tell the room**, then **Start listening**. The agent builds a mind map, decision log and action items as people talk. For a meeting that already happened, use **Turn a past Zoom meeting into a slate** in the **+** menu.
+
+### Does a bot join the call?
+
+No. The agent listens through your browser tab or microphone, and only after you choose **Tell the room**, which copies a notice to post in the call's chat.
+
+### Does it work with Google Meet and Microsoft Teams?
+
+Yes, in the browser, with **Share tab audio** on when you pick the call's tab.
+
+### Can people in the call keep their words out?
+
+Yes. Anyone can say “Slatebox opt out” or use the opt-out page linked from the notice. Their words from then on are dropped before anything reads them.
+
+### Can I turn the action items into Linear issues?
+
+Yes. Invite Linear's agent onto the slate with **+ Invite agent** and ask it to file the action items. Each issue waits for your **Approve**. [Invite an outside agent](invite-agents.md)
+
+---
+
 # Use Slatebox from your agent
 
 Source: https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md · Page: https://docs.slatebox.com/using-slatebox/use-from-your-agent/
@@ -1143,6 +1889,8 @@ Give your agent one address, `https://app.slatebox.com/mcp`, and sign in to Slat
 | Cursor | Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to your MCP settings (`mcp.json`), then sign in when Cursor asks. |
 | Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
 | Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token instead. |
+
+More on Claude and Claude Code, including a shared project `.mcp.json`: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
 
 Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
 
@@ -2505,6 +3253,137 @@ An account can have 25 connected apps; they do not count against your personal t
 Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.5.1` and `slatebox@0.3.4` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 To run Slatebox itself on your own machine, with its own address, use `npx slatebox install`. [Run your own Slatebox](../../Installation/self-hosting.md) · [The `slatebox` command](terminal-and-agents.md#the-slatebox-command)
+
+---
+
+# Draw diagrams over MCP
+
+Source: https://docs.slatebox.com/Developers/SlateboxAPI/mcp-diagram-server.md · Page: https://docs.slatebox.com/developers/slateboxapi/mcp-diagram-server/
+
+Slatebox is a free, open-source MCP server for diagrams. Connect any agent to `https://app.slatebox.com/mcp` and it draws flowcharts, mind maps, project plans and architecture diagrams as real notes and lines on a slate. People edit the same slate with the agent, live, and the agent reads it back as Mermaid.
+
+## Connect
+
+| Setting | Value |
+| --- | --- |
+| Server URL | `https://app.slatebox.com/mcp`, or `/mcp` on your own Slatebox |
+| Transport | Streamable HTTP |
+| Sign-in | OAuth 2.1 with dynamic client registration, or a personal token as a bearer token |
+
+Most clients take this:
+
+<!-- tabs -->
+
+```json JSON
+{
+  "mcpServers": {
+    "slatebox": {
+      "url": "https://app.slatebox.com/mcp"
+    }
+  }
+}
+```
+
+<!-- /tabs -->
+
+A client without sign-in sends a personal token from **Profile → Developer access**:
+
+<!-- tabs -->
+
+```json JSON
+{
+  "mcpServers": {
+    "slatebox": {
+      "type": "http",
+      "url": "https://app.slatebox.com/mcp",
+      "headers": { "Authorization": "Bearer ${SLATEBOX_API_TOKEN}" }
+    }
+  }
+}
+```
+
+<!-- /tabs -->
+
+Steps for Claude, Claude Code, ChatGPT and Cursor: [Use Slatebox from your agent](../../Using-Slatebox/use-from-your-agent.md)
+
+## The diagram tools
+
+| Tool | Does |
+| --- | --- |
+| `import_mermaid` | Draw Mermaid (a flowchart, mind map or Gantt chart) as editable notes and lines, on a new slate or beside what a slate holds |
+| `import_diagram` | Draw a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames |
+| `create_slate` | Make a flowchart from steps written as `A -> B`, or a decision map from a one-line question |
+| `edit_slate` | Add, change, connect, lay out or remove notes and lines; `mode: "preview"` saves nothing |
+| `get_slate` | Read a slate's notes, lines, boards, comments and revision |
+| `export_mermaid` | Read a slate as Mermaid text, to commit or hand to another tool |
+| `show_slate` | Show the slate inside the conversation, in clients that show apps |
+| `draw_security_slate` | Draw a threat model with STRIDE prompts, or a component architecture from a repository's model |
+| `create_presentation` | Plan a presentation of a slate. Uses Slatebox's agent |
+
+`exec` and `describe` are always listed too: `exec` runs a short script against the typed client, so one call can read a slate, decide and save. Every tool: [What your assistant gets](mcp.md#what-your-assistant-gets)
+
+## Draw, then read it back
+
+Ask your agent “Draw our checkout flow as a flowchart.” It calls `import_mermaid`:
+
+<!-- tabs -->
+
+```json JSON
+{
+  "name": "import_mermaid",
+  "arguments": {
+    "name": "Checkout flow",
+    "mermaid": "flowchart LR\n  Cart --> Pay\n  Pay -->|declined| Retry\n  Pay -->|approved| Receipt"
+  }
+}
+```
+
+<!-- /tabs -->
+
+You get a new private slate with four notes and three lines, and its link. Open it and share it: teammates move and rename the notes while the agent works. Later, `export_mermaid` returns the slate as it is now, with their changes.
+
+The same in one exec script, which draws and reads back in one call:
+
+<!-- tabs -->
+
+```js JavaScript
+const drawn = await slatebox.slates.importMermaid({
+  name: "Checkout flow",
+  mermaid: "flowchart LR\n  Cart --> Pay\n  Pay -->|declined| Retry\n  Pay -->|approved| Receipt",
+})
+const back = await slatebox.slates.exportMermaid({ shareId: drawn.shareId })
+return { url: drawn.url, mermaid: back.mermaid }
+```
+
+<!-- /tabs -->
+
+## Run it on your machine
+
+`slatebox-mcp` is the same server as an npm package, for stdio clients. Scripts then run in your own process with your rights. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+
+To run all of Slatebox yourself, with the server at `/mcp` on your own address, use `npx slatebox install`. [Run your own Slatebox](../../Installation/self-hosting.md)
+
+## Questions
+
+### Is there a free MCP server for diagrams?
+
+Yes. Slatebox's MCP server is free on Slatebox Cloud and on a self-hosted Slatebox, and open source under the MIT license. Add `https://app.slatebox.com/mcp` to your client and sign in.
+
+### Which diagrams can an agent draw?
+
+Flowcharts, mind maps, Gantt project plans, architecture diagrams and threat models, plus boards such as a retro or a triage board. It can also import draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind and OPML files.
+
+### Are the diagrams editable?
+
+Yes. Every shape is a real note and every connector a real line on the canvas, not a picture. People and agents edit the same slate at the same time.
+
+### Can several people and agents work on one diagram?
+
+Yes. Each agent appears as a named pointer. When an agent changes a slate someone else has open, its changes arrive as suggestions anyone who can edit keeps or discards. [Keep or discard what agents suggest](../../Using-Slatebox/agent-suggestions.md)
+
+### Which clients work?
+
+Any MCP client that supports remote servers: Claude, Claude Code, ChatGPT, Cursor, VS Code and others. A stdio-only client runs `slatebox-mcp` from npm.
 
 ---
 
@@ -5194,6 +6073,125 @@ Connect the Slatebox MCP server to your agent and say "install Slatebox on my se
 
 ---
 
+# Self-host a whiteboard with single sign-on
+
+Source: https://docs.slatebox.com/Installation/self-hosted-whiteboard-with-sso.md · Page: https://docs.slatebox.com/installation/self-hosted-whiteboard-with-sso/
+
+Run Slatebox on your own server, with people signing in through your company account. It is one container, `ghcr.io/slatebox/slatebox`, with the app, live collaboration, MongoDB and Keycloak inside. Single sign-on, SCIM 2.0 and the activity log are free on a self-hosted Slatebox, and the code is open source.
+
+## 1. Install with your domain and single sign-on
+
+You need Node.js 22.13 or newer where you type the command, and Docker where Slatebox runs.
+
+<!-- tabs -->
+
+```sh Shell
+npx slatebox install --domain boards.example.com --sso
+```
+
+<!-- /tabs -->
+
+It shows a plan of everything it will write and run, and installs once you say yes. You get Slatebox at `https://boards.example.com` with certificates renewed automatically, and a **Sign in with SSO** button on the sign-in page. To install on a server over SSH or on Kubernetes, or to write Compose files or a Helm chart instead: [Install guide](install-with-docker.md)
+
+Already running Slatebox? Take a backup first, and check that the command printed `Backup complete` and that the file is not empty:
+
+<!-- tabs -->
+
+```sh Docker
+docker exec slatebox slatebox backup > slatebox-backup.gz
+```
+
+<!-- /tabs -->
+
+If you installed with `npx slatebox install`, run it again with the same address options and `--sso`, for example `npx slatebox install --domain boards.example.com --sso`. Your data and your other settings stay. If you started the container yourself, start it again with `SLATEBOX_SSO=keycloak` added to the options you already use: [Turn it on](single-sign-on.md#turn-it-on)
+
+## 2. Create the first account
+
+The installer ends with a one-time setup link. Open it to create the first account, the server administrator. Nobody can sign up before that. The link works once, for 24 hours; this prints a new one:
+
+<!-- tabs -->
+
+```sh Docker
+docker exec slatebox slatebox setup-link
+```
+
+<!-- /tabs -->
+
+## 3. Connect your company sign-in
+
+Print the Keycloak admin console address, the redirect address for your provider and the SCIM address:
+
+<!-- tabs -->
+
+```sh Docker
+docker exec slatebox slatebox sso
+```
+
+<!-- /tabs -->
+
+Sign in to the console as `admin` (`docker exec slatebox slatebox sso admin-password` shows the first password), make your own administrator, and in the `slatebox` realm add your provider under **Identity providers**:
+
+| Your provider | In Keycloak |
+| --- | --- |
+| Microsoft Entra ID | **OpenID Connect v1.0** with `https://login.microsoftonline.com/<tenant id>/v2.0/.well-known/openid-configuration` |
+| Okta | **OpenID Connect v1.0** with `https://<your org>.okta.com/.well-known/openid-configuration` |
+| Google Workspace | **Google**, with **Hosted domain** set to your company's domain |
+| Any SAML 2.0 provider | **SAML v2.0** with the provider's metadata |
+| LDAP or Active Directory | **User federation → Add LDAP providers** |
+
+Every field, Trust Email and the first-login flow: [Single sign-on](single-sign-on.md#add-your-companys-sign-in)
+
+Rather connect one team's provider with nothing set on the server? A team owner opens **Team settings › Sign-in & security** and connects Microsoft Entra ID, Okta, Google Workspace, or any OpenID Connect or SAML 2.0 provider there. [Single sign-on for a team](single-sign-on.md#single-sign-on-for-a-team)
+
+## 4. Add and remove people automatically
+
+SCIM works with a team's own sign-in connection and a verified domain, not with the server-wide Keycloak from step 3. If you only did step 3, first connect the team's provider and verify its domain: [Single sign-on for a team](single-sign-on.md#single-sign-on-for-a-team)
+
+Then open **Team settings › Sign-in & security › SCIM**, make a token, and give your identity provider:
+
+| Setting | Value |
+| --- | --- |
+| SCIM base URL | `https://boards.example.com/scim/v2` |
+| Authentication | Bearer token (`sbscim_…`) |
+
+Your provider then adds, changes and turns off people in the team. A person it turns off is signed out everywhere. [Provisioning with SCIM](single-sign-on.md#provisioning-with-scim)
+
+## 5. Turn off passwords, if you want
+
+Start the container with `SLATEBOX_SSO_ONLY=true` as well. Single sign-on is then the only way in, and guests are off. [SSO only](single-sign-on.md#sso-only)
+
+## 6. Check the activity log
+
+**Team settings › Activity log** lists what people, guests, agents and scripts did in the team and on its slates, newest first, with each entry chained to the one before. Export it as CSV or JSON. [Activity log](single-sign-on.md#activity-log)
+
+## 7. Connect your team's agents
+
+Your Slatebox serves its MCP server at `https://boards.example.com/mcp`. People add that address to Claude, ChatGPT or Cursor and sign in through your company account. [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md)
+
+## Questions
+
+### Is there a self-hosted whiteboard with SSO?
+
+Yes. Slatebox runs on your own server in one container, with Keycloak included for SAML 2.0, OpenID Connect, LDAP and Active Directory, and per-team single sign-on with SCIM 2.0. Install it with `npx slatebox install --domain boards.example.com --sso`.
+
+### Is single sign-on free on a self-hosted Slatebox?
+
+Yes. Single sign-on, SCIM 2.0 and the activity log are free on a self-hosted Slatebox, with no license key.
+
+### Which identity providers work?
+
+Microsoft Entra ID, Okta, Google Workspace, any SAML 2.0 or OpenID Connect provider, and LDAP or Active Directory through the bundled Keycloak.
+
+### Does single sign-on need a second database or container?
+
+No. Keycloak runs inside the same container and keeps its data in the same volume. `slatebox backup` includes it.
+
+### Can agents still connect when single sign-on is required?
+
+Yes. When an agent connects to `/mcp`, Slatebox opens its usual sign-in page in the browser, with **Sign in with SSO**. The person signs in, chooses **Allow**, and the agent acts with that person's access.
+
+---
+
 # Single sign-on
 
 Source: https://docs.slatebox.com/Installation/single-sign-on.md · Page: https://docs.slatebox.com/installation/single-sign-on/
@@ -5202,6 +6200,8 @@ Let people sign in to your own Slatebox with their company account. From version
 
 - **Single sign-on for a team.** A team owner or admin connects the company's identity provider in the app, with nothing to set on the server: Microsoft Entra ID, Okta, Google Workspace, or any OpenID Connect or SAML 2.0 provider. The same team settings hold [SCIM 2.0](#provisioning-with-scim) and the team's [activity log](#activity-log). See [Single sign-on for a team](#single-sign-on-for-a-team).
 - **Keycloak for the whole server.** The image includes Keycloak, an open-source identity server, which connects to a SAML 2.0 or OpenID Connect provider, or to an LDAP or Active Directory server, and gives every page one **Sign in with SSO** button. It is off by default, and Keycloak does not run while it is off. The rest of this page, from [Turn it on](#turn-it-on), is about it.
+
+New install? Install, sign-in, SCIM and agents in seven steps: [Self-host a whiteboard with single sign-on](self-hosted-whiteboard-with-sso.md)
 
 ## Single sign-on for a team
 
