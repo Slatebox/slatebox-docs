@@ -38,13 +38,9 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Off</td>
 </tr>
 </tbody></table>
-<h2 id="install-the-package">Install the package</h2><p>Use Node.js 22.13 or later. Download the package and its checksum into your project, verify it, and install both executables (<code>slatebox-mcp</code> and <code>slatebox</code>):</p>
-<div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">download=https://docs.slatebox.com/assets/downloads
-package=slatebox-mcp-0.3.5.tgz
-curl -fsSLO &quot;$download/$package&quot;
-curl -fsSLO &quot;$download/$package.sha256&quot;
-shasum -a 256 -c &quot;$package.sha256&quot; &amp;&amp; npm install &quot;./$package&quot;
-npx --no-install slatebox help</code></pre></div></div><p>On Linux, <code>sha256sum -c</code> also verifies the checksum. If your agent cannot reach the downloads host, use <code>https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/assets/downloads</code> instead.</p>
+<h2 id="install-the-package">Install the package</h2><p>Use Node.js 22.13 or later. Install both executables (<code>slatebox-mcp</code>, the MCP server, and <code>slatebox</code>, the command) from npm into your project:</p>
+<div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npm install slatebox-mcp@0.5.1 slatebox@0.3.4
+npx --no-install slatebox help</code></pre></div></div><p>npm checks each archive against the registry&#39;s integrity hash as it installs. Both packages are published from <a href="https://github.com/Slatebox/slatebox">Slatebox/slatebox</a> by GitHub Actions with npm provenance, so each package&#39;s npm page links the exact commit and workflow that built it; <code>npm audit signatures</code> in your project verifies them.</p>
 <h2 id="give-your-agent-exec">Give your agent exec</h2><p>Point your MCP client&#39;s stdio server at the installed executable, with its absolute path:</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="JSON"><div class="code-label">JSON</div><pre><code class="language-json">{
   &quot;mcpServers&quot;: {

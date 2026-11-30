@@ -50,6 +50,31 @@ Beside them, the server lists one typed tool per client method, generated from t
 | `list_components` | Reads | `slates:read` | List the boards and starters you can add to a slate, such as pipeline and budget boards |
 | `get_component` | Reads | `slates:read` | Read one board or starter in full |
 | `check_board_move` | Reads | `slates:read` | Check whether a card may move to a lane, and why not, without moving it |
+| `show_slate` | Reads | `slates:read` | Show a slate to you in the conversation, with a link that opens it in Slatebox |
+| `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them |
+| `draw_security_slate` | Writes | `slates:write` | Draw a threat model with STRIDE prompts, an EU Cyber Resilience Act Annex VII documentation slate, FDA premarket security architecture views, or a component architecture from a repository's model |
+| `get_slate_security` | Reads | `slates:read` | Read what each note and line on a slate is in security terms, with plain checks, STRIDE prompts and tables |
+| `set_slate_security` | Writes | `slates:write` | Say what notes and lines are in security terms: a service, data store or trust boundary, and what a line carries, its protocol, encryption and sign-in |
+| `list_projects` | Reads | `projects:read` | List your projects (shareable drives of slates), owned and shared, with your role in each |
+| `get_project` | Reads | `projects:read` | Read a project or folder: its folders, its place in the project and your role |
+| `list_project_slates` | Reads | `projects:read` | List the slates in a project or folder, newest first, with each one's link |
+| `create_project` | Writes | `projects:write` | Make a project, or a folder in one, and return its link |
+| `update_project` | Writes | `projects:write` | Rename a project or folder, move a folder within its project, or pause its recipes |
+| `move_slate_to_project` | Writes | `projects:write` | Put one of your slates in a project or folder, move it between them, or take it out |
+| `delete_project` | Writes | `projects:write` | Delete a folder, or a whole project you own. It cannot be undone |
+| `get_project_sharing` | Reads | `projects:share` | See who can open a project, with each person's, team's and the link's role |
+| `share_project` | Writes | `projects:share` | Share a project with a person, your team or anyone with the link, at a role, or take access away |
+| `list_profile_facts` | Reads | `profile:read` | Read your About you facts, each with where it came from, and whether personalization is on |
+| `get_profile_settings` | Reads | `profile:read` | Read whether personalization is on, and which sources may add to About you |
+| `add_profile_fact` | Writes | `profile:write` | Add a fact to About you, in your words |
+| `update_profile_fact` | Writes | `profile:write` | Change the words or the kind of one About you fact |
+| `hide_profile_fact` | Writes | `profile:write` | Hide one About you fact so it is never used, or show it again |
+| `remove_profile_fact` | Writes | `profile:write` | Remove one About you fact |
+| `clear_profile_facts` | Writes | `profile:write` | Remove every About you fact, or those from one kind of source |
+| `list_ideas_for_you` | Reads | `profile:read` | Read the smart components and printable pages suggested for your work, each with why it fits |
+| `refresh_ideas_for_you` | Writes | `profile:write` | Ask the agent for new ideas made for your work, from About you and your connected tools |
+| `build_idea_for_you` | Writes | `profile:write` | Build one idea: drafted from your words, saved as your private library draft and opened on a new private slate |
+| `dismiss_idea_for_you` | Writes | `profile:write` | Turn down one idea, so it is not suggested again |
 | `create_slate_invite` | Writes | `slates:share` | Turn on a slate's unlisted invitation link, or change its role |
 | `revoke_slate_invite` | Writes | `slates:share` | Withdraw the invitation link and make the slate private again |
 | `show_plan` | Writes | `slates:write` | Show the people on a slate a short checklist of what the assistant is about to do |
@@ -73,7 +98,7 @@ Every tool has a title and says whether it reads, deletes, repeats safely and re
 
 **Needs** is the permission the tool uses ([permissions](#what-happens-when-you-connect)). An app that asks for nothing in particular gets `slates:read` and `slates:write`; a tool whose permission your connection lacks is refused at once with `insufficient_scope`, before anything waits for your confirmation. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for `slates:read` and `slates:write` only, so a new connection never carries more. The server's sign-in metadata lists every permission a tool can need: `slates:read`, `slates:write`, `slates:share`, `slates:delete`, `ai:settings`, `ai:admin`, `team:export`, `team:import` and `library:review`. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: `slates:delete` is never part of `slates:write`. A personal token gets the refusal in the tool's result. `exec` uses the permissions of the calls its script makes.
 
-**Prompts.** `mind_map`, `flowchart`, `project_plan` and `presentation` start the matching drawing from a topic. `install_slatebox` walks you through installing your own Slatebox on a machine you choose and ends with the `npx slatebox install` command to run there, which gives it a team address at `https://<name>.slatebox.team`; the local server offers it even before you have a token. [Run your own Slatebox](../../Installation/self-hosting.md)
+**Prompts.** `mind_map`, `flowchart`, `project_plan` and `presentation` start the matching drawing from a topic, and `brainstorm` collects ideas on a topic as a mind map the team can add to live. `install_slatebox` walks you through installing your own Slatebox on a machine you choose and ends with the `npx slatebox install` command to run there, which gives it a team address at `https://<name>.slatebox.team`; the local server offers it even before you have a token. [Run your own Slatebox](../../Installation/self-hosting.md)
 
 **Resources.** `slatebox://client/slatebox.d.ts` (the client's types), `slatebox://client/guide.md` (its rules, errors, limits and examples), and any slate you can open as `slatebox://slates/{shareId}` (JSON) or `slatebox://slates/{shareId}/mermaid`.
 
@@ -193,6 +218,11 @@ A client without sign-in sends a personal token instead. Create one in **Profile
 | **Export everything my team owns (team admins only)** | `team:export` |
 | **Import a team export as a new team, and confirm or discard it (administrators only)** | `team:import` |
 | **Review library submissions (administrators)** | `library:review` |
+| **Read what Slatebox knows about me (About you)** | `profile:read` |
+| **Add to and change what Slatebox knows about me (About you)** | `profile:write` |
+| **See my projects and the slates in them** | `projects:read` |
+| **Organize my projects** | `projects:write` |
+| **Share projects I manage** | `projects:share` |
 
 An app that asks for nothing in particular gets **Read slates** and **Create and edit slates**. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on `/mcp` only and never open `/api/v1`.
 
@@ -206,6 +236,6 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server, or the `slatebox` command, on your own computer. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Download `slatebox-mcp-0.3.5.tgz` and its checksum, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.5.1` and `slatebox@0.3.4` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 To run Slatebox itself on your own machine, with its own address, use `npx slatebox install`. [Run your own Slatebox](../../Installation/self-hosting.md) · [The `slatebox` command](terminal-and-agents.md#the-slatebox-command)

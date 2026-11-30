@@ -195,6 +195,156 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Check whether a card may move to a lane, and why not, without moving it</td>
 </tr>
 <tr>
+<td><code>show_slate</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Show a slate to you in the conversation, with a link that opens it in Slatebox</td>
+</tr>
+<tr>
+<td><code>watch_slate_live</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Get a read-only seat in a slate&#39;s live room, with a short-lived token, to follow edits as people make them</td>
+</tr>
+<tr>
+<td><code>draw_security_slate</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Draw a threat model with STRIDE prompts, an EU Cyber Resilience Act Annex VII documentation slate, FDA premarket security architecture views, or a component architecture from a repository&#39;s model</td>
+</tr>
+<tr>
+<td><code>get_slate_security</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read what each note and line on a slate is in security terms, with plain checks, STRIDE prompts and tables</td>
+</tr>
+<tr>
+<td><code>set_slate_security</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Say what notes and lines are in security terms: a service, data store or trust boundary, and what a line carries, its protocol, encryption and sign-in</td>
+</tr>
+<tr>
+<td><code>list_projects</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List your projects (shareable drives of slates), owned and shared, with your role in each</td>
+</tr>
+<tr>
+<td><code>get_project</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read a project or folder: its folders, its place in the project and your role</td>
+</tr>
+<tr>
+<td><code>list_project_slates</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List the slates in a project or folder, newest first, with each one&#39;s link</td>
+</tr>
+<tr>
+<td><code>create_project</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Make a project, or a folder in one, and return its link</td>
+</tr>
+<tr>
+<td><code>update_project</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Rename a project or folder, move a folder within its project, or pause its recipes</td>
+</tr>
+<tr>
+<td><code>move_slate_to_project</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Put one of your slates in a project or folder, move it between them, or take it out</td>
+</tr>
+<tr>
+<td><code>delete_project</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Delete a folder, or a whole project you own. It cannot be undone</td>
+</tr>
+<tr>
+<td><code>get_project_sharing</code></td>
+<td>Reads</td>
+<td><code>projects:share</code></td>
+<td>See who can open a project, with each person&#39;s, team&#39;s and the link&#39;s role</td>
+</tr>
+<tr>
+<td><code>share_project</code></td>
+<td>Writes</td>
+<td><code>projects:share</code></td>
+<td>Share a project with a person, your team or anyone with the link, at a role, or take access away</td>
+</tr>
+<tr>
+<td><code>list_profile_facts</code></td>
+<td>Reads</td>
+<td><code>profile:read</code></td>
+<td>Read your About you facts, each with where it came from, and whether personalization is on</td>
+</tr>
+<tr>
+<td><code>get_profile_settings</code></td>
+<td>Reads</td>
+<td><code>profile:read</code></td>
+<td>Read whether personalization is on, and which sources may add to About you</td>
+</tr>
+<tr>
+<td><code>add_profile_fact</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Add a fact to About you, in your words</td>
+</tr>
+<tr>
+<td><code>update_profile_fact</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Change the words or the kind of one About you fact</td>
+</tr>
+<tr>
+<td><code>hide_profile_fact</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Hide one About you fact so it is never used, or show it again</td>
+</tr>
+<tr>
+<td><code>remove_profile_fact</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Remove one About you fact</td>
+</tr>
+<tr>
+<td><code>clear_profile_facts</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Remove every About you fact, or those from one kind of source</td>
+</tr>
+<tr>
+<td><code>list_ideas_for_you</code></td>
+<td>Reads</td>
+<td><code>profile:read</code></td>
+<td>Read the smart components and printable pages suggested for your work, each with why it fits</td>
+</tr>
+<tr>
+<td><code>refresh_ideas_for_you</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Ask the agent for new ideas made for your work, from About you and your connected tools</td>
+</tr>
+<tr>
+<td><code>build_idea_for_you</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Build one idea: drafted from your words, saved as your private library draft and opened on a new private slate</td>
+</tr>
+<tr>
+<td><code>dismiss_idea_for_you</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Turn down one idea, so it is not suggested again</td>
+</tr>
+<tr>
 <td><code>create_slate_invite</code></td>
 <td>Writes</td>
 <td><code>slates:share</code></td>
@@ -294,7 +444,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <p>Every tool has a title and says whether it reads, deletes, repeats safely and reaches outside Slatebox, so your client can ask you before a change. <code>delete_slate</code> and <code>remove_comment</code> wait for your confirmation, as any removal does. <code>update_agent_task</code> is marked as able to delete, because it can cancel someone else&#39;s task, but nothing on the slate is removed. <a href="/developers/slateboxapi/slates/#agent-tasks">Agent tasks</a> <code>undo_my_edit</code> and <code>redo_my_edit</code> are marked as able to delete too, because taking back an edit can remove the notes it added. <code>check_ai_connection</code> saves nothing but reaches the AI provider or address it tests.</p>
 <p><strong>AI settings on Slatebox Cloud.</strong> The canvas is free. On Slatebox Cloud, agent features come with Slatebox Pro, or use your own AI key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator&#39;s keys or your own turn them on. So <code>update_ai_settings</code> and <code>check_ai_connection</code> take levels <code>me</code> and <code>team</code> on Cloud too; there an address must be public <code>https</code>. <a href="/using-slatebox/choose-your-ai/#set-it-up-with-an-agent">Choose your AI</a></p>
 <p><strong>Needs</strong> is the permission the tool uses (<a href="#what-happens-when-you-connect">permissions</a>). An app that asks for nothing in particular gets <code>slates:read</code> and <code>slates:write</code>; a tool whose permission your connection lacks is refused at once with <code>insufficient_scope</code>, before anything waits for your confirmation. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for <code>slates:read</code> and <code>slates:write</code> only, so a new connection never carries more. The server&#39;s sign-in metadata lists every permission a tool can need: <code>slates:read</code>, <code>slates:write</code>, <code>slates:share</code>, <code>slates:delete</code>, <code>ai:settings</code>, <code>ai:admin</code>, <code>team:export</code>, <code>team:import</code> and <code>library:review</code>. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: <code>slates:delete</code> is never part of <code>slates:write</code>. A personal token gets the refusal in the tool&#39;s result. <code>exec</code> uses the permissions of the calls its script makes.</p>
-<p><strong>Prompts.</strong> <code>mind_map</code>, <code>flowchart</code>, <code>project_plan</code> and <code>presentation</code> start the matching drawing from a topic. <code>install_slatebox</code> walks you through installing your own Slatebox on a machine you choose and ends with the <code>npx slatebox install</code> command to run there, which gives it a team address at <code>https://&lt;name&gt;.slatebox.team</code>; the local server offers it even before you have a token. <a href="/installation/self-hosting/">Run your own Slatebox</a></p>
+<p><strong>Prompts.</strong> <code>mind_map</code>, <code>flowchart</code>, <code>project_plan</code> and <code>presentation</code> start the matching drawing from a topic, and <code>brainstorm</code> collects ideas on a topic as a mind map the team can add to live. <code>install_slatebox</code> walks you through installing your own Slatebox on a machine you choose and ends with the <code>npx slatebox install</code> command to run there, which gives it a team address at <code>https://&lt;name&gt;.slatebox.team</code>; the local server offers it even before you have a token. <a href="/installation/self-hosting/">Run your own Slatebox</a></p>
 <p><strong>Resources.</strong> <code>slatebox://client/slatebox.d.ts</code> (the client&#39;s types), <code>slatebox://client/guide.md</code> (its rules, errors, limits and examples), and any slate you can open as <code>slatebox://slates/{shareId}</code> (JSON) or <code>slatebox://slates/{shareId}/mermaid</code>.</p>
 <p><strong>Only exec.</strong> To list only <code>exec</code> and <code>describe</code>, set <code>SLATEBOX_MCP_TYPED_TOOLS=off</code> on a self-hosted Slatebox, or start the local server with <code>--typed-tools off</code>. <code>exec</code> and <code>describe</code> stay either way.</p>
 <h3 id="the-shared-librarys-tools">The shared library&#39;s tools</h3><p>The hosted server and the local package also list the shared library&#39;s tools, generated from the same contract: find, use, build and submit smart components, slates and presentations, and, for administrators, review them. <a href="/developers/slateboxapi/library/">The shared library</a></p>
@@ -533,11 +683,31 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><strong>Review library submissions (administrators)</strong></td>
 <td><code>library:review</code></td>
 </tr>
+<tr>
+<td><strong>Read what Slatebox knows about me (About you)</strong></td>
+<td><code>profile:read</code></td>
+</tr>
+<tr>
+<td><strong>Add to and change what Slatebox knows about me (About you)</strong></td>
+<td><code>profile:write</code></td>
+</tr>
+<tr>
+<td><strong>See my projects and the slates in them</strong></td>
+<td><code>projects:read</code></td>
+</tr>
+<tr>
+<td><strong>Organize my projects</strong></td>
+<td><code>projects:write</code></td>
+</tr>
+<tr>
+<td><strong>Share projects I manage</strong></td>
+<td><code>projects:share</code></td>
+</tr>
 </tbody></table>
 <p>An app that asks for nothing in particular gets <strong>Read slates</strong> and <strong>Create and edit slates</strong>. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on <code>/mcp</code> only and never open <code>/api/v1</code>.</p>
 <p>The app acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation as they do for any script. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
 <h2 id="disconnect-an-app">Disconnect an app</h2><p>Open <strong>Profile → Developer access</strong>. <strong>Connected apps</strong> lists each app with its permissions, when it connected and when it was last used. Choose <strong>Disconnect</strong>: the app&#39;s next request is refused, and it must ask you again.</p>
 <p>An account can have 25 connected apps; they do not count against your personal tokens.</p>
-<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server, or the <code>slatebox</code> command, on your own computer. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Download <code>slatebox-mcp-0.3.5.tgz</code> and its checksum, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
+<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.5.1</code> and <code>slatebox@0.3.4</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
 <p>To run Slatebox itself on your own machine, with its own address, use <code>npx slatebox install</code>. <a href="/installation/self-hosting/">Run your own Slatebox</a> · <a href="/developers/slateboxapi/terminal-and-agents/#the-slatebox-command">The <code>slatebox</code> command</a></p>
 </div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a><a href="#what-your-assistant-gets" >What your assistant gets</a><a href="#see-the-slate-in-the-conversation" >See the slate in the conversation</a><a href="#connect-claude" >Connect Claude</a><a href="#connect-chatgpt" >Connect ChatGPT</a><a href="#connect-another-client" >Connect another client</a><a href="#connect-with-a-personal-token" >Connect with a personal token</a><a href="#what-happens-when-you-connect" >What happens when you connect</a><a href="#disconnect-an-app" >Disconnect an app</a><a href="#run-it-on-your-machine" >Run it on your machine</a></nav></div></main><footer class="foot"><a href="https://slatebox.com">Slatebox</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a></footer></body></html>
