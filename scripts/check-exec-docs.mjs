@@ -1,18 +1,17 @@
 // Agents work with Slatebox through exec, plus describe; on MCP the server also lists one typed tool
 // per client method, generated from the same contract (check-mcp-docs.mjs). These checks keep every
 // guide on that path, keep the exec page honest about where code runs, and stop publishing
-// until the package the guides tell people to install exists here with its checksum.
+// until the packages the guides tell people to install are on npm (scripts/mcp-package.mjs).
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {createHash} from 'node:crypto'
 import {execFile} from 'node:child_process'
 import {createServer} from 'node:http'
-import {mkdtemp, readFile, readdir, rm, stat} from 'node:fs/promises'
-import {tmpdir} from 'node:os'
+import {existsSync, readdirSync} from 'node:fs'
+import {readFile, readdir, stat} from 'node:fs/promises'
 import path from 'node:path'
 import {marked} from 'marked'
+import {CLI_VERSION, INSTALL, MCP_VERSION, installPackages} from './mcp-package.mjs'
 
-const PACKAGE = 'slatebox-mcp-0.3.5.tgz'
 const EXEC_PAGE = 'Developers/SlateboxAPI/exec.md'
 const AsyncFunction = (async () => {}).constructor
 
@@ -56,12 +55,16 @@ test('no guide sends an agent or a person down a per-action tool or command the 
   }
 })
 
-test('every guide installs the exec package and no older one', () => {
+test('every guide installs the exec packages from npm, at the pinned versions, and no older one', () => {
   for (const [file, source] of Object.entries(text)) {
-    for (const [name] of source.matchAll(/slatebox-mcp-\d+\.\d+\.\d+\.tgz/g)) assert.equal(name, PACKAGE, file + ' names ' + name)
+    assert.doesNotMatch(source, /slatebox-mcp-\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?\.tgz|assets\/downloads/, file + ' points at a download archive: install from npm')
+    for (const [, version] of source.matchAll(/slatebox-mcp@(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)/g)) assert.equal(version, MCP_VERSION, file + ' installs slatebox-mcp@' + version)
+    for (const [, version] of source.matchAll(/\bslatebox@(\d+\.\d+\.\d+(?:-[0-9A-Za-z.]+)?)/g)) assert.equal(version, CLI_VERSION, file + ' installs slatebox@' + version)
   }
-  assert.match(text['Developers/SlateboxAPI/terminal-and-agents.md'], new RegExp(PACKAGE.replaceAll('.', '\\.')))
-  assert.match(text['Developers/SlateboxAPI/terminal-and-agents.md'], /Node\.js 22\.13 or later/)
+  assert.ok(terminal().includes(INSTALL), 'the terminal guide installs with: ' + INSTALL)
+  // npm is the one download: a copy here would go stale (0.3.5 sat here after 0.5.1 shipped).
+  assert.ok(!existsSync('assets/downloads') || !readdirSync('assets/downloads').some(f => f.startsWith('slatebox-mcp')), 'assets/downloads holds a slatebox-mcp archive: the guides install from npm')
+  assert.match(terminal(), /Node\.js 22\.13 or later/)
 })
 
 test('the exec page says where code runs on every surface and what the sealed runner does not stop', () => {
@@ -259,8 +262,9 @@ test('the one-container page documents exec, and no page names a self-host relea
   }
 })
 
-// The release gate. The guides install slatebox-mcp 0.3.5, so they are not published before the
-// archive and its checksum exist here. Every check below runs the archive itself.
+// The release gate. The guides install slatebox-mcp and slatebox from npm at the versions
+// scripts/mcp-package.mjs pins, so they are not published before npm serves them. Every check
+// below runs the installed packages themselves.
 
 function run(file, args, env) {
   return new Promise(resolve => execFile(process.execPath, [file, ...args], {env: {PATH: process.env.PATH, ...env}, timeout: 60000}, (error, stdout, stderr) =>
@@ -290,31 +294,26 @@ async function olderInstance(t) {
   return {saves, origin: 'http://127.0.0.1:' + server.address().port}
 }
 
-test('the guides are not published before the exec package exists', async t => {
-  const archive = path.join('assets/downloads', PACKAGE)
-  const exists = await stat(archive).then(() => true, () => false)
-  assert.ok(exists, 'Release step: build ' + PACKAGE + ' and its .sha256 into assets/downloads before publishing these guides')
-  const expected = (await readFile(archive + '.sha256', 'utf8')).trim().split(/\s+/)[0]
-  assert.equal(createHash('sha256').update(await readFile(archive)).digest('hex'), expected)
-
-  const project = await mkdtemp(path.join(tmpdir(), 'slatebox-exec-docs-'))
-  t.after(() => rm(project, {recursive: true, force: true}))
+test('the guides are not published before the exec packages are on npm', async t => {
+  const {project, cleanup} = await installPackages('slatebox-exec-docs-')
+  t.after(cleanup)
   const pkg = path.join(project, 'node_modules', 'slatebox-mcp')
-  await new Promise((resolve, reject) => execFile('tar', ['xzf', path.resolve(archive), '-C', project], error => error ? reject(error) : resolve()))
-  await new Promise((resolve, reject) => execFile('mkdir', ['-p', path.join(project, 'node_modules')], e => e ? reject(e) : resolve()))
-  await new Promise((resolve, reject) => execFile('mv', [path.join(project, 'package'), pkg], e => e ? reject(e) : resolve()))
   const manifest = JSON.parse(await readFile(path.join(pkg, 'package.json'), 'utf8'))
-  const cli = path.join(pkg, manifest.bin?.slatebox ?? 'missing')
+  const installer = JSON.parse(await readFile(path.join(project, 'node_modules', 'slatebox', 'package.json'), 'utf8'))
+  const cli = path.join(project, 'node_modules', 'slatebox', installer.bin?.slatebox ?? 'missing')
 
-  await t.test('the archive is the 0.3.5 package the guides describe', async () => {
-    assert.equal(manifest.version, '0.3.5')
+  await t.test('npm serves the ' + MCP_VERSION + ' package the guides describe, and the slatebox command that runs it', async () => {
+    assert.equal(manifest.version, MCP_VERSION)
+    assert.equal(installer.version, CLI_VERSION)
+    assert.equal(installer.dependencies?.['slatebox-mcp'], MCP_VERSION, 'slatebox@' + CLI_VERSION + ' must run slatebox-mcp@' + MCP_VERSION)
     assert.equal(manifest.engines?.node, '>=22.13.0')
+    assert.ok(manifest.bin?.['slatebox-mcp'], 'the package installs the slatebox-mcp executable')
     assert.ok(manifest.exports?.['./client'], 'slatebox-mcp/client must resolve')
     for (const file of ['generated/client.json', 'generated/exec-tool.json']) await stat(path.join(pkg, file))
     const imported = await new Promise(resolve => execFile(process.execPath, ['--input-type=module', '-e', 'const m = await import("slatebox-mcp/client"); console.log(typeof m.createClient)'], {cwd: project}, (e, out) => resolve(out.trim())))
     assert.equal(imported, 'function')
     const described = await run(cli, ['describe'], {SLATEBOX_API_TOKEN: 'release-check', SLATEBOX_BASE_URL: 'http://127.0.0.1:9'})
-    assert.equal(described.code, 0, 'slatebox describe must run from the archive: ' + described.stderr)
+    assert.equal(described.code, 0, 'slatebox describe must run from the installed packages: ' + described.stderr)
   })
 
   await t.test('both executables default to the app origin', async () => {

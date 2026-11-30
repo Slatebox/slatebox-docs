@@ -31,22 +31,18 @@ To connect Claude, ChatGPT or another assistant with nothing installed, add `htt
 
 ## Install the package
 
-Use Node.js 22.13 or later. Download the package and its checksum into your project, verify it, and install both executables (`slatebox-mcp` and `slatebox`):
+Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP server, and `slatebox`, the command) from npm into your project:
 
 <!-- tabs -->
 
 ```sh Shell
-download=https://docs.slatebox.com/assets/downloads
-package=slatebox-mcp-0.3.5.tgz
-curl -fsSLO "$download/$package"
-curl -fsSLO "$download/$package.sha256"
-shasum -a 256 -c "$package.sha256" && npm install "./$package"
+npm install slatebox-mcp@0.5.1 slatebox@0.3.4
 npx --no-install slatebox help
 ```
 
 <!-- /tabs -->
 
-On Linux, `sha256sum -c` also verifies the checksum. If your agent cannot reach the downloads host, use `https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/assets/downloads` instead.
+npm checks each archive against the registry's integrity hash as it installs. Both packages are published from [Slatebox/slatebox](https://github.com/Slatebox/slatebox) by GitHub Actions with npm provenance, so each package's npm page links the exact commit and workflow that built it; `npm audit signatures` in your project verifies them.
 
 ## Give your agent exec
 

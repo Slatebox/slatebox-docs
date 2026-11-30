@@ -1,16 +1,14 @@
 // The "Agents and MCP" page: connecting an assistant to Slatebox. exec stays first-class on every
 // surface; beside it the server lists one typed tool per client method, generated from the same
-// contract. These checks hold the page to what the released package (the archive in
-// assets/downloads) and the app actually serve, and keep the hosted address first.
+// contract. These checks hold the page to what the released package (slatebox-mcp on npm, at the
+// version scripts/mcp-package.mjs pins) and the app actually serve, and keep the hosted address first.
 //   node --test scripts/check-mcp-docs.mjs     (after npm run build, so dist/ holds the built pages)
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {execFile} from 'node:child_process'
-import {mkdtemp, readFile, rm} from 'node:fs/promises'
-import {tmpdir} from 'node:os'
+import {readFile} from 'node:fs/promises'
 import path from 'node:path'
+import {MCP_VERSION, installPackages} from './mcp-package.mjs'
 
-const PACKAGE = 'slatebox-mcp-0.3.5.tgz'
 const PAGE = 'Developers/SlateboxAPI/mcp.md'
 const HOSTED = 'https://app.slatebox.com/mcp'
 const read = file => readFile(file, 'utf8')
@@ -18,17 +16,16 @@ const page = await read(PAGE).catch(() => '')
 const section = (source, heading) => source.split(/^## /m).find(s => s.startsWith(heading)) ?? ''
 
 // The tool list, prompts and resources the released package serves (generated from the app's contract).
-const project = await mkdtemp(path.join(tmpdir(), 'slatebox-mcp-docs-'))
-await new Promise((resolve, reject) => execFile('tar', ['xzf', path.resolve('assets/downloads', PACKAGE), '-C', project], e => e ? reject(e) : resolve()))
-const surface = JSON.parse(await read(path.join(project, 'package/generated/exec-tool.json')))
-const manifest = JSON.parse(await read(path.join(project, 'package/package.json')))
-await rm(project, {recursive: true, force: true})
+const {project, cleanup} = await installPackages()
+const surface = JSON.parse(await read(path.join(project, 'node_modules/slatebox-mcp/generated/exec-tool.json')))
+const manifest = JSON.parse(await read(path.join(project, 'node_modules/slatebox-mcp/package.json')))
+await cleanup()
 
 test('the page exists and leads with the hosted address, before any install', () => {
   assert.match(page, /^# Connect an assistant: Agents and MCP$/m)
   const first = page.indexOf(HOSTED)
   assert.ok(first > 0, 'the page names ' + HOSTED)
-  assert.ok(first < page.indexOf('slatebox-mcp-'), 'the hosted address comes before the package')
+  assert.ok(first < page.indexOf('slatebox-mcp@'), 'the hosted address comes before the package')
   assert.ok(first < page.indexOf('## Run it on your machine'), 'the hosted address comes before the local server')
 })
 
@@ -99,9 +96,9 @@ test('a personal token still works on /mcp, and the local package is the release
   const token = section(page, 'Connect with a personal token')
   assert.match(token, /"Authorization": "Bearer \$\{SLATEBOX_API_TOKEN\}"/)
   const local = section(page, 'Run it on your machine')
-  assert.ok(local.includes(PACKAGE), 'the local section installs ' + PACKAGE)
+  assert.ok(local.includes('slatebox-mcp@' + MCP_VERSION), 'the local section installs slatebox-mcp@' + MCP_VERSION)
   assert.match(local, /no sandbox/i)
-  assert.equal(manifest.version, '0.3.5')
+  assert.equal(manifest.version, MCP_VERSION)
   assert.equal(manifest.mcpName, 'com.slatebox/slatebox')
 })
 
