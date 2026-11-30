@@ -75,7 +75,7 @@ We never charge a card for anything you did not choose: a top-up you made, or Pr
 
 ## Without Pro
 
-Everything above stays free, and so are [a few agent requests a day](#free-agent-requests-every-day). Your balance pays for AI and calls you start past them. Without Pro or a balance, the agent runs only within the day's free agent requests, and a call does not start. A message says what was free and how to go on: get Pro, top up or use your own key.
+Everything above stays free, and so are [a few agent requests a day](#free-agent-requests-every-day). Your balance pays for the agent and calls you start past them. Without Pro or a balance, the agent runs only within the day's free agent requests, and a call does not start. A message says what was free and how to go on: get Pro, top up or use your own key.
 
 - Joining a call is always free.
 - Presentation plans, the AI that lays out a slate for Present, stay free without Pro, up to a daily number for each person. Present still lays out a slate without AI when they run out.
