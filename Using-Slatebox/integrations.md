@@ -10,7 +10,7 @@ Read https://docs.slatebox.com/Using-Slatebox/integrations.md first. Ask for the
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/integrations.md.
 ```
 
-Choose **Integrations** in the side menu of the app to see everything you have connected and connect something new. Each tool shows its own logo beside its name, or a plain tile with its initials where its maker does not allow its logo to be shown. Integrations are free for everyone, on Slatebox Cloud and on a self-hosted Slatebox.
+Choose **Integrations** in the side menu of the app to see everything you have connected and connect something new. Integrations are free for everyone, on Slatebox Cloud and on a self-hosted Slatebox.
 
 ## What is on the page
 
@@ -37,7 +37,7 @@ Choose **Integrations** in the side menu of the app to see everything you have c
 | Box | Files and folders |
 | Microsoft 365 | Outlook, Teams, SharePoint and OneDrive, once your Microsoft 365 admin turns it on |
 
-A tool that shows **Not set up on this server yet** needs its app added once by the server's admin, in **Admin › AI control › Integration apps**. On a self-hosted Slatebox the admin registers each app with the vendor first.
+One click works once the tool's app is registered for your server. On Slatebox Cloud some of these apps are still waiting on the vendor's review. Until then, and on a server where the admin has not added the app, the tool shows **Not set up on this server yet**. The server's admin adds each app once, in **Admin › AI control › Integration apps**. On a self-hosted Slatebox the admin registers each app with the vendor first.
 
 ## Compliance tools
 
@@ -60,7 +60,7 @@ Choose **Import a diagram** in the slate menu. [Import from draw.io, Visio, Luci
 
 | Tool | File |
 | --- | --- |
-| diagrams.net | `.drawio`, `.xml`, `.drawio.svg`, `.drawio.png` |
+| draw.io | `.drawio`, `.xml`, `.drawio.svg`, `.drawio.png` |
 | Lucid | Lucidchart and Lucidspark `.vsdx` or `.csv` exports |
 | Visio | `.vsdx` |
 | Excalidraw | `.excalidraw`, or a share link |
@@ -77,7 +77,7 @@ Import from Miro appears in the same dialog where the server's admin has added t
 
 ## Logos
 
-Each logo is its maker's trademark, shown only to say Slatebox works with that tool. Slatebox is not affiliated with or endorsed by them. Where a maker does not allow its logo to be used, or publishes none, Slatebox shows a plain tile with the tool's initials instead.
+Each logo is its maker's trademark, shown only to say Slatebox works with that tool. Slatebox is not affiliated with or endorsed by them. Where Slatebox has no logo it may use, it shows a plain tile with the tool's initials instead. Each logo's source, and the reason for each initials tile, is listed in the [logo credits](https://slatebox.com/assets/hubs/platform/logos/ATTRIBUTION.md).
 
 ## Questions
 
@@ -87,4 +87,4 @@ Yes. Every integration is free, on Slatebox Cloud and on a self-hosted Slatebox.
 
 ### Why does a tool show initials instead of its logo?
 
-Its maker does not allow its logo in other apps without a license (Slack and Microsoft, for example), or publishes no logo files to use. The tool works the same.
+Slatebox has no logo for it that it may use. Some makers allow their logo in another product only with a license or their permission, and some publish no logo files. The tool works the same.
