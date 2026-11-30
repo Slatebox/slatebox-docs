@@ -25,6 +25,10 @@ Copy a slate or presentation someone published, add a smart component to your sl
 
 Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
 
+## Import a diagram from another tool
+
+Choose **Import a diagram** in the slate menu or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+
 ## Keep or discard what agents suggest
 
 When an agent edits your slate, such as Claude through Slatebox's MCP server or a script, its changes appear as ghost notes everyone on the slate sees. Choose **Keep** or **Discard** on each, or **Keep all** on the agent's chip, and undo any agent action. [Keep or discard what agents suggest](agent-suggestions.md)
