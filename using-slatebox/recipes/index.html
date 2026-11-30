@@ -9,7 +9,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <li>Pick a recipe, or describe one in your own words (below).</li>
 <li>Connect the tool it reads: <strong>Install Slatebox on GitHub</strong>, or <strong>Connect</strong> Linear, Slack or Google. One click, then you come back.</li>
 <li>Choose <strong>Preview the first run</strong>, then <strong>Turn on</strong>.</li>
-<li>Keep the first run. It only suggests: ghost notes with <strong>Keep all</strong>. Once you keep a run, <strong>Apply future updates automatically</strong> appears.</li>
+<li>Keep the first run. It only suggests: ghost notes with <strong>Keep all</strong>. Right after you keep it, the slate asks once: <strong>Apply future updates automatically?</strong> <strong>Yes</strong> is the default; the switch also stays on the recipe&#39;s card.</li>
 </ol>
 <h2 id="the-recipes">The recipes</h2><table>
 <thead>
@@ -21,8 +21,8 @@ If your client cannot fetch the documentation, read the same published file at h
 </thead>
 <tbody><tr>
 <td>Living architecture</td>
-<td>Every push to a GitHub repository&#39;s default branch</td>
-<td>A service map, a module graph and an API surface. <a href="/using-slatebox/architecture-diagrams-from-github/">Architecture diagrams from GitHub</a></td>
+<td>Every push to a GitHub repository&#39;s default branch, and a schedule you set</td>
+<td>A service map, a module graph and an API surface, and with <strong>Keep the diagrams in the repo too</strong> the same as <code>.mmd</code> files through a pull request you merge. <a href="/using-slatebox/architecture-diagrams-from-github/">Architecture diagrams from GitHub</a></td>
 </tr>
 <tr>
 <td>Pull request impact</td>
@@ -92,12 +92,13 @@ If your client cannot fetch the documentation, read the same published file at h
 </tbody></table>
 <h2 id="build-a-recipe-from-your-words">Build a recipe from your words</h2><p>Say what should stay up to date, such as “Every Monday at 9, put open Linear bugs for the Web team on a triage board and post the link in #eng.” Start from <strong>Add a recipe</strong>, from Ask Slatebox on a slate in a project, or from <strong>Make this a recipe</strong> in a slate&#39;s menu. You get a card with four lines you can change: <strong>When</strong>, <strong>Reads</strong>, <strong>Keeps</strong> and <strong>Posts</strong>.</p>
 <p><strong>Try it</strong> runs it once for real and shows the slate it would make and what it would post, without saving or posting anything. <strong>Turn on</strong> adds it to the project.</p>
+<p>A recipe from your words can also keep its diagram in a repository as one <code>.mmd</code> or <code>.md</code> file, such as <code>docs/architecture/overview.mmd</code>. It opens a pull request from its own branch, <code>slatebox/recipe-&lt;its id&gt;</code>, that a person merges. It only writes a new file of its own, never a file people keep such as a README or an agents file. Each pull request waits for your <strong>Approve</strong> until you allow it on its own; changing the recipe&#39;s words takes that permission back.</p>
 <h2 id="what-a-recipe-never-does-on-its-own">What a recipe never does on its own</h2><ul>
 <li><strong>People&#39;s edits win.</strong> A note a person moves, rewords, restyles or deletes is theirs. The recipe never changes it again.</li>
 <li><strong>Suggest first.</strong> The first run is always suggestions. Each later run is one undo.</li>
 <li><strong>Nothing outside Slatebox changes without you.</strong> A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app. Without one, each change waits on the recipe&#39;s status slate with <strong>Approve</strong> and <strong>Decline</strong>.</li>
 </ul>
-<p>Every recipe has switches: pause it, pause all your recipes (Profile), pause a project&#39;s recipes, or turn recipes off for a team (Team settings). On a self-hosted Slatebox, an admin turns recipes on in <strong>Admin › Recipes</strong>; they are off until then.</p>
+<p>Every recipe has switches: pause it, pause all your recipes (Profile), pause a project&#39;s recipes, or turn recipes off for a team (Team settings). A built-in recipe&#39;s schedule is yours to change in its <strong>Settings</strong>, in your time zone, at most every 15 minutes. On a self-hosted Slatebox, an admin turns recipes on in <strong>Admin › Recipes</strong>; they are off until then. The GitHub recipes also need the server&#39;s own GitHub App, which an admin sets up in <strong>Admin › AI control › Integration apps</strong>.</p>
 <h2 id="from-an-agent-or-a-script">From an agent or a script</h2><p>Agents connected over MCP get <code>recipes_draft</code>, <code>recipes_preview</code>, <code>recipes_create</code> and <code>recipes_copy_to</code>. An agent may draft, try and add a recipe; a recipe built from words is turned on only by its person, signed in. Scripts use <code>/api/v1</code> with a token that has <code>recipes:read</code>, <code>recipes:write</code> or <code>recipes:run</code>:</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="curl"><div class="code-label">curl</div><pre><code class="language-sh">curl -X POST &quot;https://app.slatebox.com/api/v1/recipes/$INSTANCE/run&quot; \
   -H &quot;Authorization: Bearer $SLATEBOX_API_TOKEN&quot; -H &#39;Content-Type: application/json&#39; \
