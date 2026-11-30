@@ -2258,6 +2258,18 @@ The hosted server and the local package also list the shared library's tools, ge
 
 `submit_to_library` and `approve_library_item` wait for your confirmation: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
 
+## See the slate in the conversation
+
+In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."
+
+- The view shows the notes and lines, and follows edits as people make them.
+- **Open in Slatebox** opens the slate in your browser.
+- Select a note to read it. If you may edit the slate, **Edit text** changes it. That change is your assistant's own edit, with the same checks, so it may arrive as a suggestion for people on the slate to keep.
+- The view reads the slate with a key that only reads that one slate, lasts 15 minutes and is made for each call. Your assistant's model never sees the key. After 15 minutes, choose **Refresh**.
+- The view loads nothing from anywhere and connects only to your Slatebox.
+
+Assistants that do not show apps get the slate's name, link and note count instead.
+
 ## Connect Claude
 
 1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
