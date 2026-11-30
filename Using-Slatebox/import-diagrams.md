@@ -9,7 +9,20 @@ Bring a diagram from another tool into a slate. Its shapes become notes you can 
 
 To move a diagram onto a slate your team edits together, step by step: [Import draw.io or Visio into a shared canvas](import-drawio-into-a-shared-canvas.md)
 
-Pictures are never brought in as pictures. Images, free-hand strokes and embeds are left out, and the import tells you how many.
+Pictures come in too, as photo notes where they were drawn and at their size. Free-hand strokes and embeds are left out, and the import tells you how many.
+
+## Pictures
+
+A picture the file holds comes in as a photo note: draw.io image shapes, Excalidraw images, tldraw images, pictures in a Visio file, XMind topic images and Miro images. A picture the file links to over `https` is fetched from its public address. Each picture is stored the way a photo from the phone app is: its location and other metadata are removed, and it is shrunk to fit 2,560 pixels. A picture the file uses more than once is stored once.
+
+| What | Comes in |
+| --- | --- |
+| PNG, JPEG, GIF and WebP | Yes. A GIF comes in as its first frame |
+| SVG | No. It can carry a script, so it is left out |
+| A linked picture over plain `http`, on a private address, or in the drawing tool's own library | No |
+| More than 50 pictures, a picture over 8 MB or 40 megapixels, or more than 16 MB of pictures in one import | The rest are left out |
+
+The rest of the diagram still comes in, and the import names each picture it left out and why. When you delete a photo note, or the slate, its picture is removed from storage after the usual grace period.
 
 ## Import a file
 
@@ -18,7 +31,7 @@ Pictures are never brought in as pictures. Images, free-hand strokes and embeds 
 3. In a slate you can edit, choose **Add to this slate** or **New slate**.
 4. Choose **Import**.
 
-For a new slate you can also choose **Mark as reviewed after the import** and write what you checked: the slate is signed off as it was imported, and the record names the file and its SHA-256 hash. When something was left out, such as pictures or lines with a loose end, the dialog says what before it closes.
+For a new slate you can also choose **Mark as reviewed after the import** and write what you checked: the slate is signed off as it was imported, and the record names the file and its SHA-256 hash. When something was left out, such as an SVG picture or a line with a loose end, the dialog says what before it closes.
 
 A new slate is private to you and is named after the diagram. Added to an open slate, the diagram is drawn to the right of what the slate holds, and everyone on the slate sees it drawn. You can undo it in one step.
 
@@ -26,15 +39,15 @@ Slatebox finds the format from the file's name, or from what the file holds.
 
 | Tool | Files | What comes in |
 | --- | --- | --- |
-| draw.io and diagrams.net | `.drawio`, `.xml`, `.drawio.svg`, `.drawio.png` | Every page side by side, compressed or not. Shapes with their fill, border and text colors, containers and swimlanes as frames, edge labels, arrows and dashes. From a `.svg` or `.png`, only the diagram saved inside it, so export with **Include a copy of my diagram** |
-| Visio | `.vsdx` | Every page. Shapes with their master's size and colors, groups as frames, connectors glued at both ends |
+| draw.io and diagrams.net | `.drawio`, `.xml`, `.drawio.svg`, `.drawio.png` | Every page side by side, compressed or not. Shapes with their fill, border and text colors, containers and swimlanes as frames, edge labels, arrows and dashes, image shapes as photo notes. From a `.svg` or `.png`, only the diagram saved inside it, so export with **Include a copy of my diagram** |
+| Visio | `.vsdx` | Every page. Shapes with their master's size and colors, groups as frames, connectors glued at both ends, pictures as photo notes |
 | Lucidchart and Lucidspark | `.vsdx` or `.csv` | Export as Visio (`.vsdx`) to keep where shapes are. The CSV export (**File › Export › CSV of shape data**) has no positions, so its shapes are laid out again, with containers as frames |
-| Excalidraw | `.excalidraw`, or an excalidraw.com share link | Shapes with their fill and stroke, arrow labels, arrowheads, dashed and dotted lines, frames. The link's key stays in your browser |
-| tldraw | `.tldr` | Shapes, sticky notes, text and frames with tldraw's colors, arrows bound at both ends, every page side by side |
+| Excalidraw | `.excalidraw`, or an excalidraw.com share link | Shapes with their fill and stroke, arrow labels, arrowheads, dashed and dotted lines, frames, images as photo notes. The link's key stays in your browser |
+| tldraw | `.tldr` | Shapes, sticky notes, text and frames with tldraw's colors, arrows bound at both ends, images as photo notes, every page side by side |
 | Graphviz | `.dot`, `.gv` | Nodes with their label, shape, fill and font color, edges with their label, direction and style, clusters as frames. Laid out again in the graph's `rankdir` |
 | PlantUML | `.puml`, `.plantuml` | Component, use case, deployment, state and step-by-step activity diagrams, mind maps and work breakdowns. Laid out again. Sequence, class and Gantt diagrams are refused by name |
 | Mermaid | `.mmd`, or Markdown with a Mermaid block | Flowcharts, mind maps and Gantt charts. [Export and import Mermaid](mermaid.md) |
-| XMind | `.xmind` | The first sheet as a mind map, with its relationships as labeled lines |
+| XMind | `.xmind` | The first sheet as a mind map, with its relationships as labeled lines and each topic's image as a photo note under it |
 | FreeMind and Freeplane | `.mm` | The mind map, with node colors and arrow links |
 | OPML | `.opml` | The outline as a mind map. MindNode, OmniOutliner and most outliners export it |
 | Markdown or text | `.md`, `.txt` | Bullets, indentation and `#` headings as a mind map |
@@ -57,7 +70,7 @@ Whimsical and FigJam have no diagram file export. Copy their text and paste it a
 2. Pick a board, or paste its link (`https://miro.com/app/board/…/`).
 3. Choose **Import from Miro**.
 
-Sticky notes, shapes, text and cards come in where they sit on the board, with Miro's colors. Frames become frames. Connectors become lines with their captions, ends and dashes. Images are left out.
+Sticky notes, shapes, text and cards come in where they sit on the board, with Miro's colors. Frames become frames. Connectors become lines with their captions, ends and dashes. Images come in as photo notes, read from Miro as you.
 
 To stop, choose **Disconnect** under **Import from Miro**. Slates you already imported stay as they are.
 
@@ -110,7 +123,7 @@ A preview says what would be drawn and saves nothing. Run it again without `--pr
 
 | Call | Input | Returns |
 | --- | --- | --- |
-| `slatebox.slates.importDiagram` | `fileName`, and `data` (the file as base64) or `text`; `format` when the name does not say it; `shareId`, or `name` and `projectId` for a new slate | `shareId`, `url`, `format`, `notes`, `frames`, `lines`, `created`, `fileSha256`, `warnings`, `message` |
+| `slatebox.slates.importDiagram` | `fileName`, and `data` (the file as base64) or `text`; `format` when the name does not say it; `shareId`, or `name` and `projectId` for a new slate | `shareId`, `url`, `format`, `notes`, `frames`, `lines`, `photos`, `created`, `fileSha256`, `warnings`, `message` |
 
 ## Import over HTTP
 
