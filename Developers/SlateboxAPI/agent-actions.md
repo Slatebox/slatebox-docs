@@ -30,7 +30,7 @@ Agents can do what people do in these areas too. The tools come from the same co
 
 Calls, transcripts and your Zoom meetings are read only by you, your agents and your own tokens. An app connected to Slatebox (signed in with OAuth) is refused them, even with `live:read` or `live:write`; it may still ask `live_status`.
 
-Recipes, Miro, sign-offs and Slatebox Live are on Slatebox Cloud and on self-hosted servers where they are turned on. `describe` lists every method your Slatebox serves.
+Recipes, Miro, sign-offs and Slatebox Live are on Slatebox Cloud and on self-hosted servers where they are turned on. The MCP `describe` tool lists every method your Slatebox serves.
 
 These stay with you in the app: connecting an integration, letting a recipe change anything outside Slatebox, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.
 
