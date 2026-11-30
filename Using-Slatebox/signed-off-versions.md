@@ -3,7 +3,7 @@
 ## Agent prompt
 
 ```text
-Help me keep a reviewed, auditable version of a Slatebox diagram. Walk me through Mark as reviewed in the slate menu, the review note and source links, then Versions: the check page and the evidence bundle. Tell me how an auditor checks the hash of slate.json with shasum -a 256. Signing off is a person's step in the app: do not try to sign off for me.
+Help me keep a reviewed, auditable version of a Slatebox diagram. Walk me through Mark as reviewed in the slate menu, the review note and source links, then Versions: the check page, the evidence bundle and Send to compliance tool. Tell me how an auditor checks the hash of slate.json with shasum -a 256. Signing off is a person's step in the app: do not try to sign off for me.
 
 Read https://docs.slatebox.com/Using-Slatebox/signed-off-versions.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
 
@@ -42,9 +42,28 @@ Each record's hash covers the record before it, so a changed or removed record b
 | **evidence.zip** | `report.pdf`, `slate.json`, `picture.png`, `record.json`, `review-history.json` and a README on checking the hash |
 | **PDF** | The record and the diagram |
 | **PNG** | The diagram, drawn by the server from `slate.json` |
+| **Send to compliance tool** | Puts the PDF (or the bundle) on a control in your compliance tool; see below |
 | **Restore** | Puts that version back on the canvas, for people who can edit |
 
 Download links work for an hour; open Versions again for new ones.
+
+## Send to your compliance tool
+
+Send a signed-off version's PDF report straight to the control it is evidence for. Connect the tool once under **Integrations › Compliance tools**: paste a key you make in the tool. Slatebox checks it with the tool where the tool allows, keeps it encrypted on the server, and never shows it again. Then, under a version, choose **Send to compliance tool**, pick the tool and the control, and choose **Send**.
+
+| Tool | Where the file goes | Files |
+| --- | --- | --- |
+| Drata | A control, picked from a list; added to the evidence library, renewed yearly | PDF or ZIP |
+| Sprinto | A control or workflow check, by its PK; the first send checks the key | PDF or ZIP, up to 10 MB |
+| Strike Graph | An evidence item, by its **API Route** | PDF |
+| Oneleet | A control, picked from a list; the key needs **Write evidence** and **Read controls** | PDF |
+| TrustCloud | A test, picked from a list | PDF |
+| Comp AI | A task, picked from a list or pasted | PDF |
+| Probo | An internal control, on Probo Cloud or your own Probo server | PDF |
+
+Vanta connects in one click on a server whose admin has registered Slatebox's Vanta app; otherwise, download the PDF and upload it to the document in Vanta. Hyperproof, OneTrust, AuditBoard and Thoropass are built and switched on once each is checked against a real account. For any other tool (Secureframe, Scrut, Scytale and the rest), download the PDF and attach it to the control: it carries the address of the check page.
+
+**Disconnect** forgets the key in Slatebox. Delete the key in the tool too. Files already sent stay in the tool. The activity log records each send: the slate, the version, the tool and where it went, never the key.
 
 ## Check a version
 
@@ -71,6 +90,10 @@ Choose **Mark as reviewed** in the slate menu and write what you checked. Slateb
 ### Can an agent sign off a diagram?
 
 No. Agents and tokens can draw and edit, but a sign-off is a person's review in the app. Signing off is not on the API, MCP or exec.
+
+### Can I send a signed-off diagram to Drata, Sprinto or Vanta?
+
+Yes for Drata and Sprinto, and for Strike Graph, Oneleet, TrustCloud, Comp AI and Probo: connect the tool with a key under **Integrations**, then choose **Send to compliance tool** under the version. For Vanta, download the PDF and upload it in Vanta, or send it in one click where your server's admin has set up Vanta.
 
 ### Is it free?
 
