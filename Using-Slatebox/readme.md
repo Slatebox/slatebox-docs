@@ -37,7 +37,7 @@ Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, o
 
 When an agent edits your slate, such as Claude through Slatebox's MCP server or a script, its changes appear as ghost notes everyone on the slate sees. Choose **Keep** or **Discard** on each, or **Keep all** on the agent's chip, and undo any agent action. [Keep or discard what agents suggest](agent-suggestions.md)
 
-Invite an outside agent, such as Exa, Linear or GitHub, onto a slate with **+ Invite agent**, and ask it on its chip or by `@name` in Ask Slatebox. On Slatebox Cloud, with Slatebox Pro or Slatebox Business; on a self-hosted Slatebox, with an on-prem license. [Invite an outside agent onto a slate](invite-agents.md)
+Invite an outside agent, such as Exa, Linear or GitHub, onto a slate with **+ Invite agent**, and ask it on its chip or by `@name` in Ask Slatebox. Free for everyone, on Slatebox Cloud and on a self-hosted Slatebox. [Invite an outside agent onto a slate](invite-agents.md)
 
 ## Add a video
 

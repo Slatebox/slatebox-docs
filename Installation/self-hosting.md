@@ -30,7 +30,7 @@ Pick a team address and approve a code in your browser. Slatebox runs at `https:
 - **Free**, with no limits from us. AI is whatever you connect. [Who pays for what](self-host-costs.md)
 - **Single sign-on, free.** [Single sign-on](single-sign-on.md)
 - **Move to Cloud and back** with `npx slatebox migrate`. [Move your team](move-your-team.md)
-- **Outside agents** (GitHub, Linear, Exa) unlock with an on-prem license. [Contact Slatebox](https://slatebox.com/contact/)
+- **Outside agents** (GitHub, Linear, Exa), free, with no license. [Invite agents](../Using-Slatebox/invite-agents.md)
 
 ## Install
 

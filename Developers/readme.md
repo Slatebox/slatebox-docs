@@ -30,8 +30,8 @@ The Slatebox app, the SlateboxJS engine and the collaboration relay are MIT lice
 | Part | License |
 | --- | --- |
 | The Slatebox app, except `enterprise/` | MIT |
-| The app's `enterprise/` folder: outside-agent connections | Slatebox Enterprise License: source-available. You can read, change and test it; running it in production needs an agreement with Slatebox LLC, and Slatebox Cloud's terms cover people using it there |
+| The app's `enterprise/` folder: integrations such as outside agents | Slatebox Enterprise License: source-available, not open source. It allows free use of `enterprise/` in any Slatebox install, on Slatebox Cloud or self-hosted, at no charge |
 | SlateboxJS engine | MIT |
 | Collaboration relay | MIT |
 
-Slatebox Cloud runs `enterprise/`. A self-hosted Slatebox carries it switched off: it runs only once an on-prem license key from Slatebox LLC switches it on for that install, checked offline at start. Everything else a self-hosted Slatebox runs from Slatebox, single sign-on included, is MIT licensed. MIT code in the app never imports `enterprise/`; the app loads it at start where it is switched on. The app's `LICENSE.md` and `enterprise/LICENSE` hold the full texts.
+Slatebox Cloud and every self-hosted Slatebox run `enterprise/`: a self-hosted install needs no key or license for it. Everything else a self-hosted Slatebox runs from Slatebox, single sign-on included, is MIT licensed. MIT code in the app never imports `enterprise/`; the app loads it at start where it is switched on. The app's `LICENSE.md` and `enterprise/LICENSE` hold the full texts.

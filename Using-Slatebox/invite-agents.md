@@ -12,7 +12,7 @@ If your client cannot fetch the documentation, read the same published file at h
 
 Invite an outside agent, any MCP server, onto a slate. Ask it something, and Slatebox AI turns its answer into notes and lines that appear on the slate as suggestions. Everyone on the slate sees the agent's cursor and its suggestions, and anyone who can edit keeps or discards them.
 
-On Slatebox Cloud, inviting agents is part of Slatebox Pro, and of Slatebox Business for every member of a Business team, for the person who invites them, on any slate they can edit. On a self-hosted Slatebox it needs an on-prem license from Slatebox, a flat yearly fee per install; there is no Slatebox Pro there. [Slatebox Pro](slatebox-pro.md)
+Inviting agents is free for everyone, on any slate you can edit, on Slatebox Cloud and on every self-hosted Slatebox, with no Slatebox Pro, Business or license. The Slatebox agent work that turns an answer into notes comes out of your Pro credits, your balance or your own key, like any agent request. [Pricing](pricing.md)
 
 ## Invite an agent
 
@@ -82,7 +82,7 @@ Choose **Remove** on the agent's chip, then **Remove** again to confirm. Its wai
 
 | Symptom | Fix |
 | --- | --- |
-| **+ Invite agent** is missing | You can view this slate but not edit it, or you are on a self-hosted Slatebox without an on-prem license. |
+| **+ Invite agent** is missing | You can view this slate but not edit it. |
 | "That is not a web address" or a private-address message | Use the server's public `https` address. Private and local addresses are refused. |
 | The agent paused because its tools changed | Look at the changes the chip lists, then invite it again to choose. |
 | "Only … can ask" | Only the person who invited an agent can ask it. Invite your own. |

@@ -646,7 +646,7 @@ With single sign-on on, also see [its troubleshooting](single-sign-on.md#trouble
 
 ## What is inside, and its licenses
 
-The Slatebox app, the SlateboxJS engine and the collaboration relay are MIT licensed. The image also carries the app's `enterprise/` folder (outside-agent connections, under the Slatebox Enterprise License), switched off: an on-prem license from Slatebox, a flat yearly fee per install, switches it on. Single sign-on needs no license. The image also holds other projects under their own licenses, so the image as a whole is not MIT licensed:
+The Slatebox app, the SlateboxJS engine and the collaboration relay are MIT licensed. The image also carries the app's `enterprise/` folder (integrations such as outside agents, under the Slatebox Enterprise License), on in every install: that license allows free use in any Slatebox install. Integrations and single sign-on need no license. The image also holds other projects under their own licenses, so the image as a whole is not MIT licensed:
 
 | Part | License |
 | --- | --- |

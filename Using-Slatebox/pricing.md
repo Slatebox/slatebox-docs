@@ -10,15 +10,15 @@ Read https://docs.slatebox.com/Using-Slatebox/pricing.md first. Ask for the inpu
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/pricing.md.
 ```
 
-Slatebox is free. It is MIT-licensed and open source, except outside-agent connections. Free for individuals and companies alike. [See pricing](https://slatebox.com/plans/)
+Slatebox is free. Open source and free, integrations included, for individuals and companies alike. [See pricing](https://slatebox.com/plans/)
 
-The app's `enterprise/` folder, which holds the outside-agent connections, is under the Slatebox Enterprise License: you can read, change and test it, but not run it in production without an agreement. Slatebox Cloud runs it. A self-hosted Slatebox carries it switched off, and an on-prem license, a flat yearly fee per install, switches it on there. Everything else in the app, the SlateboxJS engine and the relay is MIT licensed. [Licenses](../Developers/readme.md#licenses)
+The app's `enterprise/` folder, which holds integrations such as outside agents, is under the Slatebox Enterprise License: it is source-available, and free to use in any Slatebox install, on Slatebox Cloud or on your own server, with no key or license from us. Everything else in the app, the SlateboxJS engine and the relay is MIT licensed. [Licenses](../Developers/readme.md#licenses)
 
 ## Free for everyone
 
-On Slatebox Cloud, every feature but one is free, with no limit on people or slates: unlimited slates, live editing, guests, teams of any size, comments, smart components, presenting, publishing, the API, the CLI and the MCP server. The one exception is inviting outside agents onto your slates, which comes with Slatebox Pro or Slatebox Business. [Invite an outside agent](invite-agents.md)
+On Slatebox Cloud, every feature is free, with no limit on people or slates: unlimited slates, live editing, guests, teams of any size, comments, smart components, presenting, publishing, the API, the CLI, the MCP server and integrations, such as inviting outside agents onto your slates. [Invite an outside agent](invite-agents.md) No feature is ever sold separately.
 
-Only AI and the calls you start cost money. On Slatebox Cloud they come with Slatebox Pro, or from a balance you top up. Nobody brings their own AI or call key on Cloud: own keys are for self-hosted Slatebox, where they are free. [Use your own keys](own-keys.md)
+Only the agent and the calls you start cost money. On Slatebox Cloud they come with Slatebox Pro, or from a balance you top up. Your own AI or call key is optional there: a request on it spends no Slatebox credits and needs no Pro. On a self-hosted Slatebox, the keys you connect turn the agent and calls on. [Use your own keys](own-keys.md)
 
 ## Slatebox Pro
 
@@ -54,7 +54,7 @@ Each row is its own amount for the month: what you do not use of one does not ad
 
 ## Who pays
 
-- **AI:** the person who asks. Their Pro credits are used, then their balance, then their team's balance.
+- **AI:** the person who asks. A feature they chose their own connection for uses it and spends no Slatebox credits. Otherwise their Pro credits are used, then their balance, then their team's balance.
 - **Calls:** the person who starts the call. Joining a call uses nothing of yours. Guests never pay and need no account.
 - Everyone else on the slate pays nothing.
 
@@ -86,8 +86,8 @@ We announce any change to the price of Slatebox Pro, or to what Pro credits incl
 
 ## Self-hosted Slatebox
 
-A Slatebox you run yourself is free. People there use their own AI and call keys, for free: AI is whatever they connect, and calls use the server's own Daily account. Slatebox Pro and balances exist only on Slatebox Cloud. [Who pays for what on your own server](../Installation/self-host-costs.md) · [Choose your AI](choose-your-ai.md) · [Use your own keys](own-keys.md)
+A Slatebox you run yourself is free, with integrations, single sign-on, SCIM 2.0 and the activity log. People there use their own AI and call keys, for free: AI is whatever they connect, and calls use the server's own Daily account. Slatebox Pro and balances exist only on Slatebox Cloud. [Who pays for what on your own server](../Installation/self-host-costs.md) · [Choose your AI](choose-your-ai.md) · [Use your own keys](own-keys.md)
 
 ## Slatebox Business
 
-Slatebox Business is for a team on Slatebox Cloud, the same shared, fully managed service, priced per member, monthly or yearly, plus tax where applicable. It includes the team's shared pool of AI and calls, with each member adding the same amount as Pro credits. Every feature but inviting outside agents stays free for every team without it, and Business includes that one for every member. A team's owner or an admin buys it on the team's page in the app, or talks to us. [Slatebox Business](slatebox-business.md) · [Talk to us about Business](https://slatebox.com/contact/?topic=business) · [See pricing](https://slatebox.com/plans/)
+Slatebox Business is for a team on Slatebox Cloud, the same shared, fully managed service, priced per member, monthly or yearly, plus tax where applicable. It includes the team's shared pool of AI and calls, with each member adding the same amount as Pro credits, and single sign-on, SCIM 2.0 and the activity log for the team. Every other feature, integrations included, stays free for every team without it. A team's owner or an admin buys it on the team's page in the app, or talks to us. [Slatebox Business](slatebox-business.md) · [Talk to us about Business](https://slatebox.com/contact/?topic=business) · [See pricing](https://slatebox.com/plans/)

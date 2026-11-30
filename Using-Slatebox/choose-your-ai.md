@@ -10,13 +10,11 @@ Read https://docs.slatebox.com/Using-Slatebox/choose-your-ai.md first. Ask for t
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/choose-your-ai.md.
 ```
 
-On a self-hosted Slatebox, Slatebox uses the AI you choose: a cloud provider with your key, or any model behind an OpenAI-compatible endpoint, on your computer, your network or a host. Mix them freely, one model for conversation and another for images. Your own AI is free.
+Slatebox uses the AI you choose: a cloud provider with your key, or any model behind an OpenAI-compatible endpoint, on your computer, your network or a host. Mix them freely, one model for conversation and another for images. Your own AI is free.
 
-On Slatebox Cloud, AI comes with Slatebox Pro credits and top-ups. Personal and team connections are for self-hosted Slatebox only. **Profile → AI** shows which AI each feature uses. [Use your own keys](own-keys.md#on-slatebox-cloud) · [Pricing](pricing.md)
+On Slatebox Cloud, your own connections are optional: without them, AI comes with Slatebox Pro credits and top-ups, and a request on your own spends no Slatebox credits. **Profile → AI** shows which AI each feature uses. [Use your own keys](own-keys.md#on-slatebox-cloud) · [Pricing](pricing.md)
 
 ## Connect a model
-
-On a self-hosted Slatebox:
 
 1. Open **Profile → AI** and choose **Connect a model**.
 2. Enter a **Name** (lowercase letters, digits and dashes, such as `desk-model`) and choose a **Type**.
@@ -71,13 +69,13 @@ Slatebox looks for a choice in this order and uses the first it finds, for each 
 3. This server's, set by an administrator under **This server's (administrators)**, or by the operator in the server settings.
 4. **The AI this server provides**.
 
-Your choice always wins. On Slatebox Cloud, only the last two apply: nobody has personal or team connections there. On a self-hosted server, the one exception is a server whose operator turns off people's own AI (`SLATEBOX_AI_OWN_PROVIDERS=off`, or the **People may use their own AI** switch): everyone then uses the server's AI, and the AI tab says so. You can still remove what you saved.
+Your choice always wins, on Slatebox Cloud and on a self-hosted server alike. The one exception is a server whose operator turns off people's own AI (`SLATEBOX_AI_OWN_PROVIDERS=off`, or the **People may use their own AI** switch): everyone then uses the server's AI, and the AI tab says so. You can still remove what you saved.
 
 ## What is metered
 
 | AI | On Slatebox Cloud | On your own server |
 | --- | --- | --- |
-| Your connections and your team's | Not offered: own AI is for self-hosted Slatebox | Free, with no limit from Slatebox. Your provider bills you directly, or nobody does for your own model. |
+| Your connections and your team's | Free, with no Slatebox credits spent. Your provider bills you directly. Addresses must be public `https`. | Free, with no limit from Slatebox. Your provider bills you directly, or nobody does for your own model. |
 | **The AI this server provides** | Your Pro credits, then your balance | Free, with no limit from Slatebox |
 | Image search | Your Pro credits, then your balance | Free, with no limit from Slatebox |
 
@@ -215,9 +213,9 @@ An agent reads, changes and tests AI settings with a token that has the `ai:sett
 
 A choice names a connection as `me:<name>`, `team:<name>` or `server:<name>`, or is `builtin` for the AI this server provides. `level` is `me`, `team` or `server`.
 
-Levels `me` and `team` are for self-hosted Slatebox. Slatebox Cloud answers `403` to adding, changing, choosing or testing them, and to `ownProviders` `on`: "Own AI and call keys are for self-hosted Slatebox. On Slatebox Cloud, AI and calls come with Slatebox Pro credits and top-ups." A request with only `remove` still works there, so you can remove a connection saved before 22 November 2026.
+Levels `me` and `team` work on Slatebox Cloud and on a self-hosted Slatebox. On Cloud, an address must be public `https`; level `server` is for the server's administrators.
 
-The examples below run on a self-hosted Slatebox.
+The examples below run on a self-hosted Slatebox, where a model on the host is allowed.
 
 This exec script connects a keyless model on the host, makes it your default and tests it:
 
@@ -307,4 +305,4 @@ You get `200` and the settings as `GET /api/v1/ai` returns them. `effective` nam
 | "…cannot make images" | Choose a model with **Makes images**, or **The AI this server provides**, for **Generating images**. |
 | A key cannot be saved; "A connection without a key can still be saved" | The server has no `SLATEBOX_KEY_ENCRYPTION_KEY`. Keyless endpoints still work. [Options](../Installation/install-with-docker.md#options) |
 | "This server uses the AI its operator set up" | The operator has turned off people's own AI. |
-| "Own AI and call keys are for self-hosted Slatebox…" | You are on Slatebox Cloud, where AI comes with Slatebox Pro credits and top-ups. [Slatebox Pro](slatebox-pro.md) |
+| "That is not a web address" or a private-address message on Slatebox Cloud | Own connections on Cloud must be public `https` addresses. |
