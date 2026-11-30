@@ -390,7 +390,7 @@ volumes:
 </tr>
 <tr>
 <td><code>SLATEBOX_SSO</code></td>
-<td><code>keycloak</code> turns on <a href="/installation/single-sign-on/">single sign-on</a>. Off by default.</td>
+<td><code>keycloak</code> turns on the bundled Keycloak, for <a href="/installation/single-sign-on/">single sign-on</a> across the whole server. Off by default. A team&#39;s own single sign-on and SCIM need no option.</td>
 </tr>
 <tr>
 <td><code>SLATEBOX_SSO_ONLY</code></td>
@@ -399,6 +399,10 @@ volumes:
 <tr>
 <td><code>SLATEBOX_SSO_ADMIN</code></td>
 <td><code>open</code> (default) or <code>closed</code>, with <code>SLATEBOX_SSO=keycloak</code>. <code>closed</code> takes the Keycloak admin console off the published port.</td>
+</tr>
+<tr>
+<td><code>SLATEBOX_AUDIT_RETENTION_DAYS</code></td>
+<td>How many days the <a href="/installation/single-sign-on/#activity-log">activity log</a> keeps its entries: a whole number of 30 or more, or <code>0</code> to keep them until you remove them. Default <code>365</code>. 2.2.1 and later.</td>
 </tr>
 <tr>
 <td><code>SLATEBOX_KEY_ENCRYPTION_KEY</code></td>

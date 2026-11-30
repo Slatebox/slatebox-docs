@@ -4653,9 +4653,10 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_AI_CONFIG` | Any mix of AI as JSON: several connections, and which one each feature uses. [Set the server's AI](../Using-Slatebox/choose-your-ai.md#set-the-servers-ai) |
 | `SLATEBOX_AI_OWN_PROVIDERS` | `off` keeps everyone on the AI set here. Default `on`: people and teams may connect their own in **Profile → AI**, and their choice wins. |
 | `SLATEBOX_AI_PRIVATE_ENDPOINTS` | `off` lets people and teams connect models at public addresses only. Default `on`: they may also use your network and `host.docker.internal`. Your own connections are not affected. |
-| `SLATEBOX_SSO` | `keycloak` turns on [single sign-on](single-sign-on.md). Off by default. |
+| `SLATEBOX_SSO` | `keycloak` turns on the bundled Keycloak, for [single sign-on](single-sign-on.md) across the whole server. Off by default. A team's own single sign-on and SCIM need no option. |
 | `SLATEBOX_SSO_ONLY` | `true`, with `SLATEBOX_SSO=keycloak`: single sign-on is the only way in. |
 | `SLATEBOX_SSO_ADMIN` | `open` (default) or `closed`, with `SLATEBOX_SSO=keycloak`. `closed` takes the Keycloak admin console off the published port. |
+| `SLATEBOX_AUDIT_RETENTION_DAYS` | How many days the [activity log](single-sign-on.md#activity-log) keeps its entries: a whole number of 30 or more, or `0` to keep them until you remove them. Default `365`. 2.2.1 and later. |
 | `SLATEBOX_KEY_ENCRYPTION_KEY` | 32 random bytes in base64, made with `openssl rand -base64 32`. Lets people and teams save their own AI and call keys, encrypted. Keep it for the life of the server and store it with your backups: after a change, saved keys must be added again. |
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
@@ -5042,9 +5043,25 @@ Connect the Slatebox MCP server to your agent and say "install Slatebox on my se
 
 Source: https://docs.slatebox.com/Installation/single-sign-on.md · Page: https://docs.slatebox.com/installation/single-sign-on/
 
-Let people sign in to your own Slatebox with their company account. The image includes Keycloak, an open-source identity server, which connects to your company's sign-in: a SAML 2.0 or OpenID Connect provider, or an LDAP or Active Directory server.
+Let people sign in to your own Slatebox with their company account. From version 2.2.1 a self-hosted Slatebox has two ways, both free:
 
-Single sign-on is off by default, and Keycloak does not run while it is off. It is for Slatebox you run yourself.
+- **Single sign-on for a team.** A team owner or admin connects the company's identity provider in the app, with nothing to set on the server: Microsoft Entra ID, Okta, Google Workspace, or any OpenID Connect or SAML 2.0 provider. The same team settings hold [SCIM 2.0](#provisioning-with-scim) and the team's [activity log](#activity-log). See [Single sign-on for a team](#single-sign-on-for-a-team).
+- **Keycloak for the whole server.** The image includes Keycloak, an open-source identity server, which connects to a SAML 2.0 or OpenID Connect provider, or to an LDAP or Active Directory server, and gives every page one **Sign in with SSO** button. It is off by default, and Keycloak does not run while it is off. The rest of this page, from [Turn it on](#turn-it-on), is about it.
+
+## Single sign-on for a team
+
+Open **Team settings** › **Sign-in & security** as the team's owner or an admin.
+
+1. **Connect an identity provider.** Choose your provider and follow the steps shown. Give your provider the redirect URI the card shows (`https://boards.example.com/sso/callback` for OpenID Connect; a SAML provider gets its own entity ID and ACS URL). Then use **Test sign-in**.
+2. **Verify your email domains.** Add each domain and publish the TXT record shown (`_slatebox-challenge.<domain>`). The connection signs people in only at verified domains.
+3. **Choose who joins.** Anyone at a verified domain becomes a member at first sign-in, or only people invited to the team.
+4. **Require single sign-on** if you want it. Members at a verified domain then sign in only through the connection: no password, passkey, sign-in link or password reset. The team owner always keeps a password sign-in, so the team is never locked out when the provider is down, and you may name up to two admins more.
+
+## Activity log
+
+The activity log records what people, guests, agents and scripts do in the team and on its slates: newest first, with filters. Each entry is chained to the one before, so a changed or removed entry shows when the chain is checked. Team owners and admins open it from **Team settings** › **Activity log**; the server administrator sees every team's in **Admin**. Export it as CSV or JSON.
+
+Entries are kept 365 days. Set `SLATEBOX_AUDIT_RETENTION_DAYS` to another whole number of 30 or more, or `0` to keep them until you remove them. Export the log to keep a copy of older entries.
 
 ## Turn it on
 
@@ -5085,7 +5102,7 @@ volumes:
 On that start, Slatebox sets everything up by itself:
 
 - Keycloak runs inside the container, on the same address under `/auth`.
-- A realm named `slatebox`, a client for the app and a client for SCIM provisioning, each with a generated secret.
+- A realm named `slatebox` and a client for the app, with a generated secret.
 - A first Keycloak administrator, `admin`, with a generated password.
 
 The log says where the admin console is:
@@ -5097,7 +5114,7 @@ The log says where the admin console is:
 
 You get a **Sign in with SSO** button on the sign-in page. Passwords and guests keep working unless you turn on [SSO only](#sso-only).
 
-Print every address you need (admin console, issuer, the redirect address for your provider, the SCIM endpoint):
+Print every address you need (admin console, issuer, the redirect address for your provider, Slatebox's SCIM endpoint):
 
 <!-- tabs -->
 
@@ -5159,10 +5176,10 @@ Slatebox accepts an SSO sign-in only with a verified email address, and uses it 
 
 ### People who exist in Keycloak before their first sign-in
 
-Someone provisioned with [SCIM](#provisioning-with-scim), or made by hand, stops at "Account already exists" on their first company sign-in. For a provider with **Trust Email** on:
+Someone made in Keycloak by hand stops at "Account already exists" on their first company sign-in. For a provider with **Trust Email** on:
 
 1. Set **First login flow override** to `link by trusted email`. Slatebox creates this flow; it links the person to the Keycloak user with the same address.
-2. Set **Sync mode** to `Force`. Keycloak then takes the address from the provider at each sign-in and marks it verified. Without it, Slatebox refuses SCIM users.
+2. Set **Sync mode** to `Force`. Keycloak then takes the address from the provider at each sign-in and marks it verified.
 
 Do not use this flow for a provider with **Trust Email** off.
 
@@ -5204,7 +5221,7 @@ Slatebox renews each SSO person's offline session at Keycloak every minute. When
 
 Keycloak learns that someone was disabled at your provider only when that person next signs in there. For removal to reach Slatebox on its own, do one of these:
 
-- provision people with [SCIM](#provisioning-with-scim), so your provider deactivates them in Keycloak;
+- use [single sign-on for a team](#single-sign-on-for-a-team) with [SCIM](#provisioning-with-scim), so your provider turns people off in Slatebox directly;
 - use [LDAP or Active Directory](#ldap-and-active-directory) with periodic sync;
 - disable the person in Keycloak too.
 
@@ -5212,21 +5229,23 @@ Signing out of Slatebox does not sign out of Keycloak or the company account. Wh
 
 ## Provisioning with SCIM
 
-Slatebox turns on Keycloak's SCIM 2.0 endpoint in the `slatebox` realm. Your provider creates, updates and deactivates people in Keycloak through it.
+SCIM 2.0 is Slatebox's own, at `/scim/v2`, and writes to Slatebox directly: your identity provider adds, changes and turns off people in a team, so accounts exist before anyone signs in. It goes with [single sign-on for a team](#single-sign-on-for-a-team): it needs a connection with at least one verified domain.
+
+In **Team settings** › **Sign-in & security** › **SCIM**, make a token and give your provider:
 
 | | |
 | --- | --- |
-| SCIM base URL | `https://boards.example.com/auth/realms/slatebox/scim/v2` |
-| Authentication | OAuth 2.0 client credentials |
-| Token URL | `https://boards.example.com/auth/realms/slatebox/protocol/openid-connect/token` |
-| Client ID | `scim` |
-| Client secret | `docker exec slatebox slatebox sso scim-secret` |
+| SCIM base URL (tenant URL) | `https://boards.example.com/scim/v2` |
+| Authentication | Bearer token, the one you made (`sbscim_…`) |
 
-- Provisioned people sign in through your provider, which needs **Trust Email**, **Sync mode** `Force` and the `link by trusted email` flow ([see above](#people-who-exist-in-keycloak-before-their-first-sign-in)).
-- The Slatebox account appears at the first Slatebox sign-in, not when SCIM creates the person. Slatebox teams are not filled from SCIM groups.
-- The client must fetch tokens with client credentials; Keycloak's tokens expire after a few minutes, so a fixed bearer token does not work.
+- Slatebox shows a token once. A team has at most two; revoke one to make another. A request without a valid token gets `401`.
+- People are added only at the team's verified domains.
+- **Groups and roles**: map your provider's groups to Member or Admin in the team.
+- **When someone leaves**: choose who their slates go to. A person your provider turns off is signed out everywhere.
 - SCIM cannot set passwords.
-- The addresses follow `SLATEBOX_URL`. Update them in your provider when the address changes.
+- The address follows `SLATEBOX_URL`. Update it in your provider when the address changes.
+
+`slatebox sso` prints the SCIM address too. Images before 2.2.1 provisioned Keycloak through a `scim` client instead; Slatebox removes that client at the first start of 2.2.1 or later with Keycloak on, so point your provider at `/scim/v2` with a team token.
 
 ## Sign-in events
 
@@ -5246,7 +5265,7 @@ docker compose exec slatebox slatebox sso events 100
 
 Each line has the time, type, user name, Keycloak user ID, client and IP address. Change retention under **Realm settings** → **Events**.
 
-Keycloak does not record Slatebox's background renewals or Slatebox sign-outs. Slatebox's own log records, by account ID, when single sign-on creates, links or signs out an account. Slatebox keeps no audit log of what people do on slates.
+Keycloak does not record Slatebox's background renewals or Slatebox sign-outs. Slatebox's own log records, by account ID, when single sign-on creates, links or signs out an account. What people do in a team and on its slates is in the team's [activity log](#activity-log).
 
 ## SSO only
 
@@ -5260,7 +5279,7 @@ Add `SLATEBOX_SSO_ONLY=true` to make single sign-on the only way in:
 
 ## Your data
 
-Keycloak's database is in `/data/keycloak` and its secrets in `/data/secrets`. `slatebox backup` includes both, so a restore at any address brings back the same people, providers and accounts. At a new address, give your providers the new Redirect URI and SCIM addresses. With single sign-on off, Keycloak writes nothing to the volume.
+Keycloak's database is in `/data/keycloak` and its secrets in `/data/secrets`. `slatebox backup` includes both, so a restore at any address brings back the same people, providers and accounts. At a new address, give your providers the new redirect and SCIM addresses. With single sign-on off, Keycloak writes nothing to the volume.
 
 Keycloak keeps its data in an embedded H2 file, so single sign-on needs no second database. That suits a team-sized realm; in a very large organization the file grows with every person and event. Back up before every upgrade, because Keycloak updates its own tables when a new image starts.
 
@@ -5275,7 +5294,7 @@ Single sign-on adds about 0.5 GB of memory while idle and a few seconds to each 
 | No **Sign in with SSO** button | Start the container with `SLATEBOX_SSO=keycloak`. The log shows `SSO: off` near the top. |
 | `SLATEBOX_SSO_ONLY=true also needs SLATEBOX_SSO=keycloak` | Set both. |
 | After the provider, the sign-in page says the account cannot be used | A `sso: sign-in refused` log line gives the reason: the address is not verified (turn on **Trust Email**, or **Email verified** for the person); a Slatebox account with that address was never verified (its owner confirms it from the verification mail, or changes that account's address); or the account is linked to another SSO identity. |
-| Keycloak says "Account already exists" | The person was provisioned ahead. Set **First login flow override** to `link by trusted email` and **Sync mode** to `Force`, with **Trust Email** on. |
+| Keycloak says "Account already exists" | The person was made in Keycloak ahead. Set **First login flow override** to `link by trusted email` and **Sync mode** to `Force`, with **Trust Email** on. |
 | Every directory user is refused | Turn on **Trust Email** in the LDAP provider. |
 | `/auth/admin/` answers "not found" | The container runs with `SLATEBOX_SSO_ADMIN=closed`. Start it without that option. |
 | Keycloak shows `HTTPS required` | Use an `https://` address in `SLATEBOX_URL`. |
