@@ -1,6 +1,8 @@
 # Slatebox user guide
 
-Slatebox is free and open source: one live canvas for you, your team and your agents. To have your agent draw for you, start with [Use Slatebox from your agent](use-from-your-agent.md).
+Slatebox is free and [open source](https://slatebox.com/open-source/): one live canvas for you, your team and your agents. To have your agent draw for you, start with [Use Slatebox from your agent](use-from-your-agent.md).
+
+Moving your team from Miro? See [Slatebox, the open-source Miro alternative](https://slatebox.com/compare/open-source-miro-alternative/).
 
 ## Start your first slate
 

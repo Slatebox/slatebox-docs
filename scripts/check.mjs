@@ -65,5 +65,28 @@ for (const [url, ids] of Object.entries(legacy)){
   const doc=await readFile(join(root,url,'index.html'),'utf8')
   for(const id of ids) if(!doc.includes('id="'+id+'"')) errors.push('Lost legacy anchor '+url+'#'+id)
 }
+// Search engines: each Markdown mirror names its HTML page as canonical (dist/_headers, read by Netlify), so the .md
+// files stay fetchable for agents without competing with the pages; and the sitemap lists only real, indexable pages
+// whose own canonical is the listed address (no redirect stubs, no noindex).
+const headerRules=new Map([...(await readFile(join(root,'_headers'),'utf8').catch(()=>'')).matchAll(/^(\/\S+)\n  Link: <([^>]+)>; rel="canonical"$/gm)].map(m=>[m[1],m[2]]))
+const canonicalOf=doc=>doc.match(/<link rel="canonical" href="([^"]+)">/)?.[1]
+for (const guide of publishedGuides) {
+  const mdPath=new URL(guide).pathname, canonical=headerRules.get(mdPath)
+  if(!canonical){errors.push('_headers gives '+mdPath+' no canonical HTML page');continue}
+  const page=await readFile(join(root,new URL(canonical).pathname,'index.html'),'utf8').catch(()=>'')
+  if(canonicalOf(page)!==canonical || !page.includes('<link rel="alternate" type="text/markdown" href="'+guide+'">')) errors.push('_headers: '+mdPath+' points at '+canonical+', which is not its HTML page')
+}
+for (const mdPath of headerRules.keys()) if(!publishedGuides.has('https://docs.slatebox.com'+mdPath)) errors.push('_headers names '+mdPath+', which is not a published guide')
+const sitemap=[...(await readFile(join(root,'sitemap.xml'),'utf8')).matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1])
+for (const loc of sitemap) {
+  const page=await readFile(join(root,new URL(loc).pathname,'index.html'),'utf8').catch(()=>null)
+  if(page===null) errors.push('sitemap lists '+loc+', which was not built')
+  else if(/<meta name="robots" content="[^"]*noindex/.test(page) || /http-equiv="refresh"/.test(page) || canonicalOf(page)!==loc) errors.push('sitemap lists '+loc+', which is a redirect, noindex or names another canonical')
+}
+// The overview pages point readers at slatebox.com's open-source page and the Miro comparison.
+for (const [page, hrefs] of [['index.html',['https://slatebox.com/open-source/']],['using-slatebox/index.html',['https://slatebox.com/open-source/','https://slatebox.com/compare/open-source-miro-alternative/']]]) {
+  const doc=await readFile(join(root,page),'utf8')
+  for (const href of hrefs) if(!doc.includes('href="'+href+'"')) errors.push(page+' does not link '+href)
+}
 if(errors.length)throw Error([...new Set(errors)].join('\n'))
 console.log(files.length+' HTML files passed internal link and anchor checks.')
