@@ -2,8 +2,8 @@
  "about": "Vendor marks in the Slatebox docs, copied unchanged from the app's one shared set (app.slatebox.com web/app/public/integration-logos, sources and licenses in ATTRIBUTION.md beside this file) by scripts/sync-vendor-logos.mjs. Simple Icons marks are CC0 1.0 path data in the brand's own color (pathSha256: the first 16 hex of the SHA-256 of the path data, so a changed mark shows); brand-kit marks are the vendor's own file (fileSha256). The marks are trademarks of their owners, shown only to say Slatebox works with each tool (nominative use): never on a sticky note, never shadowed, rotated or recolored, and never with \"partner\", \"official\", \"certified\" or \"endorsed\". A vendor with no mark Slatebox may use shows .is-plain: Slatebox's neutral tile with the vendor's initials (monograms, each with its reason).",
  "app": {
   "repo": "Slatebox/app.slatebox.com",
-  "sha": "1a7a69faabd01ad21189fcc9f5984e7e74f8aac9",
-  "onMain": false
+  "sha": "1482ccab2dc2894d814a04251de30242dd03b401",
+  "onMain": true
  },
  "simpleIcons": "16.39.0",
  "marks": [

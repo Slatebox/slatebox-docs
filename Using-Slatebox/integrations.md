@@ -10,7 +10,7 @@ Read https://docs.slatebox.com/Using-Slatebox/integrations.md first. Ask for the
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/integrations.md.
 ```
 
-Choose **Integrations** in the side menu of the app to see everything you have connected and connect something new. Integrations are free for everyone, on Slatebox Cloud and on a self-hosted Slatebox.
+Choose **Integrations** in the side menu of the app to see everything you have connected and connect something new. Each tool shows its logo beside its name, or a plain tile with its initials where Slatebox has no logo it may use. Integrations are free for everyone, on Slatebox Cloud and on a self-hosted Slatebox.
 
 ## What is on the page
 
