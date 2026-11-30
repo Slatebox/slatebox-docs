@@ -28,7 +28,7 @@ Move a draw.io, Visio or Lucidchart diagram onto a slate your team edits togethe
 3. Choose **New slate**, or **Add to this slate** on a slate you can edit.
 4. Choose **Import**. With **Mark as reviewed after the import** ticked, the button reads **Import and sign off**.
 
-You get a slate with every page side by side, each shape a note with its words and colors, and each connector a line with its label, arrows and dashes. Pictures are left out, and the dialog says how many. One file can be up to 5 MB and hold up to 1,000 shapes.
+You get a slate with every page side by side, each shape a note with its words and colors, and each connector a line with its label, arrows and dashes. Pictures come in as photo notes where they were drawn. An SVG picture is left out, and the dialog says how many. One file can be up to 5 MB and hold up to 1,000 shapes.
 
 ## 3. Edit it together
 
@@ -73,7 +73,7 @@ Yes. Export from Lucidchart as Visio (`.vsdx`) to keep the layout, or as a CSV o
 
 ### Is the imported diagram editable or a picture?
 
-Editable. Every shape is a note and every connector is a line. Pictures inside the diagram are left out.
+Editable. Every shape is a note, every connector is a line, and every picture inside the diagram is a photo note.
 
 ### Can I export it back?
 
