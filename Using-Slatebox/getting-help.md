@@ -28,7 +28,7 @@ The community runs on [GitHub Discussions](https://github.com/Slatebox/slatebox/
 
 Choose **Feedback** in the header to send an idea, a problem or a question in one click. [Send feedback](send-feedback.md)
 
-Open the menu and choose **Help and support**. It opens **Send feedback**, these docs, the community, a bug report or the contact form. **Report a bug** fills in the app's version and your browser for you, and nothing else about you.
+Open the menu and choose **Help and support**. It opens **Send feedback**, these docs, the community, a bug report or the contact form, and last **Slatebox on GitHub**, where the source lives. **Report a bug** fills in the app's version and your browser for you, and nothing else about you.
 
 ## Report a bug well
 
