@@ -160,3 +160,25 @@ for (const group of document.querySelectorAll('[data-tabs]')) {
   showLang(group, storedLang())
 }
 addEventListener('storage', e => { if (e.key === LANG_KEY && e.newValue) for (const group of document.querySelectorAll('[data-tabs].ready')) showLang(group, e.newValue) })
+
+// Star on GitHub, in the header: the count beside it comes from slatebox.com/api/stars (the site's cached copy of GitHub's
+// number; the browser never calls GitHub). Kept for the tab for an hour. No count or a failure: the link stays plain.
+{
+  const spot = document.querySelector('[data-gh-stars]')
+  const show = stars => {
+    if (!spot || !Number.isInteger(stars) || stars < 1) return
+    spot.textContent = stars >= 1000 ? (stars / 1000).toFixed(stars >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(stars)
+    spot.hidden = false
+    spot.closest('a')?.setAttribute('aria-label', `Star Slatebox on GitHub (${stars.toLocaleString('en-US')} stars)`)
+  }
+  if (spot) {
+    let kept = null
+    try { kept = JSON.parse(sessionStorage.getItem('sb-stars') || 'null') } catch { kept = null }
+    if (kept && Date.now() - kept.at < 3600000) show(kept.stars)
+    else fetch('https://slatebox.com/api/stars').then(r => (r.ok ? r.json() : null)).then(body => {
+      if (!Number.isInteger(body?.stars)) return
+      try { sessionStorage.setItem('sb-stars', JSON.stringify({ stars: body.stars, at: Date.now() })) } catch {}
+      show(body.stars)
+    }).catch(() => {})
+  }
+}
