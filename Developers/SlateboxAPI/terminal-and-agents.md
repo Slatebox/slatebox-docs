@@ -157,7 +157,7 @@ You get the run's `status`, the script's returned `result`, its `logs` and each 
 
 ## The slatebox command
 
-`npx slatebox` runs the `slatebox` package from npm: one command for running your own Slatebox and for working with any Slatebox from a script. Run it with no arguments to list its commands. In a project where you installed the archive above, run `npx -y slatebox@latest install` instead.
+`npx slatebox` runs the `slatebox` package from npm: one command for running your own Slatebox and for working with any Slatebox from a script. Run it with no arguments to list its commands. The commands below are written the way you run them with npx; if you installed the package globally (`npm i -g slatebox`), drop the `npx`. The installer prints them the way you ran it. In a project where you installed the archive above, run `npx -y slatebox@latest install` instead.
 
 <!-- tabs -->
 
@@ -169,20 +169,20 @@ npx slatebox install
 
 | Command | What it does |
 | --- | --- |
-| `slatebox install` | Install, or change, your own Slatebox: a team address at `https://<name>.slatebox.team`, `--domain` for your own, or `--local`. Safe to run again. [Run your own Slatebox](../../Installation/self-hosting.md) |
-| `slatebox status` | Health, address, tunnel, setup, version, AI, single sign-on and the last backup |
-| `slatebox setup-link` | A new one-time link that creates the first account, the server administrator; the old link stops working |
-| `slatebox logs` | The container's log, with `-f`, `--service` and `--since` |
-| `slatebox upgrade` | Back up, upgrade, check health, and roll back on a failure |
-| `slatebox rename <name>` | Move the team address to `https://<name>.slatebox.team` |
-| `slatebox address` | Show the team address; `release` gives it back, `rotate` gets a new tunnel token |
-| `slatebox uninstall` | Stop and remove (also `remove`); data is kept unless you add `--delete-data --confirm <name>` |
-| `slatebox backup`, `slatebox restore <file>` | A complete backup now, or replace everything with one |
-| `slatebox ai` | The install's agent providers: `list`, `add`, `remove`, `use`, `off`, `test` |
-| `slatebox secrets` | Where the install's secrets are kept; `reveal` prints one to a terminal |
-| `slatebox installs` | The installs this computer made |
-| `slatebox plan` | The install plan only; changes nothing |
-| `slatebox agent-prompt` | Instructions for a coding agent to install it for you |
+| `npx slatebox install` | Install, or change, your own Slatebox: a team address at `https://<name>.slatebox.team`, `--domain` for your own, or `--local`. Safe to run again. [Run your own Slatebox](../../Installation/self-hosting.md) |
+| `npx slatebox status` | Health, address, tunnel, setup, version, AI, single sign-on and the last backup |
+| `npx slatebox setup-link` | A new one-time link that creates the first account, the server administrator; the old link stops working |
+| `npx slatebox logs` | The container's log, with `-f`, `--service` and `--since` |
+| `npx slatebox upgrade` | Back up, upgrade, check health, and roll back on a failure |
+| `npx slatebox rename <name>` | Move the team address to `https://<name>.slatebox.team` |
+| `npx slatebox address` | Show the team address; `release` gives it back, `rotate` gets a new tunnel token |
+| `npx slatebox uninstall` | Stop and remove (also `remove`); data is kept unless you add `--delete-data --confirm <name>` |
+| `npx slatebox backup`, `npx slatebox restore <file>` | A complete backup now, or replace everything with one |
+| `npx slatebox ai list` | The install's agent providers; `add`, `remove`, `use`, `off` and `test` change and check them |
+| `npx slatebox secrets` | Where the install's secrets are kept; `reveal` prints one to a terminal |
+| `npx slatebox installs` | The installs this computer made |
+| `npx slatebox plan` | The install plan only; changes nothing |
+| `npx slatebox agent-prompt` | Instructions for a coding agent to install it for you |
 | `slatebox exec`, `slatebox describe` | Run a script against your slates, and list the methods it can call: [Run a script from the terminal](#run-a-script-from-the-terminal) |
 | `slatebox mcp` | Start the MCP server, the same as `slatebox-mcp` |
 

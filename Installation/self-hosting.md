@@ -36,7 +36,7 @@ Pick a team address and approve a code in your browser. Slatebox runs at `https:
 
 It asks where Slatebox answers: a free team address, your own domain, or this computer only. It shows a plan of everything it will write and run, and installs once you say yes. `--dry-run` shows the plan only. No questions, for scripts and agents: `npx slatebox install --team-address acme --yes`.
 
-It ends with a one-time setup link: open it to create the first account, the server administrator. Nobody can sign up before that. It works once, for 24 hours; `slatebox setup-link` prints a new one.
+It ends with a one-time setup link: open it to create the first account, the server administrator. Nobody can sign up before that. It works once, for 24 hours; `npx slatebox setup-link` prints a new one.
 
 ## Your own domain
 

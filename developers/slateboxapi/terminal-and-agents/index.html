@@ -128,7 +128,7 @@ curl --fail-with-body --silent --show-error \
 <li><strong>Keep the key.</strong> Rerun with the same key to retry: writes that already saved replay instead of repeating.</li>
 <li><strong>Confirm when held.</strong> If <code>status</code> is <code>confirmation_required</code>, read <code>confirmation.reasons</code>. To go ahead, rerun the same file with <code>--confirm</code> set to <code>confirmation.id</code> and <code>--key</code> set to the result&#39;s <code>idempotencyKey</code> (the CLI asks instead). <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></li>
 </ul>
-<h2 id="the-slatebox-command">The slatebox command</h2><p><code>npx slatebox</code> runs the <code>slatebox</code> package from npm: one command for running your own Slatebox and for working with any Slatebox from a script. Run it with no arguments to list its commands. In a project where you installed the archive above, run <code>npx -y slatebox@latest install</code> instead.</p>
+<h2 id="the-slatebox-command">The slatebox command</h2><p><code>npx slatebox</code> runs the <code>slatebox</code> package from npm: one command for running your own Slatebox and for working with any Slatebox from a script. Run it with no arguments to list its commands. The commands below are written the way you run them with npx; if you installed the package globally (<code>npm i -g slatebox</code>), drop the <code>npx</code>. The installer prints them the way you ran it. In a project where you installed the archive above, run <code>npx -y slatebox@latest install</code> instead.</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npx slatebox install</code></pre></div></div><table>
 <thead>
 <tr>
@@ -137,59 +137,59 @@ curl --fail-with-body --silent --show-error \
 </tr>
 </thead>
 <tbody><tr>
-<td><code>slatebox install</code></td>
+<td><code>npx slatebox install</code></td>
 <td>Install, or change, your own Slatebox: a team address at <code>https://&lt;name&gt;.slatebox.team</code>, <code>--domain</code> for your own, or <code>--local</code>. Safe to run again. <a href="/installation/self-hosting/">Run your own Slatebox</a></td>
 </tr>
 <tr>
-<td><code>slatebox status</code></td>
+<td><code>npx slatebox status</code></td>
 <td>Health, address, tunnel, setup, version, AI, single sign-on and the last backup</td>
 </tr>
 <tr>
-<td><code>slatebox setup-link</code></td>
+<td><code>npx slatebox setup-link</code></td>
 <td>A new one-time link that creates the first account, the server administrator; the old link stops working</td>
 </tr>
 <tr>
-<td><code>slatebox logs</code></td>
+<td><code>npx slatebox logs</code></td>
 <td>The container&#39;s log, with <code>-f</code>, <code>--service</code> and <code>--since</code></td>
 </tr>
 <tr>
-<td><code>slatebox upgrade</code></td>
+<td><code>npx slatebox upgrade</code></td>
 <td>Back up, upgrade, check health, and roll back on a failure</td>
 </tr>
 <tr>
-<td><code>slatebox rename &lt;name&gt;</code></td>
+<td><code>npx slatebox rename &lt;name&gt;</code></td>
 <td>Move the team address to <code>https://&lt;name&gt;.slatebox.team</code></td>
 </tr>
 <tr>
-<td><code>slatebox address</code></td>
+<td><code>npx slatebox address</code></td>
 <td>Show the team address; <code>release</code> gives it back, <code>rotate</code> gets a new tunnel token</td>
 </tr>
 <tr>
-<td><code>slatebox uninstall</code></td>
+<td><code>npx slatebox uninstall</code></td>
 <td>Stop and remove (also <code>remove</code>); data is kept unless you add <code>--delete-data --confirm &lt;name&gt;</code></td>
 </tr>
 <tr>
-<td><code>slatebox backup</code>, <code>slatebox restore &lt;file&gt;</code></td>
+<td><code>npx slatebox backup</code>, <code>npx slatebox restore &lt;file&gt;</code></td>
 <td>A complete backup now, or replace everything with one</td>
 </tr>
 <tr>
-<td><code>slatebox ai</code></td>
-<td>The install&#39;s agent providers: <code>list</code>, <code>add</code>, <code>remove</code>, <code>use</code>, <code>off</code>, <code>test</code></td>
+<td><code>npx slatebox ai list</code></td>
+<td>The install&#39;s agent providers; <code>add</code>, <code>remove</code>, <code>use</code>, <code>off</code> and <code>test</code> change and check them</td>
 </tr>
 <tr>
-<td><code>slatebox secrets</code></td>
+<td><code>npx slatebox secrets</code></td>
 <td>Where the install&#39;s secrets are kept; <code>reveal</code> prints one to a terminal</td>
 </tr>
 <tr>
-<td><code>slatebox installs</code></td>
+<td><code>npx slatebox installs</code></td>
 <td>The installs this computer made</td>
 </tr>
 <tr>
-<td><code>slatebox plan</code></td>
+<td><code>npx slatebox plan</code></td>
 <td>The install plan only; changes nothing</td>
 </tr>
 <tr>
-<td><code>slatebox agent-prompt</code></td>
+<td><code>npx slatebox agent-prompt</code></td>
 <td>Instructions for a coding agent to install it for you</td>
 </tr>
 <tr>

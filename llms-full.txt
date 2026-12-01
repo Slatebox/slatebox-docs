@@ -3402,7 +3402,7 @@ Beside them, the server lists one typed tool per client method, generated from t
 
 Every tool has a title and says whether it reads, deletes, repeats safely and reaches outside Slatebox, so your client can ask you before a change. `delete_slate` and `remove_comment` wait for your confirmation, as any removal does. `update_agent_task` is marked as able to delete, because it can cancel someone else's task, but nothing on the slate is removed. [Agent tasks](slates.md#agent-tasks) `undo_my_edit` and `redo_my_edit` are marked as able to delete too, because taking back an edit can remove the notes it added. `check_ai_connection` saves nothing but reaches the AI provider or address it tests.
 
-**AI settings on Slatebox Cloud.** The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own AI key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on. So `update_ai_settings` and `check_ai_connection` take levels `me` and `team` on Cloud too; there an address must be public `https`. [Choose your AI](../../Using-Slatebox/choose-your-ai.md#set-it-up-with-an-agent)
+**AI settings on Slatebox Cloud.** The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own model key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on. So `update_ai_settings` and `check_ai_connection` take levels `me` and `team` on Cloud too; there an address must be public `https`. [Choose your AI](../../Using-Slatebox/choose-your-ai.md#set-it-up-with-an-agent)
 
 **Needs** is the permission the tool uses ([permissions](#what-happens-when-you-connect)). An app that asks for nothing in particular gets `slates:read` and `slates:write`; a tool whose permission your connection lacks is refused at once with `insufficient_scope`, before anything waits for your confirmation. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for `slates:read` and `slates:write` only, so a new connection never carries more. The server's sign-in metadata lists every permission a tool can need: `slates:read`, `slates:write`, `slates:share`, `slates:delete`, `ai:settings`, `ai:admin`, `team:export`, `team:import` and `library:review`. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: `slates:delete` is never part of `slates:write`. A personal token gets the refusal in the tool's result. `exec` uses the permissions of the calls its script makes.
 
@@ -3845,7 +3845,7 @@ You get the run's `status`, the script's returned `result`, its `logs` and each 
 
 ## The slatebox command
 
-`npx slatebox` runs the `slatebox` package from npm: one command for running your own Slatebox and for working with any Slatebox from a script. Run it with no arguments to list its commands. In a project where you installed the archive above, run `npx -y slatebox@latest install` instead.
+`npx slatebox` runs the `slatebox` package from npm: one command for running your own Slatebox and for working with any Slatebox from a script. Run it with no arguments to list its commands. The commands below are written the way you run them with npx; if you installed the package globally (`npm i -g slatebox`), drop the `npx`. The installer prints them the way you ran it. In a project where you installed the archive above, run `npx -y slatebox@latest install` instead.
 
 <!-- tabs -->
 
@@ -3857,20 +3857,20 @@ npx slatebox install
 
 | Command | What it does |
 | --- | --- |
-| `slatebox install` | Install, or change, your own Slatebox: a team address at `https://<name>.slatebox.team`, `--domain` for your own, or `--local`. Safe to run again. [Run your own Slatebox](../../Installation/self-hosting.md) |
-| `slatebox status` | Health, address, tunnel, setup, version, AI, single sign-on and the last backup |
-| `slatebox setup-link` | A new one-time link that creates the first account, the server administrator; the old link stops working |
-| `slatebox logs` | The container's log, with `-f`, `--service` and `--since` |
-| `slatebox upgrade` | Back up, upgrade, check health, and roll back on a failure |
-| `slatebox rename <name>` | Move the team address to `https://<name>.slatebox.team` |
-| `slatebox address` | Show the team address; `release` gives it back, `rotate` gets a new tunnel token |
-| `slatebox uninstall` | Stop and remove (also `remove`); data is kept unless you add `--delete-data --confirm <name>` |
-| `slatebox backup`, `slatebox restore <file>` | A complete backup now, or replace everything with one |
-| `slatebox ai` | The install's agent providers: `list`, `add`, `remove`, `use`, `off`, `test` |
-| `slatebox secrets` | Where the install's secrets are kept; `reveal` prints one to a terminal |
-| `slatebox installs` | The installs this computer made |
-| `slatebox plan` | The install plan only; changes nothing |
-| `slatebox agent-prompt` | Instructions for a coding agent to install it for you |
+| `npx slatebox install` | Install, or change, your own Slatebox: a team address at `https://<name>.slatebox.team`, `--domain` for your own, or `--local`. Safe to run again. [Run your own Slatebox](../../Installation/self-hosting.md) |
+| `npx slatebox status` | Health, address, tunnel, setup, version, AI, single sign-on and the last backup |
+| `npx slatebox setup-link` | A new one-time link that creates the first account, the server administrator; the old link stops working |
+| `npx slatebox logs` | The container's log, with `-f`, `--service` and `--since` |
+| `npx slatebox upgrade` | Back up, upgrade, check health, and roll back on a failure |
+| `npx slatebox rename <name>` | Move the team address to `https://<name>.slatebox.team` |
+| `npx slatebox address` | Show the team address; `release` gives it back, `rotate` gets a new tunnel token |
+| `npx slatebox uninstall` | Stop and remove (also `remove`); data is kept unless you add `--delete-data --confirm <name>` |
+| `npx slatebox backup`, `npx slatebox restore <file>` | A complete backup now, or replace everything with one |
+| `npx slatebox ai list` | The install's agent providers; `add`, `remove`, `use`, `off` and `test` change and check them |
+| `npx slatebox secrets` | Where the install's secrets are kept; `reveal` prints one to a terminal |
+| `npx slatebox installs` | The installs this computer made |
+| `npx slatebox plan` | The install plan only; changes nothing |
+| `npx slatebox agent-prompt` | Instructions for a coding agent to install it for you |
 | `slatebox exec`, `slatebox describe` | Run a script against your slates, and list the methods it can call: [Run a script from the terminal](#run-a-script-from-the-terminal) |
 | `slatebox mcp` | Start the MCP server, the same as `slatebox-mcp` |
 
@@ -5907,7 +5907,7 @@ docker compose ps
 
 <!-- /tabs -->
 
-1. Open the setup link from the installer (or `slatebox setup-link`) and create the first account. With [single sign-on](single-sign-on.md) on, the link's page also offers **Continue with single sign-on**: the first account to sign in through it becomes the administrator.
+1. Open the setup link from the installer (or `npx slatebox setup-link`) and create the first account. With [single sign-on](single-sign-on.md) on, the link's page also offers **Continue with single sign-on**: the first account to sign in through it becomes the administrator.
 2. Open a slate, double-click the note, type, and reload. Your text is still there.
 3. To see live editing, choose **Share**, create an edit link under **Unlisted** and open it in a second browser. Typing in one shows in the other.
 
@@ -6416,7 +6416,7 @@ Pick a team address and approve a code in your browser. Slatebox runs at `https:
 
 It asks where Slatebox answers: a free team address, your own domain, or this computer only. It shows a plan of everything it will write and run, and installs once you say yes. `--dry-run` shows the plan only. No questions, for scripts and agents: `npx slatebox install --team-address acme --yes`.
 
-It ends with a one-time setup link: open it to create the first account, the server administrator. Nobody can sign up before that. It works once, for 24 hours; `slatebox setup-link` prints a new one.
+It ends with a one-time setup link: open it to create the first account, the server administrator. Nobody can sign up before that. It works once, for 24 hours; `npx slatebox setup-link` prints a new one.
 
 ## Your own domain
 
@@ -6845,7 +6845,7 @@ npx slatebox install --team-address acme
 
 <!-- /tabs -->
 
-The installer prints a short code and offers to open your browser. Sign in to your Slatebox account, approve the code, and `acme.slatebox.team` is claimed for you. Slatebox starts and the installer prints the address once it answers, with a one-time setup link, `https://acme.slatebox.team/setup/…`. Open it to create the first account: you become the server administrator. Nobody can sign up before that, so the public address is safe to share from the start. The link works once and expires in 24 hours; `slatebox setup-link` prints a new one.
+The installer prints a short code and offers to open your browser. Sign in to your Slatebox account, approve the code, and `acme.slatebox.team` is claimed for you. Slatebox starts and the installer prints the address once it answers, with a one-time setup link, `https://acme.slatebox.team/setup/…`. Open it to create the first account: you become the server administrator. Nobody can sign up before that, so the public address is safe to share from the start. The link works once and expires in 24 hours; `npx slatebox setup-link` prints a new one.
 
 ## How it works
 
@@ -6868,12 +6868,12 @@ The install keeps one credential for the address, on the computer that installed
 <!-- tabs -->
 
 ```sh Shell
-slatebox status                 # the address and the tunnel's connections
-slatebox setup-link             # before the first account: a new one-time setup link
-slatebox rename acme-boards     # move to https://acme-boards.slatebox.team
-slatebox address rotate         # a new tunnel token; the old one stops working
-slatebox address release        # give the address back; Slatebox keeps running on this computer
-slatebox uninstall              # also gives the address back, unless --keep-address
+npx slatebox status                 # the address and the tunnel's connections
+npx slatebox setup-link             # before the first account: a new one-time setup link
+npx slatebox rename acme-boards     # move to https://acme-boards.slatebox.team
+npx slatebox address rotate         # a new tunnel token; the old one stops working
+npx slatebox address release        # give the address back; Slatebox keeps running on this computer
+npx slatebox uninstall              # also gives the address back, unless --keep-address
 ```
 
 <!-- /tabs -->
