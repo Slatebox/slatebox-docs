@@ -74,7 +74,7 @@ const section = (source, heading) => source.split(/^## /m).find(s => s.startsWit
 // work on every Slatebox server, and the docs say the old refusal nowhere (OLD_REFUSAL). The MCP listing line is the app's
 // README and packages/slatebox-mcp/README.md, quoted word for word in mcp.md; check:cross compares both with the app.
 const OLD_REFUSAL = 'Own AI and call keys are for self-hosted Slatebox'
-const LISTING = "The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own AI key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on."
+const LISTING = "The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own model key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on."
 const git = (dir, ...args) => { try { return execFileSync('git', ['-C', dir, ...args], {stdio: 'pipe'}).toString().trim() } catch { return null } }
 // Why an app checkout cannot be compared with (null: it can): it must be a git checkout that holds community/main.
 const staleApp = dir => {

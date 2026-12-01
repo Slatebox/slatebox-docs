@@ -11,7 +11,7 @@ agentPrompt: >-
   Never write a key into a file or a flag: ask me to export each key in an environment variable and pass key=env:NAME.
   Write slatebox.yaml, run npx -y slatebox@latest plan --answers slatebox.yaml --json, and show me the whole plan.
   Run install with --yes only after I say yes to that plan. Never add --install-docker, --new-encryption-key or --delete-data unless I ask for them.
-  Report the address, tell me to run slatebox setup-link in my own terminal and open the one-time link it prints to create the first account (never run it yourself or ask me for the link), and tell me where SLATEBOX_KEY_ENCRYPTION_KEY is stored so I can back it up.
+  Report the address, tell me to run npx slatebox setup-link in my own terminal and open the one-time link it prints to create the first account (never run it yourself or ask me for the link), and tell me where SLATEBOX_KEY_ENCRYPTION_KEY is stored so I can back it up.
 ---
 # Install guide: every option
 
@@ -311,7 +311,7 @@ docker compose ps
 
 <!-- /tabs -->
 
-1. Open the setup link from the installer (or `slatebox setup-link`) and create the first account. With [single sign-on](single-sign-on.md) on, the link's page also offers **Continue with single sign-on**: the first account to sign in through it becomes the administrator.
+1. Open the setup link from the installer (or `npx slatebox setup-link`) and create the first account. With [single sign-on](single-sign-on.md) on, the link's page also offers **Continue with single sign-on**: the first account to sign in through it becomes the administrator.
 2. Open a slate, double-click the note, type, and reload. Your text is still there.
 3. To see live editing, choose **Share**, create an edit link under **Unlisted** and open it in a second browser. Typing in one shows in the other.
 
