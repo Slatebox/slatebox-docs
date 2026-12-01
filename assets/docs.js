@@ -169,7 +169,7 @@ addEventListener('storage', e => { if (e.key === LANG_KEY && e.newValue) for (co
     if (!spot || !Number.isInteger(stars) || stars < 1) return
     spot.textContent = stars >= 1000 ? (stars / 1000).toFixed(stars >= 10000 ? 0 : 1).replace(/\.0$/, '') + 'k' : String(stars)
     spot.hidden = false
-    spot.closest('a')?.setAttribute('aria-label', `Star Slatebox on GitHub (${stars.toLocaleString('en-US')} stars)`)
+    spot.closest('a')?.setAttribute('aria-label', `Star Slatebox on GitHub (${stars.toLocaleString('en-US')} ${stars === 1 ? 'star' : 'stars'})`)
   }
   if (spot) {
     let kept = null
