@@ -22,10 +22,13 @@ Agents can do what people do in these areas too. The tools come from the same co
 | `recipes_draft` | Drafts (saves nothing) | `recipes:write` | Turn plain words into a recipe: what it reads, what it keeps up to date, and when it runs |
 | `recipes_create` | Writes | `recipes:write` | Add a recipe to a project you edit, as a draft |
 | `recipes_update` | Writes | `recipes:write` | Change a recipe, including when it runs (its schedule) |
-| `recipes_activate` | Writes | `recipes:write` | Turn a recipe on. An agent turns on a recipe it built from your words when everything it does stays inside Slatebox. One that posts outside Slatebox, or one from the library, you turn on yourself in the app, and you approve anything it would change outside Slatebox |
-| `recipes_pause`, `recipes_resume` | Writes | `recipes:write` | Pause or resume a recipe |
+| `recipes_activate` | Writes | `recipes:write` (and `recipes:grant` for one that posts outside Slatebox or came from the library) | Turn a recipe on. Each change it would make outside Slatebox still waits for approval unless the recipe has a permission for it |
+| `recipes_pause`, `recipes_resume`, `recipes_delete` | Writes | `recipes:write` | Pause, resume or delete a recipe |
 | `recipes_pause_mine` | Writes | `recipes:write` | Pause or resume every recipe that runs for you at once |
 | `recipes.team.get` (exec and API) | Reads | `recipes:read` | Whether your team allows recipes. Only a team admin changes that, in the app |
+| `recipes_grant` | Writes | `recipes:grant` | Let a recipe make one kind of change outside Slatebox without asking, such as a Slack post or a pull request, through your own connected account |
+| `recipes_decide_write` | Writes | `recipes:grant` | Approve or decline a change a recipe is waiting to make outside Slatebox. Approving makes it now |
+| `recipes_revoke` | Writes | `recipes:write` | Take back a recipe's permission. The recipe pauses until it's resumed |
 | `recipes_run`, `recipes_preview` | Writes, Reads | `recipes:run` | Run a recipe now, or see what it would change |
 | `recipes_list`, `recipes_get`, `recipes_runs` | Reads | `recipes:read` | Read a project's recipes, one recipe, and its runs |
 | `recipes_hooks_add`, `recipes_hooks_list` | Writes, Reads | `recipes:write`, `recipes:read` | Add or list the webhooks that start a recipe |
@@ -43,5 +46,15 @@ Recipes, Miro, sign-offs and Slatebox Live are on Slatebox Cloud and on self-hos
 
 The token form, and the permissions an app may ask for, list only what your Slatebox uses: a self-hosted server without recipes or Slatebox Live doesn't offer their permissions.
 
-These stay with you in the app: connecting an integration, letting a recipe change anything outside Slatebox, your team's recipes switch, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.
+### Recipes: what your agent can do for you
+
+Your agent can do anything with your recipes that you can do in the app, including recipes that post outside Slatebox. To let it turn on a recipe that posts to Slack or opens pull requests, give a recipe a standing permission, or approve the changes a recipe is waiting to make, its token needs **Let my recipes change things outside Slatebox, and approve their changes** (`recipes:grant`). You choose that when you make the token or allow the app. Without it, the agent gets 403 `insufficient_scope` and nothing reaches outside Slatebox.
+
+- It never goes past you: only your own recipes, your role in the project, and your own connected accounts. Another person's agent can't touch your recipes.
+- Your team's settings still decide. If a team admin turns recipes off for the team, your agent's grants, approvals and turn-ons are refused too. Only a team admin changes that setting, in the app.
+- The activity log records every step as your agent's, for you, such as "Claude, for Ana".
+- You can stop anything: pause a recipe or all your recipes, take a permission back, or switch auto updates off.
+- An app connected over OAuth gets this only if it asked for it and you allowed it. Zapier, Make and a recipe's own runs never get it.
+
+These stay with you in the app: connecting an integration, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.
 
