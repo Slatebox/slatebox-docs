@@ -30,6 +30,8 @@ The installer prints a short code and offers to open your browser. Sign in to yo
 - The container starts again when the machine does, and reconnects on the same address.
 - Your address is public; your slates are not. People still sign in or open a share link.
 - The tunnel takes uploads of up to 100 MB, more than Slatebox itself accepts, so uploads work as they do anywhere else.
+- Phones work at the address, and phones are on by default. [Phones for your own server](phones-for-your-own-server.md)
+- With a team address, new accounts are by invitation only, and Keycloak's admin console is closed on the address. [What stays on your server](what-stays-on-your-server.md)
 
 The install keeps one credential for the address, on the computer that installed: `~/.slatebox/installs/<name>/credentials.json`, mode 0600. It can fetch the tunnel token again and give the address back, and nothing else.
 
@@ -56,14 +58,15 @@ npx slatebox uninstall              # also gives the address back, unless --keep
 
 Each claim, rename or reconnect is approved in your browser.
 
-## When an address is released
+## When an address is suspended or released
+
+A name is only ever yours: once you claim it, it is never given to another account, not even after it is released. So a phone or an app that signed in to your address never reaches someone else's server there.
 
 | When | What happens |
 | --- | --- |
-| It never connects within 24 hours of the claim | It is released |
-| It has not connected for 60 days | The owner gets an email |
-| It has not connected for 90 days | It is released |
-| You release it | The name is held for your account for 30 days |
+| It has not connected for 24 hours | It is suspended: the address answers 451, and the name is held for your account. It answers again as soon as Slatebox connects |
+| It has not connected for 120 days | It is released, and the owner gets an email. Only the same account can claim the name again |
+| You release it | The tunnel stops. Only your account can claim the name again |
 
 Report abuse of a team address to abuse@slatebox.com.
 

@@ -127,6 +127,8 @@ docker compose exec slatebox slatebox sso admin-password
 
 Slatebox keeps brute-force protection and sign-in events on in the `master` realm at every start, so password guessing is slowed and recorded.
 
+With a team address or your own tunnel, the console is closed on the public address from the start: open it there with `SLATEBOX_SSO_ADMIN=open` together with `SLATEBOX_SSO_ADMIN_PUBLIC=yes`, and close it again once you are done.
+
 Once your company's sign-in works, close the console on the public address: start the container again with `SLATEBOX_SSO_ADMIN=closed`. `/auth/admin/` and the `master` realm then answer "not found", and sign-in keeps working. To change settings later, start it without that option. Behind your own proxy, you can instead allow `/auth/admin/` and `/auth/realms/master/` only from your network.
 
 ## Add your company's sign-in

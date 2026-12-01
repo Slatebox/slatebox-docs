@@ -2,7 +2,7 @@
 // Slatebox untethered from any AI provider. node --test scripts/check-installer-docs.mjs
 import {test} from 'node:test'
 import assert from 'node:assert/strict'
-import {readFileSync, readdirSync as fsReaddir, statSync as fsStat} from 'node:fs'
+import {readFileSync, readdirSync, readdirSync as fsReaddir, statSync as fsStat} from 'node:fs'
 const require_fs = () => ({readdirSync: fsReaddir, statSync: fsStat})
 
 const page = readFileSync(new URL('../Installation/install-with-docker.md', import.meta.url), 'utf8')
@@ -41,7 +41,10 @@ test('Team addresses: how the tunnel works, the release numbers, rename, rotate,
   const page = readFileSync(new URL('../Installation/team-addresses.md', import.meta.url), 'utf8')
   assert.match(page, /^feature: self-host$/m)
   assert.equal(page.replace(/^---\n[\s\S]*?\n---\n/, '').match(/```[^\n]*\n([\s\S]*?)```/)?.[1].trim(), 'npx slatebox install --team-address acme')
-  for (const words of ['connects out to Cloudflare', 'Your address is public; your slates are not', '24 hours', '60 days', '90 days', '30 days', 'up to 3', '100 MB', 'abuse@slatebox.com', 'slatebox rename', 'slatebox address rotate', 'slatebox address release', '--domain', 'your own Cloudflare account', 'one-time setup link', 'Nobody can sign up before that', 'slatebox setup-link']) assert.ok(page.includes(words), words)
+  // Restated (owner decision 2026-12-01, team-address reuse guard): an address that stays offline is suspended after
+  // 24 hours and held for its owner, released only after 120 days with an email, and a name is never given to another
+  // account (the old 60/90-day release and the 30-day hold after a release are gone).
+  for (const words of ['connects out to Cloudflare', 'Your address is public; your slates are not', '24 hours', 'suspended', '451', '120 days', 'the owner gets an email', 'never given to another account', 'up to 3', '100 MB', 'abuse@slatebox.com', 'slatebox rename', 'slatebox address rotate', 'slatebox address release', '--domain', 'your own Cloudflare account', 'one-time setup link', 'Nobody can sign up before that', 'slatebox setup-link']) assert.ok(page.includes(words), words)
   assert.doesNotMatch(page, /create your account right away|anyone who has the address can sign up/)
   assert.match(readFileSync(new URL('../Installation/self-hosting.md', import.meta.url), 'utf8'), /\(team-addresses\.md\)/, 'the short page links Team addresses')
 })
@@ -172,4 +175,22 @@ test('no page says "coming soon" about self-hosting, held or published', () => {
   assert.deepEqual(found, [])
   const dev = readFileSync(new URL('../Developers/readme.md', import.meta.url), 'utf8')
   assert.match(kept(dev, false), /\[Being published: use Slatebox Cloud until then\]\(\.\.\/Installation\/self-hosting\.md\)/)
+})
+
+test('Phones for your own server: free, an https address, pairing at /mobile, invite-only by default, every way to stop access', () => {
+  const read = name => readFileSync(new URL('../Installation/' + name, import.meta.url), 'utf8')
+  const phones = read('phones-for-your-own-server.md')
+  for (const words of ['free', '/mobile', '--mobile on', '--signup invite', 'slatebox phones on', 'slatebox phones off', 'slatebox phones qr', 'slatebox phones status', 'Admin** › **Phones', 'Account** › **Devices', 'slatebox tunnel off', '421', '1033', '530', '7844', 'Cloudflare Access', 'SLATEBOX_URL']) assert.ok(phones.includes(words), words)
+  const tunnel = read('own-cloudflare-tunnel.md')
+  for (const words of ['--cloudflare-tunnel --host', '--cloudflare-tunnel-token-file', '--cloudflare-api-token-env', 'used once', 'never saved', 'HTTP Host Header', 'localhost:7070', 'slatebox tunnel status', 'slatebox tunnel token', 'SLATEBOX_SSO_ADMIN_PUBLIC']) assert.ok(tunnel.includes(words), words)
+  assert.doesNotMatch(tunnel, /SLATEBOX_TUNNEL_TOKEN=\S/, 'no token in a command line')
+  // The approved disclosure (owner 2026-12-01), word for word, wherever a tunnel is explained.
+  const disclosure = 'HTTPS ends at Cloudflare; your slates, files and database stay on your server.'
+  for (const name of ['own-cloudflare-tunnel.md', 'what-stays-on-your-server.md']) assert.ok(read(name).includes(disclosure), name)
+  assert.match(read('phones-on-a-private-network.md'), /private certificate authority/)
+  // The Cloudflare Access bypass recipe stays unpublished until it is checked on a test zone.
+  for (const name of readdirSync(new URL('../Installation/', import.meta.url))) assert.doesNotMatch(read(name), /bypass|service token/i, name)
+  for (const flag of ['SLATEBOX_MOBILE', 'SLATEBOX_SIGNUP', 'SLATEBOX_SSO_ADMIN_PUBLIC']) assert.ok(section('Options').includes('`' + flag + '`'), flag)
+  assert.match(front, /--mobile/)
+  assert.match(front, /--cloudflare-tunnel --host/)
 })
