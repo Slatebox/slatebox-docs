@@ -242,6 +242,7 @@ A client without sign-in sends a personal token instead. Create one in **Profile
 | **See the recipes in my projects and their runs** | `recipes:read` |
 | **Add, change, pause and delete recipes, and their webhooks** | `recipes:write` |
 | **Run and preview recipes, with my data** | `recipes:run` |
+| **Let my recipes change things outside Slatebox, and approve their changes** | `recipes:grant` |
 | **See my listening minutes, the calls the agent heard and their transcripts, and my recent Zoom meetings** | `live:read` |
 | **Turn a past Zoom meeting into a slate I can edit** | `live:write` |
 

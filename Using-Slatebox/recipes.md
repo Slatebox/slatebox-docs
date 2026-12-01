@@ -3,7 +3,7 @@
 ## Agent prompt
 
 ```text
-Help me set up a Slatebox recipe. Ask what should stay up to date (a GitHub repository's architecture, a Linear roadmap or cycle, decisions in Slack channels, a Google Sheet, or data my own systems post), then pick the matching built-in recipe from the guide, or draft one from my words with recipes_draft if I am connected over MCP. Tell me which integration to connect and walk me through Add a recipe, Try it or Preview the first run, Turn on, and keeping the first run. Never grant a recipe permission to change anything outside Slatebox for me: tell me where I grant it myself.
+Help me set up a Slatebox recipe. Ask what should stay up to date (a GitHub repository's architecture, a Linear roadmap or cycle, decisions in Slack channels, a Google Sheet, or data my own systems post), then pick the matching built-in recipe from the guide, or draft one from my words with recipes_draft if I am connected over MCP. Tell me which integration to connect and walk me through Add a recipe, Try it or Preview the first run, Turn on, and keeping the first run. Before you turn on a recipe that posts outside Slatebox, give it a permission or approve one of its changes for me, tell me exactly what it will post and where, and ask me first.
 
 Read https://docs.slatebox.com/Using-Slatebox/recipes.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
 
@@ -52,13 +52,15 @@ A recipe from your words can also keep its diagram in a repository as one `.mmd`
 
 - **People's edits win.** A note a person moves, rewords, restyles or deletes is theirs. The recipe never changes it again.
 - **Suggest first.** The first run is always suggestions. Each later run is one undo.
-- **Nothing outside Slatebox changes without you.** A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app. Without one, each change waits on the recipe's status slate with **Approve** and **Decline**.
+- **Nothing outside Slatebox changes without you.** A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app or through your agent if you let it. Without one, each change waits on the recipe's status slate with **Approve** and **Decline**.
 
 Every recipe has switches: pause it, pause all your recipes (Profile), pause a project's recipes, or turn recipes off for a team (Team settings). A built-in recipe's schedule is yours to change in its **Settings**, in your time zone, at most every 15 minutes. On a self-hosted Slatebox, an admin turns recipes on in **Admin › Recipes**; they are off until then. The GitHub recipes also need the server's own GitHub App, which an admin sets up in **Admin › AI control › Integration apps**.
 
 ## From an agent or a script
 
-Agents connected over MCP get `recipes_draft`, `recipes_preview`, `recipes_create` and `recipes_copy_to`. An agent may draft, try and add a recipe; a recipe built from words is turned on only by its person, signed in. Scripts use `/api/v1` with a token that has `recipes:read`, `recipes:write` or `recipes:run`:
+Your agent can do anything with your recipes that you can do in the app: draft, try, add, schedule, turn on, pause, resume and delete them. Agents connected over MCP get `recipes_draft`, `recipes_preview`, `recipes_create`, `recipes_activate`, `recipes_copy_to` and the rest. To let your agent turn on a recipe that posts outside Slatebox or came from the library, give a recipe a permission (`recipes_grant`), or approve its waiting changes (`recipes_decide_write`), allow **Let my recipes change things outside Slatebox, and approve their changes** (`recipes:grant`) when you make its token or connect it. Your team's settings still decide, the activity log shows each step as your agent's, and you can pause a recipe or take a permission back at any time. [What your agent can do](../Developers/SlateboxAPI/agent-actions.md#recipes-what-your-agent-can-do-for-you)
+
+Scripts use `/api/v1` with a token that has `recipes:read`, `recipes:write`, `recipes:run` or `recipes:grant`:
 
 <!-- tabs -->
 
@@ -84,7 +86,7 @@ Turning a recipe on is free on Slatebox Cloud and on a self-hosted Slatebox. Ste
 
 ### Does a recipe change anything outside Slatebox by itself?
 
-Only with a permission you grant for that recipe. Without one, each pull request, post or Linear change waits as a card with **Approve** and **Decline**.
+Only with a permission you grant for that recipe, yourself or through your agent if you allowed it `recipes:grant`. Without one, each pull request, post or Linear change waits as a card with **Approve** and **Decline**.
 
 ### What happens when someone edits a slate a recipe keeps?
 

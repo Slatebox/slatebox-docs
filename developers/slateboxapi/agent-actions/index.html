@@ -70,14 +70,14 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td><code>recipes_activate</code></td>
 <td>Writes</td>
-<td><code>recipes:write</code></td>
-<td>Turn a recipe on. An agent turns on a recipe it built from your words when everything it does stays inside Slatebox. One that posts outside Slatebox, or one from the library, you turn on yourself in the app, and you approve anything it would change outside Slatebox</td>
+<td><code>recipes:write</code> (and <code>recipes:grant</code> for one that posts outside Slatebox or came from the library)</td>
+<td>Turn a recipe on. Each change it would make outside Slatebox still waits for approval unless the recipe has a permission for it</td>
 </tr>
 <tr>
-<td><code>recipes_pause</code>, <code>recipes_resume</code></td>
+<td><code>recipes_pause</code>, <code>recipes_resume</code>, <code>recipes_delete</code></td>
 <td>Writes</td>
 <td><code>recipes:write</code></td>
-<td>Pause or resume a recipe</td>
+<td>Pause, resume or delete a recipe</td>
 </tr>
 <tr>
 <td><code>recipes_pause_mine</code></td>
@@ -90,6 +90,24 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Reads</td>
 <td><code>recipes:read</code></td>
 <td>Whether your team allows recipes. Only a team admin changes that, in the app</td>
+</tr>
+<tr>
+<td><code>recipes_grant</code></td>
+<td>Writes</td>
+<td><code>recipes:grant</code></td>
+<td>Let a recipe make one kind of change outside Slatebox without asking, such as a Slack post or a pull request, through your own connected account</td>
+</tr>
+<tr>
+<td><code>recipes_decide_write</code></td>
+<td>Writes</td>
+<td><code>recipes:grant</code></td>
+<td>Approve or decline a change a recipe is waiting to make outside Slatebox. Approving makes it now</td>
+</tr>
+<tr>
+<td><code>recipes_revoke</code></td>
+<td>Writes</td>
+<td><code>recipes:write</code></td>
+<td>Take back a recipe&#39;s permission. The recipe pauses until it&#39;s resumed</td>
 </tr>
 <tr>
 <td><code>recipes_run</code>, <code>recipes_preview</code></td>
@@ -144,5 +162,13 @@ If your client cannot fetch the documentation, read the same published file at h
 <p>Recipes, Miro, sign-offs and Slatebox Live are on Slatebox Cloud and on self-hosted servers where they are turned on. The MCP <code>describe</code> tool lists every method your Slatebox serves.</p>
 <p><code>get_account</code> also says how many agent requests are left today in your daily allowance and when it starts again (<code>ai.agentAllowance</code>, <code>resetsAt</code>).</p>
 <p>The token form, and the permissions an app may ask for, list only what your Slatebox uses: a self-hosted server without recipes or Slatebox Live doesn&#39;t offer their permissions.</p>
-<p>These stay with you in the app: connecting an integration, letting a recipe change anything outside Slatebox, your team&#39;s recipes switch, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.</p>
+<h3 id="recipes-what-your-agent-can-do-for-you">Recipes: what your agent can do for you</h3><p>Your agent can do anything with your recipes that you can do in the app, including recipes that post outside Slatebox. To let it turn on a recipe that posts to Slack or opens pull requests, give a recipe a standing permission, or approve the changes a recipe is waiting to make, its token needs <strong>Let my recipes change things outside Slatebox, and approve their changes</strong> (<code>recipes:grant</code>). You choose that when you make the token or allow the app. Without it, the agent gets 403 <code>insufficient_scope</code> and nothing reaches outside Slatebox.</p>
+<ul>
+<li>It never goes past you: only your own recipes, your role in the project, and your own connected accounts. Another person&#39;s agent can&#39;t touch your recipes.</li>
+<li>Your team&#39;s settings still decide. If a team admin turns recipes off for the team, your agent&#39;s grants, approvals and turn-ons are refused too. Only a team admin changes that setting, in the app.</li>
+<li>The activity log records every step as your agent&#39;s, for you, such as &quot;Claude, for Ana&quot;.</li>
+<li>You can stop anything: pause a recipe or all your recipes, take a permission back, or switch auto updates off.</li>
+<li>An app connected over OAuth gets this only if it asked for it and you allowed it. Zapier, Make and a recipe&#39;s own runs never get it.</li>
+</ul>
+<p>These stay with you in the app: connecting an integration, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.</p>
 </div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a></nav></div></main><footer class="foot"><a href="https://slatebox.com">Slatebox</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a><a href="https://github.com/Slatebox/slatebox">Star Slatebox on GitHub ↗</a></footer></body></html>
