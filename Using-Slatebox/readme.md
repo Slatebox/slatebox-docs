@@ -51,6 +51,10 @@ See and connect every tool from **Integrations** in the side menu: Google Drive,
 
 Invite an outside agent, such as Exa, Linear or GitHub, onto a slate with **+ Invite agent**, and ask it on its chip or by `@name` in Ask Slatebox. Free for everyone, on Slatebox Cloud and on a self-hosted Slatebox. [Invite an outside agent onto a slate](invite-agents.md)
 <!-- /feature:agents-invite -->
+## Work offline
+
+Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online. On a computer, install it to open it in its own window. Free. [Work offline and install Slatebox as an app](offline-and-install.md)
+
 ## Add a video
 
 Paste a YouTube, Vimeo or Loom link onto a slate to get a video note with its picture and title. It plays in place when you press play, and inside a presentation. [Add a video to a slate](video-notes.md)
