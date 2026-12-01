@@ -182,7 +182,7 @@ test('Phones for your own server: free, an https address, pairing at /mobile, in
   const phones = read('phones-for-your-own-server.md')
   for (const words of ['free', '/mobile', '--mobile on', '--signup invite', 'slatebox phones on', 'slatebox phones off', 'slatebox phones qr', 'slatebox phones status', 'Admin** › **Phones', 'Account** › **Devices', 'slatebox tunnel off', '421', '1033', '530', '7844', 'Cloudflare Access', 'SLATEBOX_URL']) assert.ok(phones.includes(words), words)
   const tunnel = read('own-cloudflare-tunnel.md')
-  for (const words of ['--cloudflare-tunnel --host', '--cloudflare-tunnel-token-file', '--cloudflare-api-token-env', 'used once', 'never saved', 'HTTP Host Header', 'localhost:7070', 'slatebox tunnel status', 'slatebox tunnel token', 'SLATEBOX_SSO_ADMIN_PUBLIC']) assert.ok(tunnel.includes(words), words)
+  for (const words of ['--cloudflare-tunnel <hostname>', '--cloudflare-tunnel-token-file', '--cloudflare-api-token-env', 'used once', 'never saved', 'HTTP Host Header', 'localhost:7070', 'slatebox tunnel status', 'slatebox tunnel token', 'SLATEBOX_SSO_ADMIN_PUBLIC']) assert.ok(tunnel.includes(words), words)
   assert.doesNotMatch(tunnel, /SLATEBOX_TUNNEL_TOKEN=\S/, 'no token in a command line')
   // The approved disclosure (owner 2026-12-01), word for word, wherever a tunnel is explained.
   const disclosure = 'HTTPS ends at Cloudflare; your slates, files and database stay on your server.'
@@ -192,5 +192,5 @@ test('Phones for your own server: free, an https address, pairing at /mobile, in
   for (const name of readdirSync(new URL('../Installation/', import.meta.url))) assert.doesNotMatch(read(name), /bypass|service token/i, name)
   for (const flag of ['SLATEBOX_MOBILE', 'SLATEBOX_SIGNUP', 'SLATEBOX_SSO_ADMIN_PUBLIC']) assert.ok(section('Options').includes('`' + flag + '`'), flag)
   assert.match(front, /--mobile/)
-  assert.match(front, /--cloudflare-tunnel --host/)
+  assert.match(front, /--cloudflare-tunnel <hostname>/)
 })

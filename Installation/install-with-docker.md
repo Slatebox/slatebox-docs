@@ -12,7 +12,7 @@ agentPrompt: >-
   Write slatebox.yaml, run npx -y slatebox@latest plan --answers slatebox.yaml --json, and show me the whole plan.
   Run install with --yes only after I say yes to that plan. Never add --install-docker, --new-encryption-key or --delete-data unless I ask for them.
   Ask whether people should use the Slatebox phone app with this server (--mobile on or off; phones need an https address with a public name) and who can create an account (--signup invite, the default for a team address or a tunnel, or open).
-  For a tunnel in my own Cloudflare account, ask for the hostname and pass --cloudflare-tunnel --host <hostname> --cloudflare-tunnel-token-file <file>; never ask me to paste a tunnel token. Never make the server reachable from the internet unless I said so.
+  For a tunnel in my own Cloudflare account, ask for the hostname and pass --cloudflare-tunnel <hostname> --cloudflare-tunnel-token-file <file>; never ask me to paste a tunnel token. Never make the server reachable from the internet unless I said so.
   Report the address, tell me to run npx slatebox setup-link in my own terminal and open the one-time link it prints to create the first account (never run it yourself or ask me for the link), and tell me where SLATEBOX_KEY_ENCRYPTION_KEY is stored so I can back it up.
 ---
 # Install guide: every option
@@ -90,7 +90,7 @@ npx slatebox@latest agent-prompt
 
 The agent writes an answers file, shows you the plan and installs only after your yes. An agent never gets a question on screen: a missing answer is exit 3 with each question, its choices and the flag that answers it.
 
-An agent never makes your server reachable from the internet on its own: a team address or a tunnel needs its flag (`--team-address`, or `--cloudflare-tunnel --host <hostname>`), and phones and sign-up are set with `--mobile on|off` and `--signup invite|open`. After the install, `slatebox phones on|off|qr|status` and `slatebox tunnel status|token|off` change them without touching your data.
+An agent never makes your server reachable from the internet on its own: a team address or a tunnel needs its flag (`--team-address`, or `--cloudflare-tunnel <hostname>`), and phones and sign-up are set with `--mobile on|off` and `--signup invite|open`. After the install, `slatebox phones on|off|qr|status` and `slatebox tunnel status|token|off` change them without touching your data.
 
 <!-- tabs -->
 
@@ -143,7 +143,7 @@ A team address needs nothing but Docker. For a company install, keep the address
 | A team address | `npx slatebox install --team-address acme` | Docker. A Slatebox account to approve the claim. [Team addresses](team-addresses.md) |
 | Your own domain | `npx slatebox install --domain boards.example.com` | DNS pointed at the server and ports 80 and 443 open. Slatebox gets and renews the certificate. |
 | Your own proxy | `npx slatebox install --url https://boards.example.com` | A proxy that ends HTTPS and forwards WebSocket upgrades to port 7070. [Behind your own proxy](#behind-your-own-proxy) |
-| Your own Cloudflare Tunnel | `npx slatebox install --cloudflare-tunnel --host boards.example.com --cloudflare-tunnel-token-file ./tunnel-token` | A Cloudflare account with your domain on it. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md) |
+| Your own Cloudflare Tunnel | `npx slatebox install --cloudflare-tunnel boards.example.com --cloudflare-tunnel-token-file ./tunnel-token` | A Cloudflare account with your domain on it. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md) |
 | This computer only | `npx slatebox install --local` | Nothing more: `http://localhost` on a free port from 7070. No phones. |
 
 To leave a team address for your own domain, run the installer again with `--domain`; your data stays. Turn on [single sign-on](single-sign-on.md) with `--sso`.

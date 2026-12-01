@@ -7,7 +7,7 @@ agentPrompt: >-
   Help me put my own Slatebox behind a Cloudflare Tunnel in my own Cloudflare account.
   Ask me for the public hostname (a name on a domain in my Cloudflare account, no port, no path) and where Slatebox runs.
   Walk me through creating the tunnel in the Cloudflare dashboard: service http://localhost:7070 and HTTP Host Header set to the hostname.
-  Tell me to save the tunnel token in a file only I can read, then give me the exact command: npx slatebox install --cloudflare-tunnel --host <hostname> --cloudflare-tunnel-token-file <file>.
+  Tell me to save the tunnel token in a file only I can read, then give me the exact command: npx slatebox install --cloudflare-tunnel <hostname> --cloudflare-tunnel-token-file <file>.
   Never ask me to paste a tunnel token or an API token into this conversation.
 ---
 # Your own Cloudflare Tunnel
@@ -29,7 +29,7 @@ You need a Cloudflare account with your domain on it. Without one, a free team a
 <!-- tabs -->
 
 ```sh Shell
-npx slatebox install --cloudflare-tunnel --host boards.example.com \
+npx slatebox install --cloudflare-tunnel boards.example.com \
   --cloudflare-tunnel-token-file ./tunnel-token
 ```
 
@@ -54,7 +54,7 @@ The installer can create the tunnel, its public hostname and its DNS record for 
 
 ```sh Shell
 export CLOUDFLARE_API_TOKEN=your-scoped-token   # in your own terminal
-npx slatebox install --cloudflare-tunnel --host boards.example.com \
+npx slatebox install --cloudflare-tunnel boards.example.com \
   --cloudflare-api-token-env CLOUDFLARE_API_TOKEN
 ```
 
@@ -74,7 +74,7 @@ With your own tunnel, the server is reachable from the internet, so the installe
 | --- | --- | --- |
 | Phones | On | `--mobile off`, or **Admin** › **Phones** |
 | Sign-up | Invited people only | `--signup open` |
-| Keycloak's admin console | Closed on the public address | `SLATEBOX_SSO_ADMIN=open` together with `SLATEBOX_SSO_ADMIN_PUBLIC=yes` |
+| Keycloak's admin console | Closed on the public address | `SLATEBOX_SSO_ADMIN=open` together with `SLATEBOX_SSO_ADMIN_PUBLIC=yes` (installer: `--sso-admin open --sso-admin-public`) |
 
 The review before the install says it plainly, for example: "Reachable from: the internet at https://boards.example.com through Cloudflare (HTTPS ends at Cloudflare). Phone app: on. Sign-up: invite only."
 
@@ -101,6 +101,8 @@ Your data stays when the address changes, but everything tied to the old address
 - Single sign-on: providers you set up in Keycloak need the new address as their redirect address.
 - Links people saved or shared with the old address.
 
+With `--yes` (a script or an agent), the installer makes this move only with `--confirm-address-change`.
+
 ## Troubleshooting
 
 | What you see | Fix |
@@ -109,6 +111,6 @@ Your data stays when the address changes, but everything tied to the old address
 | Cloudflare error 1033 or 530 | The connector is not running. `slatebox tunnel status`, then `slatebox logs --service tunnel`. The server must reach Cloudflare on port 7844, TCP and UDP, outbound. |
 | Cloudflare error 502 | The hostname's service is not `http://localhost:7070`. |
 | A Cloudflare Access sign-in page | Access is in front of the hostname. The phone app and the API cannot sign in through it: take Access off this hostname. |
-| The installer says the address answers for another issuer | `SLATEBOX_URL` and the hostname differ. Run the installer again with the same `--host` as the tunnel's public hostname. |
+| The installer says the address answers for another issuer | `SLATEBOX_URL` and the hostname differ. Run the installer again with the tunnel's public hostname in `--cloudflare-tunnel <hostname>`. |
 
 Phones: [Phones for your own server](phones-for-your-own-server.md) · Every option: [the install guide](install-with-docker.md)
