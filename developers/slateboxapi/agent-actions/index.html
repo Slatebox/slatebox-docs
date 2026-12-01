@@ -20,6 +20,36 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with <code>edit_slate</code> and keep it with <code>save_library_draft</code>. Uses your agent allowance and is refused first when today&#39;s smart components are used up; one draft a minute, shared with your own board builder</td>
 </tr>
 <tr>
+<td><code>refine_smart_component</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Change a smart component or another board you can edit in plain words (&quot;add a Blocked lane that holds three&quot;). The board answers and its change is saved by the board&#39;s own rules. It removes nothing: anything it would remove comes back in <code>held</code> for a person to agree to. Maps are changed with <code>edit_slate</code></td>
+</tr>
+<tr>
+<td><code>update_slate_settings</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Turn a slate&#39;s agent conversation on or off, or set the files attached to it. Who can open the slate changes through sharing, not here</td>
+</tr>
+<tr>
+<td><code>list_slate_versions</code>, <code>get_slate_version</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List a slate&#39;s recent automatic versions and read one. You see the versions your person sees: the slate&#39;s owner, or a manager of its project</td>
+</tr>
+<tr>
+<td><code>restore_slate_version</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Put an earlier version back as one edit. It replaces the notes there now, so a script waits for the person to agree first. The slate keeps its owner, sharing and visibility</td>
+</tr>
+<tr>
+<td><code>start_live_presentation</code>, <code>move_live_presentation</code>, <code>end_live_presentation</code>, <code>get_live_presentation</code></td>
+<td>Writes, Reads</td>
+<td><code>slates:write</code>, <code>slates:read</code></td>
+<td>Present a slate&#39;s presentation live to everyone who has it open, move them from step to step, and end it. Only someone who can edit the slate presents it</td>
+</tr>
+<tr>
 <td><code>recipes_draft</code></td>
 <td>Drafts (saves nothing)</td>
 <td><code>recipes:write</code></td>
@@ -41,13 +71,25 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>recipes_activate</code></td>
 <td>Writes</td>
 <td><code>recipes:write</code></td>
-<td>Turn a recipe on. If it would change anything outside Slatebox, you approve that yourself in the app first</td>
+<td>Turn a recipe on. An agent turns on a recipe it built from your words when everything it does stays inside Slatebox. One that posts outside Slatebox, or one from the library, you turn on yourself in the app, and you approve anything it would change outside Slatebox</td>
 </tr>
 <tr>
 <td><code>recipes_pause</code>, <code>recipes_resume</code></td>
 <td>Writes</td>
 <td><code>recipes:write</code></td>
 <td>Pause or resume a recipe</td>
+</tr>
+<tr>
+<td><code>recipes_pause_mine</code></td>
+<td>Writes</td>
+<td><code>recipes:write</code></td>
+<td>Pause or resume every recipe that runs for you at once</td>
+</tr>
+<tr>
+<td><code>recipes.team.get</code> (exec and API)</td>
+<td>Reads</td>
+<td><code>recipes:read</code></td>
+<td>Whether your team allows recipes. Only a team admin changes that, in the app</td>
 </tr>
 <tr>
 <td><code>recipes_run</code>, <code>recipes_preview</code></td>
@@ -100,5 +142,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tbody></table>
 <p>Calls, transcripts and your Zoom meetings are read only by you, your agents and your own tokens. An app connected to Slatebox (signed in with OAuth) is refused them, even with <code>live:read</code> or <code>live:write</code>; it may still ask <code>live_status</code>.</p>
 <p>Recipes, Miro, sign-offs and Slatebox Live are on Slatebox Cloud and on self-hosted servers where they are turned on. The MCP <code>describe</code> tool lists every method your Slatebox serves.</p>
-<p>These stay with you in the app: connecting an integration, letting a recipe change anything outside Slatebox, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.</p>
+<p><code>get_account</code> also says how many agent requests are left today in your daily allowance and when it starts again (<code>ai.agentAllowance</code>, <code>resetsAt</code>).</p>
+<p>The token form, and the permissions an app may ask for, list only what your Slatebox uses: a self-hosted server without recipes or Slatebox Live doesn&#39;t offer their permissions.</p>
+<p>These stay with you in the app: connecting an integration, letting a recipe change anything outside Slatebox, your team&#39;s recipes switch, signing off a version, sending evidence to a compliance tool, and starting to listen to a call.</p>
 </div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a></nav></div></main><footer class="foot"><a href="https://slatebox.com">Slatebox</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a><a href="https://github.com/Slatebox/slatebox">Star Slatebox on GitHub ↗</a></footer></body></html>
