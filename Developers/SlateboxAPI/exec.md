@@ -120,6 +120,8 @@ A save is held, not made, when the script:
 - shows content to more people than the slates it read (for example, copying a private slate's text onto a public one);
 - grants access, such as creating an invitation link.
 
+Moving slates between the folders of one project is never held, up to 100 slates in one call (`projects.organize.moveSlates`, `POST /api/v1/projects/{projectId}/slates/move`, the MCP `move_slates` tool). The slates stay in the same project, so who can open them does not change, and an agent can tidy a project without waiting for you. A refused move refuses the whole call, and each move can be put back by sending it again with `from`. Putting a slate in a project or taking it out (`projects.moveSlate`, `move_slate_to_project`) can change who sees it, so it is held.
+
 These rules hold exec runs (`slatebox exec`, `POST /api/v1/exec`, the MCP `exec` tool and every typed tool) and a token's direct API calls alike. A direct call that is held, such as a `DELETE /api/v1/slates/{shareId}` or a `POST /api/v1/slates/{shareId}/operations` that removes notes, answers `409 confirmation_required` with `details.confirmationId` and `details.reasons`, and saves nothing. To go ahead, send the same request again with the `Slatebox-Confirm` header set to that id and the same `Idempotency-Key`. Your own changes in the app are never held.
 
 A held call throws `SlateboxError` with code `confirmation_required`. Calls before it have saved. The result has `status: "confirmation_required"` and a `confirmation` with an id, an expiry and the reasons. To go ahead, run the same code again with `confirm` set to that id and the same `idempotencyKey`. A confirmation works once, for that code, for 10 minutes.
