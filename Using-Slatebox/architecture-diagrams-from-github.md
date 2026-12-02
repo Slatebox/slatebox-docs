@@ -74,20 +74,29 @@ Every input is in the Action's README.
 
 ## Keep the map in the repo too
 
-Turn on **Keep the diagrams in the repo too** in Living architecture's setup or **Settings**. For each repository, Slatebox adds a **Diagrams as code · owner/repo** recipe that keeps these files:
+Turn on **Keep the diagrams in the repo too** in Living architecture's setup or **Settings**. For each repository, Slatebox adds a **Diagrams as code · owner/repo** recipe that keeps these files in `docs/architecture/`:
 
-| Slate | File |
-| --- | --- |
-| Service map | `docs/architecture/service-map.mmd` |
-| Modules | `docs/architecture/modules.mmd` |
-| API surface | `docs/architecture/api.mmd` |
-| Each module's own slate | `docs/architecture/modules/<name>.mmd` |
+| Slate | Page to browse | Mermaid file |
+| --- | --- | --- |
+| System context | `README.md` | `c4/context/<repo>.mmd` |
+| Containers | `containers.md` | `c4/containers/<repo>.mmd` |
+| Each part's Components, at any depth | `components/<part>.md` | `c4/components/<part>.mmd` |
+| Data | `data.md` | `c4/data/<repo>.mmd` |
+| API surface | `api.md` | `api.mmd` |
+
+`SPEC.md` beside them describes the architecture in words.
+
+### Browse it on GitHub
+
+Open `docs/architecture/README.md` in the repository on GitHub. Each page draws one view as a Mermaid diagram that GitHub renders, says in one line what each part does, and links **Up** to the view above and **Drill into** the views inside it, down to the deepest level Living architecture draws. **Open the live slate** on each page opens the same view in Slatebox, where you can click through and change it. The links are relative, so they work on the pull request's branch, after you merge, and in a fork. The `.mmd` files hold the same diagrams for tools and coding agents; GitHub shows a bare `.mmd` file as text, so browse the pages.
 
 - **How it lands:** one open pull request from the `slatebox/architecture` branch. Slatebox updates it after each run. A person merges it. Nothing is written to your default branch.
 - **The permission:** turning the switch on yourself lets Slatebox open and update that pull request on its own, only on that branch and only in `docs/architecture/`. Take it back in the Diagrams as code's **Settings** and each update waits as an approval card with the `.mmd` files to download.
 - **When it starts:** after you keep the first diagrams. A slate with no notes is never written.
+- **On demand:** every Living architecture run (a push, the schedule or **Run now**) updates the slates and then the pull request. **Run now** on the Diagrams as code checks every file against its slate; **Save to repo now** on a slate writes that slate's file and page.
+- **Old files:** a file Slatebox kept and no longer draws (a part that is gone, or an earlier layout such as `modules.mmd` and `service-map.mmd`) is taken out in the same pull request.
 - **One way:** the files are a copy of the slates. Change the code, not the files: an edit merged into one of them is replaced by the next update.
-- **Limits:** at most 40 files per repository: the Service map, Modules and API surface first, then the busiest modules.
+- **Limits:** at most 40 diagrams per repository: System context, Containers and Data first, then each part's Components, the API surface, then deeper levels.
 - **Off:** turning the switch off, or dropping a repository, removes its Diagrams as code. Its pull request stays on GitHub for a person to merge or close.
 
 ## Keep Mermaid files for slates you pick
