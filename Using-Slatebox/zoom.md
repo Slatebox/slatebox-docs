@@ -45,7 +45,11 @@ On a self-hosted Slatebox, listening is on for every signed-in account. Your ser
 Slatebox is not listed in the Zoom App Marketplace yet: Zoom is reviewing it. Until it is, add it from Slatebox as above. Once it is listed:
 
 1. In the Zoom App Marketplace, find **Slatebox** and choose **Add**.
-2. Allow the permissions Zoom shows.
+2. Allow the permissions Zoom shows. Zoom then sends you to Slatebox.
+3. Signed in to Slatebox: it asks **Connect Zoom to this account?** and names your account. Choose **Connect**. Not signed in: choose **Create an account** or **Sign in**, and Slatebox brings you back to the same page to choose **Connect**.
+4. Choose **Choose what Zoom may read**. **Integrations** opens on the Zoom card's last step: keep the tools you want and choose **Connect Zoom**.
+
+Finish in the same browser within 10 minutes of allowing Slatebox in Zoom. Slatebox never connects Zoom to an account until you choose **Connect**, so a link someone else sends you connects nothing. In Slatebox, **Add Slatebox to Zoom** under **Listen to a call › Zoom** starts the same steps.
 
 Connecting Zoom in Slatebox and adding Slatebox in the Zoom App Marketplace authorize the same Slatebox app.
 
@@ -156,6 +160,8 @@ In your Slatebox profile, **Listening to calls › Signed in inside Zoom** lists
 | A message about your team | Your team turned listening off, limited who may start it, or keeps the agent out of calls with some organizations. Ask a team admin |
 | “Zoom has no transcript or summary for that meeting” | Record to the cloud with audio transcripts on, or turn on meeting summaries in Zoom, for the next meeting |
 | “Connect Zoom on the Integrations page first” | Connect Zoom, then try the import again |
+| “That install took too long to finish” or “This install link was already used” | Add Slatebox again from the Zoom App Marketplace, and choose **Connect** within 10 minutes |
+| “This install link is not valid here” | Finish in the browser Zoom sent you to, or add Slatebox again from this browser |
 | On a Mac, the Zoom desktop app's sound is not heard by **Listen to a call** | Join the meeting from the browser, or use your microphone |
 
 ## On a self-hosted Slatebox
@@ -163,7 +169,7 @@ In your Slatebox profile, **Listening to calls › Signed in inside Zoom** lists
 The administrator registers the server's own Zoom app. **Admin › Listening to calls** shows the steps with your server's addresses:
 
 1. In the Zoom App Marketplace, build a **General App**, managed by each user.
-2. Set the OAuth redirect address to `<your Slatebox address>/connectors/oauth/callback`, and the home address to `<your Slatebox address>/zoom/panel`, with your domain on the allow list.
+2. Set the OAuth redirect address to `<your Slatebox address>/connectors/oauth/callback`, and the home address to `<your Slatebox address>/zoom/panel`, with your domain on the allow list. For a published listing, the direct install address is `<your Slatebox address>/connectors/oauth/install/zoom`.
 3. Turn on the **Meetings** surface and the Zoom Apps features `startRTMS`, `stopRTMS`, `getMeetingContext`, `getMeetingUUID`, `getAppContext`, `sendMessageToChat` and `openUrl`.
 4. Set the event notification endpoint, and the deauthorization endpoint, to `<your Slatebox address>/integrations/zoom/events`, with the events `meeting.rtms_started` and `meeting.rtms_stopped`.
 5. Add the scope `meeting:read:meeting_audio`, and the Zoom card's read scopes for the past-meeting import.

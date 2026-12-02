@@ -50,8 +50,11 @@ If your client cannot fetch the documentation, read the same published file at h
 <h3 id="from-the-zoom-app-marketplace">From the Zoom App Marketplace</h3><p>Slatebox is not listed in the Zoom App Marketplace yet: Zoom is reviewing it. Until it is, add it from Slatebox as above. Once it is listed:</p>
 <ol>
 <li>In the Zoom App Marketplace, find <strong>Slatebox</strong> and choose <strong>Add</strong>.</li>
-<li>Allow the permissions Zoom shows.</li>
+<li>Allow the permissions Zoom shows. Zoom then sends you to Slatebox.</li>
+<li>Signed in to Slatebox: it asks <strong>Connect Zoom to this account?</strong> and names your account. Choose <strong>Connect</strong>. Not signed in: choose <strong>Create an account</strong> or <strong>Sign in</strong>, and Slatebox brings you back to the same page to choose <strong>Connect</strong>.</li>
+<li>Choose <strong>Choose what Zoom may read</strong>. <strong>Integrations</strong> opens on the Zoom card&#39;s last step: keep the tools you want and choose <strong>Connect Zoom</strong>.</li>
 </ol>
+<p>Finish in the same browser within 10 minutes of allowing Slatebox in Zoom. Slatebox never connects Zoom to an account until you choose <strong>Connect</strong>, so a link someone else sends you connects nothing. In Slatebox, <strong>Add Slatebox to Zoom</strong> under <strong>Listen to a call › Zoom</strong> starts the same steps.</p>
 <p>Connecting Zoom in Slatebox and adding Slatebox in the Zoom App Marketplace authorize the same Slatebox app.</p>
 <h2 id="start-slatebox-live-in-a-meeting">Start Slatebox Live in a meeting</h2><ol>
 <li>In a Zoom meeting, open <strong>Apps</strong> and choose <strong>Slatebox</strong>.</li>
@@ -225,6 +228,14 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Connect Zoom, then try the import again</td>
 </tr>
 <tr>
+<td>“That install took too long to finish” or “This install link was already used”</td>
+<td>Add Slatebox again from the Zoom App Marketplace, and choose <strong>Connect</strong> within 10 minutes</td>
+</tr>
+<tr>
+<td>“This install link is not valid here”</td>
+<td>Finish in the browser Zoom sent you to, or add Slatebox again from this browser</td>
+</tr>
+<tr>
 <td>On a Mac, the Zoom desktop app&#39;s sound is not heard by <strong>Listen to a call</strong></td>
 <td>Join the meeting from the browser, or use your microphone</td>
 </tr>
@@ -232,7 +243,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <h2 id="on-a-self-hosted-slatebox">On a self-hosted Slatebox</h2><p>The administrator registers the server&#39;s own Zoom app. <strong>Admin › Listening to calls</strong> shows the steps with your server&#39;s addresses:</p>
 <ol>
 <li>In the Zoom App Marketplace, build a <strong>General App</strong>, managed by each user.</li>
-<li>Set the OAuth redirect address to <code>&lt;your Slatebox address&gt;/connectors/oauth/callback</code>, and the home address to <code>&lt;your Slatebox address&gt;/zoom/panel</code>, with your domain on the allow list.</li>
+<li>Set the OAuth redirect address to <code>&lt;your Slatebox address&gt;/connectors/oauth/callback</code>, and the home address to <code>&lt;your Slatebox address&gt;/zoom/panel</code>, with your domain on the allow list. For a published listing, the direct install address is <code>&lt;your Slatebox address&gt;/connectors/oauth/install/zoom</code>.</li>
 <li>Turn on the <strong>Meetings</strong> surface and the Zoom Apps features <code>startRTMS</code>, <code>stopRTMS</code>, <code>getMeetingContext</code>, <code>getMeetingUUID</code>, <code>getAppContext</code>, <code>sendMessageToChat</code> and <code>openUrl</code>.</li>
 <li>Set the event notification endpoint, and the deauthorization endpoint, to <code>&lt;your Slatebox address&gt;/integrations/zoom/events</code>, with the events <code>meeting.rtms_started</code> and <code>meeting.rtms_stopped</code>.</li>
 <li>Add the scope <code>meeting:read:meeting_audio</code>, and the Zoom card&#39;s read scopes for the past-meeting import.</li>
