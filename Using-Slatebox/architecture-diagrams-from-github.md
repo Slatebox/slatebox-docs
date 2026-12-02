@@ -81,6 +81,7 @@ Turn on **Keep the diagrams in the repo too** in Living architecture's setup or 
 | System context | `README.md` | `c4/context/<repo>.mmd` |
 | Containers | `containers.md` | `c4/containers/<repo>.mmd` |
 | Each part's Components, at any depth | `components/<part>.md` | `c4/components/<part>.mmd` |
+| A larger part's Modules, one level deeper | `modules/<part>.md` | `c4/modules/<part>.mmd` |
 | Data | `data.md` | `c4/data/<repo>.mmd` |
 | API surface | `api.md` | `api.mmd` |
 
