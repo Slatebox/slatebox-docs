@@ -33,6 +33,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - How do I connect Zapier or n8n? [Connect Zapier and n8n](https://docs.slatebox.com/Using-Slatebox/zapier-and-n8n.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/zapier-and-n8n.md)
 - How do I prove which version of a diagram was reviewed? [Signed-off diagram versions](https://docs.slatebox.com/Using-Slatebox/signed-off-versions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/signed-off-versions.md)
 - How do I keep a slate up to date from my team's tools? [Recipes that keep slates up to date](https://docs.slatebox.com/Using-Slatebox/recipes.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/recipes.md)
+- Does Slatebox work offline? [Work offline and install Slatebox as an app](https://docs.slatebox.com/Using-Slatebox/offline-and-install.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/offline-and-install.md)
 
 ## Using Slatebox
 
@@ -60,6 +61,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Use Slatebox from your agent](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
 - [Use Slatebox in Lovable, Replit or Bolt](https://docs.slatebox.com/Using-Slatebox/app-builders.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/app-builders.md)
 - [Use your own keys](https://docs.slatebox.com/Using-Slatebox/own-keys.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/own-keys.md)
+- [Work offline and install Slatebox as an app](https://docs.slatebox.com/Using-Slatebox/offline-and-install.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/offline-and-install.md)
 
 ## SlateboxJS
 
@@ -92,12 +94,16 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 
 - [Install guide: every option](https://docs.slatebox.com/Installation/install-with-docker.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/install-with-docker.md)
 - [Move to Cloud or to your own server](https://docs.slatebox.com/Installation/move-your-team.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/move-your-team.md)
+- [Phones for your own server](https://docs.slatebox.com/Installation/phones-for-your-own-server.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/phones-for-your-own-server.md)
+- [Phones on a private network](https://docs.slatebox.com/Installation/phones-on-a-private-network.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/phones-on-a-private-network.md)
 - [Run your own Slatebox](https://docs.slatebox.com/Installation/self-hosting.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/self-hosting.md)
 - [Self-host a whiteboard with single sign-on](https://docs.slatebox.com/Installation/self-hosted-whiteboard-with-sso.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/self-hosted-whiteboard-with-sso.md)
 - [Single sign-on](https://docs.slatebox.com/Installation/single-sign-on.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/single-sign-on.md)
 - [Team addresses](https://docs.slatebox.com/Installation/team-addresses.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/team-addresses.md)
 - [Versions and updates](https://docs.slatebox.com/Installation/versions-and-updates.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/versions-and-updates.md)
+- [What stays on your server](https://docs.slatebox.com/Installation/what-stays-on-your-server.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/what-stays-on-your-server.md)
 - [Who pays for what on your own server](https://docs.slatebox.com/Installation/self-host-costs.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/self-host-costs.md)
+- [Your own Cloudflare Tunnel](https://docs.slatebox.com/Installation/own-cloudflare-tunnel.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/own-cloudflare-tunnel.md)
 
 ## Examples
 

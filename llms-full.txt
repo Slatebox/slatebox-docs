@@ -1784,6 +1784,10 @@ See and connect every tool from **Integrations** in the side menu: Google Drive,
 
 Invite an outside agent, such as Exa, Linear or GitHub, onto a slate with **+ Invite agent**, and ask it on its chip or by `@name` in Ask Slatebox. Free for everyone, on Slatebox Cloud and on a self-hosted Slatebox. [Invite an outside agent onto a slate](invite-agents.md)
 
+## Work offline
+
+Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online. On a computer, install it to open it in its own window. Free. [Work offline and install Slatebox as an app](offline-and-install.md)
+
 ## Add a video
 
 Paste a YouTube, Vimeo or Loom link onto a slate to get a video note with its picture and title. It plays in place when you press play, and inside a presentation. [Add a video to a slate](video-notes.md)
@@ -2330,6 +2334,49 @@ Your own connections are free, and nobody needs Slatebox Pro for them. Image sea
 ## Remove a key
 
 Choose **Remove** beside the AI connection in **Profile → AI**. Slatebox stops using it and deletes it at once.
+
+---
+
+# Work offline and install Slatebox as an app
+
+Source: https://docs.slatebox.com/Using-Slatebox/offline-and-install.md · Page: https://docs.slatebox.com/using-slatebox/offline-and-install/
+
+Keep working on a slate on a plane, a train or a bad connection. Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online. It is free, on Slatebox Cloud and on a self-hosted Slatebox.
+
+## What works offline
+
+| What | Offline |
+| --- | --- |
+| Open Slatebox | Yes, once you have opened it online in this browser |
+| Open a slate | Yes: the last 12 slates you opened that are yours or your team's |
+| Add, edit, move and delete notes and lines | Yes. Your changes are kept on your device, also through a reload or a closed laptop |
+| Share, slate settings, comments, voting, presenting live, agents | No. They need a connection |
+| Workshop slates, embeds, and slates another team shared with you | No. Open them online |
+
+With no connection, **My slates** lists your slates under **On this device**. A slate with changes that are not saved yet says **Changes not saved yet**.
+
+## Back online
+
+1. Keep the page open, or open the slate again.
+2. Your changes are saved. With the page open, they go out by themselves. If you closed the page, they are saved first the next time the slate opens.
+
+Only your own changes are sent. A teammate's notes, words and moves made while you were offline stay as they are. If the same note's words were changed on both sides, one version wins on everyone's screen.
+
+## Install Slatebox on a computer
+
+1. Work on a slate in Chrome or Edge for a short while.
+2. Choose **Install** on **Install Slatebox on this computer**. You can also install it from the browser's address bar.
+3. Slatebox opens in its own window, from your dock, taskbar or Start menu.
+
+Choose **Not now** to hide the offer for a while. On a phone, use the Slatebox mobile app.
+
+## Privacy
+
+Slates kept for offline use stay in this browser, for the account that opened them. Signing out removes every kept slate and every change that waits. Nothing is kept inside another site's page, such as an embed.
+
+## On a self-hosted Slatebox
+
+Offline works with no setup. To turn it off, set `"offline": false` under `public` in the server's settings. The next visit removes it from every browser.
 
 ---
 
@@ -5667,6 +5714,7 @@ npx slatebox@latest install export --format helm --out ./slatebox-deploy
 - The install waits for health. If it fails, the previous state is put back (exit 5).
 - Running it again with the same answers changes nothing. `--name <id>` keeps several installs side by side.
 - No questions, from a script or a coding agent: `npx slatebox install --team-address acme --yes`.
+- Phones: `--mobile on|off`. Sign-up: `--signup invite|open`. A team address or a tunnel defaults to phones on and invited people only. [Phones for your own server](phones-for-your-own-server.md)
 - Flags for every question: `npx slatebox@latest --help`.
 
 ## Let an agent install it
@@ -5682,6 +5730,8 @@ npx slatebox@latest agent-prompt
 <!-- /tabs -->
 
 The agent writes an answers file, shows you the plan and installs only after your yes. An agent never gets a question on screen: a missing answer is exit 3 with each question, its choices and the flag that answers it.
+
+An agent never makes your server reachable from the internet on its own: a team address or a tunnel needs its flag (`--team-address`, or `--cloudflare-tunnel <hostname>`), and phones and sign-up are set with `--mobile on|off` and `--signup invite|open`. After the install, `slatebox phones on|off|qr|status` and `slatebox tunnel status|token|off` change them without touching your data.
 
 <!-- tabs -->
 
@@ -5734,13 +5784,14 @@ A team address needs nothing but Docker. For a company install, keep the address
 | A team address | `npx slatebox install --team-address acme` | Docker. A Slatebox account to approve the claim. [Team addresses](team-addresses.md) |
 | Your own domain | `npx slatebox install --domain boards.example.com` | DNS pointed at the server and ports 80 and 443 open. Slatebox gets and renews the certificate. |
 | Your own proxy | `npx slatebox install --url https://boards.example.com` | A proxy that ends HTTPS and forwards WebSocket upgrades to port 7070. [Behind your own proxy](#behind-your-own-proxy) |
-| This computer only | `npx slatebox install --local` | Nothing more: `http://localhost` on a free port from 7070. |
+| Your own Cloudflare Tunnel | `npx slatebox install --cloudflare-tunnel boards.example.com --cloudflare-tunnel-token-file ./tunnel-token` | A Cloudflare account with your domain on it. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md) |
+| This computer only | `npx slatebox install --local` | Nothing more: `http://localhost` on a free port from 7070. No phones. |
 
 To leave a team address for your own domain, run the installer again with `--domain`; your data stays. Turn on [single sign-on](single-sign-on.md) with `--sso`.
 
 ### Your own tunnel
 
-A tunnel in your own Cloudflare account works the same way as a team address. Create a tunnel there, route its public hostname to `http://localhost:7070`, and give the container its token and address in a file only you can read:
+A tunnel in your own Cloudflare account works the same way as a team address. The installer sets it up from a tunnel token, or creates the tunnel with a scoped API token it uses once: [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md). To run the container yourself, create a tunnel there, route its public hostname to `http://localhost:7070` with the HTTP Host Header set to that hostname, and give the container its token and address in a file only you can read:
 
 <!-- tabs -->
 
@@ -6060,7 +6111,10 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_AI_PRIVATE_ENDPOINTS` | `off` lets people and teams connect models at public addresses only. Default `on`: they may also use your network and `host.docker.internal`. Your own connections are not affected. |
 | `SLATEBOX_SSO` | `keycloak` turns on the bundled Keycloak, for [single sign-on](single-sign-on.md) across the whole server. Off by default. A team's own single sign-on and SCIM need no option. |
 | `SLATEBOX_SSO_ONLY` | `true`, with `SLATEBOX_SSO=keycloak`: single sign-on is the only way in. |
-| `SLATEBOX_SSO_ADMIN` | `open` (default) or `closed`, with `SLATEBOX_SSO=keycloak`. `closed` takes the Keycloak admin console off the published port. |
+| `SLATEBOX_SSO_ADMIN` | `open` or `closed`, with `SLATEBOX_SSO=keycloak`. `closed` takes the Keycloak admin console off the published port. Default `open`, or `closed` with `SLATEBOX_TUNNEL_TOKEN`. |
+| `SLATEBOX_SSO_ADMIN_PUBLIC` | `yes`, with `SLATEBOX_SSO_ADMIN=open` and `SLATEBOX_TUNNEL_TOKEN`: opens the Keycloak admin console on the tunnel's public address. |
+| `SLATEBOX_MOBILE` | `on` or `off`: whether the [Slatebox phone app](phones-for-your-own-server.md) can sign in. `on` needs an `https://` `SLATEBOX_URL` with a public name. `off` is final; otherwise **Admin** › **Phones** decides. Default on with `SLATEBOX_TUNNEL_TOKEN`; otherwise off until an administrator turns it on. |
+| `SLATEBOX_SIGNUP` | `invite` or `open`: who can create an account. `invite` lets in invited people and people single sign-on admits, with no guests. Default `invite` with `SLATEBOX_TUNNEL_TOKEN`, `open` otherwise. |
 | `SLATEBOX_AUDIT_RETENTION_DAYS` | How many days the [activity log](single-sign-on.md#activity-log) keeps its entries: a whole number of 30 or more, or `0` to keep them until you remove them. Default `365`. 2.2.1 and later. |
 | `SLATEBOX_KEY_ENCRYPTION_KEY` | 32 random bytes in base64, made with `openssl rand -base64 32`. Lets people and teams save their own AI and call keys, encrypted. Keep it for the life of the server and store it with your backups: after a change, saved keys must be added again. |
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
@@ -6241,6 +6295,8 @@ docker compose exec slatebox slatebox version
 | Certificate error with built-in HTTPS | The certificate is not issued yet. Check that DNS points here and ports 80 and 443 reach the container. `[proxy]` log lines give the reason. |
 | Edits do not reach a second browser | Your proxy must forward WebSocket upgrades. |
 | A team address does not answer | `npx slatebox status` shows the tunnel and its connections; `npx slatebox logs --service tunnel` says why. |
+| Cloudflare error 1033 or 530 | The tunnel is not connected. The server must reach Cloudflare on port 7844, TCP and UDP, outbound. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md#troubleshooting) |
+| A phone cannot sign in | [Phones for your own server](phones-for-your-own-server.md#troubleshooting) |
 | A restore says the file is not a complete backup | The file is empty or cut short. Back up again and check for `Backup complete`. |
 
 With single sign-on on, also see [its troubleshooting](single-sign-on.md#troubleshooting).
@@ -6386,6 +6442,182 @@ The file format is open: see [Team export format](https://github.com/Slatebox/sl
 
 ---
 
+# Phones for your own server
+
+Source: https://docs.slatebox.com/Installation/phones-for-your-own-server.md · Page: https://docs.slatebox.com/installation/phones-for-your-own-server/
+
+Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
+
+You need three things:
+
+1. An https address with a public name, such as a team address `https://<name>.slatebox.team`.
+2. Phones turned on for the server.
+3. The app on each phone, pointed at your address.
+
+## Choose an address
+
+The installer asks where Slatebox answers. Pick the address before people start signing in: moving to another address later signs everyone out of their phones and apps.
+
+| Address | Phones | What you need |
+| --- | --- | --- |
+| A free team address, `https://<name>.slatebox.team` (recommended) | Work anywhere, on by default | Docker. [Team addresses](team-addresses.md) |
+| Your own Cloudflare Tunnel | Work anywhere, on by default | A Cloudflare account and a domain on it. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md) |
+| Your own domain | Work wherever that address answers | DNS and HTTPS, or your own proxy. [Your own domain](install-with-docker.md#your-own-domain) |
+| Only this computer, `http://localhost` | No | Nothing. To use phones later, give the server an address. |
+
+A server on your company network or VPN only works too. [Phones on a private network](phones-on-a-private-network.md)
+
+## Turn phones on
+
+With a team address or your own tunnel, phones are on unless you say otherwise. The installer asks:
+
+> Let people use the Slatebox phone app with this server? They sign in with their own account here or your company sign-in. Slates stay on this server; the app keeps a small offline copy.
+
+<!-- tabs -->
+
+```sh New install
+npx slatebox install --team-address acme --mobile on --signup invite
+```
+
+```sh Installed server
+slatebox phones on       # let phones sign in
+slatebox phones status   # on or off, and the address phones use
+slatebox phones off      # stop every phone, at its next request
+```
+
+<!-- /tabs -->
+
+An administrator can also switch phones on and off in **Admin** › **Phones**. `slatebox phones off` is final: the switch in **Admin** › **Phones** stays off until you run `slatebox phones on`.
+
+Phones need an https address with a public name. The server refuses to start with `SLATEBOX_MOBILE=on` and an `http://` address, `localhost` or a bare IP address. [Options](install-with-docker.md#options)
+
+## Pair a phone
+
+1. Open `https://<your address>/mobile` on the phone, or scan its QR code. The installer prints it at the end of the install, `slatebox phones qr` prints it again, and it is in **Admin** › **Phones** and **Account** › **Devices**.
+2. Tap **Open in Slatebox**. The app opens with your server's address filled in. You can also type the address yourself under **Your team's own server**.
+3. Sign in on your server's own sign-in page, with your password or your company sign-in, and allow the app.
+
+You get your slates in the app, with live changes from the people editing them. The QR code and the page hold no secret: everyone still signs in with their own account.
+
+The app keeps a small offline copy of the slates you opened. When your server cannot be reached, the app says so and shows that copy.
+
+## The phone checks it is your server
+
+At the first sign-in, the phone remembers your server's identity, a key that lives in your server's database. Before it sends a sign-in again, it checks that the address still answers with that key. If the address ever answers from another server, the phone refuses to send anything and says so.
+
+A restored backup keeps the key. A new install on an empty data volume has a new key: people remove the server from the app and add it again.
+
+## Who can sign up
+
+A server people can reach from the internet is invite-only by default: nobody creates an account without an invitation, and guests are off.
+
+| `--signup` | `SLATEBOX_SIGNUP` | Who can create an account |
+| --- | --- | --- |
+| `invite` (default with a team address or your own tunnel) | `invite` | People a team admin invites from **Manage team**, and people your [single sign-on](single-sign-on.md) lets in |
+| `open` | `open` | Anyone who can reach the address |
+
+Invitations are sent by email, so set `SLATEBOX_MAIL_URL` first. Sign-in, sign-up and password reset are rate-limited for each network address.
+
+## See and remove phones
+
+| Where | What you can do |
+| --- | --- |
+| **Account** › **Devices** | See the phones signed in to your account, and sign one out |
+| **Admin** › **Phones** | Turn phones on or off, show the QR code, see every signed-in phone, sign one out, or sign out all of them |
+
+## Stop access
+
+| To stop | Do this | What happens |
+| --- | --- | --- |
+| One phone | Sign it out in **Account** › **Devices** or **Admin** › **Phones**, or sign out in the app | That phone is signed out at its next request |
+| One person | Remove the person's account, or deactivate it through [SCIM](single-sign-on.md#provisioning-with-scim) | Their phones are refused at their next sign-in refresh |
+| Every phone | `slatebox phones off`, or the switch in **Admin** › **Phones** | Every phone is refused at its next request |
+| The whole address | `slatebox tunnel off`, or delete the tunnel in Cloudflare | The address stops answering. Slatebox keeps running on this computer |
+
+## Troubleshooting
+
+| What the phone or browser shows | Fix |
+| --- | --- |
+| "Phone app is off on `<host>`" | Turn phones on: **Admin** › **Phones** or `slatebox phones on`. |
+| The app says the address "doesn't answer as a Slatebox server" | The address typed must be the server's `SLATEBOX_URL` exactly, with `https://` and no path. `slatebox phones status` prints the address to use. |
+| "Slatebox is set up for another address" (421) | The tunnel's hostname is not the server's address. Set the tunnel's public hostname, and its HTTP Host Header, to the host in `SLATEBOX_URL`. |
+| Cloudflare error 1033 or 530 | The tunnel is not connected. `slatebox tunnel status` shows its connections and `slatebox logs --service tunnel` says why. The server must reach Cloudflare on port 7844, TCP and UDP, outbound. |
+| Cloudflare error 502 | The tunnel sends to the wrong place. Its service is `http://localhost:7070`. |
+| A sign-in page from Cloudflare Access instead of Slatebox | Cloudflare Access is in front of the address, and the app cannot sign in through it. Take Access off this hostname. |
+| The app says it can't reach the server right now | The server or its tunnel is down. The app shows its offline copy and checks again by itself. |
+| The app says the server's identity changed | The address now answers from another server. If you reinstalled on an empty data volume on purpose, remove the server from the app and add it again. Otherwise do not sign in, and check who runs the address. |
+
+More: [the install guide's troubleshooting](install-with-docker.md#troubleshooting) · [What stays on your server](what-stays-on-your-server.md)
+
+## Questions
+
+### Do phones cost anything on a self-hosted Slatebox?
+
+No. Phone access is free on every self-hosted Slatebox, and a team address is free too.
+
+### Does the phone connect to my database?
+
+No. The phone uses your server's https address only: sign-in, the Slatebox API and live updates. Your database is never reachable from outside the container.
+
+### Can I use phones on a server that only answers on localhost?
+
+No. A phone needs an https address with a public name. Run `npx slatebox install` again with a team address, your own tunnel or your own domain; your data stays.
+
+---
+
+# Phones on a private network
+
+Source: https://docs.slatebox.com/Installation/phones-on-a-private-network.md · Page: https://docs.slatebox.com/installation/phones-on-a-private-network/
+
+The Slatebox phone app works with a server that only answers inside your network, as long as two things hold:
+
+- The address is `https://` with a name, such as `https://boards.corp.example.com`.
+- Its certificate comes from a public certificate authority, one phones trust without setup.
+
+Phones then work wherever they reach that address: in the office, or on your VPN or tailnet. The app never signs in over plain `http://`.
+
+## Tailscale
+
+Tailscale gives the server a name in your tailnet with a public certificate.
+
+<!-- tabs -->
+
+```sh Shell
+# On the machine that runs Slatebox
+tailscale serve --bg 7070
+npx slatebox install --url https://slatebox-host.your-tailnet.ts.net --mobile on
+```
+
+<!-- /tabs -->
+
+Use the name `tailscale serve` prints. Install Tailscale on each phone and join the tailnet; the phone then opens the address like any other. If live changes do not reach the phone, the app checks for changes by itself about every 20 seconds.
+
+## Internal DNS with a public certificate
+
+Point a name on your own domain at the server inside your network, and give your proxy a certificate for it from a public certificate authority (a DNS challenge works without the name being reachable from the internet). Then run:
+
+<!-- tabs -->
+
+```sh Shell
+npx slatebox install --url https://boards.corp.example.com --mobile on
+```
+
+<!-- /tabs -->
+
+Your proxy ends HTTPS and forwards to port 7070, with WebSocket upgrades. [Behind your own proxy](install-with-docker.md#behind-your-own-proxy)
+
+## Not supported
+
+| Setup | Why |
+| --- | --- |
+| A certificate from a private certificate authority | The phone app does not trust it. |
+| A self-signed certificate | The same. |
+| `http://` or a bare IP address | The app signs in over https to a named address only. |
+
+For an address that works anywhere with nothing to set up, use a [team address](team-addresses.md) or [your own Cloudflare Tunnel](own-cloudflare-tunnel.md). [Phones for your own server](phones-for-your-own-server.md)
+
+---
+
 # Run your own Slatebox
 
 Source: https://docs.slatebox.com/Installation/self-hosting.md · Page: https://docs.slatebox.com/installation/self-hosting/
@@ -6404,7 +6636,7 @@ Pick a team address and approve a code in your browser. Slatebox runs at `https:
 
 ## What you get
 
-- **A team address with HTTPS**, through a secure tunnel: nothing is opened on your router. [Team addresses](team-addresses.md)
+- **A team address with HTTPS**, for browsers and [phones](phones-for-your-own-server.md): nothing is opened on your router. [Team addresses](team-addresses.md)
 - **Live collaboration** over the same address. **Starts on boot.**
 - **One container**, `ghcr.io/slatebox/slatebox`: the app, live collaboration, database and Keycloak, with your data in one volume.
 - **Free**, with no limits from us. AI is whatever you connect. [Who pays for what](self-host-costs.md)
@@ -6676,6 +6908,8 @@ docker compose exec slatebox slatebox sso admin-password
 
 Slatebox keeps brute-force protection and sign-in events on in the `master` realm at every start, so password guessing is slowed and recorded.
 
+With a team address or your own tunnel, the console is closed on the public address from the start: open it there with `SLATEBOX_SSO_ADMIN=open` together with `SLATEBOX_SSO_ADMIN_PUBLIC=yes`, and close it again once you are done.
+
 Once your company's sign-in works, close the console on the public address: start the container again with `SLATEBOX_SSO_ADMIN=closed`. `/auth/admin/` and the `master` realm then answer "not found", and sign-in keeps working. To change settings later, start it without that option. Behind your own proxy, you can instead allow `/auth/admin/` and `/auth/realms/master/` only from your network.
 
 ## Add your company's sign-in
@@ -6854,6 +7088,8 @@ The installer prints a short code and offers to open your browser. Sign in to yo
 - The container starts again when the machine does, and reconnects on the same address.
 - Your address is public; your slates are not. People still sign in or open a share link.
 - The tunnel takes uploads of up to 100 MB, more than Slatebox itself accepts, so uploads work as they do anywhere else.
+- Phones work at the address, and phones are on by default. [Phones for your own server](phones-for-your-own-server.md)
+- With a team address, new accounts are by invitation only, and Keycloak's admin console is closed on the address. [What stays on your server](what-stays-on-your-server.md)
 
 The install keeps one credential for the address, on the computer that installed: `~/.slatebox/installs/<name>/credentials.json`, mode 0600. It can fetch the tunnel token again and give the address back, and nothing else.
 
@@ -6880,14 +7116,15 @@ npx slatebox uninstall              # also gives the address back, unless --keep
 
 Each claim, rename or reconnect is approved in your browser.
 
-## When an address is released
+## When an address is suspended or released
+
+A name is only ever yours: once you claim it, it is never given to another account, not even after it is released. So a phone or an app that signed in to your address never reaches someone else's server there.
 
 | When | What happens |
 | --- | --- |
-| It never connects within 24 hours of the claim | It is released |
-| It has not connected for 60 days | The owner gets an email |
-| It has not connected for 90 days | It is released |
-| You release it | The name is held for your account for 30 days |
+| It has not connected for 24 hours | It is suspended: the address answers 451, and the name is held for your account. It answers again as soon as Slatebox connects |
+| It has not connected for 120 days | It is released, and the owner gets an email. Only the same account can claim the name again |
+| You release it | The tunnel stops. Only your account can claim the name again |
 
 Report abuse of a team address to abuse@slatebox.com.
 
@@ -6951,6 +7188,53 @@ Security fixes go into the newest release of each part. Staying on the newest im
 
 ---
 
+# What stays on your server
+
+Source: https://docs.slatebox.com/Installation/what-stays-on-your-server.md · Page: https://docs.slatebox.com/installation/what-stays-on-your-server/
+
+Everything your team makes in a self-hosted Slatebox stays on the machine that runs it. With a team address or your own Cloudflare Tunnel:
+
+> HTTPS ends at Cloudflare; your slates, files and database stay on your server.
+
+## Where each thing lives
+
+| What | Where |
+| --- | --- |
+| Slates, comments, files and pictures | Your server's database and data volume |
+| Accounts, passwords and passkeys | Your server's database |
+| Single sign-on (Keycloak) | Inside your container |
+| AI and call keys people save | Your server's database, encrypted with your key encryption key |
+| The database itself | Inside the container, never reachable from outside it. Or your own MongoDB with `MONGO_URL` |
+| Backups | Where you keep them |
+
+## What passes through others
+
+| Who | With a team address | With your own Cloudflare Tunnel | With your own domain |
+| --- | --- | --- | --- |
+| Cloudflare | Ends HTTPS and carries each request to your container | The same, in your own Cloudflare account | Nothing, unless your DNS or proxy is on Cloudflare |
+| Slatebox Cloud | Knows the name, the account that claimed it and whether the tunnel is connected. Never holds the tunnel token, a slate or a file | Nothing | Nothing |
+
+Slatebox Cloud's part is only the address: running tunnels keep working when Slatebox Cloud is down.
+
+## Phones
+
+| What | Where |
+| --- | --- |
+| Sign-in | Your server's own sign-in page, in the phone's browser |
+| The phone's sign-in tokens | The phone's Keychain or Keystore, for your server's address only. Signed out from **Account** › **Devices** or **Admin** › **Phones** |
+| Slates the phone opened | A small offline copy on the phone |
+| Your server's identity | A public key the phone remembers, so it never signs in to another server at your address |
+
+The phone reaches your server through its https address only. [Phones for your own server](phones-for-your-own-server.md)
+
+## Your address is public; your slates are not
+
+A team address or tunnel makes the sign-in page reachable from the internet. People still need an account, and a new server lets only invited people create one. Public and share-link slates are readable by anyone with the link, as on any Slatebox. [Who can sign up](phones-for-your-own-server.md#who-can-sign-up)
+
+To keep the server off the internet, use your company network or VPN. [Phones on a private network](phones-on-a-private-network.md)
+
+---
+
 # Who pays for what on your own server
 
 Source: https://docs.slatebox.com/Installation/self-host-costs.md · Page: https://docs.slatebox.com/installation/self-host-costs/
@@ -6972,6 +7256,115 @@ Slatebox Pro exists only on Slatebox Cloud. Nobody on your own server needs Slat
 People's own AI keys are encrypted with `SLATEBOX_KEY_ENCRYPTION_KEY` (32 random bytes, base64). Add it with `-e SLATEBOX_KEY_ENCRYPTION_KEY=…`, as in [Options](install-with-docker.md#options), and keep it with your backups.
 
 [Install with Docker](install-with-docker.md) · [Use your own keys](../Using-Slatebox/own-keys.md)
+
+---
+
+# Your own Cloudflare Tunnel
+
+Source: https://docs.slatebox.com/Installation/own-cloudflare-tunnel.md · Page: https://docs.slatebox.com/installation/own-cloudflare-tunnel/
+
+Put your own Slatebox on a name in your own domain, such as `https://boards.example.com`, through a Cloudflare Tunnel in your own Cloudflare account. The container connects out to Cloudflare, so nothing is opened on your machine or router, and Slatebox is not in the path.
+
+HTTPS ends at Cloudflare; your slates, files and database stay on your server. [What stays on your server](what-stays-on-your-server.md)
+
+You need a Cloudflare account with your domain on it. Without one, a free team address does the same with nothing to set up. [Team addresses](team-addresses.md)
+
+## Paste a tunnel token
+
+1. In the Cloudflare dashboard, open **Zero Trust** › **Networks** › **Tunnels** and create a tunnel of type **Cloudflared**. Name it after the server.
+2. Copy its token and save it in a file only you can read, such as `tunnel-token` with mode 0600. You get no further use from the install commands Cloudflare shows: the Slatebox container runs the connector itself.
+3. Add a **Public hostname**: your hostname, such as `boards.example.com`, with service type `HTTP` and URL `localhost:7070`.
+4. Under that hostname's **HTTP Settings**, set **HTTP Host Header** to the same hostname.
+5. Run the installer:
+
+<!-- tabs -->
+
+```sh Shell
+npx slatebox install --cloudflare-tunnel boards.example.com \
+  --cloudflare-tunnel-token-file ./tunnel-token
+```
+
+<!-- /tabs -->
+
+The installer checks the token where you run it and shows only the tunnel's id, never the token. It sets `SLATEBOX_URL=https://boards.example.com` and keeps the token with the install's other secrets: `secrets.env` with mode 0600, or a Kubernetes Secret mounted at `/data/tunnel/token`. You can delete your `tunnel-token` file afterwards.
+
+Once Slatebox starts, the installer checks that `https://boards.example.com` answers as this server. It ends with the one-time setup link for the first account, and a QR code for [phones](phones-for-your-own-server.md).
+
+The hostname is a public name with dots, without a port, a path or a wildcard. From a script or a coding agent, `--cloudflare-tunnel-token-env NAME` reads the token from an environment variable instead of a file.
+
+## Let the installer create the tunnel
+
+The installer can create the tunnel, its public hostname and its DNS record for you. Give it a Cloudflare API token with only these permissions:
+
+| Permission | Scope |
+| --- | --- |
+| Account › Cloudflare Tunnel › Edit | Your account |
+| Zone › DNS › Edit | The one zone that holds the hostname |
+
+<!-- tabs -->
+
+```sh Shell
+export CLOUDFLARE_API_TOKEN=your-scoped-token   # in your own terminal
+npx slatebox install --cloudflare-tunnel boards.example.com \
+  --cloudflare-api-token-env CLOUDFLARE_API_TOKEN
+```
+
+<!-- /tabs -->
+
+- The API token is used once, during the install, and never saved. Delete it in Cloudflare afterwards.
+- The installer creates a tunnel named after the install, routes the hostname to `http://localhost:7070` with the HTTP Host Header set, and adds a proxied DNS record.
+- It refuses when a DNS record for the hostname already exists, so it never replaces one of yours.
+- Running it again finds the same tunnel by name and changes nothing.
+- `--cloudflare-api-token-file <file>` reads the API token from a file instead.
+
+## What the installer sets
+
+With your own tunnel, the server is reachable from the internet, so the installer chooses the safe defaults:
+
+| Setting | Default with a tunnel | Change it with |
+| --- | --- | --- |
+| Phones | On | `--mobile off`, or **Admin** › **Phones** |
+| Sign-up | Invited people only | `--signup open` |
+| Keycloak's admin console | Closed on the public address | `SLATEBOX_SSO_ADMIN=open` together with `SLATEBOX_SSO_ADMIN_PUBLIC=yes` (installer: `--sso-admin open --sso-admin-public`) |
+
+The review before the install says it plainly, for example: "Reachable from: the internet at https://boards.example.com through Cloudflare (HTTPS ends at Cloudflare). Phone app: on. Sign-up: invite only."
+
+## Manage the tunnel
+
+<!-- tabs -->
+
+```sh Shell
+slatebox tunnel status   # the address, the tunnel's id and its connections
+slatebox tunnel token    # give the install a new tunnel token, after you refresh it in Cloudflare
+slatebox tunnel off      # stop using the tunnel; Slatebox keeps running on this computer
+```
+
+<!-- /tabs -->
+
+More than one connection you do not recognize suggests the token was copied: refresh it in Cloudflare and run `slatebox tunnel token`.
+
+## Moving an existing server to the tunnel
+
+Your data stays when the address changes, but everything tied to the old address stops working. The installer lists it and asks before it changes anything:
+
+- Passkeys: people sign in with their password or single sign-on, then add a passkey again.
+- Phones, connected apps and agents signed in with the old address: they sign in again.
+- Single sign-on: providers you set up in Keycloak need the new address as their redirect address.
+- Links people saved or shared with the old address.
+
+With `--yes` (a script or an agent), the installer makes this move only with `--confirm-address-change`.
+
+## Troubleshooting
+
+| What you see | Fix |
+| --- | --- |
+| "Slatebox is set up for another address" (421) | The public hostname or its HTTP Host Header is not the host in `SLATEBOX_URL`. |
+| Cloudflare error 1033 or 530 | The connector is not running. `slatebox tunnel status`, then `slatebox logs --service tunnel`. The server must reach Cloudflare on port 7844, TCP and UDP, outbound. |
+| Cloudflare error 502 | The hostname's service is not `http://localhost:7070`. |
+| A Cloudflare Access sign-in page | Access is in front of the hostname. The phone app and the API cannot sign in through it: take Access off this hostname. |
+| The installer says the address answers for another issuer | `SLATEBOX_URL` and the hostname differ. Run the installer again with the tunnel's public hostname in `--cloudflare-tunnel <hostname>`. |
+
+Phones: [Phones for your own server](phones-for-your-own-server.md) · Every option: [the install guide](install-with-docker.md)
 
 ---
 

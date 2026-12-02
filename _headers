@@ -28,6 +28,8 @@
   Link: <https://docs.slatebox.com/using-slatebox/linear-boards/>; rel="canonical"
 /Using-Slatebox/mermaid.md
   Link: <https://docs.slatebox.com/using-slatebox/mermaid/>; rel="canonical"
+/Using-Slatebox/offline-and-install.md
+  Link: <https://docs.slatebox.com/using-slatebox/offline-and-install/>; rel="canonical"
 /Using-Slatebox/own-keys.md
   Link: <https://docs.slatebox.com/using-slatebox/own-keys/>; rel="canonical"
 /Using-Slatebox/pricing.md
@@ -136,6 +138,12 @@
   Link: <https://docs.slatebox.com/installation/install-with-docker/>; rel="canonical"
 /Installation/move-your-team.md
   Link: <https://docs.slatebox.com/installation/move-your-team/>; rel="canonical"
+/Installation/own-cloudflare-tunnel.md
+  Link: <https://docs.slatebox.com/installation/own-cloudflare-tunnel/>; rel="canonical"
+/Installation/phones-for-your-own-server.md
+  Link: <https://docs.slatebox.com/installation/phones-for-your-own-server/>; rel="canonical"
+/Installation/phones-on-a-private-network.md
+  Link: <https://docs.slatebox.com/installation/phones-on-a-private-network/>; rel="canonical"
 /Installation/self-host-costs.md
   Link: <https://docs.slatebox.com/installation/self-host-costs/>; rel="canonical"
 /Installation/self-hosted-whiteboard-with-sso.md
@@ -148,3 +156,5 @@
   Link: <https://docs.slatebox.com/installation/team-addresses/>; rel="canonical"
 /Installation/versions-and-updates.md
   Link: <https://docs.slatebox.com/installation/versions-and-updates/>; rel="canonical"
+/Installation/what-stays-on-your-server.md
+  Link: <https://docs.slatebox.com/installation/what-stays-on-your-server/>; rel="canonical"

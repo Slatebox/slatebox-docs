@@ -24,7 +24,7 @@ Pick a team address and approve a code in your browser. Slatebox runs at `https:
 
 ## What you get
 
-- **A team address with HTTPS**, through a secure tunnel: nothing is opened on your router. [Team addresses](team-addresses.md)
+- **A team address with HTTPS**, for browsers and [phones](phones-for-your-own-server.md): nothing is opened on your router. [Team addresses](team-addresses.md)
 - **Live collaboration** over the same address. **Starts on boot.**
 - **One container**, `ghcr.io/slatebox/slatebox`: the app, live collaboration, database and Keycloak, with your data in one volume.
 - **Free**, with no limits from us. AI is whatever you connect. [Who pays for what](self-host-costs.md)

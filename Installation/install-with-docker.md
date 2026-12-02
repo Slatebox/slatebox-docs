@@ -3,7 +3,7 @@
 ## Agent prompt
 
 ```text
-Help me install my own Slatebox with the slatebox installer from npm (npx -y slatebox@latest). First run npx -y slatebox@latest agent-prompt and follow the brief it prints exactly. Ask me, do not guess: where it runs (this computer with Docker, a Linux server over SSH as user@host, Kubernetes with which context and namespace, or files only), the address (a free team address https://<name>.slatebox.team, which I claim by approving a code in my browser; my own domain for HTTPS; or this computer only), the admin email, and the AI: none for now, or which providers and models. Slatebox has no default AI provider: any cloud provider the installer lists, or any OpenAI-compatible endpoint I run, on this computer or in my company. Never write a key into a file or a flag: ask me to export each key in an environment variable and pass key=env:NAME. Write slatebox.yaml, run npx -y slatebox@latest plan --answers slatebox.yaml --json, and show me the whole plan. Run install with --yes only after I say yes to that plan. Never add --install-docker, --new-encryption-key or --delete-data unless I ask for them. Report the address, tell me to run npx slatebox setup-link in my own terminal and open the one-time link it prints to create the first account (never run it yourself or ask me for the link), and tell me where SLATEBOX_KEY_ENCRYPTION_KEY is stored so I can back it up.
+Help me install my own Slatebox with the slatebox installer from npm (npx -y slatebox@latest). First run npx -y slatebox@latest agent-prompt and follow the brief it prints exactly. Ask me, do not guess: where it runs (this computer with Docker, a Linux server over SSH as user@host, Kubernetes with which context and namespace, or files only), the address (a free team address https://<name>.slatebox.team, which I claim by approving a code in my browser; my own domain for HTTPS; or this computer only), the admin email, and the AI: none for now, or which providers and models. Slatebox has no default AI provider: any cloud provider the installer lists, or any OpenAI-compatible endpoint I run, on this computer or in my company. Never write a key into a file or a flag: ask me to export each key in an environment variable and pass key=env:NAME. Write slatebox.yaml, run npx -y slatebox@latest plan --answers slatebox.yaml --json, and show me the whole plan. Run install with --yes only after I say yes to that plan. Never add --install-docker, --new-encryption-key or --delete-data unless I ask for them. Ask whether people should use the Slatebox phone app with this server (--mobile on or off; phones need an https address with a public name) and who can create an account (--signup invite, the default for a team address or a tunnel, or open). For a tunnel in my own Cloudflare account, ask for the hostname and pass --cloudflare-tunnel <hostname> --cloudflare-tunnel-token-file <file>; never ask me to paste a tunnel token. Never make the server reachable from the internet unless I said so. Report the address, tell me to run npx slatebox setup-link in my own terminal and open the one-time link it prints to create the first account (never run it yourself or ask me for the link), and tell me where SLATEBOX_KEY_ENCRYPTION_KEY is stored so I can back it up.
 
 Read the official guide at https://docs.slatebox.com/Installation/install-with-docker.md first. Tell me what you verified and which steps I still need to do.
 
@@ -66,6 +66,7 @@ npx slatebox@latest install export --format helm --out ./slatebox-deploy
 - The install waits for health. If it fails, the previous state is put back (exit 5).
 - Running it again with the same answers changes nothing. `--name <id>` keeps several installs side by side.
 - No questions, from a script or a coding agent: `npx slatebox install --team-address acme --yes`.
+- Phones: `--mobile on|off`. Sign-up: `--signup invite|open`. A team address or a tunnel defaults to phones on and invited people only. [Phones for your own server](phones-for-your-own-server.md)
 - Flags for every question: `npx slatebox@latest --help`.
 
 ## Let an agent install it
@@ -81,6 +82,8 @@ npx slatebox@latest agent-prompt
 <!-- /tabs -->
 
 The agent writes an answers file, shows you the plan and installs only after your yes. An agent never gets a question on screen: a missing answer is exit 3 with each question, its choices and the flag that answers it.
+
+An agent never makes your server reachable from the internet on its own: a team address or a tunnel needs its flag (`--team-address`, or `--cloudflare-tunnel <hostname>`), and phones and sign-up are set with `--mobile on|off` and `--signup invite|open`. After the install, `slatebox phones on|off|qr|status` and `slatebox tunnel status|token|off` change them without touching your data.
 
 <!-- tabs -->
 
@@ -133,13 +136,14 @@ A team address needs nothing but Docker. For a company install, keep the address
 | A team address | `npx slatebox install --team-address acme` | Docker. A Slatebox account to approve the claim. [Team addresses](team-addresses.md) |
 | Your own domain | `npx slatebox install --domain boards.example.com` | DNS pointed at the server and ports 80 and 443 open. Slatebox gets and renews the certificate. |
 | Your own proxy | `npx slatebox install --url https://boards.example.com` | A proxy that ends HTTPS and forwards WebSocket upgrades to port 7070. [Behind your own proxy](#behind-your-own-proxy) |
-| This computer only | `npx slatebox install --local` | Nothing more: `http://localhost` on a free port from 7070. |
+| Your own Cloudflare Tunnel | `npx slatebox install --cloudflare-tunnel boards.example.com --cloudflare-tunnel-token-file ./tunnel-token` | A Cloudflare account with your domain on it. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md) |
+| This computer only | `npx slatebox install --local` | Nothing more: `http://localhost` on a free port from 7070. No phones. |
 
 To leave a team address for your own domain, run the installer again with `--domain`; your data stays. Turn on [single sign-on](single-sign-on.md) with `--sso`.
 
 ### Your own tunnel
 
-A tunnel in your own Cloudflare account works the same way as a team address. Create a tunnel there, route its public hostname to `http://localhost:7070`, and give the container its token and address in a file only you can read:
+A tunnel in your own Cloudflare account works the same way as a team address. The installer sets it up from a tunnel token, or creates the tunnel with a scoped API token it uses once: [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md). To run the container yourself, create a tunnel there, route its public hostname to `http://localhost:7070` with the HTTP Host Header set to that hostname, and give the container its token and address in a file only you can read:
 
 <!-- tabs -->
 
@@ -459,7 +463,10 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_AI_PRIVATE_ENDPOINTS` | `off` lets people and teams connect models at public addresses only. Default `on`: they may also use your network and `host.docker.internal`. Your own connections are not affected. |
 | `SLATEBOX_SSO` | `keycloak` turns on the bundled Keycloak, for [single sign-on](single-sign-on.md) across the whole server. Off by default. A team's own single sign-on and SCIM need no option. |
 | `SLATEBOX_SSO_ONLY` | `true`, with `SLATEBOX_SSO=keycloak`: single sign-on is the only way in. |
-| `SLATEBOX_SSO_ADMIN` | `open` (default) or `closed`, with `SLATEBOX_SSO=keycloak`. `closed` takes the Keycloak admin console off the published port. |
+| `SLATEBOX_SSO_ADMIN` | `open` or `closed`, with `SLATEBOX_SSO=keycloak`. `closed` takes the Keycloak admin console off the published port. Default `open`, or `closed` with `SLATEBOX_TUNNEL_TOKEN`. |
+| `SLATEBOX_SSO_ADMIN_PUBLIC` | `yes`, with `SLATEBOX_SSO_ADMIN=open` and `SLATEBOX_TUNNEL_TOKEN`: opens the Keycloak admin console on the tunnel's public address. |
+| `SLATEBOX_MOBILE` | `on` or `off`: whether the [Slatebox phone app](phones-for-your-own-server.md) can sign in. `on` needs an `https://` `SLATEBOX_URL` with a public name. `off` is final; otherwise **Admin** › **Phones** decides. Default on with `SLATEBOX_TUNNEL_TOKEN`; otherwise off until an administrator turns it on. |
+| `SLATEBOX_SIGNUP` | `invite` or `open`: who can create an account. `invite` lets in invited people and people single sign-on admits, with no guests. Default `invite` with `SLATEBOX_TUNNEL_TOKEN`, `open` otherwise. |
 | `SLATEBOX_AUDIT_RETENTION_DAYS` | How many days the [activity log](single-sign-on.md#activity-log) keeps its entries: a whole number of 30 or more, or `0` to keep them until you remove them. Default `365`. 2.2.1 and later. |
 | `SLATEBOX_KEY_ENCRYPTION_KEY` | 32 random bytes in base64, made with `openssl rand -base64 32`. Lets people and teams save their own AI and call keys, encrypted. Keep it for the life of the server and store it with your backups: after a change, saved keys must be added again. |
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
@@ -640,6 +647,8 @@ docker compose exec slatebox slatebox version
 | Certificate error with built-in HTTPS | The certificate is not issued yet. Check that DNS points here and ports 80 and 443 reach the container. `[proxy]` log lines give the reason. |
 | Edits do not reach a second browser | Your proxy must forward WebSocket upgrades. |
 | A team address does not answer | `npx slatebox status` shows the tunnel and its connections; `npx slatebox logs --service tunnel` says why. |
+| Cloudflare error 1033 or 530 | The tunnel is not connected. The server must reach Cloudflare on port 7844, TCP and UDP, outbound. [Your own Cloudflare Tunnel](own-cloudflare-tunnel.md#troubleshooting) |
+| A phone cannot sign in | [Phones for your own server](phones-for-your-own-server.md#troubleshooting) |
 | A restore says the file is not a complete backup | The file is empty or cut short. Back up again and check for `Backup complete`. |
 
 With single sign-on on, also see [its troubleshooting](single-sign-on.md#troubleshooting).
