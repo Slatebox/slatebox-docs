@@ -1,0 +1,246 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slatebox for Zoom · Slatebox Docs</title><meta name="description" content="Add the Slatebox app to Zoom, start Slatebox Live in a meeting so the agent builds a slate as people talk, turn past Zoom meetings into slates, and remove the app. Covers consent, who sees what, data deletion and troubleshooting."><link rel="canonical" href="https://docs.slatebox.com/using-slatebox/zoom/"><link rel="icon" href="/assets/slatebox.svg"><link rel="alternate" type="text/markdown" href="https://docs.slatebox.com/Using-Slatebox/zoom.md"><link rel="stylesheet" href="/assets/docs.css"><script defer src="/assets/docs.js"></script><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://docs.slatebox.com/#website","name":"Slatebox documentation","url":"https://docs.slatebox.com/","publisher":{"@type":"Organization","@id":"https://slatebox.com/#organization","name":"Slatebox","url":"https://slatebox.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Docs","item":"https://docs.slatebox.com/"},{"@type":"ListItem","position":2,"name":"Slatebox for Zoom","item":"https://docs.slatebox.com/using-slatebox/zoom/"}]},{"@type":"TechArticle","headline":"Slatebox for Zoom","description":"Add the Slatebox app to Zoom, start Slatebox Live in a meeting so the agent builds a slate as people talk, turn past Zoom meetings into slates, and remove the app. Covers consent, who sees what, data deletion and troubleshooting.","url":"https://docs.slatebox.com/using-slatebox/zoom/","inLanguage":"en","isPartOf":{"@id":"https://docs.slatebox.com/#website"},"publisher":{"@id":"https://slatebox.com/#organization"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does a bot join my Zoom meeting?","acceptedAnswer":{"@type":"Answer","text":"No. Slatebox runs in Zoom's Apps panel, and Zoom shares the meeting's audio with it only after you choose Start listening and Slatebox posts its notice in the meeting chat."}},{"@type":"Question","name":"Does everyone in the meeting need Slatebox?","acceptedAnswer":{"@type":"Answer","text":"No. Only the person who starts the agent needs Slatebox and the app. Everyone else sees the notice in the chat, and anyone can opt out without an account."}},{"@type":"Question","name":"What happens to my data when I remove the app from Zoom?","acceptedAnswer":{"@type":"Answer","text":"Slatebox ends your listening, disconnects Zoom, and deletes the transcripts and working records of your Zoom meetings. Your slates stay until you delete them."}}]}]}</script></head><body><a class="skip" href="#content">Skip to content</a><header class="mast"><a class="brand" href="/"><img src="/assets/slatebox.svg" alt="" width="31" height="31">Slatebox <small>Docs</small></a><form class="find" role="search" action="/search/" method="get" data-find><label for="find-q">Search the docs</label><input id="find-q" name="q" type="search" placeholder="Search the docs" autocomplete="off" spellcheck="false" aria-controls="find-results" aria-expanded="false" aria-autocomplete="list"><kbd aria-hidden="true">/</kbd><ul id="find-results" class="find-results" role="listbox" aria-label="Search results" hidden></ul></form><nav aria-label="Main"><a href="/examples/">Examples</a><a href="/using-slatebox/getting-help/">Help</a><a class="star" href="https://github.com/Slatebox/slatebox"><span class="star-long">Star on </span>GitHub<span class="star-count" data-gh-stars hidden></span> ↗</a><a class="app" href="https://app.slatebox.com/new">Open app ↗</a></nav></header><main id="content"><div class="manual"><details class="toc"><summary>Browse documentation</summary><nav aria-label="Documentation sections"><details open><summary>Using Slatebox</summary><a href="/using-slatebox/" >Slatebox user guide</a><a href="/using-slatebox/video-notes/" >Add a video to a slate</a><a href="/using-slatebox/architecture-diagrams-from-github/" >Architecture diagrams from GitHub that update themselves</a><a href="/using-slatebox/choose-your-ai/" >Choose your AI</a><a href="/using-slatebox/icon-credits/" >Cloud icons, credits and licenses</a><a href="/using-slatebox/connect-claude-to-a-whiteboard/" >Connect Claude to a shared whiteboard</a><a href="/using-slatebox/zapier-and-n8n/" >Connect Zapier and n8n</a><a href="/using-slatebox/mermaid/" >Export and import Mermaid</a><a href="/using-slatebox/getting-help/" >Getting help</a><a href="/using-slatebox/import-drawio-into-a-shared-canvas/" >Import draw.io or Visio into a shared canvas</a><a href="/using-slatebox/import-diagrams/" >Import from draw.io, Visio, Lucidchart and more</a><a href="/using-slatebox/invite-agents/" >Invite an outside agent onto a slate</a><a href="/using-slatebox/agent-suggestions/" >Keep or discard what agents suggest</a><a href="/using-slatebox/linear-boards/" >Linear roadmap and cycle boards</a><a href="/using-slatebox/pricing/" >Pricing</a><a href="/using-slatebox/recipes/" >Recipes that keep slates up to date</a><a href="/using-slatebox/send-feedback/" >Send feedback</a><a href="/using-slatebox/signed-off-versions/" >Signed-off diagram versions</a><a href="/using-slatebox/slack-decision-log/" >Slack decision log</a><a href="/using-slatebox/slatebox-business/" >Slatebox Business</a><a href="/using-slatebox/zoom/" aria-current="page">Slatebox for Zoom</a><a href="/using-slatebox/slatebox-pro/" >Slatebox Pro</a><a href="/using-slatebox/integrations/" >The Integrations page</a><a href="/using-slatebox/library/" >The shared library</a><a href="/using-slatebox/top-ups/" >Top-ups and refunds</a><a href="/using-slatebox/call-to-slate/" >Turn a Zoom, Meet or Teams call into a slate</a><a href="/using-slatebox/use-from-your-agent/" >Use Slatebox from your agent</a><a href="/using-slatebox/app-builders/" >Use Slatebox in Lovable, Replit or Bolt</a><a href="/using-slatebox/own-keys/" >Use your own keys</a><a href="/using-slatebox/offline-and-install/" >Work offline and install Slatebox as an app</a></details><details ><summary>SlateboxJS</summary><a href="/developers/" >Build with Slatebox</a><a href="/developers/development/" >Local development</a><a href="/developers/javascriptlibrary/" >SlateboxJS</a><a href="/developers/javascriptlibrary/themeexample/" >Apply a canvas theme</a><a href="/developers/javascriptlibrary/association-properties/" >Association properties</a><a href="/developers/javascriptlibrary/easing/" >Motion and easing</a><a href="/developers/javascriptlibrary/node-methods/" >Node methods</a><a href="/developers/javascriptlibrary/node-properties/" >Node properties</a><a href="/developers/javascriptlibrary/association-methods/" >Relationship methods</a><a href="/developers/javascriptlibrary/slate-methods/" >Slate methods</a><a href="/developers/javascriptlibrary/slate-properties/" >Slate options</a><a href="/developers/javascriptlibrary/creative-slates/" >Use the interactive boards</a></details><details ><summary>HTTP API</summary><a href="/developers/slateboxapi/" >Slatebox HTTP API</a><a href="/developers/slateboxapi/agents-on-the-canvas/" >Agents on the canvas: suggestions, video notes and invited agents</a><a href="/developers/slateboxapi/mcp/" >Connect an assistant: Agents and MCP</a><a href="/developers/slateboxapi/mcp-diagram-server/" >Draw diagrams over MCP</a><a href="/developers/slateboxapi/terminal-and-agents/" >Edit a shared slate from a terminal or an agent</a><a href="/developers/slateboxapi/exec/" >Exec: how agents work with Slatebox</a><a href="/developers/slateboxapi/slates/" >Read and edit a slate</a><a href="/developers/slateboxapi/library/" >The shared library</a><a href="/developers/slateboxapi/agent-actions/" >What else agents can do</a></details><details ><summary>Self-hosting</summary><a href="/installation/install-with-docker/" >Install guide: every option</a><a href="/installation/move-your-team/" >Move to Cloud or to your own server</a><a href="/installation/phones-for-your-own-server/" >Phones for your own server</a><a href="/installation/phones-on-a-private-network/" >Phones on a private network</a><a href="/installation/self-hosting/" >Run your own Slatebox</a><a href="/installation/self-hosted-whiteboard-with-sso/" >Self-host a whiteboard with single sign-on</a><a href="/installation/single-sign-on/" >Single sign-on</a><a href="/installation/team-addresses/" >Team addresses</a><a href="/installation/versions-and-updates/" >Versions and updates</a><a href="/installation/what-stays-on-your-server/" >What stays on your server</a><a href="/installation/self-host-costs/" >Who pays for what on your own server</a><a href="/installation/own-cloudflare-tunnel/" >Your own Cloudflare Tunnel</a></details><details ><summary>Examples</summary><a href="/examples/research-cue-sheet/" >Build a community radio cue sheet</a><a href="/examples/museum-loans/" >Choose two objects for a loan case</a><a href="/examples/review-a-backfill/" >Decide what a reviewer needs before a backfill</a><a href="/examples/agent-spend-cap/" >Decide what happens when an agent hits its budget</a><a href="/examples/telescope-retest/" >Give the planetarium crew a second try</a><a href="/examples/incident-handoff/" >Hand an incident timeline to the next shift</a><a href="/examples/gallery-prerequisite/" >Hang the coast before the moon</a><a href="/examples/connected-notes/" >Keep a connection when you reopen a slate</a><a href="/examples/listening-room/" >Mix two sound sculptures</a><a href="/examples/refund-approval/" >Move a refund decision from a terminal</a><a href="/examples/startup-experiments/" >Plan a design partner experiment</a><a href="/examples/preview-api-edit/" >Preview a triangle before editing the slate</a><a href="/examples/embed-a-walkthrough/" >Put a walkthrough in your team handbook</a><a href="/examples/focus-return/" >Return focus to the print that opened the viewer</a><a href="/examples/field-note-handoff/" >Review two conflicting field notes</a><a href="/examples/theatre-cues/" >Show what changes when a cue moves</a><a href="/examples/sign-in-outage/" >Trace who can still use your product during a sign-in outage</a><a href="/examples/present-the-evidence/" >Walk through evidence in a chosen order</a></details></nav></details><article><div class="crumb"><a href="/" >Docs</a> / Using Slatebox</div><h1>Slatebox for Zoom</h1><section class="agent-tools" id="agent-prompt" aria-label="Use this guide with an agent"><div><button type="button" data-copy-agent hidden>Copy agent prompt</button><a href="/Using-Slatebox/zoom.md" >Read Markdown</a></div><details><summary>View agent prompt</summary><pre tabindex="0" data-agent-prompt>Help me use the Slatebox app for Zoom. Ask whether I want to start the agent inside a Zoom meeting, turn a past Zoom meeting into a slate, or remove the app. Walk me through connecting Zoom on the Slatebox Integrations page, opening Slatebox from Zoom&#39;s Apps panel, signing in, picking a slate and Start listening. Tell me that Slatebox posts a notice in the meeting chat before it hears anything, and how people opt out. If starting inside a meeting is not turned on for my account yet, tell me to use Listen to a call on the slate with Zoom in the browser.
+
+Read https://docs.slatebox.com/Using-Slatebox/zoom.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
+
+If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/zoom.md.</pre></details><span class="agent-status" role="status"></span></section><div class="prose"><p>The Slatebox app for Zoom lets the Slatebox agent build a slate from a Zoom meeting: a mind map of the topics, a decision log, action items with owners, open questions and a recap. It works two ways:</p>
+<ul>
+<li><strong>Slatebox Live in a meeting:</strong> open Slatebox from Zoom&#39;s <strong>Apps</strong> panel, pick a slate and choose <strong>Start listening</strong>. No bot joins the call.</li>
+<li><strong>After the meeting:</strong> turn a past Zoom meeting into a slate from its transcript or Zoom&#39;s meeting summary.</li>
+</ul>
+<p>Everything the agent makes is a real note or board on the slate. People keep editing during the call, and their edits always win.</p>
+<p><strong>Where it stands on Slatebox Cloud:</strong> turning a past Zoom meeting into a slate works now. Starting the agent from inside a Zoom meeting turns on for everyone once Zoom approves the Slatebox app; until then, the panel says so, and <strong>Listen to a call</strong> on the slate works with Zoom in the browser (<a href="/using-slatebox/call-to-slate/">Turn a call into a slate</a>).</p>
+<h2 id="before-you-start">Before you start</h2><table>
+<thead>
+<tr>
+<th>You need</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A Slatebox account, signed in (not a guest) with a confirmed email address</td>
+<td>The agent builds slates as you</td>
+</tr>
+<tr>
+<td>On Slatebox Cloud, Slatebox Pro or Slatebox Business</td>
+<td>Listening to calls, and turning past meetings into slates, come with them. <a href="https://slatebox.com/plans/">See pricing</a></td>
+</tr>
+<tr>
+<td>A slate you can edit</td>
+<td>The agent saves to it as you</td>
+</tr>
+<tr>
+<td>A Zoom account, and the Zoom app 6.5.5 or later</td>
+<td>Starting inside a meeting runs in Zoom&#39;s <strong>Apps</strong> panel</td>
+</tr>
+<tr>
+<td>Your Zoom admin&#39;s approval, where your Zoom account requires it</td>
+<td>Some Zoom accounts let people add only apps an admin allowed. Zoom may also ask the meeting host to allow the app to use the meeting&#39;s audio</td>
+</tr>
+<tr>
+<td>Your Slatebox team&#39;s permission</td>
+<td>A team&#39;s owner or admin chooses in <strong>Team settings › Listening to calls</strong> whether the agent may listen to the team&#39;s calls and who may start it</td>
+</tr>
+</tbody></table>
+<p>On a self-hosted Slatebox, listening is on for every signed-in account. Your server&#39;s administrator registers its own Zoom app: see <a href="#on-a-self-hosted-slatebox">On a self-hosted Slatebox</a>.</p>
+<h2 id="add-the-app">Add the app</h2><h3 id="from-slatebox">From Slatebox</h3><ol>
+<li>Open <strong>Integrations</strong> in Slatebox and choose <strong>Connect</strong> on the <strong>Zoom</strong> card.</li>
+<li>Sign in to Zoom and allow Slatebox. It asks to read your meetings, meeting summaries and cloud recordings, which the past-meeting import uses.</li>
+<li>Back in Slatebox, the Zoom card shows as connected.</li>
+</ol>
+<h3 id="from-the-zoom-app-marketplace">From the Zoom App Marketplace</h3><p>Slatebox is not listed in the Zoom App Marketplace yet: Zoom is reviewing it. Until it is, add it from Slatebox as above. Once it is listed:</p>
+<ol>
+<li>In the Zoom App Marketplace, find <strong>Slatebox</strong> and choose <strong>Add</strong>.</li>
+<li>Allow the permissions Zoom shows.</li>
+</ol>
+<p>Connecting Zoom in Slatebox and adding Slatebox in the Zoom App Marketplace authorize the same Slatebox app.</p>
+<h2 id="start-slatebox-live-in-a-meeting">Start Slatebox Live in a meeting</h2><ol>
+<li>In a Zoom meeting, open <strong>Apps</strong> and choose <strong>Slatebox</strong>.</li>
+<li>Sign in. Three ways work:<ul>
+<li><strong>Sign in</strong> with your email and password, or a passkey.</li>
+<li><strong>A code from your browser</strong>, for Google or single sign-on, which Zoom&#39;s window may not allow: choose <strong>Open Slatebox in my browser</strong>, sign in there, choose <strong>Get a code for Zoom</strong>, and type the code into Slatebox in Zoom. Slatebox asks <strong>This signs Zoom in as</strong> your email, then <strong>Continue</strong>. A code works once, for 10 minutes. Never type a code someone else gave you: it signs Zoom in as them.</li>
+<li><strong>Signed in before:</strong> once you used a code, Slatebox in Zoom signs you in by itself for 90 days.</li>
+</ul>
+</li>
+<li>Pick the slate: <strong>A new slate for this meeting</strong>, or one of your recent slates.</li>
+<li>Choose <strong>Start listening</strong>. Slatebox first posts a notice in the meeting chat. Then Zoom starts sharing the meeting&#39;s audio with Slatebox, and asks the host to allow it where your Zoom account requires that.</li>
+<li>The Listening bar shows the agent is listening, with <strong>Pause</strong>, <strong>Stop</strong>, <strong>Undo last</strong>, <strong>Undo everything from this call</strong>, the speakers heard, and a box to tell the agent what to change.</li>
+</ol>
+<p>If Zoom does not post the notice, nothing starts: copy the notice Slatebox shows into the meeting chat yourself, then choose <strong>I posted it: start listening</strong>.</p>
+<p>To stop, choose <strong>Stop</strong>, or anyone says “Slatebox stop”. The agent adds a recap and the slate stays as the record. If Zoom&#39;s audio stream drops, the agent adds a “Gap in listening” note; choose <strong>Start listening</strong> again and it carries on in the same slate.</p>
+<h2 id="turn-a-past-zoom-meeting-into-a-slate">Turn a past Zoom meeting into a slate</h2><ol>
+<li>Connect Zoom on the <strong>Integrations</strong> page (see <a href="#add-the-app">Add the app</a>).</li>
+<li>On a slate, open <strong>+ › Turn a past Zoom meeting into a slate</strong>.</li>
+<li>Choose <strong>Find meetings</strong> to list your Zoom meetings from the last 90 days, or type a meeting ID or words from its title.</li>
+<li>Build it from <strong>The transcript</strong> or <strong>Zoom&#39;s meeting summary</strong>, then choose <strong>Build the slate</strong>.</li>
+</ol>
+<p>Zoom keeps a transcript when the meeting was recorded to the cloud with audio transcripts on, and a summary when meeting summaries are on. If the one you picked is missing, Slatebox uses the other and says so.</p>
+<h2 id="what-the-agent-builds">What the agent builds</h2><table>
+<thead>
+<tr>
+<th>On the slate</th>
+<th>What it holds</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Mind map</td>
+<td>The meeting&#39;s topic in the center, themes as branches, each idea, decision, action, question, pro and con with who said it and when</td>
+</tr>
+<tr>
+<td>Decision log</td>
+<td>Lanes Proposed, Agreed and Final. Only a person moves a decision to Final</td>
+</tr>
+<tr>
+<td>Action items</td>
+<td>To do, Doing and Done, each with its owner and due date when the meeting said them</td>
+</tr>
+<tr>
+<td>Open questions</td>
+<td>Open, Parked and Answered</td>
+</tr>
+<tr>
+<td>Pros and cons</td>
+<td>For a topic the meeting weighed, or one you asked for</td>
+</tr>
+<tr>
+<td>Recap</td>
+<td>When the meeting ends: a two-sentence summary and a board of decisions, actions and open questions</td>
+</tr>
+</tbody></table>
+<p>Notes are short paraphrases, never quotes. The agent never moves a note it placed, and never changes or deletes a note a person changed.</p>
+<h2 id="who-sees-what">Who sees what</h2><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Sees</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Everyone in the Zoom meeting</td>
+<td>The notice in the meeting chat: the agent is listening, the first name of who started it, a link to the notice page, a link to the slate, and how to opt out</td>
+</tr>
+<tr>
+<td>The person who started the agent</td>
+<td>The Listening bar in Zoom&#39;s panel and on the slate. Only they can pause or stop it there</td>
+</tr>
+<tr>
+<td>People with the slate open</td>
+<td>The slate as the agent builds it, and a badge: the agent is listening, since when, and who started it. Never who else spoke</td>
+</tr>
+<tr>
+<td>The person who started it and their team&#39;s admins</td>
+<td>The transcript, while the team keeps transcripts</td>
+</tr>
+</tbody></table>
+<p>The slate link in the notice opens only for people the slate is shared with.</p>
+<h2 id="consent-and-opting-out">Consent and opting out</h2><ul>
+<li><strong>Never unannounced.</strong> In Zoom, Slatebox posts the notice in the meeting chat before Zoom shares any audio. In the browser, <strong>Start listening</strong> stays off until you choose <strong>Tell the room</strong>.</li>
+<li><strong>Notice page.</strong> The link in the notice opens a page that says what is captured, by whom, how long it is kept, and how to keep out.</li>
+<li><strong>Opt out.</strong> Anyone in the meeting can say “Slatebox opt out”, or use the opt-out page from the notice (no account needed). Their later words are dropped before anything reads them. The person who started the agent can also choose <strong>Opt out</strong> beside a speaker. When the agent cannot tell speakers apart, it says so and offers <strong>Pause</strong> and <strong>Stop</strong> instead.</li>
+<li><strong>Stop for everyone.</strong> Anyone says “Slatebox stop”.</li>
+<li><strong>Your own switch.</strong> In your Slatebox profile, turn off <strong>Let the agent listen in my calls</strong>, and no one can start the agent as you.</li>
+</ul>
+<h2 id="your-data">Your data</h2><ul>
+<li><strong>Audio is never stored.</strong> It goes to a speech-to-text service while the agent listens, then is gone.</li>
+<li><strong>Transcripts are kept 30 days by default</strong>, so the person who started the agent and their team&#39;s admins can check what it heard. A team admin can set fewer days, or none, in <strong>Team settings › Listening to calls</strong>, and delete a call&#39;s transcript there.</li>
+<li><strong>The slate is the record.</strong> It stays until its owners delete it. Deleting a slate deletes its calls&#39; records; deleting your account deletes every call you started.</li>
+<li><strong>No training, no voiceprints, no feelings.</strong> Slatebox never uses a meeting to train models, never learns voices, and never guesses at mood or tone.</li>
+<li><strong>The activity log</strong> records that a call started and ended, how long, and that someone opted out (never who): never what was said.</li>
+</ul>
+<h2 id="remove-the-app">Remove the app</h2><h3 id="uninstall-in-zoom">Uninstall in Zoom</h3><ol>
+<li>Sign in to the Zoom App Marketplace and open <strong>Manage › Added Apps</strong>.</li>
+<li>Find <strong>Slatebox</strong> and choose <strong>Remove</strong>.</li>
+</ol>
+<p>When you remove the app, Zoom tells Slatebox, and Slatebox:</p>
+<ul>
+<li>ends any listening you started in a Zoom meeting, at once;</li>
+<li>disconnects your Zoom connection and forgets its sign-in;</li>
+<li>deletes everything kept from your Zoom meetings: transcripts, the agent&#39;s working notes and undo records, and the opt-out pages, for meetings heard inside Zoom and past meetings you imported;</li>
+<li>ends every Zoom sign-in paired with your account;</li>
+<li>records the removal in the activity log.</li>
+</ul>
+<p>Your slates stay, with the notes and boards the agent made: they are yours. Delete any slate you no longer want. Each call&#39;s entry in the activity log (who started it, when, how long, never anything said) is kept for the log.</p>
+<h3 id="disconnect-in-slatebox">Disconnect in Slatebox</h3><p>On <strong>Integrations</strong>, choose <strong>Disconnect</strong> on the <strong>Zoom</strong> card. Slatebox revokes its access to your Zoom account and forgets the sign-in. Transcripts follow your team&#39;s setting; a team admin deletes one in <strong>Team settings › Listening to calls</strong>.</p>
+<h3 id="end-a-zoom-sign-in">End a Zoom sign-in</h3><p>In your Slatebox profile, <strong>Listening to calls › Signed in inside Zoom</strong> lists each Zoom account that signs in as you, with <strong>Remove</strong>. Inside Zoom, <strong>Not you? Sign out and forget this Zoom</strong> does the same. Resetting or changing your password ends every pairing too.</p>
+<h2 id="troubleshooting">Troubleshooting</h2><table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>“Starting the agent from inside Zoom is not turned on yet”</td>
+<td>Starting inside a meeting is waiting on Zoom&#39;s approval of the Slatebox app. Open the slate in your browser and use <strong>Listen to a call</strong> with Zoom in the browser (<a href="/using-slatebox/call-to-slate/">how</a>)</td>
+</tr>
+<tr>
+<td>“Listening from inside Zoom needs Zoom 6.5.5 or later”</td>
+<td>Update Zoom (your picture › <strong>Check for updates</strong>), then open Slatebox again</td>
+</tr>
+<tr>
+<td>“Open Slatebox from the Apps panel in a Zoom meeting”</td>
+<td>Join the meeting first, then open <strong>Apps › Slatebox</strong></td>
+</tr>
+<tr>
+<td>“This page runs inside Zoom”</td>
+<td>You opened the panel&#39;s address in a browser. Open it from Zoom&#39;s <strong>Apps</strong> panel, or use this page to get a sign-in code</td>
+</tr>
+<tr>
+<td>Google or single sign-on does not open in Zoom</td>
+<td>Choose <strong>Open Slatebox in my browser</strong>, sign in there, then <strong>Get a code for Zoom</strong></td>
+</tr>
+<tr>
+<td>“That code did not work”</td>
+<td>Get a new code in your browser. A code works once, for 10 minutes. After ten wrong codes, wait ten minutes</td>
+</tr>
+<tr>
+<td>“Waiting for Zoom to share the meeting audio”</td>
+<td>Zoom is asking the host to allow it. Ask the host to approve</td>
+</tr>
+<tr>
+<td>“Zoom did not post the notice in the meeting chat”</td>
+<td>Copy the notice into the chat yourself, then choose <strong>I posted it: start listening</strong></td>
+</tr>
+<tr>
+<td>“Zoom did not confirm this meeting”</td>
+<td>Close Slatebox and open it again from the <strong>Apps</strong> panel</td>
+</tr>
+<tr>
+<td>“Someone else already has the agent listening to this meeting”</td>
+<td>One person starts the agent per meeting. Ask them to share the slate</td>
+</tr>
+<tr>
+<td>“The stream from Zoom dropped”</td>
+<td>Choose <strong>Start listening</strong> again; the slate carries on where it left off</td>
+</tr>
+<tr>
+<td>A message about your team</td>
+<td>Your team turned listening off, limited who may start it, or keeps the agent out of calls with some organizations. Ask a team admin</td>
+</tr>
+<tr>
+<td>“Zoom has no transcript or summary for that meeting”</td>
+<td>Record to the cloud with audio transcripts on, or turn on meeting summaries in Zoom, for the next meeting</td>
+</tr>
+<tr>
+<td>“Connect Zoom on the Integrations page first”</td>
+<td>Connect Zoom, then try the import again</td>
+</tr>
+<tr>
+<td>On a Mac, the Zoom desktop app&#39;s sound is not heard by <strong>Listen to a call</strong></td>
+<td>Join the meeting from the browser, or use your microphone</td>
+</tr>
+</tbody></table>
+<h2 id="on-a-self-hosted-slatebox">On a self-hosted Slatebox</h2><p>The administrator registers the server&#39;s own Zoom app. <strong>Admin › Listening to calls</strong> shows the steps with your server&#39;s addresses:</p>
+<ol>
+<li>In the Zoom App Marketplace, build a <strong>General App</strong>, managed by each user.</li>
+<li>Set the OAuth redirect address to <code>&lt;your Slatebox address&gt;/connectors/oauth/callback</code>, and the home address to <code>&lt;your Slatebox address&gt;/zoom/panel</code>, with your domain on the allow list.</li>
+<li>Turn on the <strong>Meetings</strong> surface and the Zoom Apps features <code>startRTMS</code>, <code>stopRTMS</code>, <code>getMeetingContext</code>, <code>getMeetingUUID</code>, <code>getAppContext</code>, <code>sendMessageToChat</code> and <code>openUrl</code>.</li>
+<li>Set the event notification endpoint, and the deauthorization endpoint, to <code>&lt;your Slatebox address&gt;/integrations/zoom/events</code>, with the events <code>meeting.rtms_started</code> and <code>meeting.rtms_stopped</code>.</li>
+<li>Add the scope <code>meeting:read:meeting_audio</code>, and the Zoom card&#39;s read scopes for the past-meeting import.</li>
+<li>Enter the app&#39;s client ID, client secret and secret token in <strong>Admin › AI control › Integration apps › Zoom</strong>, then set <code>live.zoom.rtms</code> and <code>live.zoom.panel</code> to <code>true</code> in the settings file and restart.</li>
+</ol>
+<p>Without these, people still use <strong>Listen to a call</strong> with Zoom in the browser.</p>
+<h2 id="support">Support</h2><p>Questions or problems: <a href="https://slatebox.com/support/">slatebox.com/support</a>. For privacy questions, see the <a href="https://slatebox.com/privacy/">privacy policy</a>.</p>
+<h2 id="questions">Questions</h2><h3 id="does-a-bot-join-my-zoom-meeting">Does a bot join my Zoom meeting?</h3><p>No. Slatebox runs in Zoom&#39;s <strong>Apps</strong> panel, and Zoom shares the meeting&#39;s audio with it only after you choose <strong>Start listening</strong> and Slatebox posts its notice in the meeting chat.</p>
+<h3 id="does-everyone-in-the-meeting-need-slatebox">Does everyone in the meeting need Slatebox?</h3><p>No. Only the person who starts the agent needs Slatebox and the app. Everyone else sees the notice in the chat, and anyone can opt out without an account.</p>
+<h3 id="what-happens-to-my-data-when-i-remove-the-app-from-zoom">What happens to my data when I remove the app from Zoom?</h3><p>Slatebox ends your listening, disconnects Zoom, and deletes the transcripts and working records of your Zoom meetings. Your slates stay until you delete them.</p>
+</div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a><a href="#before-you-start" >Before you start</a><a href="#add-the-app" >Add the app</a><a href="#start-slatebox-live-in-a-meeting" >Start Slatebox Live in a meeting</a><a href="#turn-a-past-zoom-meeting-into-a-slate" >Turn a past Zoom meeting into a slate</a><a href="#what-the-agent-builds" >What the agent builds</a><a href="#who-sees-what" >Who sees what</a><a href="#consent-and-opting-out" >Consent and opting out</a><a href="#your-data" >Your data</a><a href="#remove-the-app" >Remove the app</a><a href="#troubleshooting" >Troubleshooting</a><a href="#on-a-self-hosted-slatebox" >On a self-hosted Slatebox</a><a href="#support" >Support</a><a href="#questions" >Questions</a></nav></div></main><footer class="foot"><a href="https://slatebox.com">Slatebox</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a><a href="https://github.com/Slatebox/slatebox">Star Slatebox on GitHub ↗</a></footer></body></html>

@@ -25,7 +25,11 @@ In a Slatebox huddle, choose **Listen to this huddle** instead.
 
 ## Turn a past Zoom meeting into a slate
 
-Connect Zoom on the **Integrations** page. Then choose **Turn a past Zoom meeting into a slate** in the **+** menu and pick a meeting. The slate is built from its transcript or Zoom's summary of it. Starting the agent from inside a Zoom meeting is not available yet; use **Listen to a call** with Zoom in the browser.
+Connect Zoom on the **Integrations** page. Then choose **Turn a past Zoom meeting into a slate** in the **+** menu and pick a meeting. The slate is built from its transcript or Zoom's summary of it.
+
+## Start the agent inside a Zoom meeting
+
+The Slatebox app for Zoom starts the agent from Zoom's **Apps** panel: Slatebox posts a notice in the meeting chat, then builds the slate as people talk. On Slatebox Cloud this turns on for everyone once Zoom approves the Slatebox app; until then, use **Listen to a call** with Zoom in the browser. On a self-hosted Slatebox, it works once the administrator registers the server's own Zoom app. [Slatebox for Zoom](zoom.md)
 
 ## What you get
 

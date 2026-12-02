@@ -31,7 +31,7 @@ Choose **Integrations** in the side menu of the app to see everything you have c
 | Linear | Issues, projects and cycles |
 | GitHub | Repositories, pull requests and releases. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
 | Google Drive | Files you pick |
-| Zoom | Calls Slatebox Live listens to, once Zoom has reviewed the Slatebox app |
+| Zoom | Past meetings turned into slates from their transcript or summary, and Slatebox Live inside meetings once Zoom approves the Slatebox app. [Slatebox for Zoom](zoom.md) |
 | Asana | Tasks and projects |
 | HubSpot | Contacts, companies and deals |
 | Box | Files and folders |
