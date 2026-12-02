@@ -42,7 +42,7 @@ On a self-hosted Slatebox, listening is on for every signed-in account. Your ser
 
 ### From the Zoom App Marketplace
 
-Slatebox is not listed in the Zoom App Marketplace yet: Zoom is reviewing it. Until it is, add it from Slatebox as above. Once it is listed:
+Slatebox is not listed in the Zoom App Marketplace yet. Until it is, add it from Slatebox as above. Once it is listed:
 
 1. In the Zoom App Marketplace, find **Slatebox** and choose **Add**.
 2. Allow the permissions Zoom shows. Zoom then sends you to Slatebox.
