@@ -84,6 +84,7 @@ const tasks = [
   ['Using-Slatebox/slack-decision-log.md', 'How do I keep a decision log from Slack?'],
   ['Using-Slatebox/linear-boards.md', 'How do I put my Linear roadmap or cycle on a board?'],
   ['Using-Slatebox/call-to-slate.md', 'How do I turn a Zoom, Meet or Teams call into a mind map?'],
+  ['Using-Slatebox/zoom.md', 'How do I add, use or remove the Slatebox app for Zoom?'],
   ['Using-Slatebox/zapier-and-n8n.md', 'How do I connect Zapier or n8n?'],
   ['Using-Slatebox/signed-off-versions.md', 'How do I prove which version of a diagram was reviewed?'],
   ['Using-Slatebox/recipes.md', 'How do I keep a slate up to date from my team\'s tools?'],
