@@ -40,7 +40,7 @@ Connecting is free. Slatebox never sees your Gamma password.
 1. On the slate, invite Gamma from **+ Invite agent**.
 2. Open Gamma's chip and set **It may see** to **What I ask, and every note on this slate**, or to **What I ask, and the notes I select**. Gamma sees only what you type until you change this.
 3. In Ask Slatebox, type **@Gamma turn this slate into a deck**. To use only some notes, select them first.
-4. A card lands on the slate: **Make Gamma presentation**, with the title and how many notes it sends. Choose **Approve**.
+4. A card lands on the slate: **Make Gamma presentation**, with the title, how many notes it sends (as they read when you asked) and a reminder that approving uses your Gamma credits. Choose **Approve**.
 5. Gamma starts making it. The card says **Gamma is making it now**, and a note **Ready in Gamma** with the link lands on the slate when it is done, usually within a few minutes.
 
 Say how you want it in the same message, such as **@Gamma turn this slate into a short deck for the board**. The card shows those words before you approve.
@@ -60,10 +60,10 @@ Its chip says **It sees only what you type**. Set **It may see** to the notes yo
 
 ### The link did not land on the slate. Where is my deck?
 
-In your Gamma workspace. Gamma keeps making it after the card says **Done**, and Slatebox waits a few minutes for the link. Open Gamma to find it.
+Slatebox checks on Gamma for up to four minutes. If no link comes back, Gamma's note and the card say why: Gamma could not make it (with Gamma's reason), it was still working, or Slatebox lost its sign-in to Gamma. In the last two cases the deck is usually already in your Gamma workspace. Open Gamma to find it.
 
 ### Can Gamma make decks without asking each time?
 
-Yes. Its inviter can set **Changes outside Slatebox** on its chip to **Act without asking**. Each deck still uses Gamma credits.
+No. Every deck, doc or webpage uses your Gamma credits, so Gamma always waits on a card you approve. Its chip shows **Gamma always asks first**.
 
 [Invite an outside agent onto a slate](invite-agents.md)
