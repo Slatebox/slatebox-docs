@@ -31,6 +31,7 @@ Choose **Integrations** in the side menu of the app to see everything you have c
 | HubSpot | Contacts, companies and deals |
 | Box | Files and folders |
 | Microsoft 365 | Outlook, Teams, SharePoint and OneDrive, once your Microsoft 365 admin turns it on |
+| Gamma | A Gamma deck, doc or webpage made from a slate's notes, with its link on the slate. Slatebox Cloud only. [Turn a slate into a Gamma deck](gamma.md) |
 
 One click works once the tool's app is registered for your server. On Slatebox Cloud some of these apps are still waiting on the vendor's review. Until then, and on a server where the admin has not added the app, the tool shows **Not set up on this server yet**. The server's admin adds each app once, in **Admin › AI control › Integration apps**. On a self-hosted Slatebox the admin registers each app with the vendor first.
 
