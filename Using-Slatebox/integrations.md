@@ -47,7 +47,7 @@ Each tool's **Connect** form links to the page in that tool where you make the k
 | Oneleet | A service key you make in Oneleet | [Oneleet](https://app.oneleet.com/) › Settings › API › Manage API keys › New service key (a Tenant Admin). [Guide](https://docs.oneleet.com/api-and-mcp/service-keys-and-mcp/) |
 | TrustCloud | A key you make in TrustCloud | [TrustCloud](https://app.trustcloud.ai/) › Integrations › API Access › Begin Setup › Configure API Key (a Compliance Admin). [Guide](https://community.trustcloud.ai/docs/trustcloud-api/guides/getting-started/) |
 | Comp AI | A key you make in Comp AI, and your user id | Settings › API keys. [Guide](https://www.trycomp.ai/docs/api-reference/organization/create-api-key) |
-| Probo | A token from Probo Cloud (`us.probo.com` or `eu.probo.com`) or your own Probo server | Your account menu › Create token. [Guide](https://www.probo.com/docs/api/mcp/authentication) |
+| Probo | A token from Probo Cloud (`us.probo.com` or `eu.probo.com`) or your own Probo server | Your account menu › Create token. [Guide](https://www.probo.com/docs/developers/api/mcp/authentication) |
 | Vanta | One click, where your server's admin has set up a Vanta app; otherwise download the PDF and upload it in Vanta | [Vanta regions and sign-in](https://help.vanta.com/en/articles/14667543-vanta-eu-and-aus-regions-sign-in-integrations-and-data-residency) |
 
 Hyperproof, OneTrust, AuditBoard and Thoropass are built and are switched on once each is checked against a real account.

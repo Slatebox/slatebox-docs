@@ -89,7 +89,7 @@ Invite an automation tool onto a slate with **+ Invite agent**, then ask it by `
 
 | Tool | Connect |
 | --- | --- |
-| n8n | In n8n, add an **MCP Server Trigger** to a workflow, attach the workflows it may run, set its authentication to **Bearer auth**, and copy its production URL ([MCP Server Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/); an [instance-level MCP server](https://docs.n8n.io/advanced-ai/accessing-n8n-mcp-server/) with its access token works too). In Slatebox, choose the **n8n** card, paste the URL, then the token |
+| n8n | In n8n, add an **MCP Server Trigger** to a workflow, attach the workflows it may run, set its authentication to **Bearer auth**, and copy its production URL ([MCP Server Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/); an [instance-level MCP server](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) with its access token works too). In Slatebox, choose the **n8n** card, paste the URL, then the token |
 | Zapier | Choose the **Zapier** card and sign in to Zapier |
 | Make | Choose the **Make** card and sign in to Make |
 

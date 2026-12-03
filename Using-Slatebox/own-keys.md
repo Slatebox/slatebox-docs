@@ -38,8 +38,8 @@ The Connect dialog links to the provider's key page for the type you pick, for e
 | Groq | [console.groq.com/keys](https://console.groq.com/keys) | [Quickstart](https://console.groq.com/docs/quickstart) |
 | Together AI | [Together AI API keys](https://api.together.ai/settings/projects/~current/api-keys) | [Quickstart](https://docs.together.ai/docs/quickstart) |
 | Fireworks AI | [Fireworks AI API keys](https://app.fireworks.ai/settings/users/api-keys) | [Quickstart](https://docs.fireworks.ai/getting-started/quickstart) |
-| OpenRouter | [openrouter.ai/keys](https://openrouter.ai/keys) | [API keys](https://openrouter.ai/docs/api-keys) |
-| xAI (Grok) | [console.x.ai](https://console.x.ai/team/default/api-keys) | [Quickstart](https://docs.grok.com/docs/tutorial) |
+| OpenRouter | [openrouter.ai/keys](https://openrouter.ai/keys) | [API keys](https://openrouter.ai/docs/api_reference/authentication) |
+| xAI (Grok) | [console.x.ai](https://console.x.ai/team/default/api-keys) | [Quickstart](https://docs.grok.com/developers/quickstart) |
 | Daily (calls) | [dashboard.daily.co](https://dashboard.daily.co/), Developers (an admin) | [Authentication](https://docs.daily.co/docs/rest-api/authentication) |
 
 ## Calls
