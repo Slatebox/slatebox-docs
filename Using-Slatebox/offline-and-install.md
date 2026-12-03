@@ -1,11 +1,11 @@
 ---
-title: Work offline and install Slatebox as an app
-description: Slatebox opens with no connection, your recent slates open from your device, and edits you make offline are saved when you are back. Install it on a computer to open it in its own window. Free on Slatebox Cloud and on a self-hosted Slatebox.
+title: Work offline
+description: Slatebox opens with no connection, your recent slates open from your device, and edits you make offline are saved when you are back. It works in your normal browser tab, with nothing to install. Free on Slatebox Cloud and on a self-hosted Slatebox.
 ---
 
-# Work offline and install Slatebox as an app
+# Work offline
 
-Keep working on a slate on a plane, a train or a bad connection. Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online. It is free, on Slatebox Cloud and on a self-hosted Slatebox.
+Keep working on a slate on a plane, a train or a bad connection. Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online. It all works in your normal browser tab: there is nothing to install. It is free, on Slatebox Cloud and on a self-hosted Slatebox.
 
 ## What works offline
 
@@ -26,13 +26,9 @@ With no connection, **My slates** lists your slates under **On this device**. A 
 
 Only your own changes are sent. A teammate's notes, words and moves made while you were offline stay as they are. If the same note's words were changed on both sides, one version wins on everyone's screen.
 
-## Install Slatebox on a computer
+## Installing is optional
 
-1. Work on a slate in Chrome or Edge for a short while.
-2. Choose **Install** on **Install Slatebox on this computer**. You can also install it from the browser's address bar.
-3. Slatebox opens in its own window, from your dock, taskbar or Start menu.
-
-Choose **Not now** to hide the offer for a while. On a phone, use the Slatebox mobile app.
+Slatebox never asks you to install it, and offline works the same without it. If you want Slatebox in its own window, from your dock, taskbar or Start menu, open **Help and support** in Chrome or Edge on a computer and choose **Install app**. It is listed only when your browser can install Slatebox. You can also install from the browser's address bar. On a phone, use the Slatebox mobile app.
 
 ## Privacy
 
