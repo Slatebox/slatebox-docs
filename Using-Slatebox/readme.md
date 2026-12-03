@@ -63,7 +63,7 @@ Invite an outside agent, such as Exa, Linear or GitHub, onto a slate with **+ In
 
 ## Work offline
 
-Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online. On a computer, install it to open it in its own window. Free. [Work offline and install Slatebox as an app](offline-and-install.md)
+Slatebox opens with no connection, your recent slates open from your device, and your changes are saved when you are back online, right in your browser tab with nothing to install. Free. [Work offline](offline-and-install.md)
 
 ## Add a video
 
