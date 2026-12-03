@@ -92,7 +92,7 @@ No. Agents and tokens can draw and edit, but a sign-off is a person's review in 
 
 ### Can I send a signed-off diagram to Drata, Sprinto or Vanta?
 
-Yes for Drata and Sprinto, and for Strike Graph, Oneleet, TrustCloud, Comp AI and Probo: connect the tool with a key under **Integrations**, then choose **Send to compliance tool** under the version. For Vanta, download the PDF and upload it in Vanta, or send it in one click where your server's admin has set up Vanta.
+Yes for Drata and Sprinto, and for Strike Graph, Oneleet, TrustCloud, Comp AI and Probo: connect the tool with a key under **Integrations**, then choose **Send to compliance tool** under the version. The Connect form links to the page in each tool where the key is made; the list is under [Compliance tools](integrations.md#compliance-tools). For Vanta, download the PDF and upload it in Vanta, or send it in one click where your server's admin has set up Vanta.
 
 ### Is it free?
 

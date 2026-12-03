@@ -24,6 +24,24 @@ Open **Profile → AI** and choose **Connect a model**: a cloud provider with yo
 
 A team admin connects AI for the whole team under **Your team's** in the same tab. Your own choice is used before your team's.
 
+### Where to make a key
+
+The Connect dialog links to the provider's key page for the type you pick, for every provider it lists. The links open in a new tab.
+
+| Provider | Make a key | Guide |
+| --- | --- | --- |
+| Meta (Muse) | [Meta developer dashboard](https://dev.meta.ai/), API keys tab | [Authentication](https://dev.meta.ai/docs/authentication) |
+| OpenAI | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | [Quickstart](https://developers.openai.com/api/docs/quickstart) |
+| Anthropic | [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) | [Get an API key](https://platform.claude.com/docs/en/get-api-key) |
+| DeepInfra | [deepinfra.com/dash/keys](https://deepinfra.com/dash/keys) | [Quickstart](https://docs.deepinfra.com/quickstart) |
+| Google Gemini | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | [API keys](https://aistudio.google.com/docs/api-key) |
+| Groq | [console.groq.com/keys](https://console.groq.com/keys) | [Quickstart](https://console.groq.com/docs/quickstart) |
+| Together AI | [Together AI API keys](https://api.together.ai/settings/projects/~current/api-keys) | [Quickstart](https://docs.together.ai/docs/quickstart) |
+| Fireworks AI | [Fireworks AI API keys](https://app.fireworks.ai/settings/users/api-keys) | [Quickstart](https://docs.fireworks.ai/getting-started/quickstart) |
+| OpenRouter | [openrouter.ai/keys](https://openrouter.ai/keys) | [API keys](https://openrouter.ai/docs/api-keys) |
+| xAI (Grok) | [console.x.ai](https://console.x.ai/team/default/api-keys) | [Quickstart](https://docs.grok.com/docs/tutorial) |
+| Daily (calls) | [dashboard.daily.co](https://dashboard.daily.co/), Developers (an admin) | [Authentication](https://docs.daily.co/docs/rest-api/authentication) |
+
 ## Calls
 
 On Slatebox Cloud, a Daily key you add under **Credits** pays for the calls you start, with Daily's limits and none of ours; it never falls back to Slatebox's. On a self-hosted Slatebox, every call uses the server's Daily account. The operator adds its key in `SLATEBOX_SETTINGS`, such as `{"daily":{"apiKey":"your-daily-key"}}`. Calls then run on that Daily domain, with Daily's limits and none of ours. [Who pays for what on your own server](../Installation/self-host-costs.md)
