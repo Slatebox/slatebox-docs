@@ -3,7 +3,7 @@
 Read https://docs.slatebox.com/Developers/SlateboxAPI/mcp.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
 
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/mcp.md.</pre></details><span class="agent-status" role="status"></span></section><div class="prose"><p>Add <code>https://app.slatebox.com/mcp</code> to your assistant as a remote MCP server. It sends you to Slatebox to sign in and choose what it may do, and then it can draw mind maps, flowcharts and project plans on your slates. On your own Slatebox, the address is <code>/mcp</code> on its origin.</p>
-<h2 id="what-your-assistant-gets">What your assistant gets</h2><p><code>exec</code> and <code>describe</code> are always listed. <code>exec</code> runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; <code>describe</code> returns the client&#39;s methods and types. <a href="/developers/slateboxapi/exec/">How exec works</a></p>
+<h2 id="what-your-assistant-gets">What your assistant gets</h2><p><code>exec</code> and <code>describe</code> are always listed. <code>exec</code> runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; <code>describe</code> explains the client: with no input, a short index of its areas and their method names, then the full types for the area or words you ask about. <a href="/developers/slateboxapi/exec/">How exec works</a> · <a href="#learn-the-client-with-describe">Learn the client with describe</a></p>
 <p>There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside <code>exec</code> and <code>describe</code>, the core tools: <code>list_slates</code>, <code>get_slate</code>, <code>create_slate</code>, <code>edit_slate</code>, <code>show_slate</code>, <code>import_mermaid</code>, <code>create_presentation</code>, <code>list_components</code>, <code>search_icons</code> and <code>start_course_build</code>. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: <code>exec</code> reaches every method and <code>describe</code> lists them. Listing every typed tool would take about 103,000 tokens of your assistant&#39;s context before you type a word; the default list takes about 7,000. To list them all for one connection, add <code>?tools=all</code> to the address: <code>https://app.slatebox.com/mcp?tools=all</code>. <a href="#which-tools-are-listed">Which tools are listed</a></p>
 <table>
 <thead>
@@ -516,9 +516,40 @@ If your client cannot fetch the documentation, read the same published file at h
 <ul>
 <li><strong>One connection:</strong> add <code>?tools=all</code>, <code>?tools=core</code> or <code>?tools=off</code> to the address, such as <code>https://app.slatebox.com/mcp?tools=all</code>.</li>
 <li><strong>A self-hosted Slatebox:</strong> set <code>SLATEBOX_MCP_TYPED_TOOLS=all</code> (or <code>core</code>, or <code>SLATEBOX_MCP_TYPED_TOOLS=off</code>) for its default.</li>
-<li><strong>The local server:</strong> the <code>slatebox-mcp</code> package on npm still lists every typed tool by default. Start it with <code>--typed-tools off</code> (or set <code>SLATEBOX_MCP_TYPED_TOOLS=off</code>) to list only <code>exec</code> and <code>describe</code>.</li>
+<li><strong>The local server:</strong> from <code>slatebox-mcp</code> 0.19.0 the package takes the same three values and lists the core tools by default. Start it with <code>--typed-tools all</code> (or set <code>SLATEBOX_MCP_TYPED_TOOLS=all</code>) to list every typed tool, or <code>--typed-tools off</code> for only <code>exec</code> and <code>describe</code>. With <code>--http</code>, one connection can ask for its own list: <code>http://127.0.0.1:3917/mcp?tools=all</code>. Earlier releases list every typed tool by default.</li>
 </ul>
+<p>Each <code>/mcp?tools=</code> address has its own sign-in metadata that names that exact address, so a client that checks the address strictly signs in to <code>https://app.slatebox.com/mcp?tools=all</code> as it does to <code>/mcp</code>.</p>
 <p>The server card at <code>/.well-known/mcp/server-card.json</code> lists the default list and says how to get the rest. The directory address, <code>/mcp/apps</code>, keeps its own list.</p>
+<h3 id="learn-the-client-with-describe">Learn the client with describe</h3><p>With no input, <code>describe</code> returns a short index: each area of the client with a one-line purpose and its method names, plus the rules, limits and a few recipes. The index takes about 4,600 tokens of your assistant&#39;s context. Ask for one part to get its full declarations and types:</p>
+<table>
+<thead>
+<tr>
+<th>Call</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>describe({})</code></td>
+<td>The index of areas and their method names</td>
+</tr>
+<tr>
+<td><code>describe({ area: &quot;slates&quot; })</code></td>
+<td>Every method in one area, with its declaration, types and the scope it needs</td>
+</tr>
+<tr>
+<td><code>describe({ q: &quot;mermaid&quot; })</code></td>
+<td>Up to 12 methods that match the words</td>
+</tr>
+<tr>
+<td><code>describe({ methods: [&quot;slates.applyOperations&quot;] })</code></td>
+<td>Up to 12 named methods</td>
+</tr>
+<tr>
+<td><code>describe({ include: [&quot;instance&quot;] })</code></td>
+<td>Adds this server&#39;s own block: its name, version and vocabularies</td>
+</tr>
+</tbody></table>
+<p>A detailed answer stops at about 40,000 characters. What did not fit is named in <code>more</code>; ask for those with <code>methods</code>. An area name that does not exist returns the list of areas.</p>
 <h3 id="the-shared-librarys-tools">The shared library&#39;s tools</h3><p>The hosted server and the local package also list the shared library&#39;s tools, generated from the same contract: find, use, build and submit smart components, slates and presentations, and, for administrators, review them. <a href="/developers/slateboxapi/library/">The shared library</a></p>
 <table>
 <thead>
@@ -657,6 +688,977 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 </tbody></table>
 <p><code>submit_to_library</code> and <code>approve_library_item</code> wait for your confirmation: the first sends your work for review, the second publishes it for everyone. <code>refine_library_item</code> may use AI, from the connection chosen for <strong>Library review and refinement</strong>.</p>
+<h3 id="more-typed-tools">More typed tools</h3><p>These tools cover classes, courses, projects, rooms, embeds, versions, exports and the rest of the client. They are listed with <code>?tools=all</code> or <code>--typed-tools all</code>, and each one answers by name in every case. The <strong>Does</strong> column is the tool&#39;s title; <code>describe</code> with the tool&#39;s area, such as <code>describe({ area: &quot;classes&quot; })</code>, gives its full types.</p>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Reads or writes</th>
+<th>Needs</th>
+<th>Does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>add_class_students</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Add students to a class</td>
+</tr>
+<tr>
+<td><code>print_sign_in_cards</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Print sign-in cards</td>
+</tr>
+<tr>
+<td><code>copy_class_forward</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Copy a class to a new term</td>
+</tr>
+<tr>
+<td><code>add_class</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Add a class</td>
+</tr>
+<tr>
+<td><code>get_class</code></td>
+<td>Reads</td>
+<td><code>classes:read</code></td>
+<td>Get a class</td>
+</tr>
+<tr>
+<td><code>list_classes</code></td>
+<td>Reads</td>
+<td><code>classes:read</code></td>
+<td>List your classes</td>
+</tr>
+<tr>
+<td><code>read_roster_photo</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Read a roster picture</td>
+</tr>
+<tr>
+<td><code>remove_class_student</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Remove a student from a class</td>
+</tr>
+<tr>
+<td><code>new_class_code</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Make a new class code</td>
+</tr>
+<tr>
+<td><code>set_group_work</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Turn group work on or off</td>
+</tr>
+<tr>
+<td><code>list_classroom_classes</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List the person&#39;s Google Classroom classes</td>
+</tr>
+<tr>
+<td><code>disconnect_classroom</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Disconnect Google Classroom</td>
+</tr>
+<tr>
+<td><code>import_classroom_class</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Bring a Google Classroom class into Slatebox</td>
+</tr>
+<tr>
+<td><code>post_to_classroom</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Post a slate or Learn course to a Google Classroom class</td>
+</tr>
+<tr>
+<td><code>list_classroom_posts</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List assignments Slatebox posted to Google Classroom</td>
+</tr>
+<tr>
+<td><code>send_classroom_grades</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Send a Learn course&#39;s scores to Google Classroom as draft grades</td>
+</tr>
+<tr>
+<td><code>get_classroom_status</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read the Google Classroom connection</td>
+</tr>
+<tr>
+<td><code>answer_course_interview</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Answer the course interview</td>
+</tr>
+<tr>
+<td><code>check_course_build</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Check a course before publishing</td>
+</tr>
+<tr>
+<td><code>change_course_component</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Change a course component</td>
+</tr>
+<tr>
+<td><code>discard_course_section</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Discard a course section</td>
+</tr>
+<tr>
+<td><code>keep_course_section</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Keep a course section</td>
+</tr>
+<tr>
+<td><code>preview_course_build</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Preview a course as slates</td>
+</tr>
+<tr>
+<td><code>revise_course_section</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Revise a course section</td>
+</tr>
+<tr>
+<td><code>make_course_preview</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Preview a course on its slates</td>
+</tr>
+<tr>
+<td><code>start_course_build</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Start a public course</td>
+</tr>
+<tr>
+<td><code>get_course_build</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a course build</td>
+</tr>
+<tr>
+<td><code>try_course_component</code></td>
+<td>Writes</td>
+<td><code>slates:read</code></td>
+<td>Try a course component</td>
+</tr>
+<tr>
+<td><code>list_public_courses</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List public courses</td>
+</tr>
+<tr>
+<td><code>export_indexable_courses</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Export indexable courses</td>
+</tr>
+<tr>
+<td><code>feature_course</code></td>
+<td>Writes</td>
+<td><code>library:review</code></td>
+<td>Index or feature a course</td>
+</tr>
+<tr>
+<td><code>list_my_courses</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List your public courses</td>
+</tr>
+<tr>
+<td><code>get_public_course</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a public course</td>
+</tr>
+<tr>
+<td><code>publish_public_course</code></td>
+<td>Writes</td>
+<td><code>slates:share</code></td>
+<td>Publish a public course</td>
+</tr>
+<tr>
+<td><code>rate_course</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Rate a course</td>
+</tr>
+<tr>
+<td><code>list_course_recalls</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List quick recalls</td>
+</tr>
+<tr>
+<td><code>answer_course_recall</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Answer a quick recall</td>
+</tr>
+<tr>
+<td><code>report_course</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Report a course</td>
+</tr>
+<tr>
+<td><code>set_course_visibility</code></td>
+<td>Writes</td>
+<td><code>slates:share</code></td>
+<td>Set course visibility</td>
+</tr>
+<tr>
+<td><code>list_course_shelves</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List course shelves</td>
+</tr>
+<tr>
+<td><code>unpublish_course</code></td>
+<td>Writes</td>
+<td><code>slates:share</code></td>
+<td>Take a course down</td>
+</tr>
+<tr>
+<td><code>get_education</code></td>
+<td>Reads</td>
+<td>—</td>
+<td>Read the person&#39;s teacher or staff status</td>
+</tr>
+<tr>
+<td><code>request_education_review</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Ask Slatebox to check a school</td>
+</tr>
+<tr>
+<td><code>verify_education</code></td>
+<td>Writes</td>
+<td><code>profile:write</code></td>
+<td>Send a teacher or staff verification link</td>
+</tr>
+<tr>
+<td><code>get_embed</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Embed a slate</td>
+</tr>
+<tr>
+<td><code>export_presentation</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Export a presentation as PDF or PowerPoint</td>
+</tr>
+<tr>
+<td><code>export_slate</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Export a slate as a file</td>
+</tr>
+<tr>
+<td><code>add_private_idea</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Add a private idea</td>
+</tr>
+<tr>
+<td><code>clear_private_round</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Clear a private round</td>
+</tr>
+<tr>
+<td><code>cluster_ideas</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Group revealed ideas</td>
+</tr>
+<tr>
+<td><code>get_private_round</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a private round</td>
+</tr>
+<tr>
+<td><code>reveal_private_round</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Reveal a private round</td>
+</tr>
+<tr>
+<td><code>start_private_round</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Start a private round</td>
+</tr>
+<tr>
+<td><code>create_infographic</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Make an infographic on a slate</td>
+</tr>
+<tr>
+<td><code>export_infographic</code></td>
+<td>Writes</td>
+<td><code>slates:read</code></td>
+<td>Export an infographic as a file</td>
+</tr>
+<tr>
+<td><code>get_infographic</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a slate&#39;s infographic</td>
+</tr>
+<tr>
+<td><code>make_infographic_hero</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Make an infographic&#39;s hero picture</td>
+</tr>
+<tr>
+<td><code>plan_infographic</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Plan an infographic (fact sheet and three looks)</td>
+</tr>
+<tr>
+<td><code>list_infographic_themes</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List infographic looks and section kinds</td>
+</tr>
+<tr>
+<td><code>update_infographic</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Change an infographic</td>
+</tr>
+<tr>
+<td><code>protect_slate_invite</code></td>
+<td>Writes</td>
+<td><code>slates:share</code></td>
+<td>Password or end date on a slate link</td>
+</tr>
+<tr>
+<td><code>answer_check</code></td>
+<td>Writes</td>
+<td><code>slates:read</code></td>
+<td>Answer a knowledge check</td>
+</tr>
+<tr>
+<td><code>assign_course</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Assign a course</td>
+</tr>
+<tr>
+<td><code>list_check_attempts</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List knowledge check attempts</td>
+</tr>
+<tr>
+<td><code>apply_course_suggestion</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Keep a course suggestion</td>
+</tr>
+<tr>
+<td><code>draft_course_step</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Draft a course step with the agent</td>
+</tr>
+<tr>
+<td><code>list_course_suggestions</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read course suggestions</td>
+</tr>
+<tr>
+<td><code>propose_course_outline</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Plan a course with the agent</td>
+</tr>
+<tr>
+<td><code>review_course</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Review a course before publishing</td>
+</tr>
+<tr>
+<td><code>revise_course_step</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Revise a course step</td>
+</tr>
+<tr>
+<td><code>make_course_slates</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Make a course into slates</td>
+</tr>
+<tr>
+<td><code>undo_course_suggestion</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Undo a kept course suggestion</td>
+</tr>
+<tr>
+<td><code>list_certificates</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List my certificates</td>
+</tr>
+<tr>
+<td><code>get_enrolled_course</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read a course you are taking</td>
+</tr>
+<tr>
+<td><code>get_course_results</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read course results</td>
+</tr>
+<tr>
+<td><code>mark_course_step</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Open a course step</td>
+</tr>
+<tr>
+<td><code>enroll_in_course</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Start a library course</td>
+</tr>
+<tr>
+<td><code>end_exercise</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>End a group exercise</td>
+</tr>
+<tr>
+<td><code>get_exercise</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read a group exercise</td>
+</tr>
+<tr>
+<td><code>add_exercise_idea</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Add an idea to an exercise</td>
+</tr>
+<tr>
+<td><code>join_exercise</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Join a group exercise</td>
+</tr>
+<tr>
+<td><code>next_inject</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Reveal the next inject</td>
+</tr>
+<tr>
+<td><code>reveal_exercise_round</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Reveal an exercise round</td>
+</tr>
+<tr>
+<td><code>start_exercise</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Start a group exercise</td>
+</tr>
+<tr>
+<td><code>cast_exercise_vote</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Vote in an exercise</td>
+</tr>
+<tr>
+<td><code>get_certificate</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read a certificate</td>
+</tr>
+<tr>
+<td><code>get_check_key</code></td>
+<td>Reads</td>
+<td><code>slates:write</code></td>
+<td>Read a knowledge check&#39;s answers</td>
+</tr>
+<tr>
+<td><code>mark_step_seen</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Mark a course step seen</td>
+</tr>
+<tr>
+<td><code>list_my_learning</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List my courses</td>
+</tr>
+<tr>
+<td><code>list_my_enrollments</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List library courses I am taking</td>
+</tr>
+<tr>
+<td><code>get_course_progress</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read a course and your progress</td>
+</tr>
+<tr>
+<td><code>get_public_course_allowance</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Public course allowance today</td>
+</tr>
+<tr>
+<td><code>publish_course</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Publish a course</td>
+</tr>
+<tr>
+<td><code>course_report</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Report on a course&#39;s learners</td>
+</tr>
+<tr>
+<td><code>answer_course_step</code></td>
+<td>Writes</td>
+<td><code>projects:read</code></td>
+<td>Answer a course question</td>
+</tr>
+<tr>
+<td><code>revoke_certificate</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Revoke a certificate</td>
+</tr>
+<tr>
+<td><code>set_course</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Make a project a course</td>
+</tr>
+<tr>
+<td><code>set_check_key</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Set a knowledge check&#39;s answers</td>
+</tr>
+<tr>
+<td><code>start_check_attempt</code></td>
+<td>Writes</td>
+<td><code>slates:read</code></td>
+<td>Start a knowledge check</td>
+</tr>
+<tr>
+<td><code>submit_check</code></td>
+<td>Writes</td>
+<td><code>slates:read</code></td>
+<td>Submit a knowledge check</td>
+</tr>
+<tr>
+<td><code>get_course_tally</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read how the class answered</td>
+</tr>
+<tr>
+<td><code>unassign_course</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Take back a course assignment</td>
+</tr>
+<tr>
+<td><code>update_course_path</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Change a course&#39;s steps</td>
+</tr>
+<tr>
+<td><code>get_lti_class</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>Read an LMS class</td>
+</tr>
+<tr>
+<td><code>list_lti_classes</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List your LMS classes</td>
+</tr>
+<tr>
+<td><code>sync_lti_class</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Bring in an LMS class list</td>
+</tr>
+<tr>
+<td><code>end_live_presentation</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>End a live presentation</td>
+</tr>
+<tr>
+<td><code>get_live_presentation</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a live presentation</td>
+</tr>
+<tr>
+<td><code>move_live_presentation</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Move a live presentation</td>
+</tr>
+<tr>
+<td><code>start_live_presentation</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Present a slate live</td>
+</tr>
+<tr>
+<td><code>set_speaker_notes</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Write speaker notes</td>
+</tr>
+<tr>
+<td><code>add_library_item_to_project</code></td>
+<td>Writes</td>
+<td><code>projects:write</code></td>
+<td>Add a library item to a project</td>
+</tr>
+<tr>
+<td><code>list_project_items</code></td>
+<td>Reads</td>
+<td><code>projects:read</code></td>
+<td>List what a project holds</td>
+</tr>
+<tr>
+<td><code>ask_the_room</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Ask the room</td>
+</tr>
+<tr>
+<td><code>list_room_asks</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List questions for the room</td>
+</tr>
+<tr>
+<td><code>close_room_activity</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Close answers</td>
+</tr>
+<tr>
+<td><code>end_room</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>End a room</td>
+</tr>
+<tr>
+<td><code>get_room</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a room</td>
+</tr>
+<tr>
+<td><code>lock_room</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Lock a room</td>
+</tr>
+<tr>
+<td><code>moderate_room_question</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Moderate a question</td>
+</tr>
+<tr>
+<td><code>open_room</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Open a room for phones</td>
+</tr>
+<tr>
+<td><code>open_room_activity</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Ask the room</td>
+</tr>
+<tr>
+<td><code>list_room_people</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List people in a room</td>
+</tr>
+<tr>
+<td><code>list_room_questions</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List questions from a room</td>
+</tr>
+<tr>
+<td><code>remove_room_ask</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Remove Ask the room</td>
+</tr>
+<tr>
+<td><code>remove_room_seat</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Remove someone from a room</td>
+</tr>
+<tr>
+<td><code>get_room_results</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read room results</td>
+</tr>
+<tr>
+<td><code>reveal_room</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Reveal room results</td>
+</tr>
+<tr>
+<td><code>rotate_room_code</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>New room code</td>
+</tr>
+<tr>
+<td><code>show_room_join_card</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Show the join card</td>
+</tr>
+<tr>
+<td><code>unlock_room</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Unlock a room</td>
+</tr>
+<tr>
+<td><code>delete_roster_student</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Delete a student</td>
+</tr>
+<tr>
+<td><code>disconnect_roster</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Disconnect a school roster</td>
+</tr>
+<tr>
+<td><code>export_roster</code></td>
+<td>Reads</td>
+<td><code>classes:read</code></td>
+<td>Export a school roster</td>
+</tr>
+<tr>
+<td><code>upload_roster_file</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Upload a OneRoster file</td>
+</tr>
+<tr>
+<td><code>set_classroom_policy</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Set a school&#39;s classroom policy</td>
+</tr>
+<tr>
+<td><code>set_school_age_band</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Set a school&#39;s age band</td>
+</tr>
+<tr>
+<td><code>roster_status</code></td>
+<td>Reads</td>
+<td><code>classes:read</code></td>
+<td>School roster status</td>
+</tr>
+<tr>
+<td><code>sync_roster</code></td>
+<td>Writes</td>
+<td><code>classes:write</code></td>
+<td>Sync a school roster</td>
+</tr>
+<tr>
+<td><code>update_slate_settings</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Change a slate setting</td>
+</tr>
+<tr>
+<td><code>refine_smart_component</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Change a board in words</td>
+</tr>
+<tr>
+<td><code>set_timer</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Set the shared timer</td>
+</tr>
+<tr>
+<td><code>get_slate_trail</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a slate&#39;s trail</td>
+</tr>
+<tr>
+<td><code>set_slate_parent</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Set a slate&#39;s parent</td>
+</tr>
+<tr>
+<td><code>list_trash</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List the trash</td>
+</tr>
+<tr>
+<td><code>delete_slate_for_good</code></td>
+<td>Writes</td>
+<td><code>slates:delete</code></td>
+<td>Delete a slate for good</td>
+</tr>
+<tr>
+<td><code>empty_trash</code></td>
+<td>Writes</td>
+<td><code>slates:delete</code></td>
+<td>Empty the trash</td>
+</tr>
+<tr>
+<td><code>restore_slate</code></td>
+<td>Writes</td>
+<td><code>slates:delete</code></td>
+<td>Restore a deleted slate</td>
+</tr>
+<tr>
+<td><code>get_slate_version</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read an earlier version</td>
+</tr>
+<tr>
+<td><code>list_slate_versions</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List a slate&#39;s recent versions</td>
+</tr>
+<tr>
+<td><code>restore_slate_version</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Restore an earlier version</td>
+</tr>
+<tr>
+<td><code>cast_vote</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Vote on a note</td>
+</tr>
+<tr>
+<td><code>clear_votes</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Clear a dot vote</td>
+</tr>
+<tr>
+<td><code>get_votes</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a dot vote</td>
+</tr>
+<tr>
+<td><code>reveal_votes</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Reveal a dot vote</td>
+</tr>
+<tr>
+<td><code>start_vote</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Start a dot vote</td>
+</tr>
+<tr>
+<td><code>summarize_votes</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Summarize a dot vote</td>
+</tr>
+<tr>
+<td><code>delete_walkthrough</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Delete a walkthrough</td>
+</tr>
+<tr>
+<td><code>get_walkthrough</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>Read a walkthrough</td>
+</tr>
+<tr>
+<td><code>list_walkthroughs</code></td>
+<td>Reads</td>
+<td><code>slates:read</code></td>
+<td>List walkthroughs</td>
+</tr>
+</tbody></table>
 <h3 id="smart-components-recipes-imports-and-live">Smart components, recipes, imports and Live</h3><p>Agents can also build smart components from plain words, add and schedule recipes, import boards from other tools, read sign-offs and bring in past calls. <a href="/developers/slateboxapi/agent-actions/">What else agents can do</a></p>
 <h2 id="see-the-slate-in-the-conversation">See the slate in the conversation</h2><p>In Claude, ChatGPT, VS Code and other assistants that show apps, <code>show_slate</code> draws the slate right in the conversation. Ask &quot;Make a mind map of our Q1 launch ideas and show it to me.&quot;</p>
 <ul>
@@ -811,7 +1813,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <p>The app acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation as they do for any script. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
 <h2 id="disconnect-an-app">Disconnect an app</h2><p>Open <strong>Profile → Developer access</strong>. <strong>Connected apps</strong> lists each app with its permissions, when it connected and when it was last used. Choose <strong>Disconnect</strong>: the app&#39;s next request is refused, and it must ask you again.</p>
 <p>An account can have 25 connected apps; they do not count against your personal tokens.</p>
-<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.6.0</code> and <code>slatebox@0.3.7</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
+<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.19.0</code> and <code>slatebox@0.5.1</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
 <p>From <code>slatebox-mcp</code> 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (<code>GET /api/v1/client.json</code>). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn&#39;t answer, the package uses its own list. Earlier releases list only their own tools.</p>
 <p>To run Slatebox itself on your own machine, with its own address, use <code>npx slatebox install</code>. <a href="/installation/self-hosting/">Run your own Slatebox</a> · <a href="/developers/slateboxapi/terminal-and-agents/#the-slatebox-command">The <code>slatebox</code> command</a></p>
 </div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a><a href="#what-your-assistant-gets" >What your assistant gets</a><a href="#see-the-slate-in-the-conversation" >See the slate in the conversation</a><a href="#connect-claude" >Connect Claude</a><a href="#connect-chatgpt" >Connect ChatGPT</a><a href="#connect-another-client" >Connect another client</a><a href="#connect-with-a-personal-token" >Connect with a personal token</a><a href="#what-happens-when-you-connect" >What happens when you connect</a><a href="#disconnect-an-app" >Disconnect an app</a><a href="#run-it-on-your-machine" >Run it on your machine</a></nav></div></main><footer class="foot"><a href="https://slatebox.com">Slatebox</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a><a href="https://github.com/Slatebox/slatebox">Star Slatebox on GitHub ↗</a></footer></body></html>

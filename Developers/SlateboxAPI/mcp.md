@@ -14,7 +14,7 @@ Add `https://app.slatebox.com/mcp` to your assistant as a remote MCP server. It 
 
 ## What your assistant gets
 
-`exec` and `describe` are always listed. `exec` runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; `describe` returns the client's methods and types. [How exec works](exec.md)
+`exec` and `describe` are always listed. `exec` runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; `describe` explains the client: with no input, a short index of its areas and their method names, then the full types for the area or words you ask about. [How exec works](exec.md) · [Learn the client with describe](#learn-the-client-with-describe)
 
 There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons` and `start_course_build`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take about 103,000 tokens of your assistant's context before you type a word; the default list takes about 7,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
 
@@ -119,9 +119,25 @@ On Slatebox Cloud and a self-hosted Slatebox, one setting picks the list, with t
 
 - **One connection:** add `?tools=all`, `?tools=core` or `?tools=off` to the address, such as `https://app.slatebox.com/mcp?tools=all`.
 - **A self-hosted Slatebox:** set `SLATEBOX_MCP_TYPED_TOOLS=all` (or `core`, or `SLATEBOX_MCP_TYPED_TOOLS=off`) for its default.
-- **The local server:** the `slatebox-mcp` package on npm still lists every typed tool by default. Start it with `--typed-tools off` (or set `SLATEBOX_MCP_TYPED_TOOLS=off`) to list only `exec` and `describe`.
+- **The local server:** from `slatebox-mcp` 0.19.0 the package takes the same three values and lists the core tools by default. Start it with `--typed-tools all` (or set `SLATEBOX_MCP_TYPED_TOOLS=all`) to list every typed tool, or `--typed-tools off` for only `exec` and `describe`. With `--http`, one connection can ask for its own list: `http://127.0.0.1:3917/mcp?tools=all`. Earlier releases list every typed tool by default.
+
+Each `/mcp?tools=` address has its own sign-in metadata that names that exact address, so a client that checks the address strictly signs in to `https://app.slatebox.com/mcp?tools=all` as it does to `/mcp`.
 
 The server card at `/.well-known/mcp/server-card.json` lists the default list and says how to get the rest. The directory address, `/mcp/apps`, keeps its own list.
+
+### Learn the client with describe
+
+With no input, `describe` returns a short index: each area of the client with a one-line purpose and its method names, plus the rules, limits and a few recipes. The index takes about 4,600 tokens of your assistant's context. Ask for one part to get its full declarations and types:
+
+| Call | Returns |
+| --- | --- |
+| `describe({})` | The index of areas and their method names |
+| `describe({ area: "slates" })` | Every method in one area, with its declaration, types and the scope it needs |
+| `describe({ q: "mermaid" })` | Up to 12 methods that match the words |
+| `describe({ methods: ["slates.applyOperations"] })` | Up to 12 named methods |
+| `describe({ include: ["instance"] })` | Adds this server's own block: its name, version and vocabularies |
+
+A detailed answer stops at about 40,000 characters. What did not fit is named in `more`; ask for those with `methods`. An area name that does not exist returns the list of areas.
 
 ### The shared library's tools
 
@@ -152,6 +168,173 @@ The hosted server and the local package also list the shared library's tools, ge
 | `unpublish_library_item` | Writes | `library:review` | For administrators: take a published item out of the library, with a message |
 
 `submit_to_library` and `approve_library_item` wait for your confirmation: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
+
+### More typed tools
+
+These tools cover classes, courses, projects, rooms, embeds, versions, exports and the rest of the client. They are listed with `?tools=all` or `--typed-tools all`, and each one answers by name in every case. The **Does** column is the tool's title; `describe` with the tool's area, such as `describe({ area: "classes" })`, gives its full types.
+
+| Tool | Reads or writes | Needs | Does |
+| --- | --- | --- | --- |
+| `add_class_students` | Writes | `classes:write` | Add students to a class |
+| `print_sign_in_cards` | Writes | `classes:write` | Print sign-in cards |
+| `copy_class_forward` | Writes | `classes:write` | Copy a class to a new term |
+| `add_class` | Writes | `classes:write` | Add a class |
+| `get_class` | Reads | `classes:read` | Get a class |
+| `list_classes` | Reads | `classes:read` | List your classes |
+| `read_roster_photo` | Writes | `classes:write` | Read a roster picture |
+| `remove_class_student` | Writes | `classes:write` | Remove a student from a class |
+| `new_class_code` | Writes | `classes:write` | Make a new class code |
+| `set_group_work` | Writes | `classes:write` | Turn group work on or off |
+| `list_classroom_classes` | Reads | `slates:read` | List the person's Google Classroom classes |
+| `disconnect_classroom` | Writes | `slates:write` | Disconnect Google Classroom |
+| `import_classroom_class` | Writes | `projects:write` | Bring a Google Classroom class into Slatebox |
+| `post_to_classroom` | Writes | `slates:write` | Post a slate or Learn course to a Google Classroom class |
+| `list_classroom_posts` | Reads | `slates:read` | List assignments Slatebox posted to Google Classroom |
+| `send_classroom_grades` | Writes | `projects:write` | Send a Learn course's scores to Google Classroom as draft grades |
+| `get_classroom_status` | Reads | `slates:read` | Read the Google Classroom connection |
+| `answer_course_interview` | Writes | `slates:write` | Answer the course interview |
+| `check_course_build` | Writes | `slates:write` | Check a course before publishing |
+| `change_course_component` | Writes | `slates:write` | Change a course component |
+| `discard_course_section` | Writes | `slates:write` | Discard a course section |
+| `keep_course_section` | Writes | `slates:write` | Keep a course section |
+| `preview_course_build` | Reads | `slates:read` | Preview a course as slates |
+| `revise_course_section` | Writes | `slates:write` | Revise a course section |
+| `make_course_preview` | Writes | `slates:write` | Preview a course on its slates |
+| `start_course_build` | Writes | `slates:write` | Start a public course |
+| `get_course_build` | Reads | `slates:read` | Read a course build |
+| `try_course_component` | Writes | `slates:read` | Try a course component |
+| `list_public_courses` | Reads | `slates:read` | List public courses |
+| `export_indexable_courses` | Reads | `slates:read` | Export indexable courses |
+| `feature_course` | Writes | `library:review` | Index or feature a course |
+| `list_my_courses` | Reads | `slates:read` | List your public courses |
+| `get_public_course` | Reads | `slates:read` | Read a public course |
+| `publish_public_course` | Writes | `slates:share` | Publish a public course |
+| `rate_course` | Writes | `projects:read` | Rate a course |
+| `list_course_recalls` | Reads | `projects:read` | List quick recalls |
+| `answer_course_recall` | Writes | `projects:read` | Answer a quick recall |
+| `report_course` | Writes | `projects:read` | Report a course |
+| `set_course_visibility` | Writes | `slates:share` | Set course visibility |
+| `list_course_shelves` | Reads | `slates:read` | List course shelves |
+| `unpublish_course` | Writes | `slates:share` | Take a course down |
+| `get_education` | Reads | — | Read the person's teacher or staff status |
+| `request_education_review` | Writes | `profile:write` | Ask Slatebox to check a school |
+| `verify_education` | Writes | `profile:write` | Send a teacher or staff verification link |
+| `get_embed` | Reads | `slates:read` | Embed a slate |
+| `export_presentation` | Reads | `slates:read` | Export a presentation as PDF or PowerPoint |
+| `export_slate` | Reads | `slates:read` | Export a slate as a file |
+| `add_private_idea` | Writes | `slates:write` | Add a private idea |
+| `clear_private_round` | Writes | `slates:write` | Clear a private round |
+| `cluster_ideas` | Writes | `slates:write` | Group revealed ideas |
+| `get_private_round` | Reads | `slates:read` | Read a private round |
+| `reveal_private_round` | Writes | `slates:write` | Reveal a private round |
+| `start_private_round` | Writes | `slates:write` | Start a private round |
+| `create_infographic` | Writes | `slates:write` | Make an infographic on a slate |
+| `export_infographic` | Writes | `slates:read` | Export an infographic as a file |
+| `get_infographic` | Reads | `slates:read` | Read a slate's infographic |
+| `make_infographic_hero` | Writes | `slates:write` | Make an infographic's hero picture |
+| `plan_infographic` | Writes | `slates:write` | Plan an infographic (fact sheet and three looks) |
+| `list_infographic_themes` | Reads | `slates:read` | List infographic looks and section kinds |
+| `update_infographic` | Writes | `slates:write` | Change an infographic |
+| `protect_slate_invite` | Writes | `slates:share` | Password or end date on a slate link |
+| `answer_check` | Writes | `slates:read` | Answer a knowledge check |
+| `assign_course` | Writes | `projects:write` | Assign a course |
+| `list_check_attempts` | Reads | `slates:read` | List knowledge check attempts |
+| `apply_course_suggestion` | Writes | `projects:write` | Keep a course suggestion |
+| `draft_course_step` | Writes | `projects:write` | Draft a course step with the agent |
+| `list_course_suggestions` | Reads | `projects:read` | Read course suggestions |
+| `propose_course_outline` | Writes | `projects:write` | Plan a course with the agent |
+| `review_course` | Reads | `projects:read` | Review a course before publishing |
+| `revise_course_step` | Writes | `projects:write` | Revise a course step |
+| `make_course_slates` | Writes | `projects:write` | Make a course into slates |
+| `undo_course_suggestion` | Writes | `projects:write` | Undo a kept course suggestion |
+| `list_certificates` | Reads | `projects:read` | List my certificates |
+| `get_enrolled_course` | Reads | `projects:read` | Read a course you are taking |
+| `get_course_results` | Reads | `projects:read` | Read course results |
+| `mark_course_step` | Writes | `projects:read` | Open a course step |
+| `enroll_in_course` | Writes | `projects:read` | Start a library course |
+| `end_exercise` | Writes | `projects:write` | End a group exercise |
+| `get_exercise` | Reads | `projects:read` | Read a group exercise |
+| `add_exercise_idea` | Writes | `projects:read` | Add an idea to an exercise |
+| `join_exercise` | Writes | `projects:read` | Join a group exercise |
+| `next_inject` | Writes | `projects:write` | Reveal the next inject |
+| `reveal_exercise_round` | Writes | `projects:write` | Reveal an exercise round |
+| `start_exercise` | Writes | `projects:write` | Start a group exercise |
+| `cast_exercise_vote` | Writes | `projects:read` | Vote in an exercise |
+| `get_certificate` | Reads | `projects:read` | Read a certificate |
+| `get_check_key` | Reads | `slates:write` | Read a knowledge check's answers |
+| `mark_step_seen` | Writes | `projects:read` | Mark a course step seen |
+| `list_my_learning` | Reads | `projects:read` | List my courses |
+| `list_my_enrollments` | Reads | `projects:read` | List library courses I am taking |
+| `get_course_progress` | Reads | `projects:read` | Read a course and your progress |
+| `get_public_course_allowance` | Reads | `slates:read` | Public course allowance today |
+| `publish_course` | Writes | `projects:write` | Publish a course |
+| `course_report` | Reads | `projects:read` | Report on a course's learners |
+| `answer_course_step` | Writes | `projects:read` | Answer a course question |
+| `revoke_certificate` | Writes | `projects:write` | Revoke a certificate |
+| `set_course` | Writes | `projects:write` | Make a project a course |
+| `set_check_key` | Writes | `slates:write` | Set a knowledge check's answers |
+| `start_check_attempt` | Writes | `slates:read` | Start a knowledge check |
+| `submit_check` | Writes | `slates:read` | Submit a knowledge check |
+| `get_course_tally` | Reads | `projects:read` | Read how the class answered |
+| `unassign_course` | Writes | `projects:write` | Take back a course assignment |
+| `update_course_path` | Writes | `projects:write` | Change a course's steps |
+| `get_lti_class` | Reads | `projects:read` | Read an LMS class |
+| `list_lti_classes` | Reads | `projects:read` | List your LMS classes |
+| `sync_lti_class` | Writes | `projects:write` | Bring in an LMS class list |
+| `end_live_presentation` | Writes | `slates:write` | End a live presentation |
+| `get_live_presentation` | Reads | `slates:read` | Read a live presentation |
+| `move_live_presentation` | Writes | `slates:write` | Move a live presentation |
+| `start_live_presentation` | Writes | `slates:write` | Present a slate live |
+| `set_speaker_notes` | Writes | `slates:write` | Write speaker notes |
+| `add_library_item_to_project` | Writes | `projects:write` | Add a library item to a project |
+| `list_project_items` | Reads | `projects:read` | List what a project holds |
+| `ask_the_room` | Writes | `slates:write` | Ask the room |
+| `list_room_asks` | Reads | `slates:read` | List questions for the room |
+| `close_room_activity` | Writes | `slates:write` | Close answers |
+| `end_room` | Writes | `slates:write` | End a room |
+| `get_room` | Reads | `slates:read` | Read a room |
+| `lock_room` | Writes | `slates:write` | Lock a room |
+| `moderate_room_question` | Writes | `slates:write` | Moderate a question |
+| `open_room` | Writes | `slates:write` | Open a room for phones |
+| `open_room_activity` | Writes | `slates:write` | Ask the room |
+| `list_room_people` | Reads | `slates:read` | List people in a room |
+| `list_room_questions` | Reads | `slates:read` | List questions from a room |
+| `remove_room_ask` | Writes | `slates:write` | Remove Ask the room |
+| `remove_room_seat` | Writes | `slates:write` | Remove someone from a room |
+| `get_room_results` | Reads | `slates:read` | Read room results |
+| `reveal_room` | Writes | `slates:write` | Reveal room results |
+| `rotate_room_code` | Writes | `slates:write` | New room code |
+| `show_room_join_card` | Writes | `slates:write` | Show the join card |
+| `unlock_room` | Writes | `slates:write` | Unlock a room |
+| `delete_roster_student` | Writes | `classes:write` | Delete a student |
+| `disconnect_roster` | Writes | `classes:write` | Disconnect a school roster |
+| `export_roster` | Reads | `classes:read` | Export a school roster |
+| `upload_roster_file` | Writes | `classes:write` | Upload a OneRoster file |
+| `set_classroom_policy` | Writes | `classes:write` | Set a school's classroom policy |
+| `set_school_age_band` | Writes | `classes:write` | Set a school's age band |
+| `roster_status` | Reads | `classes:read` | School roster status |
+| `sync_roster` | Writes | `classes:write` | Sync a school roster |
+| `update_slate_settings` | Writes | `slates:write` | Change a slate setting |
+| `refine_smart_component` | Writes | `slates:write` | Change a board in words |
+| `set_timer` | Writes | `slates:write` | Set the shared timer |
+| `get_slate_trail` | Reads | `slates:read` | Read a slate's trail |
+| `set_slate_parent` | Writes | `slates:write` | Set a slate's parent |
+| `list_trash` | Reads | `slates:read` | List the trash |
+| `delete_slate_for_good` | Writes | `slates:delete` | Delete a slate for good |
+| `empty_trash` | Writes | `slates:delete` | Empty the trash |
+| `restore_slate` | Writes | `slates:delete` | Restore a deleted slate |
+| `get_slate_version` | Reads | `slates:read` | Read an earlier version |
+| `list_slate_versions` | Reads | `slates:read` | List a slate's recent versions |
+| `restore_slate_version` | Writes | `slates:write` | Restore an earlier version |
+| `cast_vote` | Writes | `slates:write` | Vote on a note |
+| `clear_votes` | Writes | `slates:write` | Clear a dot vote |
+| `get_votes` | Reads | `slates:read` | Read a dot vote |
+| `reveal_votes` | Writes | `slates:write` | Reveal a dot vote |
+| `start_vote` | Writes | `slates:write` | Start a dot vote |
+| `summarize_votes` | Writes | `slates:write` | Summarize a dot vote |
+| `delete_walkthrough` | Writes | `slates:write` | Delete a walkthrough |
+| `get_walkthrough` | Reads | `slates:read` | Read a walkthrough |
+| `list_walkthroughs` | Reads | `slates:read` | List walkthroughs |
 
 ### Smart components, recipes, imports and Live
 
@@ -266,7 +449,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.6.0` and `slatebox@0.3.7` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.19.0` and `slatebox@0.5.1` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 

@@ -39,7 +39,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 </tbody></table>
 <h2 id="install-the-package">Install the package</h2><p>Use Node.js 22.13 or later. Install both executables (<code>slatebox-mcp</code>, the MCP server, and <code>slatebox</code>, the command) from npm into your project:</p>
-<div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npm install slatebox-mcp@0.6.0 slatebox@0.3.7
+<div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npm install slatebox-mcp@0.19.0 slatebox@0.5.1
 npx --no-install slatebox help</code></pre></div></div><p>npm checks each archive against the registry&#39;s integrity hash as it installs. Both packages are published from <a href="https://github.com/Slatebox/slatebox">Slatebox/slatebox</a> by GitHub Actions with npm provenance, so each package&#39;s npm page links the exact commit and workflow that built it; <code>npm audit signatures</code> in your project verifies them.</p>
 <h2 id="give-your-agent-exec">Give your agent exec</h2><p>Point your MCP client&#39;s stdio server at the installed executable, with its absolute path:</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="JSON"><div class="code-label">JSON</div><pre><code class="language-json">{
@@ -53,7 +53,7 @@ npx --no-install slatebox help</code></pre></div></div><p>npm checks each archiv
     }
   }
 }</code></pre></div></div><p>Scripts then run on your machine with your rights, so your client&#39;s approval prompt for <code>exec</code> is your check. To run scripts on your instance instead, with nothing installed, connect to its <code>/mcp</code> endpoint. <a href="/developers/slateboxapi/exec/#connect-an-agent">Connect an agent</a></p>
-<p>The agent gets <code>exec</code> and <code>describe</code>, always. <code>describe</code> lists every client method with the scope it needs, and returns their types. <code>exec</code> runs a script with <code>intent</code>, <code>code</code> and optionally <code>mode: &quot;preview&quot;</code>, <code>confirm</code> and <code>idempotencyKey</code>. Beside them the server lists one typed tool per client method, the prompts and the resources; start it with <code>--typed-tools off</code> to list only <code>exec</code> and <code>describe</code>. The hosted server lists only the core typed tools by default. <a href="/developers/slateboxapi/mcp/#which-tools-are-listed">Which tools are listed</a> <a href="/developers/slateboxapi/mcp/#what-your-assistant-gets">What your assistant gets</a></p>
+<p>The agent gets <code>exec</code> and <code>describe</code>, always. With no input, <code>describe</code> returns a short index of the client&#39;s areas and their method names; <code>describe({ area: &quot;slates&quot; })</code> returns one area&#39;s declarations and types, <code>describe({ q: &quot;mermaid&quot; })</code> finds methods by words, and <code>describe({ include: [&quot;instance&quot;] })</code> adds the server&#39;s own block. <a href="/developers/slateboxapi/mcp/#learn-the-client-with-describe">Learn the client with describe</a> <code>exec</code> runs a script with <code>intent</code>, <code>code</code> and optionally <code>mode: &quot;preview&quot;</code>, <code>confirm</code> and <code>idempotencyKey</code>. Beside them the server lists the prompts, the resources and the core typed tools (<code>list_slates</code>, <code>get_slate</code>, <code>create_slate</code>, <code>edit_slate</code>, <code>show_slate</code>, <code>import_mermaid</code>, <code>create_presentation</code>, <code>list_components</code>, <code>search_icons</code> and <code>start_course_build</code>). <code>--typed-tools</code> (or <code>SLATEBOX_MCP_TYPED_TOOLS</code>) picks the list: <code>core</code> (the default), <code>all</code> for every typed tool, or <code>off</code> for only <code>exec</code> and <code>describe</code>. A typed tool that isn&#39;t listed still answers when the agent calls it by name. The hosted server takes the same values as <code>?tools=</code> on its address, such as <code>https://app.slatebox.com/mcp?tools=all</code>. <a href="/developers/slateboxapi/mcp/#which-tools-are-listed">Which tools are listed</a> <a href="/developers/slateboxapi/mcp/#what-your-assistant-gets">What your assistant gets</a></p>
 <h2 id="run-a-script">Run a script</h2><p>Save a script to a file, such as <code>add-question.js</code>, then run it. Each example below runs it the same way:</p>
 <table>
 <thead>
@@ -205,7 +205,8 @@ curl --fail-with-body --silent --show-error \
 <div class="code-tabs" data-tabs><div class="code" data-label="CLI"><div class="code-label">CLI</div><pre><code class="language-sh">npx --no-install slatebox exec add-question.js --preview
 npx --no-install slatebox exec - --intent &quot;Add the retention question&quot; &lt; add-question.js
 npx --no-install slatebox exec -e &#39;return (await slatebox.slates.get({ shareId: &quot;your-share-id&quot; })).nodeCount&#39;
-npx --no-install slatebox describe invite</code></pre></div></div><table>
+npx --no-install slatebox describe invite
+npx --no-install slatebox describe --area comments</code></pre></div></div><table>
 <thead>
 <tr>
 <th>Option</th>
@@ -241,6 +242,7 @@ npx --no-install slatebox describe invite</code></pre></div></div><table>
 <td>Use this origin instead of <code>SLATEBOX_BASE_URL</code></td>
 </tr>
 </tbody></table>
+<p><code>slatebox describe</code> with no options prints the index of areas and their method names; <code>--area NAME</code> prints one area&#39;s declarations and types, and <code>--method NAME</code> one method&#39;s.</p>
 <p>When a save is held, the CLI prints the reasons. In a terminal it asks <code>Save anyway? [y/N]</code>. With no terminal, or a script read from standard input, it prints the exact command that confirms and exits with code 6.</p>
 <table>
 <thead>
