@@ -11,8 +11,8 @@ import {mkdtemp, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
 
-export const MCP_VERSION = '0.6.0'
-export const CLI_VERSION = '0.3.7'
+export const MCP_VERSION = '0.19.0'
+export const CLI_VERSION = '0.5.1'
 // The one install line every guide uses.
 export const INSTALL = `npm install slatebox-mcp@${MCP_VERSION} slatebox@${CLI_VERSION}`
 

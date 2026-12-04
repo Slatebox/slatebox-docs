@@ -36,7 +36,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.6.0 slatebox@0.3.7
+npm install slatebox-mcp@0.19.0 slatebox@0.5.1
 npx --no-install slatebox help
 ```
 
@@ -68,7 +68,7 @@ Point your MCP client's stdio server at the installed executable, with its absol
 
 Scripts then run on your machine with your rights, so your client's approval prompt for `exec` is your check. To run scripts on your instance instead, with nothing installed, connect to its `/mcp` endpoint. [Connect an agent](exec.md#connect-an-agent)
 
-The agent gets `exec` and `describe`, always. `describe` lists every client method with the scope it needs, and returns their types. `exec` runs a script with `intent`, `code` and optionally `mode: "preview"`, `confirm` and `idempotencyKey`. Beside them the server lists one typed tool per client method, the prompts and the resources; start it with `--typed-tools off` to list only `exec` and `describe`. The hosted server lists only the core typed tools by default. [Which tools are listed](mcp.md#which-tools-are-listed) [What your assistant gets](mcp.md#what-your-assistant-gets)
+The agent gets `exec` and `describe`, always. With no input, `describe` returns a short index of the client's areas and their method names; `describe({ area: "slates" })` returns one area's declarations and types, `describe({ q: "mermaid" })` finds methods by words, and `describe({ include: ["instance"] })` adds the server's own block. [Learn the client with describe](mcp.md#learn-the-client-with-describe) `exec` runs a script with `intent`, `code` and optionally `mode: "preview"`, `confirm` and `idempotencyKey`. Beside them the server lists the prompts, the resources and the core typed tools (`list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons` and `start_course_build`). `--typed-tools` (or `SLATEBOX_MCP_TYPED_TOOLS`) picks the list: `core` (the default), `all` for every typed tool, or `off` for only `exec` and `describe`. A typed tool that isn't listed still answers when the agent calls it by name. The hosted server takes the same values as `?tools=` on its address, such as `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](mcp.md#which-tools-are-listed) [What your assistant gets](mcp.md#what-your-assistant-gets)
 
 ## Run a script
 
@@ -199,6 +199,7 @@ npx --no-install slatebox exec add-question.js --preview
 npx --no-install slatebox exec - --intent "Add the retention question" < add-question.js
 npx --no-install slatebox exec -e 'return (await slatebox.slates.get({ shareId: "your-share-id" })).nodeCount'
 npx --no-install slatebox describe invite
+npx --no-install slatebox describe --area comments
 ```
 
 <!-- /tabs -->
@@ -212,6 +213,8 @@ npx --no-install slatebox describe invite
 | `--remote` | Run the script in the instance's sealed runner (`POST /api/v1/exec`), not on your machine |
 | `--json` | Print the full result: status, result, logs, each call, any confirmation and usage |
 | `--base-url ORIGIN` | Use this origin instead of `SLATEBOX_BASE_URL` |
+
+`slatebox describe` with no options prints the index of areas and their method names; `--area NAME` prints one area's declarations and types, and `--method NAME` one method's.
 
 When a save is held, the CLI prints the reasons. In a terminal it asks `Save anyway? [y/N]`. With no terminal, or a script read from standard input, it prints the exact command that confirms and exits with code 6.
 
