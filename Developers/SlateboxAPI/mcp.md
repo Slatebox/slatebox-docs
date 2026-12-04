@@ -114,11 +114,11 @@ Every tool has a title and says whether it reads, deletes, repeats safely and re
 
 ### Which tools are listed
 
-One setting picks the list, with three values: `core` (the default, the core tools above), `all` (every typed tool) and `off` (only `exec` and `describe`). `exec` and `describe` stay in every case, and every typed tool answers by name in every case.
+On Slatebox Cloud and a self-hosted Slatebox, one setting picks the list, with three values: `core` (the default, the core tools above), `all` (every typed tool) and `off` (only `exec` and `describe`). `exec` and `describe` stay in every case, and every typed tool answers by name in every case.
 
 - **One connection:** add `?tools=all`, `?tools=core` or `?tools=off` to the address, such as `https://app.slatebox.com/mcp?tools=all`.
 - **A self-hosted Slatebox:** set `SLATEBOX_MCP_TYPED_TOOLS=all` (or `core`, or `SLATEBOX_MCP_TYPED_TOOLS=off`) for its default.
-- **The local server:** start it with `--typed-tools all`, `--typed-tools core` or `--typed-tools off` (or set the same variable).
+- **The local server:** the `slatebox-mcp` package on npm still lists every typed tool by default. Start it with `--typed-tools off` (or set `SLATEBOX_MCP_TYPED_TOOLS=off`) to list only `exec` and `describe`.
 
 The server card at `/.well-known/mcp/server-card.json` lists the default list and says how to get the rest. The directory address, `/mcp/apps`, keeps its own list.
 
