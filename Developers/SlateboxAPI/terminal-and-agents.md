@@ -68,7 +68,7 @@ Point your MCP client's stdio server at the installed executable, with its absol
 
 Scripts then run on your machine with your rights, so your client's approval prompt for `exec` is your check. To run scripts on your instance instead, with nothing installed, connect to its `/mcp` endpoint. [Connect an agent](exec.md#connect-an-agent)
 
-The agent gets `exec` and `describe`, always. `describe` lists every client method with the scope it needs, and returns their types. `exec` runs a script with `intent`, `code` and optionally `mode: "preview"`, `confirm` and `idempotencyKey`. Beside them the server lists one typed tool per client method, the prompts and the resources; start it with `--typed-tools off` to list only `exec` and `describe`. [What your assistant gets](mcp.md#what-your-assistant-gets)
+The agent gets `exec` and `describe`, always. `describe` lists every client method with the scope it needs, and returns their types. `exec` runs a script with `intent`, `code` and optionally `mode: "preview"`, `confirm` and `idempotencyKey`. Beside them the server lists the core typed tools (about ten; every typed tool answers by name), the prompts and the resources; start it with `--typed-tools all` to list every typed tool, or `--typed-tools off` to list only `exec` and `describe`. [What your assistant gets](mcp.md#what-your-assistant-gets)
 
 ## Run a script
 
