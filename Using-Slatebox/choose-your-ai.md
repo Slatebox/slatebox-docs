@@ -18,7 +18,7 @@ On Slatebox Cloud, your own connections are optional: without them, AI comes wit
 
 1. Open **Profile → AI** and choose **Connect a model**.
 2. Enter a **Name** (lowercase letters, digits and dashes, such as `desk-model`) and choose a **Type**.
-3. Fill in the fields for that type.
+3. Fill in the fields for that type. For a cloud provider, the dialog links to the page where you make its key. [Where to make a key](own-keys.md#where-to-make-a-key)
 4. Choose **Test connection**. You see whether Slatebox reached the address, the key was accepted, the model answered and it called a test tool. Where an endpoint lists its models, choose one to fill in **Model**.
 5. Choose **Save**. The connection appears under **Yours**, ready to choose for a feature.
 

@@ -210,7 +210,7 @@ On Slatebox Cloud, your own connections are optional: without them, AI comes wit
 
 1. Open **Profile → AI** and choose **Connect a model**.
 2. Enter a **Name** (lowercase letters, digits and dashes, such as `desk-model`) and choose a **Type**.
-3. Fill in the fields for that type.
+3. Fill in the fields for that type. For a cloud provider, the dialog links to the page where you make its key. [Where to make a key](own-keys.md#where-to-make-a-key)
 4. Choose **Test connection**. You see whether Slatebox reached the address, the key was accepted, the model answered and it called a test tool. Where an endpoint lists its models, choose one to fill in **Model**.
 5. Choose **Save**. The connection appears under **Yours**, ready to choose for a feature.
 
@@ -728,7 +728,7 @@ Invite an automation tool onto a slate with **+ Invite agent**, then ask it by `
 
 | Tool | Connect |
 | --- | --- |
-| n8n | In n8n, add an **MCP Server Trigger** to a workflow, attach the workflows it may run, set its authentication to **Bearer auth**, and copy its production URL. In Slatebox, choose the **n8n** card, paste the URL, then the token |
+| n8n | In n8n, add an **MCP Server Trigger** to a workflow, attach the workflows it may run, set its authentication to **Bearer auth**, and copy its production URL ([MCP Server Trigger](https://docs.n8n.io/integrations/builtin/core-nodes/n8n-nodes-langchain.mcptrigger/); an [instance-level MCP server](https://docs.n8n.io/connect/connect-to-n8n-mcp-server) with its access token works too). In Slatebox, choose the **n8n** card, paste the URL, then the token |
 | Zapier | Choose the **Zapier** card and sign in to Zapier |
 | Make | Choose the **Make** card and sign in to Make |
 
@@ -1278,7 +1278,8 @@ Some servers, such as Linear and GitHub, need you to sign in.
 - A sign-in window opens on the server's own page. When you allow access, the window closes and the walkthrough carries on. Sign-in works only from the slate in your own signed-in browser.
 - The walkthrough names where your sign-in is sent, and what it lets Slatebox do. A GitHub sign-in reaches your public repositories and the names of your organizations, and is sent only to GitHub's own MCP server.
 - What the server gives Slatebox is stored encrypted for you alone. Nobody on the slate sees it, and it is sent only to that server.
-- A server that takes a key or token instead: paste it and choose **Use key**. Slatebox checks it with the server first.
+- A server that takes a key or token instead: paste it and choose **Use key**. Slatebox checks it with the server first. The walkthrough links to the page where you make it: a [GitHub fine-grained token](https://github.com/settings/personal-access-tokens/new), an [Airtable token](https://airtable.com/create/tokens), a [Stripe restricted key](https://dashboard.stripe.com/apikeys), a [PostHog personal API key](https://posthog.com/docs/api/personal-api-keys), a [Postman API key](https://go.postman.co/settings/me/api-keys) or a [Lucid API key](https://lucid.app/developer#/apikeys).
+- To see or end what you allowed later, use the vendor's own page: for Google, [your third-party connections](https://myaccount.google.com/connections). The walkthrough links to it under the sign-in.
 - If the server stops accepting the sign-in, the agent's chip says it needs sign-in. Choose **Sign in again**.
 - If your Slatebox Pro ends (and you are not on a Business team), the chip says so and asking is refused. Renew Slatebox Pro from the chip and the agent works again.
 
@@ -1668,7 +1669,7 @@ No. Agents and tokens can draw and edit, but a sign-off is a person's review in 
 
 ### Can I send a signed-off diagram to Drata, Sprinto or Vanta?
 
-Yes for Drata and Sprinto, and for Strike Graph, Oneleet, TrustCloud, Comp AI and Probo: connect the tool with a key under **Integrations**, then choose **Send to compliance tool** under the version. For Vanta, download the PDF and upload it in Vanta, or send it in one click where your server's admin has set up Vanta.
+Yes for Drata and Sprinto, and for Strike Graph, Oneleet, TrustCloud, Comp AI and Probo: connect the tool with a key under **Integrations**, then choose **Send to compliance tool** under the version. The Connect form links to the page in each tool where the key is made; the list is under [Compliance tools](integrations.md#compliance-tools). For Vanta, download the PDF and upload it in Vanta, or send it in one click where your server's admin has set up Vanta.
 
 ### Is it free?
 
@@ -2138,16 +2139,18 @@ One click works once the tool's app is registered for your server. On Slatebox C
 
 ## Compliance tools
 
-| Tool | How you connect it |
-| --- | --- |
-| Drata | A key you make in Drata |
-| Sprinto | A key you make in Sprinto |
-| Strike Graph | A key you make in Strike Graph |
-| Oneleet | A key you make in Oneleet |
-| TrustCloud | A key you make in TrustCloud |
-| Comp AI | A key you make in Comp AI |
-| Probo | A key from Probo Cloud or your own Probo server |
-| Vanta | One click, where your server's admin has set up a Vanta app; otherwise download the PDF and upload it in Vanta |
+Each tool's **Connect** form links to the page in that tool where you make the key, and to the tool's own guide. The links open in a new tab.
+
+| Tool | How you connect it | Where you make it |
+| --- | --- | --- |
+| Drata | A key you make in Drata | [Drata](https://app.drata.com) › Settings › API Keys › Create API Key (an admin). [Guide](https://help.drata.com/en/articles/6695964-drata-public-api) |
+| Sprinto | A key you make in Sprinto | [Sprinto](https://app.sprinto.com) › Settings › Developer API › Generate API key (an Admin). [Guide](https://docs.sprinto.com/settings/developer-api) |
+| Strike Graph | A client id and secret you make in Strike Graph | Integration Manager › Public Evidence API › Connect. [Guide](https://help.strikegraph.com/en/articles/12239042-evidence-api) |
+| Oneleet | A service key you make in Oneleet | [Oneleet](https://app.oneleet.com/) › Settings › API › Manage API keys › New service key (a Tenant Admin). [Guide](https://docs.oneleet.com/api-and-mcp/service-keys-and-mcp/) |
+| TrustCloud | A key you make in TrustCloud | [TrustCloud](https://app.trustcloud.ai/) › Integrations › API Access › Begin Setup › Configure API Key (a Compliance Admin). [Guide](https://community.trustcloud.ai/docs/trustcloud-api/guides/getting-started/) |
+| Comp AI | A key you make in Comp AI, and your user id | Settings › API keys. [Guide](https://www.trycomp.ai/docs/api-reference/organization/create-api-key) |
+| Probo | A token from Probo Cloud (`us.probo.com` or `eu.probo.com`) or your own Probo server | Your account menu › Create token. [Guide](https://www.probo.com/docs/developers/api/mcp/authentication) |
+| Vanta | One click, where your server's admin has set up a Vanta app; otherwise download the PDF and upload it in Vanta | [Vanta regions and sign-in](https://help.vanta.com/en/articles/14667543-vanta-eu-and-aus-regions-sign-in-integrations-and-data-residency) |
 
 Hyperproof, OneTrust, AuditBoard and Thoropass are built and are switched on once each is checked against a real account.
 
@@ -2482,7 +2485,7 @@ Open the link and share it: your teammates edit the slate with you, live. When y
 
 ## What your agent can do
 
-`exec` runs a short script against the typed Slatebox client, and one typed tool per method sits beside it: `create_slate`, `import_mermaid`, `edit_slate`, `export_mermaid`, `create_presentation` and more. The prompts `mind_map`, `flowchart`, `project_plan` and `presentation` start a drawing from a topic. [Every tool](../Developers/SlateboxAPI/mcp.md#what-your-assistant-gets)
+`exec` runs a short script against the typed Slatebox client and reaches everything Slatebox does. Beside it sit the core typed tools: `create_slate`, `import_mermaid`, `edit_slate`, `show_slate`, `create_presentation` and more. Every other typed tool, such as `export_mermaid`, answers when your agent calls it by name. The prompts `mind_map`, `flowchart`, `project_plan` and `presentation` start a drawing from a topic. [Every tool](../Developers/SlateboxAPI/mcp.md#what-your-assistant-gets)
 
 Your agent acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation. On the slate it shows up as a named pointer with its plan as a checklist.
 
@@ -2585,6 +2588,24 @@ On Slatebox Cloud they are optional: without them, the agent comes with a few fr
 Open **Profile → AI** and choose **Connect a model**: a cloud provider with your key (OpenAI, Anthropic or DeepInfra), or any OpenAI-compatible endpoint with its address, a key if it needs one and a model name. Choose it for every feature or only some. [Choose your AI](choose-your-ai.md)
 
 A team admin connects AI for the whole team under **Your team's** in the same tab. Your own choice is used before your team's.
+
+### Where to make a key
+
+The Connect dialog links to the provider's key page and its guide for the type you pick. The links open in a new tab. The main ones:
+
+| Provider | Make a key | Guide |
+| --- | --- | --- |
+| Meta (Muse) | [Meta developer dashboard](https://dev.meta.ai/), API keys tab | [Authentication](https://dev.meta.ai/docs/authentication) |
+| OpenAI | [platform.openai.com/api-keys](https://platform.openai.com/api-keys) | [Quickstart](https://developers.openai.com/api/docs/quickstart) |
+| Anthropic | [platform.claude.com/settings/keys](https://platform.claude.com/settings/keys) | [Get an API key](https://platform.claude.com/docs/en/get-api-key) |
+| DeepInfra | [deepinfra.com/dash/keys](https://deepinfra.com/dash/keys) | [Quickstart](https://docs.deepinfra.com/quickstart) |
+| Google Gemini | [aistudio.google.com/apikey](https://aistudio.google.com/apikey) | [API keys](https://aistudio.google.com/docs/api-key) |
+| Groq | [console.groq.com/keys](https://console.groq.com/keys) | [Quickstart](https://console.groq.com/docs/quickstart) |
+| Together AI | [Together AI API keys](https://api.together.ai/settings/projects/~current/api-keys) | [Quickstart](https://docs.together.ai/docs/quickstart) |
+| Fireworks AI | [Fireworks AI API keys](https://app.fireworks.ai/settings/users/api-keys) | [Quickstart](https://docs.fireworks.ai/getting-started/quickstart) |
+| OpenRouter | [openrouter.ai/keys](https://openrouter.ai/keys) | [API keys](https://openrouter.ai/docs/api_reference/authentication) |
+| xAI (Grok) | [console.x.ai](https://console.x.ai/team/default/api-keys) | [Quickstart](https://docs.grok.com/developers/quickstart) |
+| Daily (calls) | [dashboard.daily.co](https://dashboard.daily.co/), Developers (an admin) | [Authentication](https://docs.daily.co/docs/rest-api/authentication) |
 
 ## Calls
 
@@ -3629,7 +3650,7 @@ Add `https://app.slatebox.com/mcp` to your assistant as a remote MCP server. It 
 
 `exec` and `describe` are always listed. `exec` runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; `describe` returns the client's methods and types. [How exec works](exec.md)
 
-Beside them, the server lists one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script.
+There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons` and `start_course_build`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take about 103,000 tokens of your assistant's context before you type a word; the default list takes about 7,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
 
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
@@ -3726,7 +3747,15 @@ Every tool has a title and says whether it reads, deletes, repeats safely and re
 
 **Resources.** `slatebox://client/slatebox.d.ts` (the client's types), `slatebox://client/guide.md` (its rules, errors, limits and examples), and any slate you can open as `slatebox://slates/{shareId}` (JSON) or `slatebox://slates/{shareId}/mermaid`.
 
-**Only exec.** To list only `exec` and `describe`, set `SLATEBOX_MCP_TYPED_TOOLS=off` on a self-hosted Slatebox, or start the local server with `--typed-tools off`. `exec` and `describe` stay either way.
+### Which tools are listed
+
+On Slatebox Cloud and a self-hosted Slatebox, one setting picks the list, with three values: `core` (the default, the core tools above), `all` (every typed tool) and `off` (only `exec` and `describe`). `exec` and `describe` stay in every case, and every typed tool answers by name in every case.
+
+- **One connection:** add `?tools=all`, `?tools=core` or `?tools=off` to the address, such as `https://app.slatebox.com/mcp?tools=all`.
+- **A self-hosted Slatebox:** set `SLATEBOX_MCP_TYPED_TOOLS=all` (or `core`, or `SLATEBOX_MCP_TYPED_TOOLS=off`) for its default.
+- **The local server:** the `slatebox-mcp` package on npm still lists every typed tool by default. Start it with `--typed-tools off` (or set `SLATEBOX_MCP_TYPED_TOOLS=off`) to list only `exec` and `describe`.
+
+The server card at `/.well-known/mcp/server-card.json` lists the default list and says how to get the rest. The directory address, `/mcp/apps`, keeps its own list.
 
 ### The shared library's tools
 
@@ -4070,7 +4099,7 @@ Point your MCP client's stdio server at the installed executable, with its absol
 
 Scripts then run on your machine with your rights, so your client's approval prompt for `exec` is your check. To run scripts on your instance instead, with nothing installed, connect to its `/mcp` endpoint. [Connect an agent](exec.md#connect-an-agent)
 
-The agent gets `exec` and `describe`, always. `describe` lists every client method with the scope it needs, and returns their types. `exec` runs a script with `intent`, `code` and optionally `mode: "preview"`, `confirm` and `idempotencyKey`. Beside them the server lists one typed tool per client method, the prompts and the resources; start it with `--typed-tools off` to list only `exec` and `describe`. [What your assistant gets](mcp.md#what-your-assistant-gets)
+The agent gets `exec` and `describe`, always. `describe` lists every client method with the scope it needs, and returns their types. `exec` runs a script with `intent`, `code` and optionally `mode: "preview"`, `confirm` and `idempotencyKey`. Beside them the server lists one typed tool per client method, the prompts and the resources; start it with `--typed-tools off` to list only `exec` and `describe`. The hosted server lists only the core typed tools by default. [Which tools are listed](mcp.md#which-tools-are-listed) [What your assistant gets](mcp.md#what-your-assistant-gets)
 
 ## Run a script
 
@@ -4680,7 +4709,7 @@ return result
 
 <!-- /tabs -->
 
-`exec` and `describe` are listed on every Slatebox surface. The client is generated from the action registry that serves the HTTP API, so each new Slatebox action becomes a client method with no hand-written tool. On MCP, the server also lists one typed tool per client method, generated from the same contract, for assistants that pick one tool per task; each runs as an exec script of one call. [Connect an assistant](mcp.md)
+`exec` and `describe` are listed on every Slatebox surface. The client is generated from the action registry that serves the HTTP API, so each new Slatebox action becomes a client method with no hand-written tool. On MCP there is also one typed tool per client method, generated from the same contract, for assistants that pick one tool per task; each runs as an exec script of one call. The server lists about ten core typed tools by default and answers every typed tool by name. [Connect an assistant](mcp.md)
 
 ## Why Slatebox uses exec
 
@@ -5601,7 +5630,7 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | `DELETE /api/v1/tokens/current` | Revoke the token you call with, which signs an agent out | That token |
 | `POST /api/v1/exec` | Run an agent script in the sealed runner | A token; each call inside is checked with its scopes |
 | `GET /api/v1/exec/{execId}` | Read the record of one of your runs | A token of yours |
-| `POST /mcp` | The MCP endpoint: `exec`, `describe` and one typed tool per client method ([Connect an assistant](mcp.md)) | Sign-in (OAuth) or a bearer token |
+| `POST /mcp` | The MCP endpoint: `exec`, `describe` and one typed tool per client method, the core ones listed by default (`/mcp?tools=all` lists every one) ([Connect an assistant](mcp.md)) | Sign-in (OAuth) or a bearer token |
 | `GET https://api.slatebox.com/embed/{publishedSlateId}` | Show a published presentation image (the embed host) | A published board |
 
 Every instance serves its OpenAPI 3.1 document, with request bodies, response schemas and operation IDs, at `/api/v1/openapi.json`. No token is needed. It also lists the methods a token may call there at `/api/v1/client.json`, for the MCP server and the CLI. [OpenAPI for Slatebox Cloud](https://app.slatebox.com/api/v1/openapi.json)

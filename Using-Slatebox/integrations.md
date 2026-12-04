@@ -42,16 +42,18 @@ One click works once the tool's app is registered for your server. On Slatebox C
 
 ## Compliance tools
 
-| Tool | How you connect it |
-| --- | --- |
-| Drata | A key you make in Drata |
-| Sprinto | A key you make in Sprinto |
-| Strike Graph | A key you make in Strike Graph |
-| Oneleet | A key you make in Oneleet |
-| TrustCloud | A key you make in TrustCloud |
-| Comp AI | A key you make in Comp AI |
-| Probo | A key from Probo Cloud or your own Probo server |
-| Vanta | One click, where your server's admin has set up a Vanta app; otherwise download the PDF and upload it in Vanta |
+Each tool's **Connect** form links to the page in that tool where you make the key, and to the tool's own guide. The links open in a new tab.
+
+| Tool | How you connect it | Where you make it |
+| --- | --- | --- |
+| Drata | A key you make in Drata | [Drata](https://app.drata.com) › Settings › API Keys › Create API Key (an admin). [Guide](https://help.drata.com/en/articles/6695964-drata-public-api) |
+| Sprinto | A key you make in Sprinto | [Sprinto](https://app.sprinto.com) › Settings › Developer API › Generate API key (an Admin). [Guide](https://docs.sprinto.com/settings/developer-api) |
+| Strike Graph | A client id and secret you make in Strike Graph | Integration Manager › Public Evidence API › Connect. [Guide](https://help.strikegraph.com/en/articles/12239042-evidence-api) |
+| Oneleet | A service key you make in Oneleet | [Oneleet](https://app.oneleet.com/) › Settings › API › Manage API keys › New service key (a Tenant Admin). [Guide](https://docs.oneleet.com/api-and-mcp/service-keys-and-mcp/) |
+| TrustCloud | A key you make in TrustCloud | [TrustCloud](https://app.trustcloud.ai/) › Integrations › API Access › Begin Setup › Configure API Key (a Compliance Admin). [Guide](https://community.trustcloud.ai/docs/trustcloud-api/guides/getting-started/) |
+| Comp AI | A key you make in Comp AI, and your user id | Settings › API keys. [Guide](https://www.trycomp.ai/docs/api-reference/organization/create-api-key) |
+| Probo | A token from Probo Cloud (`us.probo.com` or `eu.probo.com`) or your own Probo server | Your account menu › Create token. [Guide](https://www.probo.com/docs/developers/api/mcp/authentication) |
+| Vanta | One click, where your server's admin has set up a Vanta app; otherwise download the PDF and upload it in Vanta | [Vanta regions and sign-in](https://help.vanta.com/en/articles/14667543-vanta-eu-and-aus-regions-sign-in-integrations-and-data-residency) |
 
 Hyperproof, OneTrust, AuditBoard and Thoropass are built and are switched on once each is checked against a real account.
 

@@ -53,7 +53,7 @@ return result
 
 <!-- /tabs -->
 
-`exec` and `describe` are listed on every Slatebox surface. The client is generated from the action registry that serves the HTTP API, so each new Slatebox action becomes a client method with no hand-written tool. On MCP, the server also lists one typed tool per client method, generated from the same contract, for assistants that pick one tool per task; each runs as an exec script of one call. [Connect an assistant](mcp.md)
+`exec` and `describe` are listed on every Slatebox surface. The client is generated from the action registry that serves the HTTP API, so each new Slatebox action becomes a client method with no hand-written tool. On MCP there is also one typed tool per client method, generated from the same contract, for assistants that pick one tool per task; each runs as an exec script of one call. The server lists about ten core typed tools by default and answers every typed tool by name. [Connect an assistant](mcp.md)
 
 ## Why Slatebox uses exec
 

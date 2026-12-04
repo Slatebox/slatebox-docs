@@ -55,7 +55,7 @@ Open the link and share it: your teammates edit the slate with you, live. When y
 
 ## What your agent can do
 
-`exec` runs a short script against the typed Slatebox client, and one typed tool per method sits beside it: `create_slate`, `import_mermaid`, `edit_slate`, `export_mermaid`, `create_presentation` and more. The prompts `mind_map`, `flowchart`, `project_plan` and `presentation` start a drawing from a topic. [Every tool](../Developers/SlateboxAPI/mcp.md#what-your-assistant-gets)
+`exec` runs a short script against the typed Slatebox client and reaches everything Slatebox does. Beside it sit the core typed tools: `create_slate`, `import_mermaid`, `edit_slate`, `show_slate`, `create_presentation` and more. Every other typed tool, such as `export_mermaid`, answers when your agent calls it by name. The prompts `mind_map`, `flowchart`, `project_plan` and `presentation` start a drawing from a topic. [Every tool](../Developers/SlateboxAPI/mcp.md#what-your-assistant-gets)
 
 Your agent acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation. On the slate it shows up as a named pointer with its plan as a checklist.
 

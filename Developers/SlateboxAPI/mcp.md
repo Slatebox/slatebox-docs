@@ -16,7 +16,7 @@ Add `https://app.slatebox.com/mcp` to your assistant as a remote MCP server. It 
 
 `exec` and `describe` are always listed. `exec` runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; `describe` returns the client's methods and types. [How exec works](exec.md)
 
-Beside them, the server lists one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script.
+There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons` and `start_course_build`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take about 103,000 tokens of your assistant's context before you type a word; the default list takes about 7,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
 
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
@@ -113,7 +113,15 @@ Every tool has a title and says whether it reads, deletes, repeats safely and re
 
 **Resources.** `slatebox://client/slatebox.d.ts` (the client's types), `slatebox://client/guide.md` (its rules, errors, limits and examples), and any slate you can open as `slatebox://slates/{shareId}` (JSON) or `slatebox://slates/{shareId}/mermaid`.
 
-**Only exec.** To list only `exec` and `describe`, set `SLATEBOX_MCP_TYPED_TOOLS=off` on a self-hosted Slatebox, or start the local server with `--typed-tools off`. `exec` and `describe` stay either way.
+### Which tools are listed
+
+On Slatebox Cloud and a self-hosted Slatebox, one setting picks the list, with three values: `core` (the default, the core tools above), `all` (every typed tool) and `off` (only `exec` and `describe`). `exec` and `describe` stay in every case, and every typed tool answers by name in every case.
+
+- **One connection:** add `?tools=all`, `?tools=core` or `?tools=off` to the address, such as `https://app.slatebox.com/mcp?tools=all`.
+- **A self-hosted Slatebox:** set `SLATEBOX_MCP_TYPED_TOOLS=all` (or `core`, or `SLATEBOX_MCP_TYPED_TOOLS=off`) for its default.
+- **The local server:** the `slatebox-mcp` package on npm still lists every typed tool by default. Start it with `--typed-tools off` (or set `SLATEBOX_MCP_TYPED_TOOLS=off`) to list only `exec` and `describe`.
+
+The server card at `/.well-known/mcp/server-card.json` lists the default list and says how to get the rest. The directory address, `/mcp/apps`, keeps its own list.
 
 ### The shared library's tools
 

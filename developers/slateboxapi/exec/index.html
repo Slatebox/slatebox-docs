@@ -32,7 +32,7 @@ const saved = await slatebox.slates.applyOperations({
   },
 })
 const result: { mode: string; operations: number } = { mode: saved.mode, operations: saved.operations.length }
-return result</code></pre></div></div><p><code>exec</code> and <code>describe</code> are listed on every Slatebox surface. The client is generated from the action registry that serves the HTTP API, so each new Slatebox action becomes a client method with no hand-written tool. On MCP, the server also lists one typed tool per client method, generated from the same contract, for assistants that pick one tool per task; each runs as an exec script of one call. <a href="/developers/slateboxapi/mcp/">Connect an assistant</a></p>
+return result</code></pre></div></div><p><code>exec</code> and <code>describe</code> are listed on every Slatebox surface. The client is generated from the action registry that serves the HTTP API, so each new Slatebox action becomes a client method with no hand-written tool. On MCP there is also one typed tool per client method, generated from the same contract, for assistants that pick one tool per task; each runs as an exec script of one call. The server lists about ten core typed tools by default and answers every typed tool by name. <a href="/developers/slateboxapi/mcp/">Connect an assistant</a></p>
 <h2 id="why-slatebox-uses-exec">Why Slatebox uses exec</h2><p>A program can read a slate, decide and save one change in a single step, with no round trip through the model between calls.</p>
 <p>The runner is not what keeps your slates safe. The checks on every call are.</p>
 <h2 id="where-your-script-runs">Where your script runs</h2><p>Slatebox uses no external sandbox service. Where a script runs depends on who owns the machine.</p>

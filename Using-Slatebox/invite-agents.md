@@ -70,7 +70,8 @@ Some servers, such as Linear and GitHub, need you to sign in.
 - A sign-in window opens on the server's own page. When you allow access, the window closes and the walkthrough carries on. Sign-in works only from the slate in your own signed-in browser.
 - The walkthrough names where your sign-in is sent, and what it lets Slatebox do. A GitHub sign-in reaches your public repositories and the names of your organizations, and is sent only to GitHub's own MCP server.
 - What the server gives Slatebox is stored encrypted for you alone. Nobody on the slate sees it, and it is sent only to that server.
-- A server that takes a key or token instead: paste it and choose **Use key**. Slatebox checks it with the server first.
+- A server that takes a key or token instead: paste it and choose **Use key**. Slatebox checks it with the server first. The walkthrough links to the page where you make it: a [GitHub fine-grained token](https://github.com/settings/personal-access-tokens/new), an [Airtable token](https://airtable.com/create/tokens), a [Stripe restricted key](https://dashboard.stripe.com/apikeys), a [PostHog personal API key](https://posthog.com/docs/api/personal-api-keys), a [Postman API key](https://go.postman.co/settings/me/api-keys) or a [Lucid API key](https://lucid.app/developer#/apikeys).
+- To see or end what you allowed later, use the vendor's own page: for Google, [your third-party connections](https://myaccount.google.com/connections). The walkthrough links to it under the sign-in.
 - If the server stops accepting the sign-in, the agent's chip says it needs sign-in. Choose **Sign in again**.
 - If your Slatebox Pro ends (and you are not on a Business team), the chip says so and asking is refused. Renew Slatebox Pro from the chip and the agent works again.
 

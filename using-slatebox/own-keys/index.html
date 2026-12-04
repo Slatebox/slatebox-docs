@@ -14,6 +14,71 @@ If your client cannot fetch the documentation, read the same published file at h
 </ul>
 <h2 id="connect-your-own-ai">Connect your own AI</h2><p>Open <strong>Profile → AI</strong> and choose <strong>Connect a model</strong>: a cloud provider with your key (OpenAI, Anthropic or DeepInfra), or any OpenAI-compatible endpoint with its address, a key if it needs one and a model name. Choose it for every feature or only some. <a href="/using-slatebox/choose-your-ai/">Choose your AI</a></p>
 <p>A team admin connects AI for the whole team under <strong>Your team&#39;s</strong> in the same tab. Your own choice is used before your team&#39;s.</p>
+<h3 id="where-to-make-a-key">Where to make a key</h3><p>The Connect dialog links to the provider&#39;s key page and its guide for the type you pick. The links open in a new tab. The main ones:</p>
+<table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Make a key</th>
+<th>Guide</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Meta (Muse)</td>
+<td><a href="https://dev.meta.ai/">Meta developer dashboard</a>, API keys tab</td>
+<td><a href="https://dev.meta.ai/docs/authentication">Authentication</a></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td><a href="https://platform.openai.com/api-keys">platform.openai.com/api-keys</a></td>
+<td><a href="https://developers.openai.com/api/docs/quickstart">Quickstart</a></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td><a href="https://platform.claude.com/settings/keys">platform.claude.com/settings/keys</a></td>
+<td><a href="https://platform.claude.com/docs/en/get-api-key">Get an API key</a></td>
+</tr>
+<tr>
+<td>DeepInfra</td>
+<td><a href="https://deepinfra.com/dash/keys">deepinfra.com/dash/keys</a></td>
+<td><a href="https://docs.deepinfra.com/quickstart">Quickstart</a></td>
+</tr>
+<tr>
+<td>Google Gemini</td>
+<td><a href="https://aistudio.google.com/apikey">aistudio.google.com/apikey</a></td>
+<td><a href="https://aistudio.google.com/docs/api-key">API keys</a></td>
+</tr>
+<tr>
+<td>Groq</td>
+<td><a href="https://console.groq.com/keys">console.groq.com/keys</a></td>
+<td><a href="https://console.groq.com/docs/quickstart">Quickstart</a></td>
+</tr>
+<tr>
+<td>Together AI</td>
+<td><a href="https://api.together.ai/settings/projects/~current/api-keys">Together AI API keys</a></td>
+<td><a href="https://docs.together.ai/docs/quickstart">Quickstart</a></td>
+</tr>
+<tr>
+<td>Fireworks AI</td>
+<td><a href="https://app.fireworks.ai/settings/users/api-keys">Fireworks AI API keys</a></td>
+<td><a href="https://docs.fireworks.ai/getting-started/quickstart">Quickstart</a></td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td><a href="https://openrouter.ai/keys">openrouter.ai/keys</a></td>
+<td><a href="https://openrouter.ai/docs/api_reference/authentication">API keys</a></td>
+</tr>
+<tr>
+<td>xAI (Grok)</td>
+<td><a href="https://console.x.ai/team/default/api-keys">console.x.ai</a></td>
+<td><a href="https://docs.grok.com/developers/quickstart">Quickstart</a></td>
+</tr>
+<tr>
+<td>Daily (calls)</td>
+<td><a href="https://dashboard.daily.co/">dashboard.daily.co</a>, Developers (an admin)</td>
+<td><a href="https://docs.daily.co/docs/rest-api/authentication">Authentication</a></td>
+</tr>
+</tbody></table>
 <h2 id="calls">Calls</h2><p>On Slatebox Cloud, a Daily key you add under <strong>Credits</strong> pays for the calls you start, with Daily&#39;s limits and none of ours; it never falls back to Slatebox&#39;s. On a self-hosted Slatebox, every call uses the server&#39;s Daily account. The operator adds its key in <code>SLATEBOX_SETTINGS</code>, such as <code>{&quot;daily&quot;:{&quot;apiKey&quot;:&quot;your-daily-key&quot;}}</code>. Calls then run on that Daily domain, with Daily&#39;s limits and none of ours. <a href="/installation/self-host-costs/">Who pays for what on your own server</a></p>
 <h2 id="what-your-own-ai-covers">What your own AI covers</h2><table>
 <thead>
