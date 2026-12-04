@@ -26,7 +26,7 @@ A team admin connects AI for the whole team under **Your team's** in the same ta
 
 ### Where to make a key
 
-The Connect dialog links to the provider's key page for the type you pick, for every provider it lists. The links open in a new tab.
+The Connect dialog links to the provider's key page and its guide for the type you pick. The links open in a new tab. The main ones:
 
 | Provider | Make a key | Guide |
 | --- | --- | --- |
