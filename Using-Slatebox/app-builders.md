@@ -55,4 +55,4 @@ Yes. The canvas and the MCP server are free. Tools that use Slatebox's own AI, s
 
 ### Does Slatebox work with other app builders?
 
-Any builder or agent that can add a remote MCP server with OAuth sign-in connects the same way. [Use Slatebox from your agent](use-from-your-agent.md)
+Any builder or agent that can add a remote MCP server with OAuth sign-in connects the same way. [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)

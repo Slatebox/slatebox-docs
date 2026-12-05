@@ -72,7 +72,7 @@ Claude acts as you: it reaches only the slates you can open, and deletes, large 
 
 On your own Slatebox, use `/mcp` on its address instead, such as `https://boards.example.com/mcp`. <!-- feature:self-host -->[Self-host a whiteboard with single sign-on](../Installation/self-hosted-whiteboard-with-sso.md)<!-- /feature:self-host --><!-- feature:!self-host -->[Run your own Slatebox](../Installation/self-hosting.md)<!-- /feature:!self-host -->
 
-Using ChatGPT, Cursor or another client? [Use Slatebox from your agent](use-from-your-agent.md)
+Using ChatGPT, Cursor or another client? [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
 
 ## Questions
 

@@ -63,7 +63,7 @@ const examples = pages.filter(p => p.section === 'Examples').sort((a,b)=>a.title
 const sections = ['Using Slatebox','SlateboxJS','HTTP API','Self-hosting','Examples']
 function link(href,label,attrs='') { return '<a href="'+html(href)+'" '+attrs+'>'+html(label)+'</a>' }
 const entries = [
-  {url:'/using-slatebox/use-from-your-agent/', title:'Use Slatebox from your agent',desc:'Add https://app.slatebox.com/mcp to Claude, ChatGPT or Cursor, sign in, and ask for a mind map. Free.'},
+  {url:'/using-slatebox/use-from-your-agent/', title:'Connect Slatebox to Claude, ChatGPT or Cursor',desc:'Add https://app.slatebox.com/mcp to Claude, ChatGPT, Cursor or VS Code, sign in, and ask for a mind map. Free.'},
   {url:'/using-slatebox/', title:'Use the app',desc:'Create a private slate, invite a teammate and present your work.'},
   {url:'/developers/javascriptlibrary/', title:'Build with SlateboxJS',desc:'Draw a node, connect two ideas and save the canvas as JSON.'},
   {url:'/developers/slateboxapi/', title:'Connect your application',desc:'Read a slate and preview a change with a scoped API token.'},
@@ -220,7 +220,7 @@ for (const p of pages) {
 }
 const positioning = 'Slatebox is the free, open-source (MIT) visual intelligence platform for your team and agents. Invite any agent through MCP to work with you and your team on one live canvas: mind maps, flowcharts, diagrams, Gantt project plans, smart boards that keep rules, and presentations that compose themselves, edited live together. Run it on Slatebox Cloud or on your own server.'
 const agentIndex = ['# Slatebox documentation', '', '> '+positioning, '', 'Official guides for using the app, building with SlateboxJS, calling the HTTP API, and self-hosting.', '',
-  'Start here: [Use Slatebox from your agent]('+base+'/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror]('+publishedFiles+'/Using-Slatebox/use-from-your-agent.md)', '', 'Each guide has a GitHub mirror for command-line clients. You can also read [this index on GitHub]('+publishedFiles+'/llms.txt).', '']
+  'Start here: [Connect Slatebox to Claude, ChatGPT or Cursor]('+base+'/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror]('+publishedFiles+'/Using-Slatebox/use-from-your-agent.md)', '', 'Each guide has a GitHub mirror for command-line clients. You can also read [this index on GitHub]('+publishedFiles+'/llms.txt).', '']
 agentIndex.push('[OpenAPI schema](https://app.slatebox.com/api/v1/openapi.json)', '',
   'For a self-hosted instance, read /api/v1/openapi.json on that instance to discover the operations it supports.', '')
 // Agents read this first: the hosted MCP address, then how exec and the typed tools relate.

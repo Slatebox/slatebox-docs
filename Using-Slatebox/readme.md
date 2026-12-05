@@ -1,6 +1,6 @@
 # Slatebox user guide
 
-Slatebox is free and [open source](https://slatebox.com/open-source/): one live canvas for you, your team and your agents. To have your agent draw for you, start with [Use Slatebox from your agent](use-from-your-agent.md).
+Slatebox is free and [open source](https://slatebox.com/open-source/): one live canvas for you, your team and your agents. To have your agent draw for you, start with [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md).
 
 Moving your team from Miro? See [Slatebox, the open-source Miro alternative](https://slatebox.com/compare/open-source-miro-alternative/). To wire Slatebox into the tools your team already uses, start from a [recipe](https://slatebox.com/recipes/).
 
@@ -161,4 +161,4 @@ No. Anyone with an edit link can edit; a guest joins without an account. Registe
 
 ### Can my agent draw on my slates?
 
-Yes. Add `https://app.slatebox.com/mcp` to Claude, ChatGPT, Cursor or any MCP client and sign in. [Use Slatebox from your agent](use-from-your-agent.md)
+Yes. Add `https://app.slatebox.com/mcp` to Claude, ChatGPT, Cursor or any MCP client and sign in. [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
