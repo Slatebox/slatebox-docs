@@ -4,7 +4,7 @@
 
 Official guides for using the app, building with SlateboxJS, calling the HTTP API, and self-hosting.
 
-Start here: [Use Slatebox from your agent](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
+Start here: [Connect Slatebox to Claude, ChatGPT or Cursor](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
 
 Each guide has a GitHub mirror for command-line clients. You can also read [this index on GitHub](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/llms.txt).
 
@@ -43,6 +43,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Choose your AI](https://docs.slatebox.com/Using-Slatebox/choose-your-ai.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/choose-your-ai.md)
 - [Cloud icons, credits and licenses](https://docs.slatebox.com/Using-Slatebox/icon-credits.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/icon-credits.md)
 - [Connect Claude to a shared whiteboard](https://docs.slatebox.com/Using-Slatebox/connect-claude-to-a-whiteboard.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/connect-claude-to-a-whiteboard.md)
+- [Connect Slatebox to Claude, ChatGPT or Cursor](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
 - [Connect Zapier and n8n](https://docs.slatebox.com/Using-Slatebox/zapier-and-n8n.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/zapier-and-n8n.md)
 - [Export and import Mermaid](https://docs.slatebox.com/Using-Slatebox/mermaid.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/mermaid.md)
 - [Getting help](https://docs.slatebox.com/Using-Slatebox/getting-help.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/getting-help.md)
@@ -61,7 +62,6 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [The shared library](https://docs.slatebox.com/Using-Slatebox/library.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/library.md)
 - [Turn a slate into a Gamma deck, doc or webpage](https://docs.slatebox.com/Using-Slatebox/gamma.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/gamma.md)
 - [Turn a Zoom, Meet or Teams call into a slate](https://docs.slatebox.com/Using-Slatebox/call-to-slate.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/call-to-slate.md)
-- [Use Slatebox from your agent](https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md)
 - [Use Slatebox in Lovable, Replit or Bolt](https://docs.slatebox.com/Using-Slatebox/app-builders.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/app-builders.md)
 - [Use your own keys](https://docs.slatebox.com/Using-Slatebox/own-keys.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/own-keys.md)
 - [Work offline](https://docs.slatebox.com/Using-Slatebox/offline-and-install.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/offline-and-install.md)

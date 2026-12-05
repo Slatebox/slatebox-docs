@@ -99,7 +99,7 @@ Start the container with `SLATEBOX_SSO_ONLY=true` as well. Single sign-on is the
 
 ## 7. Connect your team's agents
 
-Your Slatebox serves its MCP server at `https://boards.example.com/mcp`. People add that address to Claude, ChatGPT or Cursor and sign in through your company account. [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md)
+Your Slatebox serves its MCP server at `https://boards.example.com/mcp`. People add that address to Claude, ChatGPT or Cursor and sign in through your company account. [Connect Slatebox to Claude, ChatGPT or Cursor](../Using-Slatebox/use-from-your-agent.md)
 
 ## Questions
 

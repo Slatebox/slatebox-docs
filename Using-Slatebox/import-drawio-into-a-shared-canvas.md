@@ -34,7 +34,7 @@ You get a slate with every page side by side, each shape a note with its words a
 
 Share the slate: **Share → Private**, then **edit** beside each teammate's name, or **Share → Create edit link** for anyone with the link. Everyone sees each other's changes as they make them. [Work with a team](readme.md#work-with-a-team)
 
-To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.slatebox.com/mcp`. It reads the diagram with `get_slate`, changes it with `edit_slate`, and its changes arrive as suggestions people keep or discard. [Use Slatebox from your agent](use-from-your-agent.md)
+To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.slatebox.com/mcp`. It reads the diagram with `get_slate`, changes it with `edit_slate`, and its changes arrive as suggestions people keep or discard. [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
 
 ## 4. Keep a reviewed version
 

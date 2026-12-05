@@ -1,31 +1,57 @@
-# Use Slatebox from your agent
+# Connect Slatebox to Claude, ChatGPT or Cursor
 
 ## Agent prompt
 
 ```text
-Help me use Slatebox from the agent I am talking to. Find out which client I use (Claude, Claude Code, ChatGPT, Cursor or another MCP client), give me the exact steps to add https://app.slatebox.com/mcp, and tell me what the Slatebox consent page will ask. Once connected, make one small mind map of a topic I choose and give me the slate link. Never ask me to paste a token into chat.
+Help me connect Slatebox to the agent I am talking to. Find out which client I use (Claude, Claude Code, ChatGPT, Cursor, VS Code or another MCP client), give me the exact steps from this guide to add https://app.slatebox.com/mcp, and tell me what the Slatebox consent page will ask. Once connected, make one small mind map of a topic I choose and give me the slate link. Never ask me to paste a token into chat.
 
 Read https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
 
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/use-from-your-agent.md.
 ```
 
-Give your agent one address, `https://app.slatebox.com/mcp`, and sign in to Slatebox. Then ask it for a mind map, a flowchart, a project plan or a presentation: it draws on a slate and replies with the link, and your team edits the slate with you, live. Slatebox is free and open source, and so is its MCP server.
+Every agent connects to Slatebox the same way: add one address, `https://app.slatebox.com/mcp`, as a remote MCP server and sign in to Slatebox. Then ask it for a mind map, a flowchart, a project plan or a presentation: it draws on a slate and replies with the link, and your team edits the slate with you, live. Slatebox is free and open source (MIT), and so is its MCP server.
 
-## Connect your agent
-
-| Client | Steps |
+| | |
 | --- | --- |
-| Claude | **Settings → Connectors → Add custom connector**. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**. |
-| Claude Code | Run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp`, then sign in from the `/mcp` menu. |
-| ChatGPT | In settings, turn on developer mode for apps and connectors. Create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication. |
-| Cursor | Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to your MCP settings (`mcp.json`), then sign in when Cursor asks. |
-| Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
-| Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token instead. |
+| MCP server | `https://app.slatebox.com/mcp` (Streamable HTTP) |
+| Sign-in | OAuth in your browser, or a personal token as a `Bearer` header |
+| Who can connect | Any registered Slatebox account, free. A guest account cannot connect apps, so register first |
+| On your own Slatebox | `/mcp` on its address, such as `https://boards.example.com/mcp` |
 
-More on Claude and Claude Code, including a shared project `.mcp.json`: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
+## Claude
 
-Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
+1. In Claude on the web or the desktop app, open **Settings → Connectors** and choose **Add custom connector**.
+2. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**.
+3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**.
+
+Ask “Draw a flowchart of our refund process” and Claude replies with the slate link; `show_slate` also draws the slate inside the conversation.
+
+## Claude Code
+
+Add the server, then sign in from the `/mcp` menu:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http slatebox https://app.slatebox.com/mcp
+```
+
+<!-- /tabs -->
+
+To share it with everyone who works in a repository, add `--scope project`, which writes the project's `.mcp.json`. More on Claude and Claude Code: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
+
+## ChatGPT
+
+1. In ChatGPT's settings, turn on developer mode for apps and connectors.
+2. Create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication.
+3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**.
+
+Ask “Draw our customer onboarding as a flowchart and show it to me.” ChatGPT draws the slate and shows it in the conversation, with **Open in Slatebox**.
+
+## Cursor
+
+Add a server named `slatebox` to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project, then sign in when Cursor asks:
 
 <!-- tabs -->
 
@@ -40,6 +66,36 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 ```
 
 <!-- /tabs -->
+
+Ask “Draw this repo's services and how they talk as a slate.” The agent reads the code, draws notes and labeled lines, and replies with the link.
+
+## VS Code
+
+Add a server named `slatebox` of type `http` to `.vscode/mcp.json`, then sign in when VS Code asks:
+
+<!-- tabs -->
+
+```json JSON
+{
+  "servers": {
+    "slatebox": {
+      "type": "http",
+      "url": "https://app.slatebox.com/mcp"
+    }
+  }
+}
+```
+
+<!-- /tabs -->
+
+## Other clients
+
+| Client | Steps |
+| --- | --- |
+| Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
+| Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token from **Profile → Developer access** as `Authorization: Bearer`, or runs `npx -y slatebox-mcp` with that token. |
+
+Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
 
 ## Ask for a drawing
 
@@ -64,6 +120,18 @@ Your agent acts as you: it reaches only the slates you can open, and deletes, la
 A self-hosted Slatebox serves the same endpoint at `/mcp` on its own address. Give your agent that address instead. [Run your own Slatebox](../Installation/install-with-docker.md)
 
 ## Questions
+
+### How do I connect Claude to Slatebox?
+
+In Claude, open **Settings → Connectors → Add custom connector**, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**, and allow it in Slatebox. In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` and sign in from the `/mcp` menu.
+
+### How do I connect ChatGPT to Slatebox?
+
+Turn on developer mode for apps and connectors in ChatGPT's settings, create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication, then sign in to Slatebox and choose **Allow**.
+
+### How do I connect Cursor to Slatebox?
+
+Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project, and sign in when Cursor asks.
 
 ### Is the Slatebox MCP server free?
 

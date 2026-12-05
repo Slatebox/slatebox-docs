@@ -18,7 +18,7 @@ Say one customer wants a sample file and another wants to undo an import. Both q
 2. Add a note for the shared concern and connect each quote to it. Move a quote and check where its connector leads.
 3. Add the proposed test as the last note, invite your designer to edit it, then present the drawing together.
 
-Your agent can draw this for you from your notes. See [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md).
+Your agent can draw this for you from your notes. See [Connect Slatebox to Claude, ChatGPT or Cursor](../Using-Slatebox/use-from-your-agent.md).
 
 [Share a slate](../Using-Slatebox/readme.md#work-with-a-team)
 

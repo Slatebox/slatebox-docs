@@ -54,7 +54,7 @@ A client without sign-in sends a personal token from **Profile → Developer acc
 
 <!-- /tabs -->
 
-Steps for Claude, Claude Code, ChatGPT and Cursor: [Use Slatebox from your agent](../../Using-Slatebox/use-from-your-agent.md)
+Steps for Claude, Claude Code, ChatGPT and Cursor: [Connect Slatebox to Claude, ChatGPT or Cursor](../../Using-Slatebox/use-from-your-agent.md)
 
 ## The diagram tools
 

@@ -619,7 +619,7 @@ Claude acts as you: it reaches only the slates you can open, and deletes, large 
 
 On your own Slatebox, use `/mcp` on its address instead, such as `https://boards.example.com/mcp`. [Self-host a whiteboard with single sign-on](../Installation/self-hosted-whiteboard-with-sso.md)
 
-Using ChatGPT, Cursor or another client? [Use Slatebox from your agent](use-from-your-agent.md)
+Using ChatGPT, Cursor or another client? [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
 
 ## Questions
 
@@ -642,6 +642,151 @@ Claude Code can read a slate with `get_slate` or `export_mermaid` before a chang
 ### Can I run the server myself?
 
 Yes. Install `slatebox-mcp` from npm to run it on your machine, or run your own Slatebox, which serves the same endpoint at `/mcp`. [Draw diagrams over MCP](../Developers/SlateboxAPI/mcp-diagram-server.md)
+
+---
+
+# Connect Slatebox to Claude, ChatGPT or Cursor
+
+Source: https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md · Page: https://docs.slatebox.com/using-slatebox/use-from-your-agent/
+
+Every agent connects to Slatebox the same way: add one address, `https://app.slatebox.com/mcp`, as a remote MCP server and sign in to Slatebox. Then ask it for a mind map, a flowchart, a project plan or a presentation: it draws on a slate and replies with the link, and your team edits the slate with you, live. Slatebox is free and open source (MIT), and so is its MCP server.
+
+| | |
+| --- | --- |
+| MCP server | `https://app.slatebox.com/mcp` (Streamable HTTP) |
+| Sign-in | OAuth in your browser, or a personal token as a `Bearer` header |
+| Who can connect | Any registered Slatebox account, free. A guest account cannot connect apps, so register first |
+| On your own Slatebox | `/mcp` on its address, such as `https://boards.example.com/mcp` |
+
+## Claude
+
+1. In Claude on the web or the desktop app, open **Settings → Connectors** and choose **Add custom connector**.
+2. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**.
+3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**.
+
+Ask “Draw a flowchart of our refund process” and Claude replies with the slate link; `show_slate` also draws the slate inside the conversation.
+
+## Claude Code
+
+Add the server, then sign in from the `/mcp` menu:
+
+<!-- tabs -->
+
+```sh Shell
+claude mcp add --transport http slatebox https://app.slatebox.com/mcp
+```
+
+<!-- /tabs -->
+
+To share it with everyone who works in a repository, add `--scope project`, which writes the project's `.mcp.json`. More on Claude and Claude Code: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
+
+## ChatGPT
+
+1. In ChatGPT's settings, turn on developer mode for apps and connectors.
+2. Create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication.
+3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**.
+
+Ask “Draw our customer onboarding as a flowchart and show it to me.” ChatGPT draws the slate and shows it in the conversation, with **Open in Slatebox**.
+
+## Cursor
+
+Add a server named `slatebox` to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project, then sign in when Cursor asks:
+
+<!-- tabs -->
+
+```json JSON
+{
+  "mcpServers": {
+    "slatebox": {
+      "url": "https://app.slatebox.com/mcp"
+    }
+  }
+}
+```
+
+<!-- /tabs -->
+
+Ask “Draw this repo's services and how they talk as a slate.” The agent reads the code, draws notes and labeled lines, and replies with the link.
+
+## VS Code
+
+Add a server named `slatebox` of type `http` to `.vscode/mcp.json`, then sign in when VS Code asks:
+
+<!-- tabs -->
+
+```json JSON
+{
+  "servers": {
+    "slatebox": {
+      "type": "http",
+      "url": "https://app.slatebox.com/mcp"
+    }
+  }
+}
+```
+
+<!-- /tabs -->
+
+## Other clients
+
+| Client | Steps |
+| --- | --- |
+| Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
+| Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token from **Profile → Developer access** as `Authorization: Bearer`, or runs `npx -y slatebox-mcp` with that token. |
+
+Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
+
+## Ask for a drawing
+
+| Ask | You get |
+| --- | --- |
+| “Make a mind map of our Q1 launch ideas.” | A mind map on a new private slate, and its link. |
+| “Draw a flowchart of our refund process: request, review, approve or decline.” | Connected notes, with the decision as a branch. |
+| “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart. |
+| “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
+| “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
+
+Open the link and share it: your teammates edit the slate with you, live. When your agent changes a slate someone else is on, its edits arrive as suggestions anyone who can edit keeps or discards. [Keep or discard what agents suggest](agent-suggestions.md)
+
+## What your agent can do
+
+`exec` runs a short script against the typed Slatebox client and reaches everything Slatebox does. Beside it sit the core typed tools: `create_slate`, `import_mermaid`, `edit_slate`, `show_slate`, `create_presentation` and more. Every other typed tool, such as `export_mermaid`, answers when your agent calls it by name. The prompts `mind_map`, `flowchart`, `project_plan` and `presentation` start a drawing from a topic. [Every tool](../Developers/SlateboxAPI/mcp.md#what-your-assistant-gets)
+
+Your agent acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation. On the slate it shows up as a named pointer with its plan as a checklist.
+
+## Run it on your own Slatebox
+
+A self-hosted Slatebox serves the same endpoint at `/mcp` on its own address. Give your agent that address instead. [Run your own Slatebox](../Installation/install-with-docker.md)
+
+## Questions
+
+### How do I connect Claude to Slatebox?
+
+In Claude, open **Settings → Connectors → Add custom connector**, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**, and allow it in Slatebox. In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` and sign in from the `/mcp` menu.
+
+### How do I connect ChatGPT to Slatebox?
+
+Turn on developer mode for apps and connectors in ChatGPT's settings, create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication, then sign in to Slatebox and choose **Allow**.
+
+### How do I connect Cursor to Slatebox?
+
+Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to `.cursor/mcp.json` in your project, or `~/.cursor/mcp.json` for every project, and sign in when Cursor asks.
+
+### Is the Slatebox MCP server free?
+
+Yes. The MCP server, the command line and the HTTP API are free on Slatebox Cloud and on a self-hosted Slatebox. Tools that use Slatebox's own AI, such as `create_presentation` and `generate_shape`, come with Slatebox Pro or a balance on Slatebox Cloud; `generate_shape` can also be one of the [few free agent requests a day](pricing.md#free-agent-requests-every-day). [See pricing](https://slatebox.com/plans/)
+
+### Which agents work with Slatebox?
+
+Any MCP client that supports remote servers, such as Claude, Claude Code, ChatGPT and Cursor, and the app builders Lovable, Replit and Bolt. A client without OAuth sign-in can send a personal token from **Profile → Developer access**.
+
+### Is Slatebox open source?
+
+Yes. The app, the SlateboxJS engine and the relay are MIT licensed, except the app's `enterprise/` folder of outside-agent connections. [Licenses](../Developers/readme.md#licenses)
+
+### How do I disconnect an agent?
+
+Open **Profile → Developer access** and choose **Disconnect** beside the app under **Connected apps**. Its next request is refused.
 
 ---
 
@@ -1039,7 +1184,7 @@ You get a slate with every page side by side, each shape a note with its words a
 
 Share the slate: **Share → Private**, then **edit** beside each teammate's name, or **Share → Create edit link** for anyone with the link. Everyone sees each other's changes as they make them. [Work with a team](readme.md#work-with-a-team)
 
-To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.slatebox.com/mcp`. It reads the diagram with `get_slate`, changes it with `edit_slate`, and its changes arrive as suggestions people keep or discard. [Use Slatebox from your agent](use-from-your-agent.md)
+To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.slatebox.com/mcp`. It reads the diagram with `get_slate`, changes it with `edit_slate`, and its changes arrive as suggestions people keep or discard. [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
 
 ## 4. Keep a reviewed version
 
@@ -1938,7 +2083,7 @@ Slatebox ends your listening, disconnects Zoom, and deletes the transcripts and 
 
 Source: https://docs.slatebox.com/Using-Slatebox/readme.md · Page: https://docs.slatebox.com/using-slatebox/
 
-Slatebox is free and [open source](https://slatebox.com/open-source/): one live canvas for you, your team and your agents. To have your agent draw for you, start with [Use Slatebox from your agent](use-from-your-agent.md).
+Slatebox is free and [open source](https://slatebox.com/open-source/): one live canvas for you, your team and your agents. To have your agent draw for you, start with [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md).
 
 Moving your team from Miro? See [Slatebox, the open-source Miro alternative](https://slatebox.com/compare/open-source-miro-alternative/). To wire Slatebox into the tools your team already uses, start from a [recipe](https://slatebox.com/recipes/).
 
@@ -2099,7 +2244,7 @@ No. Anyone with an edit link can edit; a guest joins without an account. Registe
 
 ### Can my agent draw on my slates?
 
-Yes. Add `https://app.slatebox.com/mcp` to Claude, ChatGPT, Cursor or any MCP client and sign in. [Use Slatebox from your agent](use-from-your-agent.md)
+Yes. Add `https://app.slatebox.com/mcp` to Claude, ChatGPT, Cursor or any MCP client and sign in. [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
 
 ---
 
@@ -2436,83 +2581,6 @@ Yes. Invite Linear's agent onto the slate with **+ Invite agent** and ask it to 
 
 ---
 
-# Use Slatebox from your agent
-
-Source: https://docs.slatebox.com/Using-Slatebox/use-from-your-agent.md · Page: https://docs.slatebox.com/using-slatebox/use-from-your-agent/
-
-Give your agent one address, `https://app.slatebox.com/mcp`, and sign in to Slatebox. Then ask it for a mind map, a flowchart, a project plan or a presentation: it draws on a slate and replies with the link, and your team edits the slate with you, live. Slatebox is free and open source, and so is its MCP server.
-
-## Connect your agent
-
-| Client | Steps |
-| --- | --- |
-| Claude | **Settings → Connectors → Add custom connector**. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**. |
-| Claude Code | Run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp`, then sign in from the `/mcp` menu. |
-| ChatGPT | In settings, turn on developer mode for apps and connectors. Create an app named Slatebox with the MCP server URL `https://app.slatebox.com/mcp` and OAuth authentication. |
-| Cursor | Add a server named `slatebox` with the URL `https://app.slatebox.com/mcp` to your MCP settings (`mcp.json`), then sign in when Cursor asks. |
-| Lovable, Replit or Bolt | Add `https://app.slatebox.com/mcp` as a custom MCP server with OAuth sign-in. [Steps for each builder](app-builders.md) |
-| Any other MCP client | Add `https://app.slatebox.com/mcp` as a remote server (Streamable HTTP, OAuth). A client without sign-in sends a personal token instead. |
-
-More on Claude and Claude Code, including a shared project `.mcp.json`: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
-
-Each client opens Slatebox in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first. [What happens when you connect](../Developers/SlateboxAPI/mcp.md#what-happens-when-you-connect)
-
-<!-- tabs -->
-
-```json JSON
-{
-  "mcpServers": {
-    "slatebox": {
-      "url": "https://app.slatebox.com/mcp"
-    }
-  }
-}
-```
-
-<!-- /tabs -->
-
-## Ask for a drawing
-
-| Ask | You get |
-| --- | --- |
-| “Make a mind map of our Q1 launch ideas.” | A mind map on a new private slate, and its link. |
-| “Draw a flowchart of our refund process: request, review, approve or decline.” | Connected notes, with the decision as a branch. |
-| “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart. |
-| “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
-| “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
-
-Open the link and share it: your teammates edit the slate with you, live. When your agent changes a slate someone else is on, its edits arrive as suggestions anyone who can edit keeps or discards. [Keep or discard what agents suggest](agent-suggestions.md)
-
-## What your agent can do
-
-`exec` runs a short script against the typed Slatebox client and reaches everything Slatebox does. Beside it sit the core typed tools: `create_slate`, `import_mermaid`, `edit_slate`, `show_slate`, `create_presentation` and more. Every other typed tool, such as `export_mermaid`, answers when your agent calls it by name. The prompts `mind_map`, `flowchart`, `project_plan` and `presentation` start a drawing from a topic. [Every tool](../Developers/SlateboxAPI/mcp.md#what-your-assistant-gets)
-
-Your agent acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation. On the slate it shows up as a named pointer with its plan as a checklist.
-
-## Run it on your own Slatebox
-
-A self-hosted Slatebox serves the same endpoint at `/mcp` on its own address. Give your agent that address instead. [Run your own Slatebox](../Installation/install-with-docker.md)
-
-## Questions
-
-### Is the Slatebox MCP server free?
-
-Yes. The MCP server, the command line and the HTTP API are free on Slatebox Cloud and on a self-hosted Slatebox. Tools that use Slatebox's own AI, such as `create_presentation` and `generate_shape`, come with Slatebox Pro or a balance on Slatebox Cloud; `generate_shape` can also be one of the [few free agent requests a day](pricing.md#free-agent-requests-every-day). [See pricing](https://slatebox.com/plans/)
-
-### Which agents work with Slatebox?
-
-Any MCP client that supports remote servers, such as Claude, Claude Code, ChatGPT and Cursor, and the app builders Lovable, Replit and Bolt. A client without OAuth sign-in can send a personal token from **Profile → Developer access**.
-
-### Is Slatebox open source?
-
-Yes. The app, the SlateboxJS engine and the relay are MIT licensed, except the app's `enterprise/` folder of outside-agent connections. [Licenses](../Developers/readme.md#licenses)
-
-### How do I disconnect an agent?
-
-Open **Profile → Developer access** and choose **Disconnect** beside the app under **Connected apps**. Its next request is refused.
-
----
-
 # Use Slatebox in Lovable, Replit or Bolt
 
 Source: https://docs.slatebox.com/Using-Slatebox/app-builders.md · Page: https://docs.slatebox.com/using-slatebox/app-builders/
@@ -2562,7 +2630,7 @@ Yes. The canvas and the MCP server are free. Tools that use Slatebox's own AI, s
 
 ### Does Slatebox work with other app builders?
 
-Any builder or agent that can add a remote MCP server with OAuth sign-in connects the same way. [Use Slatebox from your agent](use-from-your-agent.md)
+Any builder or agent that can add a remote MCP server with OAuth sign-in connects the same way. [Connect Slatebox to Claude, ChatGPT or Cursor](use-from-your-agent.md)
 
 ---
 
@@ -4139,7 +4207,7 @@ A client without sign-in sends a personal token from **Profile → Developer acc
 
 <!-- /tabs -->
 
-Steps for Claude, Claude Code, ChatGPT and Cursor: [Use Slatebox from your agent](../../Using-Slatebox/use-from-your-agent.md)
+Steps for Claude, Claude Code, ChatGPT and Cursor: [Connect Slatebox to Claude, ChatGPT or Cursor](../../Using-Slatebox/use-from-your-agent.md)
 
 ## The diagram tools
 
@@ -7253,7 +7321,7 @@ Start the container with `SLATEBOX_SSO_ONLY=true` as well. Single sign-on is the
 
 ## 7. Connect your team's agents
 
-Your Slatebox serves its MCP server at `https://boards.example.com/mcp`. People add that address to Claude, ChatGPT or Cursor and sign in through your company account. [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md)
+Your Slatebox serves its MCP server at `https://boards.example.com/mcp`. People add that address to Claude, ChatGPT or Cursor and sign in through your company account. [Connect Slatebox to Claude, ChatGPT or Cursor](../Using-Slatebox/use-from-your-agent.md)
 
 ## Questions
 
@@ -8624,7 +8692,7 @@ Say one customer wants a sample file and another wants to undo an import. Both q
 2. Add a note for the shared concern and connect each quote to it. Move a quote and check where its connector leads.
 3. Add the proposed test as the last note, invite your designer to edit it, then present the drawing together.
 
-Your agent can draw this for you from your notes. See [Use Slatebox from your agent](../Using-Slatebox/use-from-your-agent.md).
+Your agent can draw this for you from your notes. See [Connect Slatebox to Claude, ChatGPT or Cursor](../Using-Slatebox/use-from-your-agent.md).
 
 [Share a slate](../Using-Slatebox/readme.md#work-with-a-team)
 
