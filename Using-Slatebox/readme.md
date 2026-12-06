@@ -45,7 +45,8 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 
 | From | You get |
 | --- | --- |
-| GitHub | A service map redrawn on every push, a slate per pull request, Mermaid files kept in the repo. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| GitHub | Your architecture redrawn on every push, a slate and a comment per pull request, Mermaid files kept in the repo. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Your infrastructure | What runs where from Terraform, Kubernetes and Helm, checked against your clouds for drift. [Architecture from your infrastructure](architecture-from-infrastructure.md) |
 | Slack | A decision log, commitments with dates, a glossary and a weekly digest. [Slack decision log](slack-decision-log.md) |
 | Linear | A live roadmap, a dependencies map and a cycle board. [Linear roadmap and cycle boards](linear-boards.md) |
 | A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |

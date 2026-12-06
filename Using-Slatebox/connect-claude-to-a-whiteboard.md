@@ -90,7 +90,7 @@ Yes. A slate is a live canvas: everyone with the link and access sees Claude's n
 
 ### Can Claude Code keep an architecture diagram up to date?
 
-Claude Code can read a slate with `get_slate` or `export_mermaid` before a change and redraw it after. To redraw the map on every merge with no prompt at all, turn on the architecture recipe. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md)
+Claude Code can read a slate with `get_slate` or `export_mermaid` before a change and redraw it after. To redraw the map on every merge with no prompt at all, turn on Living architecture: code; Claude Code can then drill into any part with `architecture_drill`. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md)
 
 ### Can I run the server myself?
 

@@ -67,38 +67,41 @@ Agents and scripts add the same note with one call: `slates.addMedia` in an exec
 
 Source: https://docs.slatebox.com/Using-Slatebox/architecture-diagrams-from-github.md · Page: https://docs.slatebox.com/using-slatebox/architecture-diagrams-from-github/
 
-Slatebox reads your repository and keeps its architecture diagram current: a service map, a module graph and an API surface, redrawn on every push to the default branch. Each pull request gets a slate of what it changes. The diagrams are real notes and lines your team marks up, and the recipes are free.
+Slatebox reads your repository and keeps its architecture current on linked slates, from the whole system down to each part, redrawn on every push to the default branch. Each pull request gets a slate of what it changes. The diagrams are real notes and lines your team works on together, and the recipes are free.
 
 | You want | Use |
 | --- | --- |
-| A map that redraws on every merge | **Living architecture** recipe |
-| A diagram of what each pull request changes | **Pull request impact** recipe, or the free GitHub Action |
-| The map as Mermaid files in the repo too | **Keep the diagrams in the repo too**, a switch in Living architecture |
-| Mermaid files in the repo, in step with slates you pick | **Diagrams as code** recipe |
+| Code structure that redraws on every merge | **Living architecture: code** |
+| A diagram of what each pull request changes | **Comment on pull requests**, a switch in Living architecture: code, or the free GitHub Action |
+| The views as Mermaid files in the repo too | **Keep Mermaid files in the repository in step**, a switch in Living architecture: code |
+| What runs where, from Terraform, Kubernetes and your clouds, with drift | **Living architecture: infrastructure**. [Architecture from your infrastructure](architecture-from-infrastructure.md) |
 
 ## Redraw the map on every push
 
-1. Open a project, then **Recipes → Add a recipe → Living architecture**.
-2. Choose **Install Slatebox on GitHub** and pick the repositories.
-3. Optional: turn off **Name modules with the agent**. Modules are then named by folder and the recipe asks the agent nothing.
-4. Optional: turn on **Keep the diagrams in the repo too** (below).
-5. Optional: under **On a schedule**, pick when it also runs, in your time zone. It starts at 03:00 and runs at most every 15 minutes.
-6. Choose **Preview the first run**, **Turn on**, then **Keep all**.
-7. The slate asks once: **Apply future updates automatically?** **Yes** lets later runs save on their own, each one undo. **Not now** keeps them as suggestions. Closing the question asks again later.
+1. Open a project, then **Recipes → Add a recipe → Living architecture: code**.
+2. Choose **Install Slatebox on GitHub** and pick up to 10 repositories.
+3. The two switches, **Comment on pull requests** and **Keep Mermaid files in the repository in step**, are on to start with. Turn either off here or later in **Settings**.
+4. Optional: turn off **Describe the architecture with the agent**. Parts are then named by their folders and the recipe asks the agent nothing. With it on, the agent sees names, file names and folder notes, never code.
+5. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+6. The slate asks once: **Apply future updates automatically?** **Yes** lets later runs save on their own, each one undo. **Not now** keeps them as suggestions. Closing the question asks again later.
 
-You get three slates per repository: **Service map**, **Modules** and **API surface**, plus a **What changed** board. Every push to the default branch redraws them after a two-minute quiet time, and again on the schedule. Change the schedule any time in the recipe's **Settings**.
+You get linked slates for each repository: **System context**, **Containers**, each container's **Components** and **Data**, **Modules** a level deeper for the larger parts, an **API surface**, and a **What changed** board of new flows, renamed parts and cycles. Every push to the default branch redraws them after a two-minute quiet time, and again each night at 03:00. **Run now** runs it at once.
+
+Click through from part to part on the canvas. Agents do the same over MCP, the API and the command line: `architecture.drill` draws any part a level deeper, and later runs keep it.
+
+Notes the recipe keeps are locked while it updates: people select, copy, connect and comment on them, and add their own notes beside them. To move or reword one, choose **Stop updating** on it; it is then yours and later runs work around it.
 
 ### On a self-hosted Slatebox
 
 Your server needs its own GitHub App first. An admin sets it up once in **Admin › AI control › Integration apps › GitHub App**. Until then, the recipe's setup shows admins **Set up the GitHub App**, and tells everyone else: “Ask your admin to set up GitHub for Slatebox.”
 
-It reads Docker Compose, Kubernetes, Helm, Terraform, serverless, JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes and CODEOWNERS, and flags dependency cycles. A note a person renames or restyles is theirs: later runs leave it as it is.
+It reads JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes, Dockerfiles, Docker Compose, Kubernetes, Helm, Terraform, serverless and CODEOWNERS, and flags dependency cycles.
 
 ## Draw each pull request
 
-Add **Pull request impact** the same way. Each pull request gets a slate in the **Pull requests** folder: what it adds, removes and touches. To keep one diagram comment on the pull request, edited in place on each push, grant **Comment on pull requests** under **Changes outside Slatebox** on the recipe.
+With **Comment on pull requests** on, each pull request with 3 or more changed files gets a slate in the **Pull requests** folder: the parts it adds, removes and touches. A changed manifest or infrastructure file counts even below 3. Drafts and pull requests labeled `no-slatebox` are skipped; both are settings under **Pull requests**. To keep one diagram comment on the pull request, edited in place on each push, grant **Comment on pull requests** under **Changes outside Slatebox** on the recipe.
 
-### Or use the GitHub Action, with no account
+## Or use the GitHub Action, with no account
 
 [Slatebox/architecture-action](https://github.com/Slatebox/architecture-action) is a free, MIT-licensed GitHub Action. On every pull request it posts one comment with a Mermaid diagram of what changes: services, data stores, queues, ingresses and their connections, plus modules, dependencies and endpoints. Save this as `.github/workflows/architecture.yml`:
 
@@ -128,9 +131,9 @@ jobs:
 
 Every input is in the Action's README.
 
-## Keep the map in the repo too
+## Keep Mermaid files in the repo
 
-Turn on **Keep the diagrams in the repo too** in Living architecture's setup or **Settings**. For each repository, Slatebox adds a **Diagrams as code · owner/repo** recipe that keeps these files in `docs/architecture/`:
+**Keep Mermaid files in the repository in step** is on for a new install of Living architecture: code; turn it off or on in the recipe's **Settings**. For each repository, Slatebox keeps these files in `docs/architecture/`:
 
 | Slate | Page to browse | Mermaid file |
 | --- | --- | --- |
@@ -151,42 +154,37 @@ Open `docs/architecture/README.md` in the repository on GitHub. Each page draws 
 - **Your own files stay:** a page never replaces a file Slatebox did not write. If `docs/architecture/` already has a `README.md` of your own, it stays as it is and that page is left out. **Run now** looks again, for example after you move your file.
 
 - **How it lands:** one open pull request from the `slatebox/architecture` branch. Slatebox updates it after each run. A person merges it. Nothing is written to your default branch.
-- **The permission:** turning the switch on yourself lets Slatebox open and update that pull request on its own, only on that branch and only in `docs/architecture/`. Take it back in the Diagrams as code's **Settings** and each update waits as an approval card with the `.mmd` files to download.
+- **The permission:** turning the switch on yourself lets Slatebox open and update that pull request on its own, only on that branch and only in `docs/architecture/`. Take it back in the recipe's **Settings** and each update waits as an approval card with the `.mmd` files to download.
 - **When it starts:** after you keep the first diagrams. A slate with no notes is never written.
-- **On demand:** every Living architecture run (a push, the schedule or **Run now**) updates the slates and then the pull request. **Run now** on the Diagrams as code checks every file against its slate; **Save to repo now** on a slate writes that slate's file and page. When nothing changed, nothing is committed.
-- **Old files:** a file Slatebox kept and no longer draws (a part that is gone, or an earlier layout such as `modules.mmd` and `service-map.mmd`) is taken out in the same pull request.
+- **On demand:** every Living architecture run (a push, the schedule or **Run now**) updates the slates and then the pull request. **Save to repo now** on a slate writes that slate's file and page. When nothing changed, nothing is committed.
+- **Files it no longer draws:** a file Slatebox kept for a part that is gone is taken out in the same pull request.
 - **One way:** the files are a copy of the slates. Change the code, not the files: an edit merged into one of them is replaced by the next update.
 - **Limits:** at most 40 diagrams per repository: System context, Containers and Data first, then each part's Components, the API surface, then deeper levels.
-- **Off:** turning the switch off, or dropping a repository, removes its Diagrams as code. Its pull request stays on GitHub for a person to merge or close.
+- **Off:** turning the switch off, or dropping a repository, stops the files for it. Its pull request stays on GitHub for a person to merge or close.
 
-## Keep Mermaid files for slates you pick
+## Map the infrastructure too
 
-**Diagrams as code** keeps the slates you map as Mermaid files, by default in `docs/architecture/`:
+**Living architecture: infrastructure** is the second recipe: what runs where, from Terraform, Kubernetes, Helm, docker-compose, GitHub Actions deploy workflows and Dockerfiles, checked against the clouds you connect, with drift on its own board. It only reads. [Architecture from your infrastructure](architecture-from-infrastructure.md)
 
-1. **Add a recipe → Diagrams as code**, pick the repository, and map each slate to a file.
-2. Under **Changes outside Slatebox**, grant **Open pull requests on slatebox/ branches**. Without it, each change waits as an approval card with the `.mmd` files to download.
-
-Ten minutes after the last edit to a mapped slate, or on **Save to repo now**, the slate is committed to one open pull request on its branch (`slatebox/architecture` unless you pick another). Two Diagrams as code never share a branch in one repository: pick another branch, such as `slatebox/proposed`, when Living architecture already keeps its files there. Slatebox never pushes to the default branch, never merges and never force-pushes. A merged edit to the file updates the slate in place. Flowcharts sync; moving notes changes nothing in the file.
-
-Coding agents such as Claude Code and Cursor then read the map before a change: the committed `.mmd` files, or `export_mermaid` over the Slatebox MCP server. [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
+Coding agents such as Claude Code and Cursor read the map before a change: the committed Mermaid files, or `architecture_drill` and `export_mermaid` over the Slatebox MCP server. [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
 
 ## Questions
 
 ### How do I keep an architecture diagram up to date automatically?
 
-Turn on the **Living architecture** recipe in a Slatebox project and install Slatebox on your GitHub repositories. Every push to the default branch redraws the service map, module graph and API surface from your code.
+Turn on **Living architecture: code** in a Slatebox project and install Slatebox on your GitHub repositories. Every push to the default branch redraws System context, Containers, Components, Data and the API surface from your code.
 
 ### Does it push to my repository?
 
-Never to your default branch. A pull request comment, a check and a Mermaid pull request each need a permission you grant on the recipe; turning on **Keep the diagrams in the repo too** is that permission for the `slatebox/architecture` pull request and `docs/architecture/`. Mermaid files only ever go to a pull request on a `slatebox/` branch, and a person merges it.
+Never to your default branch. A pull request comment, a check and the Mermaid pull request each need a permission; turning on **Keep Mermaid files in the repository in step** is that permission for the `slatebox/architecture` pull request and `docs/architecture/`. A person merges it.
 
-### Can I change when it runs?
+### Where are Pull request impact and Diagrams as code?
 
-Yes. Pick another schedule in the recipe's setup or **Settings**, in your time zone, at most every 15 minutes. Pushes to the default branch still run it.
+They are switches of Living architecture: code: **Comment on pull requests** and **Keep Mermaid files in the repository in step**. Installs made before keep running.
 
 ### Is it free?
 
-Yes. The recipes and the GitHub Action are free, on Slatebox Cloud and on a self-hosted Slatebox. Naming modules with the agent is optional and uses Slatebox Pro credits, a balance or your own key on Slatebox Cloud. [See pricing](https://slatebox.com/plans/)
+Yes. The recipes and the GitHub Action are free, on Slatebox Cloud and on a self-hosted Slatebox. Describing the parts with the agent is optional; on Slatebox Cloud it starts on your free agent allowance, then Slatebox Pro credits, a balance or your own key. The infrastructure recipe uses no agent work. [See pricing](https://slatebox.com/plans/)
 
 ### Is the extractor open source?
 
@@ -194,7 +192,92 @@ Yes. The code that reads a repository and compares two versions is in the MIT-li
 
 ### Which languages and files does it read?
 
-Docker Compose, Kubernetes, Helm, Terraform, serverless, JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes and CODEOWNERS.
+JavaScript and TypeScript, Python, Go, Java, Rust, Ruby, OpenAPI, GraphQL, protobuf, routes, Dockerfiles, Docker Compose, Kubernetes, Helm, Terraform, serverless and CODEOWNERS.
+
+---
+
+# Architecture from your infrastructure, with drift
+
+Source: https://docs.slatebox.com/Using-Slatebox/architecture-from-infrastructure.md · Page: https://docs.slatebox.com/using-slatebox/architecture-from-infrastructure/
+
+**Living architecture: infrastructure** reads your repositories' infrastructure files and keeps what runs where on live slates. Connect a cloud and it also reads what actually runs there and marks drift: what the repo declares but is not running, and what runs but no repository declares. It only lists and describes; it never changes anything in a cloud and writes nothing outside Slatebox. It uses no agent work, and it is free on Slatebox Cloud and on a self-hosted Slatebox.
+
+## Turn it on
+
+1. Open a project, then **Recipes → Add a recipe → Living architecture: infrastructure**.
+2. Choose **Install Slatebox on GitHub** and pick up to 10 repositories. It needs read access to their files only.
+3. Optional: under **Add what is actually running**, choose **Connect** on each cloud you use (below), and pick regions to narrow it.
+4. Optional: under **Slates to keep**, turn off any of the four slates.
+5. Choose **Preview the first run**, **Turn on**, then **Keep all**.
+
+It runs again on every push to the default branch and every 6 hours, and on **Run now**.
+
+## What it reads
+
+| From | What |
+| --- | --- |
+| Terraform | Resource and module blocks: the type, the name, where it runs and its size, and what it refers to |
+| Kubernetes | Deployments, StatefulSets, DaemonSets, Jobs, CronJobs, Services, Ingresses (their hosts), PersistentVolumeClaims and Namespaces, by namespace |
+| Helm | `Chart.yaml` and the charts it depends on. Templates are not rendered |
+| docker-compose | Its services |
+| Dockerfiles | Base images and the ports they expose |
+| GitHub Actions | Workflows that build, push or deploy: when they run, each job's environment, the images they push and where they deploy |
+
+It reads names only, never values or secrets. **Only these paths** and **Leave out these paths** narrow it.
+
+## The slates
+
+| Slate | Shows |
+| --- | --- |
+| **Infrastructure — <repo>** | Each repository's resources by role, with environments as frames and networks inside them. Each note names the resource, its kind, its cloud and its region |
+| **Cluster — <repo> › <cluster>** | Each Kubernetes cluster, namespace by namespace: workloads, Services, replicas and hosts |
+| **How it ships — <repo>** | Each deploy workflow: what starts it, the images it builds, where it pushes them and where it deploys |
+| **Runtime map** | Every repository's infrastructure on one slate |
+| **Drift** | A board in two lanes, **In the repo, not running** and **Running, not in any repository**. Only with a cloud connected |
+
+On the overview, a resource in the repo that is not running is red and dashed, and one running that no repository declares is added in amber. Notes the recipe keeps are locked while it updates; choose **Stop updating** on a note to move or edit it. Its slates open only for the people the project is shared with, never by link alone.
+
+## Connect a cloud
+
+| Cloud | How you connect | What it lists |
+| --- | --- | --- |
+| DigitalOcean | **Connect**, then sign in on DigitalOcean's page | Droplets, Kubernetes clusters, databases, load balancers and apps |
+| OVHcloud | **Connect**, then sign in on OVHcloud's page. The region picks the area: Europe (the default), the US or Canada | Projects, instances, Kubernetes clusters and databases |
+| Vultr | An admin of your Vultr organization turns on MCP access once (in public preview). Then **Connect** and sign in on Vultr's page | Instances, Kubernetes clusters, databases and load balancers |
+| Hetzner Cloud | Make an API token with **Read** permission in the Hetzner Console (**Security › API tokens**) and paste it into **Connect** | Servers, load balancers, volumes, networks, firewalls and IP addresses |
+| Linode | Make a personal access token with **Read Only** on Linodes, Kubernetes, NodeBalancers, VPCs, Domains, Firewalls, Databases and Object Storage, and **No Access** on the rest, and paste it | Those resources |
+| Scaleway | Make an IAM application with read-only permission sets, give it an API key, and paste its access key, secret key and Project ID | Instances, Kubernetes, load balancers, networks, databases, caches, buckets, domains, apps and functions |
+
+DigitalOcean, OVHcloud and Vultr connect through each one's own MCP server; the recipe calls only their list and get tools. The same connection is an agent you can invite onto any slate to ask about your cloud. A pasted key is sealed and never shown again; forget it in the recipe's **Settings**.
+
+AWS, Google Cloud, Azure and Kubernetes clusters are listed in the recipe as **Not on yet**, each saying what it waits for. Until then the recipe reads them from your Terraform and manifests.
+
+## How drift is decided
+
+- A resource is matched by the name its cloud shows. One the repo declares with no name its cloud would show is never called missing.
+- A run that read only part of a cloud (a timeout, throttling, a list it could not read, or a region you did not pick) never reports what it could not read as gone.
+- What every account or network starts with, such as a default network or security group, is never drift.
+- Webhooks: `infrastructure.updated`, `infrastructure.drift_found` and `infrastructure.drift_cleared`.
+
+## Questions
+
+### Can Slatebox draw an architecture diagram from Terraform?
+
+Yes. Living architecture: infrastructure reads the Terraform in your repositories, with Kubernetes, Helm, docker-compose, GitHub Actions and Dockerfiles, and keeps an overview, each cluster, How it ships and a Runtime map current on every push.
+
+### Can it change anything in my cloud?
+
+No. It makes only list, describe and get calls, and writes nothing outside Slatebox.
+
+### Do I need a cloud connected?
+
+No. Without one, the slates show what your repositories declare. A cloud adds what actually runs, and the Drift board.
+
+### What does it cost?
+
+Nothing. It is free on Slatebox Cloud and on a self-hosted Slatebox, and it uses no agent work.
+
+For code structure, pull request diagrams and Mermaid files in your repository, see [Architecture diagrams from GitHub](architecture-diagrams-from-github.md).
 
 ---
 
@@ -637,7 +720,7 @@ Yes. A slate is a live canvas: everyone with the link and access sees Claude's n
 
 ### Can Claude Code keep an architecture diagram up to date?
 
-Claude Code can read a slate with `get_slate` or `export_mermaid` before a change and redraw it after. To redraw the map on every merge with no prompt at all, turn on the architecture recipe. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md)
+Claude Code can read a slate with `get_slate` or `export_mermaid` before a change and redraw it after. To redraw the map on every merge with no prompt at all, turn on Living architecture: code; Claude Code can then drill into any part with `architecture_drill`. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md)
 
 ### Can I run the server myself?
 
@@ -1588,9 +1671,8 @@ A recipe is a small agent you turn on in a project. It watches something your te
 
 | Recipe | Reads | Keeps |
 | --- | --- | --- |
-| Living architecture | Every push to a GitHub repository's default branch, and a schedule you set | A service map, a module graph and an API surface, and with **Keep the diagrams in the repo too** the same as `.mmd` files through a pull request you merge. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
-| Pull request impact | Pull requests | One slate per pull request: what it adds, removes and touches |
-| Diagrams as code | Edits to the slates you map | Mermaid files in your repository, through one pull request |
+| Living architecture: code | Every push to a GitHub repository's default branch, each night, and pull requests | System context, containers, components, data and the API surface, a slate and a comment on each pull request, and Mermaid files kept in the repo through a pull request you merge. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Living architecture: infrastructure | Terraform, Kubernetes, Helm, compose, GitHub Actions and Dockerfiles, and the clouds you connect | What runs where, each cluster, how it ships, and a Drift board. Read-only. [Architecture from your infrastructure](architecture-from-infrastructure.md) |
 | Live roadmap from Linear | Linear projects | A roadmap board by target date, a dependencies map and project health. [Linear boards](linear-boards.md) |
 | Cycle board from Linear | Linear issues and cycles | One board per team cycle, with blockers and scope changes |
 | Release map from Linear and GitHub | GitHub releases and Linear issues | A frame per release with the issues it shipped |
@@ -1613,7 +1695,7 @@ A recipe from your words can also keep its diagram in a repository as one `.mmd`
 
 ## What a recipe never does on its own
 
-- **People's edits win.** A note a person moves, rewords, restyles or deletes is theirs. The recipe never changes it again.
+- **People's notes stay theirs.** Notes a recipe keeps are locked while it updates: people select, copy, connect and comment on them. Choose **Stop updating** on one to move, reword or restyle it; it is then yours, and the recipe never changes it again. Notes people add beside them are never touched.
 - **Suggest first.** The first run is always suggestions. Each later run is one undo.
 - **Nothing outside Slatebox changes without you.** A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app or through your agent if you let it. Without one, each change waits on the recipe's status slate with **Approve** and **Decline**.
 
@@ -2118,7 +2200,8 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 
 | From | You get |
 | --- | --- |
-| GitHub | A service map redrawn on every push, a slate per pull request, Mermaid files kept in the repo. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| GitHub | Your architecture redrawn on every push, a slate and a comment per pull request, Mermaid files kept in the repo. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Your infrastructure | What runs where from Terraform, Kubernetes and Helm, checked against your clouds for drift. [Architecture from your infrastructure](architecture-from-infrastructure.md) |
 | Slack | A decision log, commitments with dates, a glossary and a weekly digest. [Slack decision log](slack-decision-log.md) |
 | Linear | A live roadmap, a dependencies map and a cycle board. [Linear roadmap and cycle boards](linear-boards.md) |
 | A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |

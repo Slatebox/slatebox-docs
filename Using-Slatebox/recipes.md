@@ -25,9 +25,8 @@ A recipe is a small agent you turn on in a project. It watches something your te
 
 | Recipe | Reads | Keeps |
 | --- | --- | --- |
-| Living architecture | Every push to a GitHub repository's default branch, and a schedule you set | A service map, a module graph and an API surface, and with **Keep the diagrams in the repo too** the same as `.mmd` files through a pull request you merge. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
-| Pull request impact | Pull requests | One slate per pull request: what it adds, removes and touches |
-| Diagrams as code | Edits to the slates you map | Mermaid files in your repository, through one pull request |
+| Living architecture: code | Every push to a GitHub repository's default branch, each night, and pull requests | System context, containers, components, data and the API surface, a slate and a comment on each pull request, and Mermaid files kept in the repo through a pull request you merge. [Architecture diagrams from GitHub](architecture-diagrams-from-github.md) |
+| Living architecture: infrastructure | Terraform, Kubernetes, Helm, compose, GitHub Actions and Dockerfiles, and the clouds you connect | What runs where, each cluster, how it ships, and a Drift board. Read-only. [Architecture from your infrastructure](architecture-from-infrastructure.md) |
 | Live roadmap from Linear | Linear projects | A roadmap board by target date, a dependencies map and project health. [Linear boards](linear-boards.md) |
 | Cycle board from Linear | Linear issues and cycles | One board per team cycle, with blockers and scope changes |
 | Release map from Linear and GitHub | GitHub releases and Linear issues | A frame per release with the issues it shipped |
@@ -50,7 +49,7 @@ A recipe from your words can also keep its diagram in a repository as one `.mmd`
 
 ## What a recipe never does on its own
 
-- **People's edits win.** A note a person moves, rewords, restyles or deletes is theirs. The recipe never changes it again.
+- **People's notes stay theirs.** Notes a recipe keeps are locked while it updates: people select, copy, connect and comment on them. Choose **Stop updating** on one to move, reword or restyle it; it is then yours, and the recipe never changes it again. Notes people add beside them are never touched.
 - **Suggest first.** The first run is always suggestions. Each later run is one undo.
 - **Nothing outside Slatebox changes without you.** A pull request, a comment, a Slack post or a Linear change needs a permission you grant on the recipe, in the app or through your agent if you let it. Without one, each change waits on the recipe's status slate with **Approve** and **Decline**.
 
