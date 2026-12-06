@@ -81,6 +81,7 @@ const tasks = [
   ['Using-Slatebox/import-drawio-into-a-shared-canvas.md', 'How do I import a draw.io, Visio or Lucidchart file into a collaborative canvas?'],
   ['Installation/self-hosted-whiteboard-with-sso.md', 'How do I self-host a whiteboard with single sign-on?'],
   ['Using-Slatebox/architecture-diagrams-from-github.md', 'How do I keep an architecture diagram up to date from GitHub?'],
+  ['Using-Slatebox/architecture-from-infrastructure.md', 'How do I get an architecture diagram from Terraform or Kubernetes, with drift?'],
   ['Using-Slatebox/slack-decision-log.md', 'How do I keep a decision log from Slack?'],
   ['Using-Slatebox/linear-boards.md', 'How do I put my Linear roadmap or cycle on a board?'],
   ['Using-Slatebox/call-to-slate.md', 'How do I turn a Zoom, Meet or Teams call into a mind map?'],
