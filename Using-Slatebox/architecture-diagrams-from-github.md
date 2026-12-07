@@ -77,7 +77,7 @@ Every input is in the Action's README.
 
 ## Keep Mermaid files in the repo
 
-**Keep Mermaid files in the repository in step** is on for a new install of Living architecture: code; turn it off or on in the recipe's **Settings**. For each repository, Slatebox adds a **Diagrams as code · owner/repo** that runs for you and keeps these files in `docs/architecture/`:
+**Keep Mermaid files in the repository in step** is on for a new install of Living architecture: code; turn it off or on in the recipe's **Settings**. For each repository, Slatebox adds a **Sync to GitHub · owner/repo** that runs for you (on a slate's panel it shows under GitHub architect) and keeps these files in `docs/architecture/`:
 
 | Slate | Page to browse | Mermaid file |
 | --- | --- | --- |
@@ -98,13 +98,13 @@ Open `docs/architecture/README.md` in the repository on GitHub. Each page draws 
 - **Your own files stay:** a page never replaces a file Slatebox did not write. If `docs/architecture/` already has a `README.md` of your own, it stays as it is and that page is left out. **Run now** looks again, for example after you move your file.
 
 - **How it lands:** one open pull request from the `slatebox/architecture` branch. Slatebox updates it after each run. A person merges it. Nothing is written to your default branch.
-- **The permission:** turning the switch on yourself lets Slatebox open and update that pull request on its own, only on that branch and only in `docs/architecture/`. Take it back in the Diagrams as code's **Settings** and each update waits as an approval card with the `.mmd` files to download.
+- **The permission:** turning the switch on yourself lets Slatebox open and update that pull request on its own, only on that branch and only in `docs/architecture/`. Take it back in that Sync to GitHub's **Settings** and each update waits as an approval card with the `.mmd` files to download.
 - **When it starts:** after you keep the first diagrams. A slate with no notes is never written.
-- **On demand:** every Living architecture run (a push, the schedule or **Run now**) updates the slates and then the pull request. **Run now** on the Diagrams as code checks every file against its slate; **Save to repo now** on a slate writes that slate's file and page. When nothing changed, nothing is committed.
+- **On demand:** every Living architecture run (a push, the schedule or **Run now**) updates the slates and then the pull request. **Run now** on the Sync to GitHub checks every file against its slate; **Save to repo now** on a slate writes that slate's file and page. When nothing changed, nothing is committed.
 - **Files it no longer draws:** a file Slatebox kept for a part that is gone is taken out in the same pull request.
 - **One way:** the files are a copy of the slates. Change the code, not the files: an edit merged into one of them is replaced by the next update.
 - **Limits:** at most 40 diagrams per repository: System context, Containers and Data first, then each part's Components, the API surface, then deeper levels.
-- **Off:** turning the switch off, or dropping a repository, removes its Diagrams as code. Its pull request stays on GitHub for a person to merge or close.
+- **Off:** turning the switch off, or dropping a repository, removes its Sync to GitHub. Its pull request stays on GitHub for a person to merge or close.
 
 ## Map the infrastructure too
 
@@ -122,9 +122,9 @@ Turn on **Living architecture: code** in a Slatebox project and install Slatebox
 
 Never to your default branch. A pull request comment, a check and the Mermaid pull request each need a permission; turning on **Keep Mermaid files in the repository in step** is that permission for the `slatebox/architecture` pull request and `docs/architecture/`. A person merges it.
 
-### Where are Pull request impact and Diagrams as code?
+### Where are Pull request impact and Diagrams as code (now Sync to GitHub)?
 
-They are switches of Living architecture: code: **Comment on pull requests** and **Keep Mermaid files in the repository in step**, which adds a Diagrams as code for each repository. Add a recipe no longer lists them on their own; installs made before keep running.
+They are switches of Living architecture: code: **Comment on pull requests** and **Keep Mermaid files in the repository in step**, which adds a Sync to GitHub for each repository. Add a recipe no longer lists them on their own; installs made before keep running.
 
 ### Is it free?
 
