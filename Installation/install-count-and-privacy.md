@@ -15,6 +15,8 @@ The installer's plan says so before anything is sent:
 
 > Privacy: Sends an anonymous install count (version, OS, a random id). Turn off: --no-telemetry.
 
+A server started without the installer (`docker run`, or an install that updates itself to a release with the count) sees no plan. Its start log says `Install count: on`, and its first ping goes out an hour after it starts. Turn it off before then with `SLATEBOX_TELEMETRY=0`, or later in **Admin** › **Registration**.
+
 ## When it is sent
 
 | Event | Sent by | When |
@@ -50,7 +52,7 @@ The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; dele
 ## What Slatebox keeps
 
 - The fields above, when each ping arrived, and the country Cloudflare names for the request, if any.
-- No IP address. It is used in memory only, to limit requests, and never stored.
+- No IP address. The app uses it in memory only, to limit requests. Like any request to app.slatebox.com, it passes through Cloudflare and our web server on the way.
 - Each ping is deleted after 180 days.
 - Only counts are read: installs started, finished and failed (by step), upgrades, and running installs by version, method, people range and country.
 
