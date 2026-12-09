@@ -97,6 +97,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 
 ## Self-hosting
 
+- [Install count and privacy](https://docs.slatebox.com/Installation/install-count-and-privacy.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/install-count-and-privacy.md)
 - [Install guide: every option](https://docs.slatebox.com/Installation/install-with-docker.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/install-with-docker.md)
 - [Move to Cloud or to your own server](https://docs.slatebox.com/Installation/move-your-team.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/move-your-team.md)
 - [Phones for your own server](https://docs.slatebox.com/Installation/phones-for-your-own-server.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/phones-for-your-own-server.md)

@@ -140,6 +140,8 @@
   Link: <https://docs.slatebox.com/developers/development/>; rel="canonical"
 /Developers/readme.md
   Link: <https://docs.slatebox.com/developers/>; rel="canonical"
+/Installation/install-count-and-privacy.md
+  Link: <https://docs.slatebox.com/installation/install-count-and-privacy/>; rel="canonical"
 /Installation/install-with-docker.md
   Link: <https://docs.slatebox.com/installation/install-with-docker/>; rel="canonical"
 /Installation/move-your-team.md
