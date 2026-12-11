@@ -22,6 +22,7 @@ A server started without the installer (`docker run`, or an install that updates
 
 | Event | Sent by | When |
 | --- | --- | --- |
+| `install_previewed` | the installer (after 0.6.0) | when the plan of `npx slatebox install` is shown, before you approve it; never for `--dry-run` or `slatebox plan`. Its id is kept only if you approve |
 | `install_started` | the installer | after you approve the plan of `npx slatebox install` |
 | `install_completed` | the installer | when the install ends: `ok`, or `fail` with the failing step's name |
 | `upgrade_completed` | the installer | after `npx slatebox upgrade` changed something: `ok`, or `fail` with the step |
@@ -33,7 +34,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 
 | Field | Example | What it is |
 | --- | --- | --- |
-| `event` | `install_started` | one of the four events above |
+| `event` | `install_started` | one of the five events above |
 | `version` | `2.17.16` | the Slatebox version installed or running |
 | `installerVersion` | `0.6.0` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |

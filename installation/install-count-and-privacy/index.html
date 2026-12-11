@@ -17,6 +17,11 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 </thead>
 <tbody><tr>
+<td><code>install_previewed</code></td>
+<td>the installer (after 0.6.0)</td>
+<td>when the plan of <code>npx slatebox install</code> is shown, before you approve it; never for <code>--dry-run</code> or <code>slatebox plan</code>. Its id is kept only if you approve</td>
+</tr>
+<tr>
 <td><code>install_started</code></td>
 <td>the installer</td>
 <td>after you approve the plan of <code>npx slatebox install</code></td>
@@ -49,7 +54,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <tbody><tr>
 <td><code>event</code></td>
 <td><code>install_started</code></td>
-<td>one of the four events above</td>
+<td>one of the five events above</td>
 </tr>
 <tr>
 <td><code>version</code></td>
