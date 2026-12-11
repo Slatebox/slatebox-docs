@@ -145,6 +145,21 @@ if(!appTools){
     const days=app.match(/trash for (\d+) days/i)?.[1]
     if(days&&!new RegExp('trash for '+days+' days','i').test(text)) errors.push('mcp.md: '+name+' does not say the slate stays in the trash for '+days+' days, as the app says: '+app)
   }
+  // The same rule for the HTTP API's request tables, against the app's OpenAPI descriptions (the same actions).
+  const openapi=JSON.parse(git(appDir,'show','refs/remotes/community/main:web/app/server/actions/generated/openapi.json')??'{"paths":{}}')
+  let compared=0
+  for(const file of (await walk('Developers/SlateboxAPI')).filter(f=>f.endsWith('.md'))){
+    for(const [,method,path,text] of (await readFile(file,'utf8')).matchAll(/^\| `(GET|POST|PUT|PATCH|DELETE) (\/api\/v1\/[^`\s]+)` \| (.+) \|$/gm)){
+      const op=(openapi.paths?.[path]??openapi.paths?.[path.replace(/^\/api\/v1/,'')])?.[method.toLowerCase()]
+      if(!op) continue
+      compared++
+      const app=[op.summary,op.description].filter(Boolean).join(' ')
+      if(permanent.test(text)&&!permanent.test(app)) errors.push(file+': '+method+' '+path+' says it cannot be undone, but the app says: '+app.slice(0,200))
+      const days=app.match(/trash[^.]*?(\d+) days/i)?.[1]
+      if(days&&!new RegExp('trash for '+days+' days','i').test(text)) errors.push(file+': '+method+' '+path+' does not say the slate stays in the trash for '+days+' days, as the app says: '+app.slice(0,200))
+    }
+  }
+  if(compared<10) errors.push('only '+compared+' HTTP API rows matched the app\'s OpenAPI paths: the comparison is not running')
 }
 // (c) No "is coming" (or "coming soon") on a line that names a command the published slatebox package already has.
 {
