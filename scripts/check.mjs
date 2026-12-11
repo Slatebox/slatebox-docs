@@ -1,5 +1,8 @@
 import {readFile, readdir, stat} from 'node:fs/promises'
-import {join, dirname} from 'node:path'
+import {join, dirname, resolve} from 'node:path'
+import {existsSync} from 'node:fs'
+import {execFileSync} from 'node:child_process'
+import {installPackages} from './mcp-package.mjs'
 import {marked} from 'marked'
 import './check-museum.mjs'
 import './check-theatre.mjs'
@@ -92,6 +95,85 @@ for (const [page, hrefs] of [['index.html',['https://slatebox.com/open-source/']
 // or agent index may link there. Point at a docs example under /assets/examples/, a matching recipe or the app instead.
 for (const file of (await walk(root)).filter(f=>/\.(html|md|txt|xml|json)$/.test(f))) {
   if(/slatebox\.com\/use-cases\//.test(await readFile(file,'utf8'))) errors.push(file+' links to slatebox.com/use-cases/, which no longer exists')
+}
+// Claims the docs make must match what is shipped (posture audit 2026-12-11).
+const sources=['Using-Slatebox','Examples','Developers','Installation']
+const markdownFiles=[...(await Promise.all(sources.map(walk))).flat().filter(f=>f.endsWith('.md')),'readme.md']
+const features=JSON.parse(await readFile('scripts/features.json','utf8'))
+// (a) The phone app is in no store yet. While "phone-app-stores" is off, every phone page says it is coming and to use the
+// phone's browser; once it is on, the phones page links both stores and each link answers 200 (a real listing).
+const STORE_NOTE="The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser."
+if(typeof features['phone-app-stores']!=='boolean') errors.push('scripts/features.json does not switch phone-app-stores')
+const storeLink=/https:\/\/(?:apps\.apple\.com|play\.google\.com)\/[^"'\s<)]+/g
+const phonePages=['installation/phones-for-your-own-server','installation/install-with-docker','installation/own-cloudflare-tunnel']
+for(const page of phonePages){
+  const doc=await readFile(join(root,page,'index.html'),'utf8').catch(()=>'')
+  if(!doc){errors.push(page+' was not built');continue}
+  const plain=doc.replaceAll('&#39;',"'").replaceAll('&rsquo;',"'").replaceAll('’',"'")
+  if(features['phone-app-stores']===false){
+    if(!plain.includes(STORE_NOTE)) errors.push(page+' does not say the phone app is coming to the stores (phone-app-stores is off)')
+    if(storeLink.test(doc)) errors.push(page+' links a store listing while phone-app-stores is off')
+    storeLink.lastIndex=0
+  } else if(plain.includes(STORE_NOTE)) errors.push(page+' still says the phone app is coming, but phone-app-stores is on')
+}
+if(features['phone-app-stores']===true){
+  const doc=await readFile(join(root,phonePages[0],'index.html'),'utf8')
+  const links=[...new Set(doc.match(storeLink)??[])].map(l=>l.replaceAll('&amp;','&'))
+  for(const host of ['apps.apple.com','play.google.com']) if(!links.some(l=>new URL(l).host===host)) errors.push(phonePages[0]+' does not link '+host+' while phone-app-stores is on')
+  for(const link of links){
+    const status=await fetch(link,{redirect:'follow',headers:{'user-agent':'Mozilla/5.0 (docs link check)'}}).then(r=>r.status,e=>'error '+e.message)
+    if(status!==200) errors.push(link+' answers '+status+': the store listing is not live, so phone-app-stores must stay off')
+  }
+}
+// (b) The tools table says "trash" and "cannot be undone" exactly where the app's tool descriptions do (APP_DIR: an app
+// checkout holding community/main, read from that ref so it is never a stale copy; skipped when there is none).
+const git=(dir,...args)=>{try{return execFileSync('git',['-C',dir,...args],{stdio:'pipe',maxBuffer:64<<20}).toString()}catch{return null}}
+const appDir=[process.env.APP_DIR,'../app','../app.slatebox.com'].filter(Boolean).map(d=>resolve(d)).find(d=>existsSync(join(d,'web/app/server/actions/generated/exec-tool.json')))
+const appTools=appDir&&git(appDir,'show','refs/remotes/community/main:web/app/server/actions/generated/exec-tool.json')
+if(!appTools){
+  if(process.env.REQUIRE_APP==='1') errors.push('REQUIRE_APP=1 and no app checkout with community/main found: set APP_DIR')
+  else console.log('SKIPPED: no app checkout with community/main beside the docs (set APP_DIR): the tools table\'s trash and undo wording was not compared with the app')
+} else {
+  const described=new Map(JSON.parse(appTools).typed.map(t=>[t.name,t.description.split('\n')[0]]))
+  const permanent=/cannot be undone|no undo/i, forGood=/cannot be undone|no undo|for good/i
+  const mcpPage=await readFile('Developers/SlateboxAPI/mcp.md','utf8')
+  for(const [,name,text] of mcpPage.matchAll(/^\| `([a-z_]+)` \| (?:Reads|Writes) \| [^|]+ \| (.+) \|$/gm)){
+    const app=described.get(name)
+    if(!app) continue
+    if(permanent.test(text)&&!permanent.test(app)) errors.push('mcp.md: '+name+' says it cannot be undone, but the app says: '+app)
+    if(permanent.test(app)&&!forGood.test(text)) errors.push('mcp.md: '+name+' does not warn it is for good, but the app says: '+app)
+    const days=app.match(/trash for (\d+) days/i)?.[1]
+    if(days&&!new RegExp('trash for '+days+' days','i').test(text)) errors.push('mcp.md: '+name+' does not say the slate stays in the trash for '+days+' days, as the app says: '+app)
+  }
+}
+// (c) No "is coming" (or "coming soon") on a line that names a command the published slatebox package already has.
+{
+  const {project,cleanup}=await installPackages('slatebox-docs-cli-')
+  try{
+    const manifest=JSON.parse(await readFile(join(project,'node_modules/slatebox/package.json'),'utf8'))
+    const cli=await readFile(join(project,'node_modules/slatebox/src/cli.mjs'),'utf8')
+    const commands=[...cli.matchAll(/\{ name: '([a-z][a-z-]*)', usage:/g)].map(m=>m[1])
+    if(commands.length<10) errors.push('could not read the command list of slatebox@'+manifest.version+' (found '+commands.length+')')
+    const named=new RegExp('\\bslatebox (?:'+commands.join('|')+')\\b')
+    for(const file of markdownFiles){
+      (await readFile(file,'utf8')).split('\n').forEach((line,i)=>{
+        if(/\bis coming\b|\bcoming soon\b/i.test(line)&&named.test(line)) errors.push(file+':'+(i+1)+' says "is coming" next to a command slatebox@'+manifest.version+' already has: '+line.match(named)[0])
+      })
+    }
+  } finally {await cleanup()}
+}
+// (d) "Visual intelligence" is the retired category name: no source file and no built page uses it.
+const retired=/visual[ ]intelligence/i
+const tracked=(()=>{try{return execFileSync('git',['grep','-l','-i','-E','visual[ ]intelligence','--',':!scripts/check.mjs',':!scripts/check-mcp-docs.mjs'],{stdio:['ignore','pipe','ignore']}).toString().trim()}catch{return ''}})()
+if(tracked) errors.push('"visual intelligence" is retired; say the team canvas for people and agents: '+tracked.split('\n').join(', '))
+for(const file of (await walk(root)).filter(f=>/\.(html|md|txt|json)$/.test(f))) if(retired.test(await readFile(file,'utf8'))) errors.push(file+' says "visual intelligence"')
+// The header and footer of every page link slatebox.com, so crawlers and readers reach the site from any guide.
+for(const file of files){
+  const doc=await readFile(file,'utf8')
+  const head=doc.match(/<header class="mast">[\s\S]*?<\/header>/)?.[0]??'', foot=doc.match(/<footer class="foot">[\s\S]*?<\/footer>/)?.[0]??''
+  if(!head) continue // examples and redirect stubs have no docs layout
+  if(!head.includes('href="https://slatebox.com/"')) errors.push(file+' header does not link https://slatebox.com/')
+  if(!foot.includes('href="https://slatebox.com/"')) errors.push(file+' footer does not link https://slatebox.com/')
 }
 if(errors.length)throw Error([...new Set(errors)].join('\n'))
 console.log(files.length+' HTML files passed internal link and anchor checks.')

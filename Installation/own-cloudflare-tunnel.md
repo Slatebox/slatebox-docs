@@ -78,6 +78,10 @@ With your own tunnel, the server is reachable from the internet, so the installe
 
 The review before the install says it plainly, for example: "Reachable from: the internet at https://boards.example.com through Cloudflare (HTTPS ends at Cloudflare). Phone app: on. Sign-up: invite only."
 
+<!-- feature:!phone-app-stores -->
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+<!-- /feature:!phone-app-stores -->
+
 ## Manage the tunnel
 
 <!-- tabs -->

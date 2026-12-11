@@ -15,6 +15,10 @@ agentPrompt: >-
 
 Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
 
+<!-- feature:!phone-app-stores -->
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+<!-- /feature:!phone-app-stores -->
+
 You need three things:
 
 1. An https address with a public name, such as a team address `https://<name>.slatebox.team`.
@@ -59,6 +63,10 @@ An administrator can also switch phones on and off in **Admin** › **Phones**. 
 Phones need an https address with a public name. The server refuses to start with `SLATEBOX_MOBILE=on` and an `http://` address, `localhost` or a bare IP address. [Options](install-with-docker.md#options)
 
 ## Pair a phone
+
+<!-- feature:!phone-app-stores -->
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+<!-- /feature:!phone-app-stores -->
 
 1. Open `https://<your address>/mobile` on the phone, or scan its QR code. The installer prints it at the end of the install, `slatebox phones qr` prints it again, and it is in **Admin** › **Phones** and **Account** › **Devices**.
 2. Tap **Open in Slatebox**. The app opens with your server's address filled in. You can also type the address yourself under **Your team's own server**.

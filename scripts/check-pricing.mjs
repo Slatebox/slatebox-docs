@@ -215,7 +215,7 @@ test('Slatebox Business replaces Slatebox Private, and is sold in the app or by 
   const biz = read('Using-Slatebox/slatebox-business.md')
   // Restated (terms of 2026-11-30): on Cloud, single sign-on, SCIM 2.0 and the activity log are part of Business now, and
   // free on a self-hosted Slatebox from 2.2.1; own keys are optional (owner, 2026-11-26).
-  for (const words of ['priced per member', 'plus tax where applicable', 'shared, fully managed', 'shared pool of AI and calls', 'same amount as Pro credits', 'Single sign-on, SCIM 2.0 and the activity log', 'part of Slatebox Business', 'free from version 2.2.1', 'Integrations, free for every team', 'Hands-on help for large teams', 'is coming', 'Own keys are optional', BUSINESS_LINK, SEE_PRICING])
+  for (const words of ['priced per member', 'plus tax where applicable', 'shared, fully managed', 'shared pool of AI and calls', 'same amount as Pro credits', 'Single sign-on, SCIM 2.0 and the activity log', 'part of Slatebox Business', 'free from version 2.2.1', 'Integrations, free for every team', 'Hands-on help for large teams', 'npx slatebox migrate --to cloud', 'Own keys are optional', BUSINESS_LINK, SEE_PRICING])
     assert.ok(biz.includes(words), 'slatebox-business.md does not say ' + words)
   // How to start (owner, 2026-11-24: Business is sold in the app). The steps to buy in the app are held by the
   // business-checkout switch, which may be on only once the app reports businessCheckout (its Business price IDs are set);
