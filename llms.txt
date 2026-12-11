@@ -1,6 +1,6 @@
 # Slatebox documentation
 
-> Slatebox is the free, open-source (MIT) visual intelligence platform for your team and agents. Invite any agent through MCP to work with you and your team on one live canvas: mind maps, flowcharts, diagrams, Gantt project plans, smart boards that keep rules, and presentations that compose themselves, edited live together. Run it on Slatebox Cloud or on your own server.
+> Slatebox is the free, open-source (MIT) team canvas for people and agents: an online whiteboard and diagram canvas where people and agents draw, sort and present together. Invite any agent through MCP to work with you and your team on one live canvas: mind maps, flowcharts, diagrams, Gantt project plans, smart boards that keep rules, and presentations that compose themselves, edited live together. Run it on Slatebox Cloud or on your own server.
 
 Official guides for using the app, building with SlateboxJS, calling the HTTP API, and self-hosting.
 

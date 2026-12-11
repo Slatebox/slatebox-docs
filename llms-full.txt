@@ -1,6 +1,6 @@
 # Slatebox documentation, in full
 
-> Slatebox is the free, open-source (MIT) visual intelligence platform for your team and agents. Invite any agent through MCP to work with you and your team on one live canvas: mind maps, flowcharts, diagrams, Gantt project plans, smart boards that keep rules, and presentations that compose themselves, edited live together. Run it on Slatebox Cloud or on your own server.
+> Slatebox is the free, open-source (MIT) team canvas for people and agents: an online whiteboard and diagram canvas where people and agents draw, sort and present together. Invite any agent through MCP to work with you and your team on one live canvas: mind maps, flowcharts, diagrams, Gantt project plans, smart boards that keep rules, and presentations that compose themselves, edited live together. Run it on Slatebox Cloud or on your own server.
 
 Every published guide of https://docs.slatebox.com, one section per guide. The index is https://docs.slatebox.com/llms.txt.
 
@@ -1492,7 +1492,7 @@ Pictures in an answer are left out, and the ask box says so. Links are kept only
 
 | Person | Can |
 | --- | --- |
-| The person who invited it | Ask it, sign it in again, remove it, let it edit directly. |
+| The person who invited it | Ask it, sign it in again, remove it, let it edit directly where the admin turns it on (self-hosted Slatebox). |
 | The slate's owner | Remove it. |
 | Anyone who can edit the slate | See its cursor and suggestions, keep, discard and undo them. |
 | Anyone who can view the slate | See its cursor and suggestions. |
@@ -3640,7 +3640,7 @@ When an agent edits a slate's canvas, the edit is not saved: it appears live on 
 
 | Field | Meaning |
 | --- | --- |
-| `outcome` | `suggested`: shown live on the slate, waiting for a person. `saved`: a person lets this agent edit directly, so it saved. |
+| `outcome` | `suggested`: shown live on the slate, waiting for a person. `saved`: a person lets this agent edit directly, so it saved. Only where the admin turns it on (self-hosted Slatebox). |
 | `suggestion.actionId` | The suggestion, as `include=suggestions` lists it. |
 | `suggestion.items[]` | One item per change: `add`, `update`, `remove`, `link` or `unlink`, each with its `state` (`pending` until someone decides). |
 | `operations[].ids` | The new notes' ids. They work in your next edit, so you can connect, change or take back your own waiting notes. |
@@ -3787,7 +3787,7 @@ Anyone can invite an outside MCP server onto a slate they can edit, as a named a
 | `202` with `outcome: "suggested"` | Your edit is waiting for a person on the slate. Read it back with `include=suggestions`. |
 | `403 people_only` | Only people keep suggestions, and an agent undoes only its own actions. Ask a person on the slate. |
 | `423 agents_paused` | People on the slate paused its agents. Ask one of them to resume agents. |
-| `409 needs_direct_edit` | Slate settings are changed by a person, or by an agent a person lets edit directly. |
+| `409 needs_direct_edit` | Slate settings are changed by a person, or by an agent a person lets edit directly, where the admin turns it on (self-hosted Slatebox). |
 
 ---
 
@@ -3818,7 +3818,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `lookup_media` | Writes | `slates:write` | Read a YouTube, Vimeo or Loom link: its title, author and a poster stored by Slatebox, ready for a video note |
 | `export_mermaid` | Reads | `slates:read` | Read a slate as Mermaid text |
 | `copy_slate` | Writes | `slates:write` | Make a private copy of a slate you may edit, or of a public slate. To use something from the library, use `use_library_item` |
-| `delete_slate` | Writes | `slates:delete` | Delete one of your own slates, with its sharing and comments. Only the owner can, and it cannot be undone |
+| `delete_slate` | Writes | `slates:delete` | Move one of your own slates to the trash for 30 days, with its sharing and comments (`restore_slate` brings it back). Only the owner can |
 | `list_comments` | Reads | `slates:read` | Read the comments on a slate's notes, or on one note |
 | `add_comment` | Writes | `slates:write` | Comment on a note, under your name, where the slate's sharing lets you comment. `@Slatebox ...` asks the Slatebox agent |
 | `resolve_comments` | Writes | `slates:write` | Mark a note's comments resolved, or open them again, where you may comment |
@@ -4105,9 +4105,9 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `get_slate_trail` | Reads | `slates:read` | Read a slate's trail |
 | `set_slate_parent` | Writes | `slates:write` | Set a slate's parent |
 | `list_trash` | Reads | `slates:read` | List the trash |
-| `delete_slate_for_good` | Writes | `slates:delete` | Delete a slate for good |
-| `empty_trash` | Writes | `slates:delete` | Empty the trash |
-| `restore_slate` | Writes | `slates:delete` | Restore a deleted slate |
+| `delete_slate_for_good` | Writes | `slates:delete` | Delete a slate in the trash for good. It cannot be undone |
+| `empty_trash` | Writes | `slates:delete` | Delete every slate in the trash for good. It cannot be undone |
+| `restore_slate` | Writes | `slates:delete` | Bring a slate back from the trash, with its sharing and comments |
 | `get_slate_version` | Reads | `slates:read` | Read an earlier version |
 | `list_slate_versions` | Reads | `slates:read` | List a slate's recent versions |
 | `restore_slate_version` | Writes | `slates:write` | Restore an earlier version |
@@ -5818,7 +5818,7 @@ Copying needs **Create and edit slates** (`slates:write`). Deleting needs **Dele
 | Request | Does |
 | --- | --- |
 | `POST /api/v1/slates/{shareId}/copy` | Makes a private copy of a slate you may edit, or of a public slate, and returns the copy's `shareId`. Send `name` to name the copy |
-| `DELETE /api/v1/slates/{shareId}` | Deletes one of your own slates, with its sharing, comments and messages. Only the owner can, and a theme other slates are built on stays. It cannot be undone |
+| `DELETE /api/v1/slates/{shareId}` | Moves one of your own slates to the trash for 30 days, with its sharing, comments and messages (`POST /api/v1/trash/{shareId}/restore` brings it back). Only the owner, or the owner of its project, can |
 
 A delete waits for the person to agree: the first request answers `409 confirmation_required` with a `confirmationId`. [Saves that wait for confirmation](exec.md#saves-that-wait-for-confirmation)
 
@@ -6824,6 +6824,10 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
 
+
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
+
 - A misspelled or lower-case option stops the container and lists the valid names.
 - To change an option, run the container again with the new value (Docker: `docker rm -f slatebox`, then your `docker run`; Compose: edit the file, then `docker compose up -d`). Your data stays in the volume.
 - A feature without its service says so and everything else keeps working. Without mail, share by link and [make reset links yourself](#forgotten-passwords). With no AI connected, drafts say the administrator can turn them on. Without a Daily key, calls say they are unavailable.
@@ -7152,6 +7156,10 @@ Source: https://docs.slatebox.com/Installation/phones-for-your-own-server.md · 
 
 Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
 
+
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
+
 You need three things:
 
 1. An https address with a public name, such as a team address `https://<name>.slatebox.team`.
@@ -7196,6 +7204,10 @@ An administrator can also switch phones on and off in **Admin** › **Phones**. 
 Phones need an https address with a public name. The server refuses to start with `SLATEBOX_MOBILE=on` and an `http://` address, `localhost` or a bare IP address. [Options](install-with-docker.md#options)
 
 ## Pair a phone
+
+
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
 
 1. Open `https://<your address>/mobile` on the phone, or scan its QR code. The installer prints it at the end of the install, `slatebox phones qr` prints it again, and it is in **Admin** › **Phones** and **Account** › **Devices**.
 2. Tap **Open in Slatebox**. The app opens with your server's address filled in. You can also type the address yourself under **Your team's own server**.
@@ -8034,6 +8046,10 @@ With your own tunnel, the server is reachable from the internet, so the installe
 | Keycloak's admin console | Closed on the public address | `SLATEBOX_SSO_ADMIN=open` together with `SLATEBOX_SSO_ADMIN_PUBLIC=yes` (installer: `--sso-admin open --sso-admin-public`) |
 
 The review before the install says it plainly, for example: "Reachable from: the internet at https://boards.example.com through Cloudflare (HTTPS ends at Cloudflare). Phone app: on. Sign-up: invite only."
+
+
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
 
 ## Manage the tunnel
 
@@ -9454,7 +9470,7 @@ Slatebox Business is for a team on Slatebox Cloud, the same shared, fully manage
 - **Single sign-on, SCIM 2.0 and the activity log.** On Slatebox Cloud they are part of Slatebox Business: people sign in with the company account, your identity provider adds and removes them, and the activity log records what people, guests, agents and scripts do in the team. A team owner or admin sets them up on the team's page. On a self-hosted Slatebox they are free from version 2.2.1, with no license. [Single sign-on](../Installation/single-sign-on.md)
 - **Integrations, free for every team.** Anyone can invite an outside agent, such as Linear, GitHub or Exa, onto a slate they can edit, with or without Business. [Invite an outside agent](invite-agents.md)
 - **Hands-on help for large teams.**
-- **Moving in from a Slatebox you run yourself** is coming: slates, files, accounts and sign-in settings, in one step.
+- **Moving in from a Slatebox you run yourself:** `npx slatebox migrate --to cloud` (slates, files, accounts and sign-in settings; nobody is invited until you say so). [Move your team](../Installation/move-your-team.md)
 
 ## AI and calls
 

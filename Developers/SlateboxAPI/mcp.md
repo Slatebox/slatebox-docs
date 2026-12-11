@@ -33,7 +33,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `lookup_media` | Writes | `slates:write` | Read a YouTube, Vimeo or Loom link: its title, author and a poster stored by Slatebox, ready for a video note |
 | `export_mermaid` | Reads | `slates:read` | Read a slate as Mermaid text |
 | `copy_slate` | Writes | `slates:write` | Make a private copy of a slate you may edit, or of a public slate. To use something from the library, use `use_library_item` |
-| `delete_slate` | Writes | `slates:delete` | Delete one of your own slates, with its sharing and comments. Only the owner can, and it cannot be undone |
+| `delete_slate` | Writes | `slates:delete` | Move one of your own slates to the trash for 30 days, with its sharing and comments (`restore_slate` brings it back). Only the owner can |
 | `list_comments` | Reads | `slates:read` | Read the comments on a slate's notes, or on one note |
 | `add_comment` | Writes | `slates:write` | Comment on a note, under your name, where the slate's sharing lets you comment. `@Slatebox ...` asks the Slatebox agent |
 | `resolve_comments` | Writes | `slates:write` | Mark a note's comments resolved, or open them again, where you may comment |
@@ -320,9 +320,9 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `get_slate_trail` | Reads | `slates:read` | Read a slate's trail |
 | `set_slate_parent` | Writes | `slates:write` | Set a slate's parent |
 | `list_trash` | Reads | `slates:read` | List the trash |
-| `delete_slate_for_good` | Writes | `slates:delete` | Delete a slate for good |
-| `empty_trash` | Writes | `slates:delete` | Empty the trash |
-| `restore_slate` | Writes | `slates:delete` | Restore a deleted slate |
+| `delete_slate_for_good` | Writes | `slates:delete` | Delete a slate in the trash for good. It cannot be undone |
+| `empty_trash` | Writes | `slates:delete` | Delete every slate in the trash for good. It cannot be undone |
+| `restore_slate` | Writes | `slates:delete` | Bring a slate back from the trash, with its sharing and comments |
 | `get_slate_version` | Reads | `slates:read` | Read an earlier version |
 | `list_slate_versions` | Reads | `slates:read` | List a slate's recent versions |
 | `restore_slate_version` | Writes | `slates:write` | Restore an earlier version |

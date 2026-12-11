@@ -473,6 +473,10 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
 
+
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
+
 - A misspelled or lower-case option stops the container and lists the valid names.
 - To change an option, run the container again with the new value (Docker: `docker rm -f slatebox`, then your `docker run`; Compose: edit the file, then `docker compose up -d`). Your data stays in the volume.
 - A feature without its service says so and everything else keeps working. Without mail, share by link and [make reset links yourself](#forgotten-passwords). With no AI connected, drafts say the administrator can turn them on. Without a Daily key, calls say they are unavailable.

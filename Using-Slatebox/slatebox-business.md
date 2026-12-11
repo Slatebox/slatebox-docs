@@ -18,7 +18,7 @@ Slatebox Business is for a team on Slatebox Cloud, the same shared, fully manage
 - **Single sign-on, SCIM 2.0 and the activity log.** On Slatebox Cloud they are part of Slatebox Business: people sign in with the company account, your identity provider adds and removes them, and the activity log records what people, guests, agents and scripts do in the team. A team owner or admin sets them up on the team's page. On a self-hosted Slatebox they are free from version 2.2.1, with no license. [Single sign-on](../Installation/single-sign-on.md)
 - **Integrations, free for every team.** Anyone can invite an outside agent, such as Linear, GitHub or Exa, onto a slate they can edit, with or without Business. [Invite an outside agent](invite-agents.md)
 - **Hands-on help for large teams.**
-- **Moving in from a Slatebox you run yourself** is coming: slates, files, accounts and sign-in settings, in one step.
+- **Moving in from a Slatebox you run yourself:** `npx slatebox migrate --to cloud` (slates, files, accounts and sign-in settings; nobody is invited until you say so). [Move your team](../Installation/move-your-team.md)
 
 ## AI and calls
 

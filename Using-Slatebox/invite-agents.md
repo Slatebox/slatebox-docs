@@ -56,7 +56,7 @@ Pictures in an answer are left out, and the ask box says so. Links are kept only
 
 | Person | Can |
 | --- | --- |
-| The person who invited it | Ask it, sign it in again, remove it, let it edit directly. |
+| The person who invited it | Ask it, sign it in again, remove it, let it edit directly where the admin turns it on (self-hosted Slatebox). |
 | The slate's owner | Remove it. |
 | Anyone who can edit the slate | See its cursor and suggestions, keep, discard and undo them. |
 | Anyone who can view the slate | See its cursor and suggestions. |
