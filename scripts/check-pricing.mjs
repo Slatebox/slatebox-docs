@@ -418,8 +418,13 @@ test('own keys and the MCP listing line are as the app has them', t => {
   const source = read(join(app, 'web/app/imports/api/common/own-keys.mjs'))
   assert.match(source, /work on every\s+(\/\/\s*)?Slatebox server/, 'the app at ' + app + ': own-keys.mjs does not say own keys work on every Slatebox server, as the docs say')
   assert.ok(!source.includes(OLD_REFUSAL), 'the app at ' + app + ' still refuses own keys on Cloud, which the docs no longer say')
-  for (const readme of ['README.md', 'packages/slatebox-mcp/README.md'])
-    assert.ok(read(join(app, readme)).includes(LISTING), app + '/' + readme + ' does not carry the listing line the docs quote')
+  // The MCP package's README carries the listing line whole. The app's root README (rewritten for its first screen,
+  // app 6a767b6c4, 2026-12-05) says it under "The agent costs money to run." without the opening "The canvas is free."
+  // (its hero says that already), so it must carry the rest of the line word for word.
+  assert.ok(read(join(app, 'packages/slatebox-mcp/README.md')).includes(LISTING), app + '/packages/slatebox-mcp/README.md does not carry the listing line the docs quote')
+  const rest = LISTING.replace(/^The canvas is free\. /, '')
+  assert.notEqual(rest, LISTING, 'the listing line no longer opens with "The canvas is free."')
+  assert.ok(read(join(app, 'README.md')).includes(rest), app + '/README.md does not carry the listing line the docs quote (after "The canvas is free.")')
 })
 
 // THE FREE AGENT ALLOWANCE (owner, 2026-11-30: "yes free agent allowance for everyone"; the app's

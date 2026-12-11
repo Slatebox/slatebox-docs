@@ -68,7 +68,7 @@ Steps for Claude, Claude Code, ChatGPT and Cursor: [Connect Slatebox to Claude, 
 | `export_mermaid` | Read a slate as Mermaid text, to commit or hand to another tool |
 | `show_slate` | Show the slate inside the conversation, in clients that show apps |
 | `draw_security_slate` | Draw a threat model with STRIDE prompts, or a component architecture from a repository's model |
-| `create_presentation` | Plan a presentation of a slate. Uses Slatebox's agent |
+| `create_presentation` | Make a presentation from a slate, a topic or an outline. Uses Slatebox's agent |
 
 `exec` and `describe` are always listed too: `exec` runs a short script against the typed client, so one call can read a slate, decide and save. Every tool: [What your assistant gets](mcp.md#what-your-assistant-gets)
 

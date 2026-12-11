@@ -11,7 +11,7 @@
       "videoHours": 1,
       "voiceMinutes": 1380,
       "videoMinutes": 330,
-      "sentence": "Each month: about 180 AI drafts (up to 30 a day), about 5½ hours of four-person voice calls and about 1 hour of four-person video calls."
+      "sentence": "Each month: about 180 AI drafts (up to 30 a day), about 5\u00bd hours of four-person voice calls and about 1 hour of four-person video calls."
     }
   },
   "freeAgent": {
@@ -19,6 +19,18 @@
     "unconfirmedPerDay": 13,
     "memberPerDay": 15,
     "sentence": "Free on Slatebox Cloud every day, with no Pro: 15 agent requests once you confirm your email, 13 once you save your work, 10 as a guest. Past them, Slatebox Pro, a balance or your own key."
+  },
+  "agentsEditDirectly": false,
+  "classroom": {
+    "enabled": false,
+    "gradePassback": false
+  },
+  "live": {
+    "tryMinutes": 0
+  },
+  "mobile": {
+    "appStoreUrl": null,
+    "playStoreUrl": null
   },
   "business": {
     "monthCentsPerSeat": 800,

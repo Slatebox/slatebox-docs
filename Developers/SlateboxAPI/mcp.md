@@ -44,7 +44,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `list_shapes` | Reads | `slates:read` | List the custom note shapes you and your team saved |
 | `apply_shape` | Writes | `slates:write` | Give notes a built-in or custom shape |
 | `search_icons` | Reads | `slates:read` | Search The Noun Project for icons to use as note shapes, each with the credit to show |
-| `create_presentation` | Writes | `slates:write` | Plan a presentation of a slate you may edit: its steps, layouts and captions, and a link that plays it. Uses AI; `mode: "preview"` saves nothing |
+| `create_presentation` | Writes | `slates:write` | Make a presentation from a slate you may edit, a topic, or an outline (one point per line): a topic or an outline is drawn as a mind map on a new private slate first, in the same call. Returns its steps, layouts and captions, and a link that plays it. Uses Slatebox's agent; `mode: "preview"` saves nothing |
 | `get_presentation` | Reads | `slates:read` | Read a slate's presentation: its style and each step's layout and caption |
 | `style_presentation` | Writes | `slates:write` | Switch a slate's presentation to another style, keeping its steps |
 | `list_components` | Reads | `slates:read` | List the boards and starters you can add to a slate, such as pipeline and budget boards |
@@ -453,3 +453,7 @@ Install `slatebox-mcp` when you want the server on your own computer, and `slate
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
 To run Slatebox itself on your own machine, with its own address, use `npx slatebox install`. [Run your own Slatebox](../../Installation/self-hosting.md) · [The `slatebox` command](terminal-and-agents.md#the-slatebox-command)
+
+## Guides on slatebox.com
+
+Step-by-step pages for one client or one job: [a whiteboard for Claude](https://slatebox.com/how-to/whiteboard-for-claude/), [a whiteboard for Cursor](https://slatebox.com/how-to/whiteboard-for-cursor/) and [a presentation with Claude](https://slatebox.com/how-to/presentation-with-claude/).
