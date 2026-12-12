@@ -32,6 +32,21 @@
     "appStoreUrl": null,
     "playStoreUrl": null
   },
+  "miro": {
+    "configured": null
+  },
+  "microsoft": {
+    "configured": null
+  },
+  "slack": {
+    "distributed": null
+  },
+  "sources": {
+    "live.tryMinutes": "default",
+    "miro.configured": "default",
+    "microsoft.configured": "default",
+    "slack.distributed": "default"
+  },
   "business": {
     "monthCentsPerSeat": 800,
     "yearCentsPerSeat": 8000,
