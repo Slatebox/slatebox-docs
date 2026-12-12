@@ -39,7 +39,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 </tbody></table>
 <h2 id="install-the-package">Install the package</h2><p>Use Node.js 22.13 or later. Install both executables (<code>slatebox-mcp</code>, the MCP server, and <code>slatebox</code>, the command) from npm into your project:</p>
-<div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npm install slatebox-mcp@0.19.0 slatebox@0.5.1
+<div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npm install slatebox-mcp@0.22.1 slatebox@0.7.0
 npx --no-install slatebox help</code></pre></div></div><p>npm checks each archive against the registry&#39;s integrity hash as it installs. Both packages are published from <a href="https://github.com/Slatebox/slatebox">Slatebox/slatebox</a> by GitHub Actions with npm provenance, so each package&#39;s npm page links the exact commit and workflow that built it; <code>npm audit signatures</code> in your project verifies them.</p>
 <h2 id="give-your-agent-exec">Give your agent exec</h2><p>Point your MCP client&#39;s stdio server at the installed executable, with its absolute path:</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="JSON"><div class="code-label">JSON</div><pre><code class="language-json">{
