@@ -4,15 +4,19 @@
 // them (npm verifies each archive against the registry's integrity hash), so a guide can never
 // name a release that is not on npm, and never describes a surface the release does not serve.
 //
-// When slatebox-mcp is released, move both versions here (slatebox pins one exact slatebox-mcp:
-// use the slatebox release that pins MCP_VERSION) and run npm test.
+// The versions live in scripts/package-versions.json, written by scripts/sync-package-versions.mjs
+// from npm (npm run versions:sync), which also rewrites every guide's install line. npm test runs
+// versions:check, so a guide can never fall behind a release again. Never edit a version by hand.
 import {execFile} from 'node:child_process'
 import {mkdtemp, rm} from 'node:fs/promises'
 import {tmpdir} from 'node:os'
 import path from 'node:path'
+import {readFileSync} from 'node:fs'
 
-export const MCP_VERSION = '0.19.0'
-export const CLI_VERSION = '0.5.1'
+export const VERSIONS_FILE = new URL('./package-versions.json', import.meta.url)
+const versions = JSON.parse(readFileSync(VERSIONS_FILE, 'utf8'))
+export const MCP_VERSION = versions['slatebox-mcp']
+export const CLI_VERSION = versions.slatebox
 // The one install line every guide uses.
 export const INSTALL = `npm install slatebox-mcp@${MCP_VERSION} slatebox@${CLI_VERSION}`
 

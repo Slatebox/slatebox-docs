@@ -15,7 +15,7 @@ Add `https://app.slatebox.com/mcp` to your assistant as a remote MCP server. It 
 
 `exec` and `describe` are always listed. `exec` runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; `describe` explains the client: with no input, a short index of its areas and their method names, then the full types for the area or words you ask about. [How exec works](exec.md) · [Learn the client with describe](#learn-the-client-with-describe)
 
-There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons` and `start_course_build`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take about 103,000 tokens of your assistant's context before you type a word; the default list takes about 7,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
+There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons`, `start_course_build` and `show_course`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take about 103,000 tokens of your assistant's context before you type a word; the default list takes about 7,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
 
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
@@ -108,7 +108,7 @@ Every tool has a title and says whether it reads, deletes, repeats safely and re
 
 **Needs** is the permission the tool uses ([permissions](#what-happens-when-you-connect)). An app that asks for nothing in particular gets `slates:read` and `slates:write`; a tool whose permission your connection lacks is refused at once with `insufficient_scope`, before anything waits for your confirmation. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for `slates:read` and `slates:write` only, so a new connection never carries more. The server's sign-in metadata lists every permission a tool can need: `slates:read`, `slates:write`, `slates:share`, `slates:delete`, `ai:settings`, `ai:admin`, `team:export`, `team:import` and `library:review`. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: `slates:delete` is never part of `slates:write`. A personal token gets the refusal in the tool's result. `exec` uses the permissions of the calls its script makes.
 
-**Prompts.** `mind_map`, `flowchart`, `project_plan` and `presentation` start the matching drawing from a topic, and `brainstorm` collects ideas on a topic as a mind map the team can add to live.<!-- feature:self-host --> `install_slatebox` walks you through installing your own Slatebox on a machine you choose and ends with the `npx slatebox install` command to run there, which gives it a team address at `https://<name>.slatebox.team`; the local server offers it even before you have a token. [Run your own Slatebox](../../Installation/self-hosting.md)<!-- /feature:self-host -->
+**Prompts.** `mind_map`, `flowchart`, `project_plan` and `presentation` start the matching drawing from a topic, and `brainstorm` collects ideas on a topic as a mind map the team can add to live. `build_course` builds a public course on a topic with you, turn by turn, showing the draft and each change in the conversation.<!-- feature:self-host --> `install_slatebox` walks you through installing your own Slatebox on a machine you choose and ends with the `npx slatebox install` command to run there, which gives it a team address at `https://<name>.slatebox.team`; the local server offers it even before you have a token. [Run your own Slatebox](../../Installation/self-hosting.md)<!-- /feature:self-host -->
 
 **Resources.** `slatebox://client/slatebox.d.ts` (the client's types), `slatebox://client/guide.md` (its rules, errors, limits and examples), and any slate you can open as `slatebox://slates/{shareId}` (JSON) or `slatebox://slates/{shareId}/mermaid`.
 
@@ -165,6 +165,12 @@ The hosted server and the local package also list the shared library's tools, ge
 | `request_library_changes` | Writes | `library:review` | For administrators: send a submission back to its author with a message |
 | `reject_library_item` | Writes | `library:review` | For administrators: turn a submission down with the reason |
 | `unpublish_library_item` | Writes | `library:review` | For administrators: take a published item out of the library, with a message |
+| `feature_library_item` | Writes | `library:review` | Index, list or hide a published library item |
+| `get_library_catalog` | Reads | `slates:read` | Browse the library catalog |
+| `get_library_package` | Reads | `slates:read` | Download a library package |
+| `import_library_package` | Writes | `slates:write` | Bring a library item into this server |
+| `list_remote_library` | Reads | `slates:read` | Browse the Slatebox library from this server |
+| `set_library_sync` | Writes | `library:review` | Turn getting more from the Slatebox library on or off |
 
 `submit_to_library` and `approve_library_item` wait for your confirmation: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
 
@@ -215,9 +221,15 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `set_course_visibility` | Writes | `slates:share` | Set course visibility |
 | `list_course_shelves` | Reads | `slates:read` | List course shelves |
 | `unpublish_course` | Writes | `slates:share` | Take a course down |
+| `improve_course_build` | Writes | `slates:write` | Improve a course |
+| `talk_course_build` | Writes | `slates:write` | Talk through a course build |
+| `get_my_courses` | Reads | `projects:read` | Get my courses |
+| `add_course_resource` | Writes | `slates:write` | Add a resource for a course |
+| `show_course` | Reads | `slates:read` | Show a course |
 | `get_education` | Reads | — | Read the person's teacher or staff status |
 | `request_education_review` | Writes | `profile:write` | Ask Slatebox to check a school |
 | `verify_education` | Writes | `profile:write` | Send a teacher or staff verification link |
+| `set_educator_mode` | Writes | `profile:write` | Turn educator mode (staff preview) on or off |
 | `get_embed` | Reads | `slates:read` | Embed a slate |
 | `export_presentation` | Reads | `slates:read` | Export a presentation as PDF or PowerPoint |
 | `export_slate` | Reads | `slates:read` | Export a slate as a file |
@@ -234,7 +246,11 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `plan_infographic` | Writes | `slates:write` | Plan an infographic (fact sheet and three looks) |
 | `list_infographic_themes` | Reads | `slates:read` | List infographic looks and section kinds |
 | `update_infographic` | Writes | `slates:write` | Change an infographic |
+| `get_slate_facts` | Reads | `slates:read` | Read the facts on a slate |
+| `update_slate_fact` | Writes | `slates:write` | Change a fact on a slate |
+| `relayout_infographic` | Writes | `slates:write` | Re-lay out an infographic slate from its facts |
 | `protect_slate_invite` | Writes | `slates:share` | Password or end date on a slate link |
+| `invite_by_email` | Writes | `slates:share` | Invite someone to a slate by email (the owner sends it) |
 | `answer_check` | Writes | `slates:read` | Answer a knowledge check |
 | `assign_course` | Writes | `projects:write` | Assign a course |
 | `list_check_attempts` | Reads | `slates:read` | List knowledge check attempts |
@@ -277,6 +293,7 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `get_course_tally` | Reads | `projects:read` | Read how the class answered |
 | `unassign_course` | Writes | `projects:write` | Take back a course assignment |
 | `update_course_path` | Writes | `projects:write` | Change a course's steps |
+| `set_certificate_sharing` | Writes | `projects:write` | Choose how a badge is shared |
 | `get_lti_class` | Reads | `projects:read` | Read an LMS class |
 | `list_lti_classes` | Reads | `projects:read` | List your LMS classes |
 | `sync_lti_class` | Writes | `projects:write` | Bring in an LMS class list |
@@ -334,6 +351,11 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `delete_walkthrough` | Writes | `slates:write` | Delete a walkthrough |
 | `get_walkthrough` | Reads | `slates:read` | Read a walkthrough |
 | `list_walkthroughs` | Reads | `slates:read` | List walkthroughs |
+| `apply_brand_kit` | Writes | `slates:write` | Apply the brand kit to a slate |
+| `get_brand_kit` | Reads | `slates:read` | Read the brand kit |
+| `request_evidence_send` | Writes | `slates:write` | Ask the person to send evidence |
+| `get_huddle_link` | Reads | `slates:read` | Get the link to a slate's call |
+| `request_sign_off` | Writes | `slates:write` | Ask the person to sign off a slate |
 
 ### Smart components, recipes, imports and Live
 
@@ -448,7 +470,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.19.0` and `slatebox@0.5.1` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.22.1` and `slatebox@0.7.0` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
