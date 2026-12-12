@@ -10,11 +10,10 @@ Read the official guide at https://docs.slatebox.com/Installation/phones-for-you
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/phones-for-your-own-server.md.
 ```
 
-Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
-
-
 The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
 
+
+Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
 
 You need three things:
 

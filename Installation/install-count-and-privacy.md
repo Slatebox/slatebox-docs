@@ -22,7 +22,7 @@ A server started without the installer (`docker run`, or an install that updates
 
 | Event | Sent by | When |
 | --- | --- | --- |
-| `install_previewed` | the installer (after 0.6.0) | when the plan of `npx slatebox install` is shown, before you approve it; never for `--dry-run` or `slatebox plan`. Its id is kept only if you approve |
+| `install_previewed` | the installer (0.7.0 and later) | when the plan of `npx slatebox install` is shown, before you approve it; never for `--dry-run` or `slatebox plan`. Its id is kept only if you approve |
 | `install_started` | the installer | after you approve the plan of `npx slatebox install` |
 | `install_completed` | the installer | when the install ends: `ok`, or `fail` with the failing step's name |
 | `upgrade_completed` | the installer | after `npx slatebox upgrade` changed something: `ok`, or `fail` with the step |
@@ -35,8 +35,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.17.16` | the Slatebox version installed or running |
-| `installerVersion` | `0.6.0` | the installer's version (not in `active`) |
+| `version` | `2.27.0` | the Slatebox version installed or running |
+| `installerVersion` | `0.7.0` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -46,7 +46,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.17.16","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.27.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.

@@ -53,6 +53,30 @@ npx slatebox@latest upgrade
 It takes a backup, starts the new image, waits for it to be healthy, and on a failure puts the previous image and the backup back. The plan shows the new image and the backup before anything changes. [Upgrade without the installer](install-with-docker.md#upgrade)
 
 
+## Automatic updates
+
+From installer 0.3.0, `npx slatebox install` and `npx slatebox upgrade` set up a small updater on the host (a launchd agent, a systemd timer or a cron line that runs every five minutes). It applies only a release Slatebox signed, pulled by its digest, through the same backup, health check and rollback as `npx slatebox upgrade`.
+
+Choose in **Admin › Updates**:
+
+- **Apply updates automatically**: on, minor and patch releases are applied in a weekly window you set (days, start time, hours, time zone), optionally after a wait once a release is out; off, you are told about each release and choose when.
+- **Channel**: stable, or preview (early releases, for a test server).
+- **Major releases**: whether they join the window; each one still needs your approval first.
+- **How you are told**: the notifications bell, and email when mail is set up.
+
+A release Slatebox withdraws is never installed, and a server on it is told to move on.
+
+| Command | What it does |
+| --- | --- |
+| `npx slatebox updates check` | Shows the newest release for your channel and whether it applies |
+| `npx slatebox updates apply` | Applies it now, with the backup and rollback |
+| `npx slatebox updates auto off` | Stops applying updates on their own; you are still told about each release |
+| `npx slatebox updates disable` | Removes the updater from the host (`updates enable` sets it up again) |
+| `npx slatebox install --no-auto-updates` | Installs without the updater |
+
+The list of releases (the update feed) and each release's manifest are signed with the Slatebox release key and published with the [GitHub releases](https://github.com/Slatebox/slatebox/releases). The updater refuses anything they do not name.
+
+
 ## Security fixes
 
 Security fixes go into the newest release of each part. Staying on the newest image is how you get them. Report a problem privately, as described in the [security policy](https://github.com/Slatebox/slatebox/blob/main/SECURITY.md).

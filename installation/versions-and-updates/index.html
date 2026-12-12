@@ -43,5 +43,43 @@ If your client cannot fetch the documentation, read the same published file at h
 <div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npx slatebox status                    # address, version, health, AI, single sign-on, last backup
 docker exec slatebox slatebox version  # on a container you run yourself</code></pre></div></div><p>A server on 2.1.0 or later also shows it in <strong>Admin › Updates</strong>, with the newest release for your channel, and can update itself. An older install runs <code>npx slatebox@latest upgrade</code> once, after installer 0.3.0 is on npm, to get there.</p>
 <h2 id="move-to-a-new-version">Move to a new version</h2><div class="code-tabs" data-tabs><div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npx slatebox@latest upgrade</code></pre></div></div><p>It takes a backup, starts the new image, waits for it to be healthy, and on a failure puts the previous image and the backup back. The plan shows the new image and the backup before anything changes. <a href="/installation/install-with-docker/#upgrade">Upgrade without the installer</a></p>
+<h2 id="automatic-updates">Automatic updates</h2><p>From installer 0.3.0, <code>npx slatebox install</code> and <code>npx slatebox upgrade</code> set up a small updater on the host (a launchd agent, a systemd timer or a cron line that runs every five minutes). It applies only a release Slatebox signed, pulled by its digest, through the same backup, health check and rollback as <code>npx slatebox upgrade</code>.</p>
+<p>Choose in <strong>Admin › Updates</strong>:</p>
+<ul>
+<li><strong>Apply updates automatically</strong>: on, minor and patch releases are applied in a weekly window you set (days, start time, hours, time zone), optionally after a wait once a release is out; off, you are told about each release and choose when.</li>
+<li><strong>Channel</strong>: stable, or preview (early releases, for a test server).</li>
+<li><strong>Major releases</strong>: whether they join the window; each one still needs your approval first.</li>
+<li><strong>How you are told</strong>: the notifications bell, and email when mail is set up.</li>
+</ul>
+<p>A release Slatebox withdraws is never installed, and a server on it is told to move on.</p>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>npx slatebox updates check</code></td>
+<td>Shows the newest release for your channel and whether it applies</td>
+</tr>
+<tr>
+<td><code>npx slatebox updates apply</code></td>
+<td>Applies it now, with the backup and rollback</td>
+</tr>
+<tr>
+<td><code>npx slatebox updates auto off</code></td>
+<td>Stops applying updates on their own; you are still told about each release</td>
+</tr>
+<tr>
+<td><code>npx slatebox updates disable</code></td>
+<td>Removes the updater from the host (<code>updates enable</code> sets it up again)</td>
+</tr>
+<tr>
+<td><code>npx slatebox install --no-auto-updates</code></td>
+<td>Installs without the updater</td>
+</tr>
+</tbody></table>
+<p>The list of releases (the update feed) and each release&#39;s manifest are signed with the Slatebox release key and published with the <a href="https://github.com/Slatebox/slatebox/releases">GitHub releases</a>. The updater refuses anything they do not name.</p>
 <h2 id="security-fixes">Security fixes</h2><p>Security fixes go into the newest release of each part. Staying on the newest image is how you get them. Report a problem privately, as described in the <a href="https://github.com/Slatebox/slatebox/blob/main/SECURITY.md">security policy</a>.</p>
-</div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a><a href="#what-has-a-version" >What has a version</a><a href="#which-version-you-run" >Which version you run</a><a href="#move-to-a-new-version" >Move to a new version</a><a href="#security-fixes" >Security fixes</a></nav></div></main><footer class="foot"><a href="https://slatebox.com/">Slatebox, the team canvas for people and agents</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a><a href="https://github.com/Slatebox/slatebox">Star Slatebox on GitHub ↗</a></footer></body></html>
+</div></article><nav class="on-page" aria-label="On this page"><strong>On this page</strong><a href="#agent-prompt" >Agent prompt</a><a href="#what-has-a-version" >What has a version</a><a href="#which-version-you-run" >Which version you run</a><a href="#move-to-a-new-version" >Move to a new version</a><a href="#automatic-updates" >Automatic updates</a><a href="#security-fixes" >Security fixes</a></nav></div></main><footer class="foot"><a href="https://slatebox.com/">Slatebox, the team canvas for people and agents</a><a href="/examples/">Examples</a><a href="https://slatebox.com/developers/">Developer tools ↗</a><a href="/llms.txt">Agent index</a><a href="https://support.slatebox.com/">Support ↗</a><a href="https://github.com/Slatebox/slatebox">Star Slatebox on GitHub ↗</a></footer></body></html>

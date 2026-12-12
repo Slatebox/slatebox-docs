@@ -6331,7 +6331,7 @@ A server started without the installer (`docker run`, or an install that updates
 
 | Event | Sent by | When |
 | --- | --- | --- |
-| `install_previewed` | the installer (after 0.6.0) | when the plan of `npx slatebox install` is shown, before you approve it; never for `--dry-run` or `slatebox plan`. Its id is kept only if you approve |
+| `install_previewed` | the installer (0.7.0 and later) | when the plan of `npx slatebox install` is shown, before you approve it; never for `--dry-run` or `slatebox plan`. Its id is kept only if you approve |
 | `install_started` | the installer | after you approve the plan of `npx slatebox install` |
 | `install_completed` | the installer | when the install ends: `ok`, or `fail` with the failing step's name |
 | `upgrade_completed` | the installer | after `npx slatebox upgrade` changed something: `ok`, or `fail` with the step |
@@ -6344,8 +6344,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.17.16` | the Slatebox version installed or running |
-| `installerVersion` | `0.6.0` | the installer's version (not in `active`) |
+| `version` | `2.27.0` | the Slatebox version installed or running |
+| `installerVersion` | `0.7.0` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -6355,7 +6355,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.17.16","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.27.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -7181,11 +7181,10 @@ The file format is open: see [Team export format](https://github.com/Slatebox/sl
 
 Source: https://docs.slatebox.com/Installation/phones-for-your-own-server.md · Page: https://docs.slatebox.com/installation/phones-for-your-own-server/
 
-Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
-
-
 The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
 
+
+Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
 
 You need three things:
 
@@ -7311,6 +7310,9 @@ No. A phone needs an https address with a public name. Run `npx slatebox install
 # Phones on a private network
 
 Source: https://docs.slatebox.com/Installation/phones-on-a-private-network.md · Page: https://docs.slatebox.com/installation/phones-on-a-private-network/
+
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
 
 The Slatebox phone app works with a server that only answers inside your network, as long as two things hold:
 
@@ -7923,6 +7925,30 @@ npx slatebox@latest upgrade
 <!-- /tabs -->
 
 It takes a backup, starts the new image, waits for it to be healthy, and on a failure puts the previous image and the backup back. The plan shows the new image and the backup before anything changes. [Upgrade without the installer](install-with-docker.md#upgrade)
+
+
+## Automatic updates
+
+From installer 0.3.0, `npx slatebox install` and `npx slatebox upgrade` set up a small updater on the host (a launchd agent, a systemd timer or a cron line that runs every five minutes). It applies only a release Slatebox signed, pulled by its digest, through the same backup, health check and rollback as `npx slatebox upgrade`.
+
+Choose in **Admin › Updates**:
+
+- **Apply updates automatically**: on, minor and patch releases are applied in a weekly window you set (days, start time, hours, time zone), optionally after a wait once a release is out; off, you are told about each release and choose when.
+- **Channel**: stable, or preview (early releases, for a test server).
+- **Major releases**: whether they join the window; each one still needs your approval first.
+- **How you are told**: the notifications bell, and email when mail is set up.
+
+A release Slatebox withdraws is never installed, and a server on it is told to move on.
+
+| Command | What it does |
+| --- | --- |
+| `npx slatebox updates check` | Shows the newest release for your channel and whether it applies |
+| `npx slatebox updates apply` | Applies it now, with the backup and rollback |
+| `npx slatebox updates auto off` | Stops applying updates on their own; you are still told about each release |
+| `npx slatebox updates disable` | Removes the updater from the host (`updates enable` sets it up again) |
+| `npx slatebox install --no-auto-updates` | Installs without the updater |
+
+The list of releases (the update feed) and each release's manifest are signed with the Slatebox release key and published with the [GitHub releases](https://github.com/Slatebox/slatebox/releases). The updater refuses anything they do not name.
 
 
 ## Security fixes

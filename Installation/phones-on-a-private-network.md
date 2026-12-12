@@ -10,6 +10,9 @@ Read the official guide at https://docs.slatebox.com/Installation/phones-on-a-pr
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/phones-on-a-private-network.md.
 ```
 
+The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
+
+
 The Slatebox phone app works with a server that only answers inside your network, as long as two things hold:
 
 - The address is `https://` with a name, such as `https://boards.corp.example.com`.
