@@ -1,0 +1,4 @@
+{
+  "note": "Slatebox Cloud's settings, only the ones the public figures depend on, so `npm run figures:check` and REQUIRE_APP=1 compute the app's figures for Cloud without its real settings file. payments.business: Cloud names both Business prices (checked on production 2026-11-24, again 2026-11-29; the site's site/cloud-business.json says the same), so the app reports businessCheckout. These are stand-in IDs: the app only checks that both are named. Every other claim switch (agents edit directly, Classroom, the Live try, the phone store links) is left out because Cloud runs the code's default for each today. When Cloud's settings change one of them, add it here and run `npm run figures:sync`. With APP_SETTINGS set to Cloud's real settings, check-pricing also checks this file gives the same figures.",
+  "payments": {"business": {"monthly": "price_cloud_business_monthly", "yearly": "price_cloud_business_yearly"}}
+}
