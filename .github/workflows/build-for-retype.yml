@@ -31,7 +31,10 @@ jobs:
         run: |
           git fetch origin retype
           git worktree add --detach /tmp/slatebox-docs-site origin/retype
-          rsync -a --delete --exclude=.git dist/ /tmp/slatebox-docs-site/
+          # Keep earlier content-hashed assets (scripts/asset-hash.mjs): a page a reader opened before this publish
+          # still loads the names it was built with. They never change, so keeping them is safe.
+          H='[0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f][0-9a-f]'
+          rsync -a --delete --exclude=.git --filter="P /assets/**.$H.*" dist/ /tmp/slatebox-docs-site/
           cd /tmp/slatebox-docs-site
           git config user.name github-actions
           git config user.email github-actions@users.noreply.github.com

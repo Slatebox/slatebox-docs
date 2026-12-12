@@ -5,6 +5,7 @@ import {museumExample} from './museum-example.mjs'
 import {gzipSync} from 'node:zlib'
 import GithubSlugger from 'github-slugger'
 import {parse as yaml} from 'yaml'
+import {hashAssets, immutableHeaders} from './asset-hash.mjs'
 const root = process.cwd()
 const out = path.join(root, 'dist')
 const base = 'https://docs.slatebox.com'
@@ -285,4 +286,7 @@ await writeFile(path.join(out,'sitemap.xml.gz'),gzipSync(await readFile(path.joi
 // Every page is public; answer engines and AI crawlers are welcome by name (owner, 2026-11-24).
 const crawlers = ['GPTBot','OAI-SearchBot','ChatGPT-User','ClaudeBot','Claude-User','Claude-SearchBot','anthropic-ai','PerplexityBot','Perplexity-User','Google-Extended','Googlebot','Bingbot','Applebot','Applebot-Extended','CCBot','meta-externalagent','meta-externalfetcher','FacebookBot','Amazonbot','DuckAssistBot','MistralAI-User','cohere-ai','YouBot','Bytespider']
 await writeFile(path.join(out,'robots.txt'),['# docs.slatebox.com: every page is public; agents and AI crawlers are welcome. Agent index: '+base+'/llms.txt','','User-agent: *','Content-Signal: search=yes, ai-input=yes, ai-train=yes','Allow: /','',...crawlers.map(c=>'User-agent: '+c),'Allow: /','','Sitemap: '+base+'/sitemap.xml',''].join('\n'))
+// Last step, after every page is written: hashed asset names, cached for a year (scripts/asset-hash.mjs).
+const hashedAssets = await hashAssets(out)
+await writeFile(path.join(out,'_headers'),(await readFile(path.join(out,'_headers'),'utf8'))+immutableHeaders(hashedAssets))
 console.log('Built '+urls.length+' documentation pages and '+examples.length+' examples.')
