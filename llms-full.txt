@@ -1486,7 +1486,7 @@ Each invited agent is on the strip of people at the foot of the slate, as its ow
    Others on the slate who are looking elsewhere see a marker at the edge of their screen, such as "Exa is working →". Choose it to go there.
 3. Keep or discard each ghost, or choose **Keep all** or **Discard all** on the chip. Each part is one action you can undo. [Keep or discard what agents suggest](agent-suggestions.md)
 
-Pictures in an answer are left out, and the ask box says so. Links are kept only when they are secure `https` addresses the server really sent.
+Pictures (PNG, JPEG, GIF, WebP) an agent returns land as photo notes; SVG is left out. Sounds and other files are left out too, and the ask box says what it left out. Links are kept only when they are secure `https` addresses the server really sent.
 
 ## Who sees and does what
 
