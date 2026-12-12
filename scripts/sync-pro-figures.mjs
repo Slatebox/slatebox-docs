@@ -13,8 +13,11 @@ if (!app) { console.error('no app checkout beside the docs: set APP_DIR to a wor
 if (why) { console.error('the app checkout cannot be used: ' + why); process.exit(2) }
 const {file, settings, real} = settingsSource()
 const want = await appFigures(app, settings)
-const have = JSON.parse(readFileSync(FIGURES_FILE, 'utf8'))
+const text = readFileSync(FIGURES_FILE, 'utf8')
+const have = JSON.parse(text)
+// Same values written another way (such as ½ escaped as \u00bd) count too, so a sync is always a no-op afterwards.
 const diff = differences(have, want)
+if (!diff.length && text !== figuresJson(want)) diff.push('(form): not written as figures:sync writes it, such as a character escaped')
 const from = 'the app at ' + app + ' with ' + (real ? 'the settings in ' + file : 'the stand-in Cloud settings (scripts/cloud-settings.json)')
 if (!diff.length) console.log('scripts/pro-figures.json is ' + from)
 else if (write) { writeFileSync(FIGURES_FILE, figuresJson(want)); console.log('wrote scripts/pro-figures.json from ' + from + ':\n  ' + diff.join('\n  ')) }

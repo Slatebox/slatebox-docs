@@ -26,7 +26,7 @@ import assert from 'node:assert/strict'
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
-import {findApp, beside, settingsSource, cloudSettings, appFigures, differences} from './app-figures.mjs'
+import {findApp, beside, settingsSource, cloudSettings, appFigures, differences, figuresJson, FIGURES_FILE} from './app-figures.mjs'
 
 const read = file => readFileSync(file, 'utf8')
 const pages = {
@@ -99,6 +99,13 @@ test('scripts/pro-figures.json is the app\'s own figures', async t => {
   assert.deepEqual(differences(FIGURES, want), [], 'scripts/pro-figures.json differs from the app at ' + app + ' with the settings in ' + file + ': run npm run figures:sync and update the pages')
   // With the real settings, the stand-in must give the same figures, so it cannot drift from Cloud either.
   if (real) assert.deepEqual(differences(await appFigures(app, cloudSettings()), want), [], 'scripts/cloud-settings.json gives other figures than Cloud\'s settings in ' + file + ': copy the settings that differ into it')
+})
+test('scripts/pro-figures.json is written exactly as figures:sync writes it (½ as ½, as the app and the pages have it)', () => {
+  const text = read(FIGURES_FILE)
+  assert.equal(text, figuresJson(JSON.parse(text)), 'scripts/pro-figures.json is not in the form figures:sync writes: run npm run figures:sync')
+  assert.ok(!/\\u[0-9a-f]{4}/i.test(text), 'scripts/pro-figures.json escapes a character the copy writes plainly (such as ½ as \\u00bd)')
+  assert.match(FIGURES.pro.credits.sentence, /\d½ hours|\d hours?|½ hour/, 'the voice hours read as a number with ½, never 1/2')
+  assert.ok(!/\d\s?1\/2\b/.test(text), 'scripts/pro-figures.json writes 1/2 where the copy has ½')
 })
 test('scripts/cloud-settings.json holds only the settings the figures read, with stand-in IDs', () => {
   const {note, ...settings} = cloudSettings()

@@ -105,13 +105,17 @@ const features=JSON.parse(await readFile('scripts/features.json','utf8'))
 const STORE_NOTE="The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser."
 if(typeof features['phone-app-stores']!=='boolean') errors.push('scripts/features.json does not switch phone-app-stores')
 const storeLink=/https:\/\/(?:apps\.apple\.com|play\.google\.com)\/[^"'\s<)]+/g
-const phonePages=['installation/phones-for-your-own-server','installation/install-with-docker','installation/own-cloudflare-tunnel']
+const phonePages=['installation/phones-for-your-own-server','installation/install-with-docker','installation/own-cloudflare-tunnel','installation/phones-on-a-private-network']
 for(const page of phonePages){
   const doc=await readFile(join(root,page,'index.html'),'utf8').catch(()=>'')
   if(!doc){errors.push(page+' was not built');continue}
   const plain=doc.replaceAll('&#39;',"'").replaceAll('&rsquo;',"'").replaceAll('’',"'")
   if(features['phone-app-stores']===false){
     if(!plain.includes(STORE_NOTE)) errors.push(page+' does not say the phone app is coming to the stores (phone-app-stores is off)')
+    // On a page about phones, the note comes before the first line that names the app (posture audit 2026-12-13).
+    const body=(plain.split(/<\/h1>/)[1]??'').replace(/<section class="agent-tools"[\s\S]*?<\/section>/,'')
+    const firstApp=body.replace(STORE_NOTE,'').search(/phone app|app for iPhone/i)
+    if(/<h1[^>]*>[^<]*Phones/.test(plain)&&firstApp>=0&&!(body.indexOf(STORE_NOTE)>=0&&body.indexOf(STORE_NOTE)<=firstApp)) errors.push(page+' names the phone app before saying it is coming to the stores')
     if(storeLink.test(doc)) errors.push(page+' links a store listing while phone-app-stores is off')
     storeLink.lastIndex=0
   } else if(plain.includes(STORE_NOTE)) errors.push(page+' still says the phone app is coming, but phone-app-stores is on')
@@ -176,6 +180,38 @@ if(!appTools){
       })
     }
   } finally {await cleanup()}
+}
+// (e) A switch held for a release must not stay held once that release is out (posture audit 2026-12-13: "auto-updates"
+// stayed off for weeks after slatebox 0.3.0 reached npm, hiding a shipped feature). Each held switch names the
+// condition readme.md gives for turning it on; when the condition is met and the switch is still off, the docs
+// under-claim and this fails. Switches turned on by an owner check (such as "miro-import") have no entry.
+{
+  const atLeast=(version,floor)=>{const a=version.split('.').map(Number),b=floor.split('.').map(Number);return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]}
+  const npmLatest=async name=>{
+    const res=await fetch((process.env.NPM_REGISTRY||'https://registry.npmjs.org').replace(/\/$/,'')+'/'+name+'/latest',{headers:{accept:'application/json'}})
+    if(!res.ok) throw Error('npm answered '+res.status+' for '+name)
+    return (await res.json()).version
+  }
+  const held=[
+    ['auto-updates','slatebox 0.3.0 or newer is on npm (it has slatebox updates and --no-auto-updates)',async()=>atLeast(await npmLatest('slatebox'),'0.3.0')>=0],
+  ]
+  for(const [name,condition,met] of held){
+    if(typeof features[name]!=='boolean'){errors.push('scripts/features.json does not switch '+name);continue}
+    if(features[name]) continue
+    const now=await met().catch(e=>{errors.push('could not check whether '+name+' can be turned on: '+e.message);return false})
+    if(now) errors.push('scripts/features.json holds '+name+', but its condition is met: '+condition+'. Turn it on and update readme.md')
+  }
+}
+// (f) LTI 1.3 is real but, on Slatebox Cloud, no LMS is registered and a school cannot register one itself (claims
+// audit 2026-12-13 P1-2). Any page that says an LMS opens Slatebox through LTI says, in the same paragraph, how to
+// get a registration link (the same sentence as slatebox.com).
+{
+  const LTI_STEP="On Slatebox Cloud, ask us for a registration link (contact form, topic LTI); on your own Slatebox, an admin makes one in Admin › Integration apps."
+  for(const file of markdownFiles){
+    for(const paragraph of (await readFile(file,'utf8')).split(/\n\s*\n/)){
+      if(/\bLTI\b/.test(paragraph)&&!paragraph.includes(LTI_STEP)) errors.push(file+' mentions LTI without the registration-link sentence: '+LTI_STEP)
+    }
+  }
 }
 // (d) "Visual intelligence" is the retired category name: no source file and no built page uses it.
 const retired=/visual[ ]intelligence/i

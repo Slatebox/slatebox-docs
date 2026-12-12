@@ -13,11 +13,11 @@ agentPrompt: >-
 ---
 # Phones for your own server
 
-Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
-
 <!-- feature:!phone-app-stores -->
 The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
 <!-- /feature:!phone-app-stores -->
+
+Your team can open the slates on your own Slatebox from the Slatebox app for iPhone and Android. The phone talks only to your server's own https address. Phone access is free, on every install.
 
 You need three things:
 

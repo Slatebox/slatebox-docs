@@ -127,3 +127,31 @@ test('a change in a file a stylesheet loads changes the stylesheet name', async 
     await rm(dir, {recursive: true, force: true})
   }
 })
+
+// Posture audit 2026-12-13 (speed P2-5): the home page and the canvas examples blocked render on
+// https://slatebox.com/assets/engine/slateboxjs.css, served with max-age=0. No page may block on a stylesheet from
+// another origin; the engine stylesheet is a copy in assets/vendor/ (npm run engine-css:sync), hashed like the rest.
+test('no page blocks render on a stylesheet from another origin, and the engine stylesheet is a hashed copy', async () => {
+  let engine = 0
+  for (const page of pages) {
+    if (page.startsWith(path.join(out, 'assets') + path.sep)) continue // downloadable examples run on their own, from any folder
+    const doc = await readFile(page, 'utf8')
+    const head = doc.split('</head>')[0]
+    for (const [tag] of head.matchAll(/<link\b[^>]*\brel="stylesheet"[^>]*>/g)) {
+      const href = tag.match(/\bhref="([^"]+)"/)?.[1] ?? ''
+      assert.ok(!/^(?:[a-z]+:)?\/\//i.test(href), page + ' blocks render on ' + href + ', a stylesheet from another origin')
+      if (/\/assets\/vendor\/slateboxjs\./.test(href)) { engine++; assert.match(href, HASHED, page + ' loads the engine stylesheet by an unhashed name') }
+    }
+  }
+  assert.ok(engine >= 2, 'the home page and the canvas examples load the engine stylesheet copy (found ' + engine + ')')
+})
+
+test('the engine stylesheet copy is what slatebox.com serves', async t => {
+  const {check} = await import('./sync-engine-css.mjs')
+  const result = await check().catch(e => ({error: e.message}))
+  if (result.error) {
+    assert.notEqual(process.env.REQUIRE_NET, '1', 'REQUIRE_NET=1 and slatebox.com could not be read: ' + result.error)
+    return t.skip('slatebox.com could not be read (' + result.error + '): the copy was not compared')
+  }
+  assert.ok(result.same, 'assets/vendor/slateboxjs.css differs from ' + result.url + ': run npm run engine-css:sync')
+})
