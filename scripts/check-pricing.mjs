@@ -18,14 +18,15 @@
 // descending from it): a copy that is not a git checkout, or one behind community/main, is refused rather than compared,
 // so the docs are never checked against stale app code. SITE_DIR is a checkout of the marketing site (default: one beside the docs); its pricing page must state the
 // same figures. Where either is missing, that comparison is skipped and says so, unless REQUIRE_APP=1 / REQUIRE_SITE=1.
-// APP_SETTINGS names Cloud's settings (or just their payments.business) for that comparison: the copy reports
-// businessCheckout as the app computes it for Slatebox Cloud.
+// APP_SETTINGS names Cloud's real settings for that comparison; without it scripts/cloud-settings.json stands in (the few
+// settings the figures read, as Cloud has them), so REQUIRE_APP=1 needs only APP_DIR. `npm run figures:check` runs the same
+// comparison alone, and `npm run figures:sync` writes the app's figures to the copy (scripts/sync-pro-figures.mjs).
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs'
-import {join, resolve} from 'node:path'
-import {pathToFileURL} from 'node:url'
+import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
+import {findApp, beside, settingsSource, cloudSettings, appFigures, differences} from './app-figures.mjs'
 
 const read = file => readFileSync(file, 'utf8')
 const pages = {
@@ -75,20 +76,9 @@ const section = (source, heading) => source.split(/^## /m).find(s => s.startsWit
 // README and packages/slatebox-mcp/README.md, quoted word for word in mcp.md; check:cross compares both with the app.
 const OLD_REFUSAL = 'Own AI and call keys are for self-hosted Slatebox'
 const LISTING = "The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own model key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on."
-const git = (dir, ...args) => { try { return execFileSync('git', ['-C', dir, ...args], {stdio: 'pipe'}).toString().trim() } catch { return null } }
-// Why an app checkout cannot be compared with (null: it can): it must be a git checkout that holds community/main.
-const staleApp = dir => {
-  if (git(dir, 'rev-parse', '--is-inside-work-tree') !== 'true') return dir + ' is not a git checkout of the app, so it may be a stale copy: use a worktree at community/main'
-  const tip = git(dir, 'rev-parse', '--verify', '--quiet', 'refs/remotes/community/main')
-  if (!tip) return dir + ' has no community/main (the app\'s GitHub remote is named community): fetch it, or use a worktree at community/main'
-  if (git(dir, 'merge-base', '--is-ancestor', tip, 'HEAD') === null) return dir + ' is behind community/main (' + git(dir, 'rev-list', '--count', 'HEAD..' + tip) + ' commits): use a worktree at community/main'
-  return null
-}
-const beside = (env, candidates, marker) => [env, ...candidates].filter(Boolean).map(dir => resolve(dir)).find(dir => existsSync(join(dir, marker)))
-// The app checkout to compare with, refused (a failing assertion) when it is stale.
+// The app checkout to compare with, refused (a failing assertion) when it is stale (scripts/app-figures.mjs).
 const appCheckout = marker => {
-  const app = beside(process.env.APP_DIR, ['../app', '../app.slatebox.com'], marker)
-  const why = app && staleApp(app)
+  const {app, why} = findApp(marker)
   assert.ok(!why, 'the app checkout cannot be compared with: ' + why)
   return app
 }
@@ -99,15 +89,28 @@ test('scripts/pro-figures.json is the app\'s own figures', async t => {
     assert.notEqual(process.env.REQUIRE_APP, '1', 'REQUIRE_APP=1 and no app checkout found: set APP_DIR')
     return t.skip('no app checkout beside the docs (set APP_DIR): the figures were not compared with the app')
   }
-  const {figures} = await import(pathToFileURL(join(app, 'scripts/pro-figures.mjs')).href)
   // Restated (owner, 2026-11-24: Business is sold in the app): businessCheckout is true only where Cloud's settings name
   // both Business prices, so the copy is what the app computes with Cloud's settings (its
-  // `node scripts/pro-figures.mjs --settings <file>`). APP_SETTINGS names that file (Cloud's settings, or just their
-  // payments.business); without it the app computes with no settings. A copy that reports businessCheckout must be
-  // compared with settings: REQUIRE_APP=1 fails without APP_SETTINGS then.
-  const settings = process.env.APP_SETTINGS ? JSON.parse(readFileSync(resolve(process.env.APP_SETTINGS), 'utf8')) : null
-  assert.ok(!(FIGURES.business.businessCheckout && !settings && process.env.REQUIRE_APP === '1'), 'REQUIRE_APP=1: scripts/pro-figures.json reports businessCheckout, so set APP_SETTINGS to Cloud\'s settings (or their payments.business) to compare it with the app')
-  assert.deepEqual(FIGURES, figures(undefined, {settings}), 'scripts/pro-figures.json differs from the app at ' + app + (settings ? ' with the settings in ' + process.env.APP_SETTINGS : ' (no APP_SETTINGS)') + ': copy what its scripts/pro-figures.mjs prints (with --settings for Cloud) and update the pages')
+  // `node scripts/pro-figures.mjs --settings <file>`). Restated 2026-12-11: APP_SETTINGS names Cloud's real settings; without
+  // it, scripts/cloud-settings.json stands in (only the settings the figures read, as Cloud has them), so REQUIRE_APP=1
+  // compares the copy with the app on any machine. `npm run figures:check` / `figures:sync` are the same comparison.
+  const {file, settings, real} = settingsSource()
+  const want = await appFigures(app, settings)
+  assert.deepEqual(differences(FIGURES, want), [], 'scripts/pro-figures.json differs from the app at ' + app + ' with the settings in ' + file + ': run npm run figures:sync and update the pages')
+  // With the real settings, the stand-in must give the same figures, so it cannot drift from Cloud either.
+  if (real) assert.deepEqual(differences(await appFigures(app, cloudSettings()), want), [], 'scripts/cloud-settings.json gives other figures than Cloud\'s settings in ' + file + ': copy the settings that differ into it')
+})
+test('scripts/cloud-settings.json holds only the settings the figures read, with stand-in IDs', () => {
+  const {note, ...settings} = cloudSettings()
+  assert.ok(note, 'scripts/cloud-settings.json says what it is')
+  const allowed = ['payments.business', 'metering.agentAllowance', 'public.agents', 'classroom', 'live', 'public.mobile']
+  const leaves = (value, path = '') => value && typeof value === 'object' && !allowed.includes(path) ? Object.entries(value).flatMap(([k, v]) => leaves(v, path ? path + '.' + k : k)) : [path]
+  for (const path of leaves(settings)) assert.ok(allowed.includes(path), 'scripts/cloud-settings.json: ' + path + ' is not a setting the figures read (no secrets, keys or other settings here)')
+  const business = settings.payments?.business ?? {}
+  for (const id of Object.values(business)) assert.match(String(id), /^price_cloud_business_(monthly|yearly)$/, 'scripts/cloud-settings.json: Business price IDs are stand-ins, never the real IDs')
+  assert.equal(Boolean(business.monthly && business.yearly), FIGURES.business.businessCheckout, 'scripts/cloud-settings.json names both Business prices exactly when the copy reports businessCheckout')
+  const site = beside(process.env.SITE_DIR, ['../site', '../../slatebox-home'], 'site/cloud-business.json')
+  if (site) assert.deepEqual(JSON.parse(read(join(site, 'site/cloud-business.json'))).payments, settings.payments, 'the site\'s site/cloud-business.json and scripts/cloud-settings.json disagree on Cloud\'s payments')
 })
 test('Slatebox is free, Slatebox Pro and its credits are stated, and match the pricing page', () => {
   const pricing = read('Using-Slatebox/pricing.md'), pro = read('Using-Slatebox/slatebox-pro.md')
