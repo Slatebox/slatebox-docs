@@ -4205,8 +4205,8 @@ A client without sign-in sends a personal token instead. Create one in **Profile
 | **Create and edit slates** | `slates:write` |
 | **Manage invitation links on slates I own** | `slates:share` |
 | **Delete slates I own and remove comments** | `slates:delete` |
-| **Read, change and test my own AI connections** | `ai:settings` |
-| **Change and test my team's or this server's AI (team admins and administrators only)** | `ai:admin` |
+| **Read, change and test my own agent connections** | `ai:settings` |
+| **Change and test the agent models for my team or this server (team admins and administrators only)** | `ai:admin` |
 | **Export everything my team owns (team admins only)** | `team:export` |
 | **Import a team export as a new team, and confirm or discard it (administrators only)** | `team:import` |
 | **Review library submissions (administrators)** | `library:review` |
