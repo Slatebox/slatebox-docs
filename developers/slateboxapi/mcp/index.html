@@ -435,6 +435,12 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Mark a step of that checklist as doing, done or skipped</td>
 </tr>
 <tr>
+<td><code>keep_presentation_suggestion</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Keep a presentation suggestion</td>
+</tr>
+<tr>
 <td><code>get_account</code></td>
 <td>Reads</td>
 <td>—</td>
@@ -469,6 +475,12 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Writes</td>
 <td><code>team:export</code></td>
 <td>For a team admin: a one-time download address for everything the team owns, to move it or keep a copy</td>
+</tr>
+<tr>
+<td><code>team_from_slate</code></td>
+<td>Writes</td>
+<td><code>team:import</code></td>
+<td>Add the people on a slate to your team</td>
 </tr>
 <tr>
 <td><code>start_team_import</code></td>
@@ -725,6 +737,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tbody></table>
 <p><code>submit_to_library</code> and <code>approve_library_item</code> wait for your confirmation: the first sends your work for review, the second publishes it for everyone. <code>refine_library_item</code> may use AI, from the connection chosen for <strong>Library review and refinement</strong>.</p>
 <h3 id="more-typed-tools">More typed tools</h3><p>These tools cover classes, courses, projects, rooms, embeds, versions, exports and the rest of the client. They are listed with <code>?tools=all</code> or <code>--typed-tools all</code>, and each one answers by name in every case. The <strong>Does</strong> column is the tool&#39;s title; <code>describe</code> with the tool&#39;s area, such as <code>describe({ area: &quot;classes&quot; })</code>, gives its full types.</p>
+<p>Google Classroom rosters and grades work only on a self-hosted Slatebox whose admin turns Classroom on, not on Slatebox Cloud.</p>
 <table>
 <thead>
 <tr>
@@ -919,6 +932,12 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Writes</td>
 <td><code>library:review</code></td>
 <td>Index or feature a course</td>
+</tr>
+<tr>
+<td><code>make_course_from_slate</code></td>
+<td>Writes</td>
+<td><code>slates:write</code></td>
+<td>Make a course from a slate</td>
 </tr>
 <tr>
 <td><code>list_my_courses</code></td>
@@ -1945,7 +1964,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <p>The app acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation as they do for any script. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
 <h2 id="disconnect-an-app">Disconnect an app</h2><p>Open <strong>Profile → Developer access</strong>. <strong>Connected apps</strong> lists each app with its permissions, when it connected and when it was last used. Choose <strong>Disconnect</strong>: the app&#39;s next request is refused, and it must ask you again.</p>
 <p>An account can have 25 connected apps; they do not count against your personal tokens.</p>
-<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.22.1</code> and <code>slatebox@0.7.0</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
+<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.23.4</code> and <code>slatebox@0.7.5</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
 <p>From <code>slatebox-mcp</code> 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (<code>GET /api/v1/client.json</code>). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn&#39;t answer, the package uses its own list. Earlier releases list only their own tools.</p>
 <p>To run Slatebox itself on your own machine, with its own address, use <code>npx slatebox install</code>. <a href="/installation/self-hosting/">Run your own Slatebox</a> · <a href="/developers/slateboxapi/terminal-and-agents/#the-slatebox-command">The <code>slatebox</code> command</a></p>
 <h2 id="guides-on-slateboxcom">Guides on slatebox.com</h2><p>Step-by-step pages for one client or one job: <a href="https://slatebox.com/how-to/whiteboard-for-claude/">a whiteboard for Claude</a>, <a href="https://slatebox.com/how-to/whiteboard-for-cursor/">a whiteboard for Cursor</a> and <a href="https://slatebox.com/how-to/presentation-with-claude/">a presentation with Claude</a>.</p>

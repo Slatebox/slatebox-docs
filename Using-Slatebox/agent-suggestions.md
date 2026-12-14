@@ -48,7 +48,7 @@ Where your Slatebox allows it, an agent's chip has an **Edit directly** switch f
 
 Everyone else sees "Edits directly (set by Ada)" on the chip. Anyone who can edit the slate can choose **Back to suggestions**.
 
-On a self-hosted Slatebox, the operator allows the switch with `settings.public.agents.editDirectly: true`.
+The switch is there only on a self-hosted Slatebox whose admin turns it on, with `settings.public.agents.editDirectly: true`, not on Slatebox Cloud.
 
 ## What agents cannot do
 

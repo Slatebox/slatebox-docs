@@ -44,7 +44,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <h2 id="pause-every-agent-on-a-slate">Pause every agent on a slate</h2><p>Choose <strong>Pause all agents</strong> on the agent list. Agents&#39; edits on this slate are refused until someone who can edit chooses <strong>Resume agents</strong>. Changes already waiting stay, ready to keep or discard.</p>
 <h2 id="let-one-agent-edit-directly">Let one agent edit directly</h2><p>Where your Slatebox allows it, an agent&#39;s chip has an <strong>Edit directly</strong> switch for the person who brought the agent and for the slate&#39;s owner. With it on, that agent&#39;s changes save at once instead of waiting as ghosts. Each of its actions is still listed with <strong>Undo</strong>. Turn the switch off to go back to suggestions.</p>
 <p>Everyone else sees &quot;Edits directly (set by Ada)&quot; on the chip. Anyone who can edit the slate can choose <strong>Back to suggestions</strong>.</p>
-<p>On a self-hosted Slatebox, the operator allows the switch with <code>settings.public.agents.editDirectly: true</code>.</p>
+<p>The switch is there only on a self-hosted Slatebox whose admin turns it on, with <code>settings.public.agents.editDirectly: true</code>, not on Slatebox Cloud.</p>
 <h2 id="what-agents-cannot-do">What agents cannot do</h2><ul>
 <li>No agent keeps suggestions, its own or another agent&#39;s. A person keeps them, or lets that agent edit directly.</li>
 <li>An agent can undo only its own actions. While agents are paused, or an agent only suggests, it cannot undo or redo straight to the slate either.</li>
