@@ -28,7 +28,7 @@ Each image is built and signed by GitHub from its release tag (cosign, with buil
 
 ## Which version you run
 
-Installer 0.3.0 and later pin a recent signed image by its digest, so every install of the same installer version runs the same bytes, and the updater moves you to the newest release in your update window. To see the version:
+Installer 0.3.0 and later pin a recent signed image by its digest, so every install of the same installer version runs the same bytes. With automatic updates on, the updater moves you to the newest release in your update window. To see the version:
 
 <!-- tabs -->
 
