@@ -34,7 +34,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.5 slatebox@0.7.6
+npm install slatebox-mcp@0.23.5 slatebox@0.7.7
 npx --no-install slatebox help
 ```
 

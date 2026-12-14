@@ -39,6 +39,15 @@ claude mcp add --transport http slatebox https://app.slatebox.com/mcp
 
 <!-- /tabs -->
 
+## The Slatebox plugin for Claude
+
+The [Slatebox plugin](https://claude.ai/customize/plugins/id/60024c4a-0427-4e68-850c-b95535c21a3e%40anthropic-plugin-directory?via=directory) is in Claude's plugin directory, for Claude Code, Cowork and the Claude apps. It adds skills for mind maps, flowcharts, project plans, smart boards and presentations.
+
+The plugin holds skills and commands only, no server. Its skills are written for the tools on `https://app.slatebox.com/mcp/apps`, so add that address as the Slatebox connector first:
+
+- In the Claude apps, the Slatebox connector is still in review. Add it yourself: **Settings → Connectors → Add custom connector**, address `https://app.slatebox.com/mcp/apps`, then sign in.
+- In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp/apps`, then run `/mcp`, choose `slatebox` and sign in.
+
 To share it with everyone who works in a repository, add `--scope project`, which writes the project's `.mcp.json`. More on Claude and Claude Code: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
 
 ## ChatGPT

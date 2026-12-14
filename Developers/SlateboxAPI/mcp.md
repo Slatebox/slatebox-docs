@@ -397,6 +397,15 @@ claude mcp add --transport http slatebox https://app.slatebox.com/mcp
 
 <!-- /tabs -->
 
+### The Slatebox plugin for Claude
+
+The [Slatebox plugin](https://claude.ai/customize/plugins/id/60024c4a-0427-4e68-850c-b95535c21a3e%40anthropic-plugin-directory?via=directory) is in Claude's plugin directory, for Claude Code, Cowork and the Claude apps. It adds skills for mind maps, flowcharts, project plans, smart boards and presentations, and the `/slatebox:mindmap`, `/slatebox:flowchart` and `/slatebox:plan` commands.
+
+The plugin holds skills and commands only, no server. Its skills are written for the tools on `https://app.slatebox.com/mcp/apps`, so add that address as the Slatebox connector first:
+
+- In the Claude apps, the Slatebox connector is still in review. Add it yourself: **Settings → Connectors → Add custom connector**, address `https://app.slatebox.com/mcp/apps`, then sign in.
+- In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp/apps`, then run `/mcp`, choose `slatebox` and sign in.
+
 ## Connect ChatGPT
 
 1. In ChatGPT's settings, turn on developer mode for apps and connectors.
@@ -476,7 +485,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.5` and `slatebox@0.7.6` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.5` and `slatebox@0.7.7` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
