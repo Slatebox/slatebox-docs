@@ -27,3 +27,15 @@ test('Triage runs on pull_request and issues, never pull_request_target, and lab
   assert.match(triage.jobs.label.if, /github\.event\.pull_request\.head\.repo\.full_name == github\.repository/, 'a fork\'s pull_request token cannot label: skip forks')
   assert.ok(!(triage.jobs.label.steps ?? []).some(s => /actions\/checkout/.test(s.uses ?? '')), 'nothing from the pull request is checked out')
 })
+
+test('Labels runs ghaction-github-labeler v7 with files (v7 ignores yaml-file), read through the API, no checkout', () => {
+  const labels = workflow('labels.yml')
+  const steps = labels.jobs.sync.steps
+  const labeler = steps.find(s => /^crazy-max\/ghaction-github-labeler@/.test(s.uses ?? ''))
+  assert.ok(labeler, 'labels.yml uses the labeler')
+  assert.equal(labeler.with.files, '.github/labels.yml', 'v7 takes files; with yaml-file it falls back to the default and could delete labels')
+  assert.ok(!('yaml-file' in labeler.with), 'no yaml-file (v6 input)')
+  assert.equal(labeler.with['skip-delete'], true)
+  assert.equal(labels.jobs.sync.permissions.contents, 'read', 'v7 reads the file through the API')
+  assert.ok(!steps.some(s => /actions\/checkout/.test(s.uses ?? '')), 'v7 reads no checkout')
+})
