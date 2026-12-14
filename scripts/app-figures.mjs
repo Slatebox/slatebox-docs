@@ -44,10 +44,12 @@ export const settingsSource = () => process.env.APP_SETTINGS
   ? {file: resolve(process.env.APP_SETTINGS), settings: readJson(resolve(process.env.APP_SETTINGS)), real: true}
   : {file: CLOUD_SETTINGS_FILE, settings: cloudSettings(), real: false}
 
-/** The app's figures as its scripts/pro-figures.mjs computes them with the settings given. */
+/** The app's figures as its scripts/pro-figures.mjs computes them with the settings given and the values the app has
+ * stored (web/app/imports/api/pro/pro-figures-stored.json: what Cloud has in its database, such as the Live try's
+ * minutes). Without the stored values the copy said tryMinutes 0 while the app and its pages said 10 (claims P2-1, 12-14). */
 export const appFigures = async (app, settings) => {
-  const {figures} = await import(pathToFileURL(join(app, 'scripts/pro-figures.mjs')).href)
-  return figures(undefined, {settings})
+  const {figures, readStored} = await import(pathToFileURL(join(app, 'scripts/pro-figures.mjs')).href)
+  return figures(undefined, {settings, stored: typeof readStored === 'function' ? readStored() : null})
 }
 
 /** The paths where two JSON values differ, for a short report. */

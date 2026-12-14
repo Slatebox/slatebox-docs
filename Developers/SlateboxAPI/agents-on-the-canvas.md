@@ -13,7 +13,7 @@ When an agent edits a slate's canvas, the edit is not saved: it appears live on 
 
 | Field | Meaning |
 | --- | --- |
-| `outcome` | `suggested`: shown live on the slate, waiting for a person. `saved`: a person lets this agent edit directly, so it saved. Only where the admin turns it on (self-hosted Slatebox). |
+| `outcome` | `suggested`: shown live on the slate, waiting for a person. `saved`: a person lets this agent edit directly, so it saved. Only on a self-hosted Slatebox whose admin turns it on, not on Slatebox Cloud. |
 | `suggestion.actionId` | The suggestion, as `include=suggestions` lists it. |
 | `suggestion.items[]` | One item per change: `add`, `update`, `remove`, `link` or `unlink`, each with its `state` (`pending` until someone decides). |
 | `operations[].ids` | The new notes' ids. They work in your next edit, so you can connect, change or take back your own waiting notes. |

@@ -51,6 +51,11 @@ export const stalePins = (source, versions) => [
 export const versionsJson = versions => JSON.stringify({'slatebox-mcp': versions['slatebox-mcp'], slatebox: versions.slatebox, image: versions.image}, null, 2) + '\n'
 
 const semverOrder = (a, b) => { const x = a.split('.').map(Number), y = b.split('.').map(Number); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] }
+/** Each version in have that is older than the one released (as "name have (npm serves want)"); ahead or equal is not. */
+export const trailing = (have, released) => ['slatebox-mcp', 'slatebox', 'image']
+  .filter(name => released[name] && (!have[name] || semverOrder(String(have[name]).split('-')[0], String(released[name]).split('-')[0]) < 0))
+  .map(name => name + ' ' + have[name] + ' (' + (name === 'image' ? 'ghcr' : 'npm') + ' serves ' + released[name] + ')')
+
 /** The newest x.y.z tag among tags (other tags, such as latest or 2.26, are ignored). */
 export const newestRelease = tags => tags.filter(t => /^\d+\.\d+\.\d+$/.test(t)).sort(semverOrder).at(-1)
 

@@ -194,3 +194,12 @@ test('Phones for your own server: free, an https address, pairing at /mobile, in
   assert.match(front, /--mobile/)
   assert.match(front, /--cloudflare-tunnel <hostname>/)
 })
+
+// posture 2026-12-14 P0-1: npm slatebox@0.7.3 pinned image 2.31.0 while 2.36.0 was out, so "pin the newest published
+// image" was untrue between installer releases. The installer pins a recent signed image; the updater catches up.
+test('versions-and-updates says the installer pins a recent signed image, and the updater moves to the newest', () => {
+  const versions = readFileSync(new URL('../Installation/versions-and-updates.md', import.meta.url), 'utf8')
+  assert.doesNotMatch(versions, /pins? the newest (published )?image/i, 'the installer pins a recent image, not always the newest')
+  assert.match(versions, /pin a recent signed image by its digest/)
+  assert.match(versions, /the updater moves you to the newest release in your update window/)
+})

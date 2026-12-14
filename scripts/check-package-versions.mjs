@@ -1,10 +1,14 @@
 // The guides' install line comes from scripts/package-versions.json, which scripts/sync-package-versions.mjs writes
-// from npm. These checks hold the rewrite to the pins alone and every guide to the file; npm run versions:check
-// holds the file to npm.
+// from npm. These checks hold the rewrite to the pins alone and every guide to the file.
+//   node scripts/check-package-versions.mjs --npm   also holds the file to what npm and ghcr serve now (npm test runs it
+//                                                   first, and docs CI runs npm test every 6 hours, so a release the
+//                                                   guides trail turns CI red without a docs push: posture 2026-12-14
+//                                                   P1-3, when live docs said slatebox-mcp@0.22.1 for days after 0.23.x).
+// Without --npm (the offline list in npm test) that one check is skipped.
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {guideFiles, rewrite, stalePins, versionsJson, newestRelease, VERSIONS_FILE} from './sync-package-versions.mjs'
+import {guideFiles, rewrite, stalePins, versionsJson, newestRelease, releasedVersions, trailing, VERSIONS_FILE} from './sync-package-versions.mjs'
 import {CLI_VERSION, MCP_VERSION, INSTALL} from './mcp-package.mjs'
 
 const versions = JSON.parse(readFileSync(VERSIONS_FILE, 'utf8'))
@@ -67,4 +71,22 @@ test('the image version is the newest x.y.z tag, not latest or a minor tag', () 
 test('the install count page names the installer release that sends install_previewed', () => {
   const page = readFileSync('Installation/install-count-and-privacy.md', 'utf8')
   assert.match(page, /\| `install_previewed` \| the installer \(0\.7\.0 and later\) \|/, 'install_previewed shipped in slatebox 0.7.0 (cli.mjs:383, 2026-12-12)')
+})
+
+test('trailing names each version the file has that is older than the released one, and only those', () => {
+  const released = {'slatebox-mcp': '0.23.2', slatebox: '0.7.3', image: '2.36.0'}
+  // the file as it was on docs main bcdbe64 (2026-12-12): every one trails
+  assert.deepEqual(trailing({'slatebox-mcp': '0.22.1', slatebox: '0.7.0', image: '2.27.0'}, released),
+    ['slatebox-mcp 0.22.1 (npm serves 0.23.2)', 'slatebox 0.7.0 (npm serves 0.7.3)', 'image 2.27.0 (ghcr serves 2.36.0)'])
+  assert.deepEqual(trailing({...released, 'slatebox-mcp': '0.22.1'}, released), ['slatebox-mcp 0.22.1 (npm serves 0.23.2)'])
+  assert.deepEqual(trailing({...released, image: '2.9.9'}, released), ['image 2.9.9 (ghcr serves 2.36.0)'], 'compared as numbers, not text')
+  assert.deepEqual(trailing(released, released), [])
+  assert.deepEqual(trailing({...released, slatebox: '0.8.0'}, released), [], 'ahead is not trailing (versions:check still holds the file equal)')
+})
+
+test('--npm: the guides do not trail what npm and ghcr serve', {skip: !process.argv.includes('--npm') && 'run with --npm (npm test does) to compare with npm and ghcr'}, async () => {
+  const {versions: released} = await releasedVersions()
+  const behind = trailing(versions, released)
+  assert.deepEqual(behind, [], 'the guides trail the released packages: npm run versions:sync, then npm test\n  ' + behind.join('\n  '))
+  assert.deepEqual(versions, released, 'scripts/package-versions.json is not what npm and ghcr serve: npm run versions:sync')
 })

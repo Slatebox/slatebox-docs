@@ -89,12 +89,14 @@ There is one typed tool per client method, generated from the same contract as t
 | `revoke_slate_invite` | Writes | `slates:share` | Withdraw the invitation link and make the slate private again |
 | `show_plan` | Writes | `slates:write` | Show the people on a slate a short checklist of what the assistant is about to do |
 | `tick_plan_step` | Writes | `slates:write` | Mark a step of that checklist as doing, done or skipped |
+| `keep_presentation_suggestion` | Writes | `slates:write` | Keep a presentation suggestion |
 | `get_account` | Reads | — | Read your account: name, team and what you can use |
 | `describe_instance` | Reads | — | Describe the Slatebox server: name, version and what it can do |
 | `get_ai_settings` | Reads | `ai:settings` | Read your AI connections and which one each feature uses; keys are never returned |
 | `update_ai_settings` | Writes | `ai:settings` (and `ai:admin` for a team or the server) | Add, change or remove AI connections, and choose one per feature |
 | `check_ai_connection` | Reads | `ai:settings` (and `ai:admin` for a team or the server) | Test an AI connection before Slatebox drafts with it |
 | `export_team` | Writes | `team:export` | For a team admin: a one-time download address for everything the team owns, to move it or keep a copy |
+| `team_from_slate` | Writes | `team:import` | Add the people on a slate to your team |
 | `start_team_import` | Writes | `team:import` | For a server administrator: a one-time address to upload a team export to |
 | `list_team_imports` | Reads | `team:import` | List recent team imports, pending ones first |
 | `get_team_import` | Reads | `team:import` | Read one team import and its report |
@@ -178,6 +180,8 @@ The hosted server and the local package also list the shared library's tools, ge
 
 These tools cover classes, courses, projects, rooms, embeds, versions, exports and the rest of the client. They are listed with `?tools=all` or `--typed-tools all`, and each one answers by name in every case. The **Does** column is the tool's title; `describe` with the tool's area, such as `describe({ area: "classes" })`, gives its full types.
 
+Google Classroom rosters and grades work only on a self-hosted Slatebox whose admin turns Classroom on, not on Slatebox Cloud.
+
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
 | `add_class_students` | Writes | `classes:write` | Add students to a class |
@@ -211,6 +215,7 @@ These tools cover classes, courses, projects, rooms, embeds, versions, exports a
 | `list_public_courses` | Reads | `slates:read` | List public courses |
 | `export_indexable_courses` | Reads | `slates:read` | Export indexable courses |
 | `feature_course` | Writes | `library:review` | Index or feature a course |
+| `make_course_from_slate` | Writes | `slates:write` | Make a course from a slate |
 | `list_my_courses` | Reads | `slates:read` | List your public courses |
 | `get_public_course` | Reads | `slates:read` | Read a public course |
 | `publish_public_course` | Writes | `slates:share` | Publish a public course |
@@ -470,7 +475,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.22.1` and `slatebox@0.7.0` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.2` and `slatebox@0.7.3` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 

@@ -27,6 +27,7 @@ import {existsSync, readFileSync, readdirSync, statSync} from 'node:fs'
 import {join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {findApp, beside, settingsSource, cloudSettings, appFigures, differences, figuresJson, FIGURES_FILE} from './app-figures.mjs'
+import {claimSwitchProblems, HEDGE} from './claim-switches.mjs'
 
 const read = file => readFileSync(file, 'utf8')
 const pages = {
@@ -472,4 +473,51 @@ test('the free agent allowance: a few agent requests a day on Cloud, the numbers
   const text = read(join(site, 'plans/index.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
   assert.ok(text.includes(fa.memberPerDay + ' free agent requests a day once you confirm your email, ' + fa.unconfirmedPerDay + ' once you save your work, and ' + fa.guestPerDay + ' as a guest'),
     'the site pricing page at ' + site + ' does not state the app\'s free agent requests a day')
+})
+
+// THE CLAIM SWITCHES (posture 2026-12-14 claims P2-3; the site's claimSwitchProblems, ported in scripts/claim-switches.mjs).
+// scripts/pro-figures.json says what is off on Slatebox Cloud (Classroom rosters and grades, agents editing directly, the
+// phone store links) and how long the Live try is; no docs page may say otherwise, and a page that lists the Classroom
+// roster and grade tools says, in that section, that they work only on a self-hosted Slatebox with Classroom on.
+test('no docs page claims what the figures switch off on Slatebox Cloud (claimSwitchProblems)', () => {
+  const found = []
+  for (const file of [...docs, 'readme.md']) for (const problem of claimSwitchProblems(read(file), FIGURES)) found.push(file + ': ' + problem)
+  assert.deepEqual(found, [])
+})
+
+test('mcp.md hedges the Classroom roster and grade tools, and the hedge is what lets them through', () => {
+  assert.equal(FIGURES.classroom.enabled, false, 'Classroom is off on Cloud in the figures (if it turns on, drop the hedge and this test)')
+  const page = read('Developers/SlateboxAPI/mcp.md')
+  const hedge = 'Google Classroom rosters and grades work only on a self-hosted Slatebox whose admin turns Classroom on, not on Slatebox Cloud.'
+  assert.ok(section(page.replace(/^### /gm, '## '), 'More typed tools').includes(hedge), 'mcp.md, More typed tools: the Classroom hedge sits above the table')
+  assert.ok(HEDGE(hedge))
+  // without the hedge, the rows for import_classroom_class and send_classroom_grades are refused
+  const bare = claimSwitchProblems(page.replace(hedge, ''), FIGURES)
+  assert.ok(bare.some(p => p.includes('import_classroom_class')), 'without the hedge, bringing a Google Classroom class in is refused')
+  assert.ok(bare.some(p => p.includes('send_classroom_grades')), 'without the hedge, sending scores to Google Classroom is refused')
+  // a hedge covers its own section only
+  assert.notDeepEqual(claimSwitchProblems('## A\n\n' + hedge + '\n\n## B\n\nSend scores to Google Classroom as grades.', FIGURES), [])
+})
+
+test('the ported rules refuse what the site refuses, and the docs additions (classes brought in, the Live try)', () => {
+  const off = {classroom: {enabled: false, gradePassback: false}, agentsEditDirectly: false, live: {tryMinutes: 10}, mobile: {appStoreUrl: null, playStoreUrl: null}}
+  for (const bad of ['Send check scores to its grade column.', 'Slatebox sends scores to Google Classroom.', 'Bring a Google Classroom class into Slatebox.',
+    'Import rosters from Google Classroom in one click.', 'Agents edit directly on every slate.', 'Start a 5-minute try of Live.', 'Download on the App Store.', 'Get it on Google Play.'])
+    assert.notDeepEqual(claimSwitchProblems(bad, off), [], 'missed: ' + bad)
+  for (const ok of ['Share to Classroom works everywhere.', 'Slatebox has no gradebook.', 'Start a 10-minute try of Live.',
+    'Agents edit directly only on a self-hosted Slatebox whose admin turns it on.'])
+    assert.deepEqual(claimSwitchProblems(ok, off), [], 'refused: ' + ok)
+  assert.notDeepEqual(claimSwitchProblems('Start a 10-minute try of Live.', {...off, live: {tryMinutes: 0}}), [], 'no try at all while tryMinutes is 0')
+  // the edit-directly hedge covers its page: agent-suggestions.md says it once, in Let one agent edit directly
+  const suggestions = read('Using-Slatebox/agent-suggestions.md')
+  const editHedge = 'The switch is there only on a self-hosted Slatebox whose admin turns it on, with `settings.public.agents.editDirectly: true`, not on Slatebox Cloud.'
+  assert.ok(suggestions.includes(editHedge), 'agent-suggestions.md says the Edit directly switch is self-hosted only, not on Cloud')
+  assert.notDeepEqual(claimSwitchProblems(suggestions.replace(editHedge, ''), FIGURES), [], 'without that sentence, the page\'s "edit directly" is refused')
+  const on = {classroom: {enabled: true, gradePassback: true}, agentsEditDirectly: true, live: {tryMinutes: 10}, mobile: {appStoreUrl: 'x', playStoreUrl: 'y'}}
+  assert.deepEqual(claimSwitchProblems('Bring a Google Classroom class into Slatebox. Send scores to Google Classroom as grades. Agents edit directly.', on), [])
+})
+
+test('the docs copy of the figures carries the app\'s stored Live try (10 minutes, stored), not the code default', () => {
+  assert.equal(FIGURES.live.tryMinutes, 10, 'scripts/pro-figures.json: live.tryMinutes is the value Cloud stores (npm run figures:sync with the app beside the docs)')
+  assert.match(FIGURES.sources['live.tryMinutes'], /^stored: /, 'the try minutes come from the app\'s pro-figures-stored.json, read by scripts/app-figures.mjs')
 })
