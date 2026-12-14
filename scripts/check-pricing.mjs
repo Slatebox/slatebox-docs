@@ -160,7 +160,10 @@ test('Slatebox is free, Slatebox Pro and its credits are stated, and match the p
   // the site keeps its own copy of the figures: it must be the same file
   const siteFigures = join(site, 'site/pro-figures.json')
   assert.ok(existsSync(siteFigures), 'the site has no site/pro-figures.json')
-  assert.deepEqual(JSON.parse(read(siteFigures)), FIGURES, 'the site\'s pro-figures.json differs from the docs\'')
+  // The site adds one site-only key, integrations (which vendor apps are registered for its "One click" gate, held by the
+  // site's tests/integrations.mjs); every figure the two share must be equal.
+  const { integrations: _siteOnly, ...shared } = JSON.parse(read(siteFigures))
+  assert.deepEqual(shared, FIGURES, 'the site\'s pro-figures.json differs from the docs\'')
   assert.ok(text.includes('plus 5%'), 'the site pricing page states the top-up margin ("plus 5%")')
   assert.ok(existsSync(join(site, '_redirects')) && /^\/pricing\/? \/plans\/ 301$/m.test(read(join(site, '_redirects'))), 'the site sends /pricing to /plans/, the page the docs link')
 })
