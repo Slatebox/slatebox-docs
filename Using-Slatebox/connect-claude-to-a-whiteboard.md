@@ -3,20 +3,22 @@
 ## Agent prompt
 
 ```text
-Help me connect Claude to Slatebox, the free, open-source shared whiteboard. Ask whether I use Claude (web or desktop) or Claude Code. For Claude, walk me through Settings, Connectors, Add custom connector with https://app.slatebox.com/mcp. For Claude Code, give me the exact claude mcp add command from the guide, then tell me to sign in from the /mcp menu. Once connected, draw one small flowchart of a process I name and give me the slate link. Never ask me to paste a token into chat.
+Help me connect Claude to Slatebox, the free, open-source shared whiteboard. Ask whether I use Claude (web or desktop) or Claude Code. For Claude, walk me through Settings, Connectors, finding Slatebox in the connector directory and choosing Connect. For Claude Code, give me the exact claude mcp add command from the guide, then tell me to sign in from the /mcp menu. Once connected, draw one small flowchart of a process I name and give me the slate link. Never ask me to paste a token into chat.
 
 Read https://docs.slatebox.com/Using-Slatebox/connect-claude-to-a-whiteboard.md first. Ask for the inputs you need. Tell me what you verified and which steps I still need to do.
 
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/connect-claude-to-a-whiteboard.md.
 ```
 
-Give Claude one address, `https://app.slatebox.com/mcp`, and sign in to Slatebox. Claude then draws mind maps, flowcharts, architecture diagrams and project plans on a slate, replies with its link, and your team edits the same slate with Claude, live. Slatebox and its MCP server are free and open source.
+Add Slatebox from Claude's connector directory, or give Claude Code one address, `https://app.slatebox.com/mcp`, and sign in to Slatebox. Claude then draws mind maps, flowcharts, architecture diagrams and project plans on a slate, replies with its link, and your team edits the same slate with Claude, live. Slatebox and its MCP server are free and open source.
 
 ## Claude on the web or the desktop app
 
-1. Open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**.
+1. Open **Settings → Connectors**.
+2. Find **Slatebox** in [Claude's connector directory](https://claude.ai/directory?q=slatebox) and choose **Connect**.
 3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**. A guest account cannot connect apps, so register first.
+
+The directory's Slatebox connector has the slate tools. For every tool, `exec` included, or for your own Slatebox, choose **Add custom connector** instead, enter `https://app.slatebox.com/mcp` (or `/mcp` on your own address), choose **Add**, then **Connect**.
 
 You get the Slatebox tools in every conversation. Ask “Draw a flowchart of our refund process” and Claude replies with the slate link. In Claude, `show_slate` also draws the slate inside the conversation. [See the slate in the conversation](../Developers/SlateboxAPI/mcp.md#see-the-slate-in-the-conversation)
 
@@ -78,7 +80,7 @@ Using ChatGPT, Cursor or another client? [Connect Slatebox to Claude, ChatGPT or
 
 ### How do I connect Claude to a whiteboard?
 
-Add `https://app.slatebox.com/mcp` as a custom connector in Claude (**Settings → Connectors → Add custom connector**), or run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` in Claude Code. Then sign in to Slatebox and choose **Allow**.
+In Claude, find Slatebox in [Claude's connector directory](https://claude.ai/directory?q=slatebox) (**Settings → Connectors**) and choose **Connect**, or run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` in Claude Code. Then sign in to Slatebox and choose **Allow**.
 
 ### Is it free?
 

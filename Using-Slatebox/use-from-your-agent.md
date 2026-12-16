@@ -21,9 +21,11 @@ Every agent connects to Slatebox the same way: add one address, `https://app.sla
 
 ## Claude
 
-1. In Claude on the web or the desktop app, open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it Slatebox, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**.
+1. In Claude on the web or the desktop app, open **Settings → Connectors**.
+2. Find **Slatebox** in [Claude's connector directory](https://claude.ai/directory?q=slatebox) and choose **Connect**.
 3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**.
+
+The directory's Slatebox connector has the slate tools. For every tool, `exec` included, or for your own Slatebox, choose **Add custom connector** instead, enter `https://app.slatebox.com/mcp` (or `/mcp` on your own address), choose **Add**, then **Connect**.
 
 Ask “Draw a flowchart of our refund process” and Claude replies with the slate link; `show_slate` also draws the slate inside the conversation.
 
@@ -45,7 +47,7 @@ The [Slatebox plugin](https://claude.ai/customize/plugins/id/60024c4a-0427-4e68-
 
 The plugin holds skills and commands only, no server. Its skills are written for the tools on `https://app.slatebox.com/mcp/apps`, so add that address as the Slatebox connector first:
 
-- In the Claude apps, the Slatebox connector is still in review. Add it yourself: **Settings → Connectors → Add custom connector**, address `https://app.slatebox.com/mcp/apps`, then sign in.
+- In the Claude apps, add the Slatebox connector from [Claude's connector directory](https://claude.ai/directory?q=slatebox) (**Settings → Connectors**), then sign in. It connects to that address.
 - In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp/apps`, then run `/mcp`, choose `slatebox` and sign in.
 
 To share it with everyone who works in a repository, add `--scope project`, which writes the project's `.mcp.json`. More on Claude and Claude Code: [Connect Claude to a shared whiteboard](connect-claude-to-a-whiteboard.md)
@@ -132,7 +134,7 @@ A self-hosted Slatebox serves the same endpoint at `/mcp` on its own address. Gi
 
 ### How do I connect Claude to Slatebox?
 
-In Claude, open **Settings → Connectors → Add custom connector**, enter `https://app.slatebox.com/mcp`, choose **Add**, then **Connect**, and allow it in Slatebox. In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` and sign in from the `/mcp` menu.
+In Claude, open **Settings → Connectors**, find Slatebox in [Claude's connector directory](https://claude.ai/directory?q=slatebox), choose **Connect**, and allow it in Slatebox. For every tool, choose **Add custom connector** with `https://app.slatebox.com/mcp` instead. In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp` and sign in from the `/mcp` menu.
 
 ### How do I connect ChatGPT to Slatebox?
 

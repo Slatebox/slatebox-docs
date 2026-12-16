@@ -381,9 +381,11 @@ Assistants that do not show apps get the slate's name, link and note count inste
 
 ## Connect Claude
 
-1. In Claude, open **Settings → Connectors** and choose **Add custom connector**.
-2. Name it Slatebox and enter `https://app.slatebox.com/mcp`. Choose **Add**, then **Connect**.
+1. In Claude, open **Settings → Connectors**.
+2. Find **Slatebox** in [Claude's connector directory](https://claude.ai/directory?q=slatebox) and choose **Connect**.
 3. Slatebox opens in your browser. Sign in, check the permissions and choose **Allow**. [What happens when you connect](#what-happens-when-you-connect)
+
+The directory's Slatebox connector has the slate tools. For every tool, `exec` included, or for your own Slatebox, choose **Add custom connector** instead, enter `https://app.slatebox.com/mcp` (or `/mcp` on your own address), choose **Add**, then **Connect**.
 
 You get the Slatebox tools in your conversations. Ask "Make a mind map of our Q1 launch ideas" and Claude replies with the slate link.
 
@@ -403,7 +405,7 @@ The [Slatebox plugin](https://claude.ai/customize/plugins/id/60024c4a-0427-4e68-
 
 The plugin holds skills and commands only, no server. Its skills are written for the tools on `https://app.slatebox.com/mcp/apps`, so add that address as the Slatebox connector first:
 
-- In the Claude apps, the Slatebox connector is still in review. Add it yourself: **Settings → Connectors → Add custom connector**, address `https://app.slatebox.com/mcp/apps`, then sign in.
+- In the Claude apps, add the Slatebox connector from [Claude's connector directory](https://claude.ai/directory?q=slatebox) (**Settings → Connectors**), then sign in. It connects to that address.
 - In Claude Code, run `claude mcp add --transport http slatebox https://app.slatebox.com/mcp/apps`, then run `/mcp`, choose `slatebox` and sign in.
 
 ## Connect ChatGPT
@@ -485,7 +487,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.7.18` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.8.1` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
