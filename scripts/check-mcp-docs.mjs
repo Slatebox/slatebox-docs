@@ -58,24 +58,31 @@ test('the prompts and resources are the ones the package serves', () => {
   }
 })
 
-// The Slatebox plugin went live in Claude's plugin directory on 2026-12-14; the connector is still in review. Both
-// Claude pages link the plugin beside the custom-connector step, and neither says the connector is listed. Since plugin
-// 0.2.6 the plugin holds no server, and its skills are written for /mcp/apps: so beside the plugin the address is /mcp/apps.
-test('the Claude plugin: linked beside the custom-connector step, the connector never said to be listed', async () => {
+// Claude's directory (2026-12-16): the Slatebox connector is published in Claude's connector directory, and the Slatebox
+// plugin in its plugin directory (2026-12-14). The Claude steps on the MCP quickstart, Use Slatebox from your agent and
+// Connect Claude to a shared whiteboard find Slatebox in the connector directory, linked, with Add custom connector only
+// as the fallback (every tool, or your own Slatebox). Beside the plugin, the connector comes from that directory. No page
+// says the connector is in review or not listed. Since plugin 0.2.6 the plugin holds no server.
+const CLAUDE_DIRECTORY = 'https://claude.ai/directory?q=slatebox'
+const IN_REVIEW = /\bconnector\b[^.\n]{0,80}\b(still in review|in review|under review|pending (directory )?approval|not (yet )?listed|isn['’]t listed yet)\b|\badd it yourself\b/i
+test('Claude: the connector directory first, the custom connector only as the fallback, the plugin beside it', async () => {
   const plugin = 'https://claude.ai/customize/plugins/id/60024c4a-0427-4e68-850c-b95535c21a3e%40anthropic-plugin-directory'
   const agentPage = await read('Using-Slatebox/use-from-your-agent.md')
+  const claudePage = await read('Using-Slatebox/connect-claude-to-a-whiteboard.md')
+  for (const [name, part] of [['mcp.md', section(page, 'Connect Claude')], ['use-from-your-agent.md', section(agentPage, 'Claude')], ['connect-claude-to-a-whiteboard.md', section(claudePage, 'Claude on the web or the desktop app')]]) {
+    assert.ok(part.includes(`Find **Slatebox** in [Claude's connector directory](${CLAUDE_DIRECTORY}) and choose **Connect**`), name + ': the Claude steps do not find Slatebox in the connector directory, linked')
+    assert.ok(part.indexOf('connector directory') < part.indexOf('**Add custom connector**'), name + ': Add custom connector comes before the connector directory')
+  }
   for (const [name, part] of [['mcp.md', section(page, 'Connect Claude')], ['use-from-your-agent.md', section(agentPage, 'The Slatebox plugin for Claude')]]) {
     assert.ok(part.includes('](' + plugin), name + ': no link to the Slatebox plugin')
     assert.match(part, /plugin directory/, name)
-    assert.match(part, /still in review[^\n]*\*\*Settings → Connectors → Add custom connector\*\*, address `https:\/\/app\.slatebox\.com\/mcp\/apps`, then sign in/, name + ': the custom-connector step beside the plugin does not give /mcp/apps, the address its skills are written for')
+    assert.ok(part.includes(`add the Slatebox connector from [Claude's connector directory](${CLAUDE_DIRECTORY}) (**Settings → Connectors**), then sign in`), name + ': the plugin does not send people to the connector directory for the connector')
     assert.match(part, /claude mcp add --transport http slatebox https:\/\/app\.slatebox\.com\/mcp\/apps`/, name + ': no Claude Code step for the /mcp/apps connector beside the plugin')
   }
-  // Since plugin 0.2.6 the plugin holds only skills and commands (no .mcp.json): it never brings the server.
-  for (const [name, source] of [['mcp.md', page], ['use-from-your-agent.md', agentPage]]) {
+  for (const [name, source] of [['mcp.md', page], ['use-from-your-agent.md', agentPage], ['connect-claude-to-a-whiteboard.md', claudePage]]) {
+    // Since plugin 0.2.6 the plugin holds only skills and commands (no .mcp.json): it never brings the server.
     assert.doesNotMatch(source, /\b(it|plugin) (brings|installs|comes with) (the |its )?(Slatebox |MCP )*server\b|\bbrings (the |its )?(\S+ )?(MCP )?server with it\b|plugin:slatebox:slatebox/i, name + ': says the plugin brings the Slatebox server (it holds only skills and commands since 0.2.6)')
-  }
-  for (const [name, source] of [['mcp.md', page], ['use-from-your-agent.md', agentPage]]) {
-    assert.doesNotMatch(source, /connector[^.\n]{0,40}\b(is|now) (listed|live|available|published) (in|on)\b|(listed|available) in Claude's connectors? directory/i, name + ': says the connector is listed')
+    assert.doesNotMatch(source, IN_REVIEW, name + ': says the Claude connector is in review or not listed (it is in Claude\'s connector directory)')
   }
 })
 
