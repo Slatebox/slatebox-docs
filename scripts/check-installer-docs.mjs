@@ -203,3 +203,17 @@ test('versions-and-updates says the installer pins a recent signed image, and th
   assert.match(versions, /pin a recent signed image by its digest/)
   assert.match(versions, /the updater moves you to the newest release in your update window/)
 })
+
+test('When the installer stops: one entry per reason code the installer links to (packages/slatebox/src/failure.mjs)', () => {
+  // The installer prints https://docs.slatebox.com/installation/install-with-docker/#<code> for each of these.
+  const REASONS = ['docker_missing', 'docker_not_running', 'docker_permission', 'pull_timeout', 'pull_denied', 'disk_full', 'arch_unsupported', 'cpu_unsupported', 'network', 'port_in_use', 'image_invalid', 'unknown']
+  const part = section('Troubleshooting')
+  assert.match(part, /^### When the installer stops$/m)
+  const codes = [...part.matchAll(/^#### `([a-z_]+)`$/gm)].map(m => m[1])
+  assert.deepEqual(codes, REASONS)
+  for (const code of REASONS) {
+    const entry = part.split(/^#### /m).find(s => s.startsWith('`' + code + '`')) ?? ''
+    assert.ok(entry.split('\n').slice(1).join(' ').trim().length > 40, code + ' says what to do')
+  }
+  assert.match(part, /SLATEBOX_PULL_TIMEOUT_MINUTES/)
+})
