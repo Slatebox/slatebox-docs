@@ -58,12 +58,12 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 <tr>
 <td><code>version</code></td>
-<td><code>2.58.1</code></td>
+<td><code>2.59.0</code></td>
 <td>the Slatebox version installed or running</td>
 </tr>
 <tr>
 <td><code>installerVersion</code></td>
-<td><code>0.8.2</code></td>
+<td><code>0.8.3</code></td>
 <td>the installer&#39;s version (not in <code>active</code>)</td>
 </tr>
 <tr>
@@ -93,7 +93,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 </tbody></table>
 <p>A server&#39;s weekly ping looks like this:</p>
-<div class="code" data-label="JSON"><div class="code-label">JSON</div><pre><code class="language-json">{&quot;event&quot;:&quot;active&quot;,&quot;version&quot;:&quot;2.58.1&quot;,&quot;method&quot;:&quot;npx&quot;,&quot;os&quot;:&quot;linux&quot;,&quot;arch&quot;:&quot;x64&quot;,&quot;installId&quot;:&quot;1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70&quot;,&quot;seats&quot;:&quot;2-10&quot;}</code></pre></div><p>The installer keeps its id in <code>~/.slatebox/installs/&lt;name&gt;/telemetry.json</code>; delete the file for a new one. Your server makes its own id and keeps it in its database.</p>
+<div class="code" data-label="JSON"><div class="code-label">JSON</div><pre><code class="language-json">{&quot;event&quot;:&quot;active&quot;,&quot;version&quot;:&quot;2.59.0&quot;,&quot;method&quot;:&quot;npx&quot;,&quot;os&quot;:&quot;linux&quot;,&quot;arch&quot;:&quot;x64&quot;,&quot;installId&quot;:&quot;1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70&quot;,&quot;seats&quot;:&quot;2-10&quot;}</code></pre></div><p>The installer keeps its id in <code>~/.slatebox/installs/&lt;name&gt;/telemetry.json</code>; delete the file for a new one. Your server makes its own id and keeps it in its database.</p>
 <h2 id="what-slatebox-keeps">What Slatebox keeps</h2><ul>
 <li>The fields above, when each ping arrived, and the country Cloudflare names for the request, if any.</li>
 <li>No IP address. The app uses it in memory only, to limit requests. Like any request to app.slatebox.com, it passes through Cloudflare and our web server on the way.</li>
