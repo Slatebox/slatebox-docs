@@ -665,6 +665,58 @@ docker compose exec slatebox slatebox version
 
 With single sign-on on, also see [its troubleshooting](single-sign-on.md#troubleshooting).
 
+### When the installer stops
+
+When `npx slatebox install` or `npx slatebox upgrade` stops, it prints a reason code, one next step and a link to that code here. With `--json`, the `error` event carries `reason`, `next` and `help`.
+
+#### `docker_missing`
+
+Docker is not installed. Install Docker Desktop, OrbStack or Colima on a Mac, or Docker Engine on Linux (`curl -fsSL https://get.docker.com | sudo sh`), start it, then run the same command. On a server over SSH, `--install-docker` installs Docker Engine for you.
+
+#### `docker_not_running`
+
+Docker is installed but not running. Start Docker Desktop or OrbStack, run `colima start`, or run `sudo systemctl start docker`. `docker version` must show a Server section.
+
+#### `docker_permission`
+
+Your user cannot use Docker. Run `sudo usermod -aG docker $USER`, log out and back in, and check that `docker version` works without `sudo`. Rootless Docker works too.
+
+#### `pull_timeout`
+
+The image download did not finish in time (60 minutes by default). Run the same command again: Docker keeps the layers it finished, so it fetches only the rest. On a slow link, give it longer: `SLATEBOX_PULL_TIMEOUT_MINUTES=120 npx slatebox install`. While it downloads, the installer shows how many layers are done. When the link drops, it tries again twice, after 10 and 30 seconds.
+
+#### `pull_denied`
+
+The registry refused the image. The public image needs no login. Run `docker logout ghcr.io` (a stale login is refused), check the `--to` version or `--image` name, then run the same command again. `toomanyrequests` means the registry is limiting requests: wait a few minutes.
+
+#### `disk_full`
+
+Docker ran out of space. The image needs about 1 GB to download and more to unpack; keep at least 5 GB free where Docker keeps images (`docker info --format '{{.DockerRootDir}}'`). `docker system prune` removes images and containers nothing uses. With Docker Desktop, OrbStack or Colima, the space is the virtual machine's disk: raise it in their settings.
+
+#### `arch_unsupported`
+
+Slatebox runs on 64-bit Intel/AMD (`amd64`) or ARM (`arm64`). `docker version --format '{{.Server.Arch}}'` shows what this Docker runs. Use a machine or virtual machine of one of those types.
+
+#### `cpu_unsupported`
+
+The processor cannot run MongoDB 8.0, which Slatebox includes. It needs AVX on Intel/AMD or ARMv8.2-A on ARM. On a virtual machine, pass the host CPU type through (Proxmox: `cpu: host`; QEMU: `-cpu host`). See [What you need](#what-you-need).
+
+#### `network`
+
+This computer could not reach the registry. Check the connection, any proxy and the firewall: the image comes from `ghcr.io` and `pkg-containers.githubusercontent.com` on port 443. `docker pull ghcr.io/slatebox/slatebox:latest` shows the same error on its own. To install without the registry, give `--image-archive <file.tar>`.
+
+#### `port_in_use`
+
+Another program uses the port. Stop it, or choose another with `--port <number>`.
+
+#### `image_invalid`
+
+The image is not a Slatebox image, or its download is damaged. Remove it with `docker image rm <image>` and run the same command again, which downloads it fresh.
+
+#### `unknown`
+
+Run the same command again with `--debug`: it prints each command it runs. Open an issue with that output at [github.com/Slatebox/slatebox/issues](https://github.com/Slatebox/slatebox/issues).
+
 ## What is inside, and its licenses
 
 The Slatebox app, the SlateboxJS engine and the collaboration relay are MIT licensed. The image also carries the app's `enterprise/` folder (integrations such as outside agents, under the Slatebox Enterprise License), on in every install: that license allows free use in any Slatebox install. Integrations and single sign-on need no license. The image also holds other projects under their own licenses, so the image as a whole is not MIT licensed:
