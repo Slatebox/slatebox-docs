@@ -22,7 +22,7 @@ Every Slatebox has a **Feedback** button: Slatebox Cloud and every self-hosted S
 
 You get a line saying where it went. Nothing is sent until you press the button, and nothing you send is posted anywhere on its own.
 
-Not signed in? The **Feedback** button opens the [contact form](https://slatebox.com/contact/), which reaches the same people.
+Not signed in? It works the same way. When you press **Send to Slatebox**, you become a guest, and the slate you are on stays open. If the server takes no guests, the dialog says so and links the [contact form](https://slatebox.com/contact/), which reaches the same people.
 
 ## Say it to Ask Slatebox
 
