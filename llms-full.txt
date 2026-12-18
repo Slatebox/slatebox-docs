@@ -4285,7 +4285,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.8.4` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.8.5` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
@@ -4456,7 +4456,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.8.4
+npm install slatebox-mcp@0.23.7 slatebox@0.8.5
 npx --no-install slatebox help
 ```
 
@@ -6373,8 +6373,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.60.0` | the Slatebox version installed or running |
-| `installerVersion` | `0.8.4` | the installer's version (not in `active`) |
+| `version` | `2.62.0` | the Slatebox version installed or running |
+| `installerVersion` | `0.8.5` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -6384,7 +6384,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.60.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.62.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -7064,6 +7064,58 @@ docker compose exec slatebox slatebox version
 | A restore says the file is not a complete backup | The file is empty or cut short. Back up again and check for `Backup complete`. |
 
 With single sign-on on, also see [its troubleshooting](single-sign-on.md#troubleshooting).
+
+### When the installer stops
+
+When `npx slatebox install` or `npx slatebox upgrade` stops, it prints a reason code, one next step and a link to that code here. With `--json`, the `error` event carries `reason`, `next` and `help`.
+
+#### `docker_missing`
+
+Docker is not installed. Install Docker Desktop, OrbStack or Colima on a Mac, or Docker Engine on Linux (`curl -fsSL https://get.docker.com | sudo sh`), start it, then run the same command. On a server over SSH, `--install-docker` installs Docker Engine for you.
+
+#### `docker_not_running`
+
+Docker is installed but not running. Start Docker Desktop or OrbStack, run `colima start`, or run `sudo systemctl start docker`. `docker version` must show a Server section.
+
+#### `docker_permission`
+
+Your user cannot use Docker. Run `sudo usermod -aG docker $USER`, log out and back in, and check that `docker version` works without `sudo`. Rootless Docker works too.
+
+#### `pull_timeout`
+
+The image download did not finish in time (60 minutes by default). Run the same command again: Docker keeps the layers it finished, so it fetches only the rest. On a slow link, give it longer: `SLATEBOX_PULL_TIMEOUT_MINUTES=120 npx slatebox install`. While it downloads, the installer shows how many layers are done. When the link drops, it tries again twice, after 10 and 30 seconds.
+
+#### `pull_denied`
+
+The registry refused the image. The public image needs no login. Run `docker logout ghcr.io` (a stale login is refused), check the `--to` version or `--image` name, then run the same command again. `toomanyrequests` means the registry is limiting requests: wait a few minutes.
+
+#### `disk_full`
+
+Docker ran out of space. The image needs about 1 GB to download and more to unpack; keep at least 5 GB free where Docker keeps images (`docker info --format '{{.DockerRootDir}}'`). `docker system prune` removes images and containers nothing uses. With Docker Desktop, OrbStack or Colima, the space is the virtual machine's disk: raise it in their settings.
+
+#### `arch_unsupported`
+
+Slatebox runs on 64-bit Intel/AMD (`amd64`) or ARM (`arm64`). `docker version --format '{{.Server.Arch}}'` shows what this Docker runs. Use a machine or virtual machine of one of those types.
+
+#### `cpu_unsupported`
+
+The processor cannot run MongoDB 8.0, which Slatebox includes. It needs AVX on Intel/AMD or ARMv8.2-A on ARM. On a virtual machine, pass the host CPU type through (Proxmox: `cpu: host`; QEMU: `-cpu host`). See [What you need](#what-you-need).
+
+#### `network`
+
+This computer could not reach the registry. Check the connection, any proxy and the firewall: the image comes from `ghcr.io` and `pkg-containers.githubusercontent.com` on port 443. `docker pull ghcr.io/slatebox/slatebox:latest` shows the same error on its own. To install without the registry, give `--image-archive <file.tar>`.
+
+#### `port_in_use`
+
+Another program uses the port. Stop it, or choose another with `--port <number>`.
+
+#### `image_invalid`
+
+The image is not a Slatebox image, or its download is damaged. Remove it with `docker image rm <image>` and run the same command again, which downloads it fresh.
+
+#### `unknown`
+
+Run the same command again with `--debug`: it prints each command it runs. Open an issue with that output at [github.com/Slatebox/slatebox/issues](https://github.com/Slatebox/slatebox/issues).
 
 ## What is inside, and its licenses
 
