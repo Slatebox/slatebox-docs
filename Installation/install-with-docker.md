@@ -477,6 +477,8 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_AUDIT_RETENTION_DAYS` | How many days the [activity log](single-sign-on.md#activity-log) keeps its entries: a whole number of 30 or more, or `0` to keep them until you remove them. Default `365`. 2.2.1 and later. |
 | `SLATEBOX_KEY_ENCRYPTION_KEY` | 32 random bytes in base64, made with `openssl rand -base64 32`. Lets people and teams save their own AI and call keys, encrypted. Keep it for the life of the server and store it with your backups: after a change, saved keys must be added again. |
 | `SLATEBOX_TELEMETRY` | `0` or `off`: the server never sends its weekly anonymous install count. `DO_NOT_TRACK=1` does the same. Default on. [Install count and privacy](install-count-and-privacy.md) |
+| `SLATEBOX_REPO_MAP` | `on`: people can open `/map/<owner>/<repo>` for an architecture map of a public GitHub repository, read from GitHub by your server. Default `off`. Needs 2.66.0 or later. |
+| `SLATEBOX_REPO_MAP_BLOCKED` | Repositories (`owner/repo`) or owners that get no map, separated by commas. |
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
 
