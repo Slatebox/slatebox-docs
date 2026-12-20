@@ -432,6 +432,14 @@ volumes:
 <td><code>0</code> or <code>off</code>: the server never sends its weekly anonymous install count. <code>DO_NOT_TRACK=1</code> does the same. Default on. <a href="/installation/install-count-and-privacy/">Install count and privacy</a></td>
 </tr>
 <tr>
+<td><code>SLATEBOX_REPO_MAP</code></td>
+<td><code>on</code>: people can open <code>/map/&lt;owner&gt;/&lt;repo&gt;</code> for an architecture map of a public GitHub repository, read from GitHub by your server. Default <code>off</code>. Needs 2.66.0 or later.</td>
+</tr>
+<tr>
+<td><code>SLATEBOX_REPO_MAP_BLOCKED</code></td>
+<td>Repositories (<code>owner/repo</code>) or owners that get no map, separated by commas.</td>
+</tr>
+<tr>
 <td><code>SLATEBOX_SETTINGS</code></td>
 <td>A JSON object of further app settings. <code>{&quot;daily&quot;:{&quot;apiKey&quot;:&quot;your-daily-key&quot;}}</code> turns on audio and video calls.</td>
 </tr>
