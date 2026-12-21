@@ -23,7 +23,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>refine_smart_component</code></td>
 <td>Writes</td>
 <td><code>slates:write</code></td>
-<td>Change a smart component or another board you can edit in plain words (&quot;add a Blocked lane that holds three&quot;). The board answers and its change is saved by the board&#39;s own rules. It removes nothing: anything it would remove comes back in <code>held</code> for a person to agree to. Maps are changed with <code>edit_slate</code></td>
+<td>Change a smart component or another board you can edit in plain words (&quot;add a Blocked lane that holds three&quot;). The board answers and its change is saved by the board&#39;s own rules. It removes nothing: anything it would remove comes back in <code>held</code>, unsaved. Maps are changed with <code>edit_slate</code></td>
 </tr>
 <tr>
 <td><code>update_slate_settings</code></td>
@@ -41,7 +41,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>restore_slate_version</code></td>
 <td>Writes</td>
 <td><code>slates:write</code></td>
-<td>Put an earlier version back as one edit. It replaces the notes there now, so a script waits for the person to agree first. The slate keeps its owner, sharing and visibility</td>
+<td>Put an earlier version back as one edit. It replaces the notes there now, so a script is held until it is confirmed. The slate keeps its owner, sharing and visibility</td>
 </tr>
 <tr>
 <td><code>start_live_presentation</code>, <code>move_live_presentation</code>, <code>end_live_presentation</code>, <code>get_live_presentation</code></td>

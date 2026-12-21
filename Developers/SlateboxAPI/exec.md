@@ -108,7 +108,7 @@ Scripts also have three limits of their own:
 
 - **Token management is unreachable.** Scripts cannot list, create or revoke tokens.
 - **Call caps.** At most 64 calls per script.
-- **Some saves wait for you.** See the next section.
+- **Some saves are held until they are confirmed.** See the next section.
 
 ## Saves that wait for confirmation
 

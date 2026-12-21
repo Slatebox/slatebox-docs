@@ -222,7 +222,7 @@ return slatebox.library.fork({ itemId: items[0].id, targetShareId: &#39;YOUR_SHA
 <td><code>unpublish_library_item</code></td>
 </tr>
 </tbody></table>
-<p><code>submit</code> and <code>approve</code> wait for a person&#39;s confirmation when a script or an agent calls them. In the terminal, run any of them through <code>slatebox exec</code>: <a href="/developers/slateboxapi/terminal-and-agents/">Terminal and agents</a></p>
+<p><code>submit</code> and <code>approve</code> are held until they are confirmed when a script or an agent calls them. In the terminal, run any of them through <code>slatebox exec</code>: <a href="/developers/slateboxapi/terminal-and-agents/">Terminal and agents</a></p>
 <div class="code" data-label="Shell"><div class="code-label">Shell</div><pre><code class="language-sh">npx --no-install slatebox exec -e &#39;return slatebox.library.stats({})&#39;
 npx --no-install slatebox exec -e &#39;return slatebox.library.mine({})&#39;
 npx --no-install slatebox describe library</code></pre></div><p> A slate holds up to 8 boards; past that the fork answers <code>409 component_opens_new_slate</code>. When people on the slate have paused its agents, an agent&#39;s fork onto it answers <code>423 agents_paused</code>, as its edits do; so does an agent&#39;s kept refinement of a review copy. <code>slates.applyOperations</code> with an <code>add_component</code> operation also takes <code>library: { itemId }</code> in place of a catalog <code>component</code>.</p>
@@ -230,7 +230,7 @@ npx --no-install slatebox describe library</code></pre></div><p> A slate holds u
 <li><code>POST /library/new/branch</code> (or <code>/library/{itemId}/branch</code> to start from another component) answers the <code>shareId</code> of a private builder slate.</li>
 <li>Grow the board on that slate: chat in the app, or <code>slates.applyOperations</code> with <code>workshop_edits</code>.</li>
 <li><code>POST /library/drafts</code> with <code>shareId</code>, <code>title</code>, <code>summary</code> and <code>category</code> saves it as your own component. You can add it to any slate at once.</li>
-<li><code>POST /library/submissions</code> with <code>kind: &quot;component&quot;</code> and the <code>itemId</code> sends it for review. From a script, the person agrees first.</li>
+<li><code>POST /library/submissions</code> with <code>kind: &quot;component&quot;</code> and the <code>itemId</code> sends it for review. From a script, it is held until it is confirmed.</li>
 </ol>
 <p>A slate or presentation is submitted with <code>kind: &quot;slate&quot;</code> or <code>kind: &quot;presentation&quot;</code> and its <code>shareId</code>. You must own the slate or administer its team. Sending a published item again proposes an update: the published version stays until the update is approved.</p>
 <p>Saving a draft of a published component changes nothing the public reads. Its new details wait beside the published ones (<code>draftMeta</code>, shown only to you) and go public only with an update a reviewer approves. While an update waits for review (<code>submitted</code> or <code>in_review</code>), you can&#39;t save over it or send another; withdraw it first.</p>

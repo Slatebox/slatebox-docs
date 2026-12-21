@@ -61,7 +61,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <li>Deciding needs edit access to the slate and <code>slates:write</code>.</li>
 <li>Only people keep suggestions. An agent&#39;s <code>keep</code> answers <code>403 people_only</code>, for its own suggestions and for any other agent&#39;s.</li>
 <li>An agent can <code>undo</code> only its own actions. Undoing another agent&#39;s action answers <code>403 people_only</code>.</li>
-<li>In an exec script, a <code>keep</code> or <code>undo</code> is held for the person to confirm, because it can remove notes (<code>confirmation_required</code>). <a href="/developers/slateboxapi/exec/">Exec</a></li>
+<li>In an exec script, a <code>keep</code> or <code>undo</code> is held until it is confirmed, because it can remove notes (<code>confirmation_required</code>). <a href="/developers/slateboxapi/exec/">Exec</a></li>
 <li>A kept item that cannot land, such as a change to a note someone deleted, is refused with its reason; the rest are kept.</li>
 <li><code>undo</code> takes back only what that action changed, and only where nobody changed it since. <code>left[]</code> says what stayed and why.</li>
 </ul>

@@ -326,10 +326,10 @@ for slate in res.json()[&quot;slates&quot;]:
 </tr>
 <tr>
 <td><code>DELETE /api/v1/slates/{shareId}</code></td>
-<td>Moves one of your own slates to the trash for 30 days, with its sharing, comments and messages (<code>POST /api/v1/trash/{shareId}/restore</code> brings it back). Only the owner, or the owner of its project, can</td>
+<td>Moves one of your own slates to the trash for 30 days, with its sharing, comments and messages (<code>POST /api/v1/trash/{shareId}/restore</code> brings it back). Only the owner, or the owner of its project, can. Deleting it for good is a person&#39;s step, on the Trash page: <code>DELETE /api/v1/trash</code> and <code>DELETE /api/v1/trash/{shareId}</code> answer every token <code>403 person_required</code></td>
 </tr>
 </tbody></table>
-<p>A delete waits for the person to agree: the first request answers <code>409 confirmation_required</code> with a <code>confirmationId</code>. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
+<p>A delete is held until it is confirmed: the first request answers <code>409 confirmation_required</code> with a <code>confirmationId</code>. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
 <div class="code-tabs" data-tabs><div class="code" data-label="Node.js"><div class="code-label">Node.js</div><pre><code class="language-js">const res = await fetch(`${process.env.SLATEBOX_BASE_URL}/api/v1/slates/${process.env.SLATEBOX_SHARE_ID}/copy`, {
   method: &#39;POST&#39;,
   headers: {

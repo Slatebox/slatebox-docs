@@ -4,7 +4,7 @@ Read https://docs.slatebox.com/Developers/SlateboxAPI/mcp.md first. Ask for the 
 
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/mcp.md.</pre></details><span class="agent-status" role="status"></span></section><div class="prose"><p>Add <code>https://app.slatebox.com/mcp</code> to your assistant as a remote MCP server. It sends you to Slatebox to sign in and choose what it may do, and then it can draw mind maps, flowcharts and project plans on your slates. On your own Slatebox, the address is <code>/mcp</code> on its origin.</p>
 <h2 id="what-your-assistant-gets">What your assistant gets</h2><p><code>exec</code> and <code>describe</code> are always listed. <code>exec</code> runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; <code>describe</code> explains the client: with no input, a short index of its areas and their method names, then the full types for the area or words you ask about. <a href="/developers/slateboxapi/exec/">How exec works</a> · <a href="#learn-the-client-with-describe">Learn the client with describe</a></p>
-<p>There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside <code>exec</code> and <code>describe</code>, the core tools: <code>list_slates</code>, <code>get_slate</code>, <code>create_slate</code>, <code>edit_slate</code>, <code>show_slate</code>, <code>import_mermaid</code>, <code>create_presentation</code>, <code>list_components</code>, <code>search_icons</code>, <code>start_course_build</code> and <code>show_course</code>. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: <code>exec</code> reaches every method and <code>describe</code> lists them. Listing every typed tool would take about 103,000 tokens of your assistant&#39;s context before you type a word; the default list takes about 7,000. To list them all for one connection, add <code>?tools=all</code> to the address: <code>https://app.slatebox.com/mcp?tools=all</code>. <a href="#which-tools-are-listed">Which tools are listed</a></p>
+<p>There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside <code>exec</code> and <code>describe</code>, the core tools: <code>list_slates</code>, <code>get_slate</code>, <code>create_slate</code>, <code>edit_slate</code>, <code>show_slate</code>, <code>import_mermaid</code>, <code>create_presentation</code>, <code>list_components</code>, <code>search_icons</code>, <code>start_course_build</code> and <code>show_course</code>. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: <code>exec</code> reaches every method and <code>describe</code> lists them. Listing every typed tool would take well over 100,000 tokens of your assistant&#39;s context before you type a word; the default list takes about 9,000. To list them all for one connection, add <code>?tools=all</code> to the address: <code>https://app.slatebox.com/mcp?tools=all</code>. <a href="#which-tools-are-listed">Which tools are listed</a></p>
 <table>
 <thead>
 <tr>
@@ -54,7 +54,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>undo_my_edit</code></td>
 <td>Writes</td>
 <td><code>slates:write</code></td>
-<td>Take back your own newest canvas edit on a slate, never anyone else&#39;s; what someone changed since stays and is listed</td>
+<td>On a self-hosted Slatebox whose admin turns on direct edits, and once a person lets the agent edit directly: take back your own newest canvas edit on a slate, never anyone else&#39;s; what someone changed since stays and is listed</td>
 </tr>
 <tr>
 <td><code>redo_my_edit</code></td>
@@ -210,7 +210,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>send_feedback</code></td>
 <td>Writes</td>
 <td>Any token</td>
-<td>Send your idea, problem or question to the Slatebox team (on a self-hosted server, to its admin). Waits for your confirmation</td>
+<td>Send your idea, problem or question to the Slatebox team (on a self-hosted server, to its admin). Held until confirmed; the agent is told to ask you first</td>
 </tr>
 <tr>
 <td><code>draft_smart_component</code></td>
@@ -324,7 +324,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>apply_project_organization</code></td>
 <td>Writes</td>
 <td><code>projects:write</code></td>
-<td>Keep all or some of an Auto-organize proposal: make its folders and move its slates. Waits for your yes</td>
+<td>Keep all or some of an Auto-organize proposal: make its folders and move its slates. Held until confirmed; the agent is told to ask you first</td>
 </tr>
 <tr>
 <td><code>undo_project_organization</code></td>
@@ -519,9 +519,9 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Delete a pending imported team and everything the import wrote</td>
 </tr>
 </tbody></table>
-<p>Every tool has a title and says whether it reads, deletes, repeats safely and reaches outside Slatebox, so your client can ask you before a change. <code>delete_slate</code> and <code>remove_comment</code> wait for your confirmation, as any removal does. <code>update_agent_task</code> is marked as able to delete, because it can cancel someone else&#39;s task, but nothing on the slate is removed. <a href="/developers/slateboxapi/slates/#agent-tasks">Agent tasks</a> <code>undo_my_edit</code> and <code>redo_my_edit</code> are marked as able to delete too, because taking back an edit can remove the notes it added. <code>check_ai_connection</code> saves nothing but reaches the AI provider or address it tests.</p>
+<p>Every tool has a title and says whether it reads, deletes, repeats safely and reaches outside Slatebox, so your client can ask you before a change. <code>delete_slate</code> and <code>remove_comment</code> are held until they are confirmed, as any removal is, and the agent is told to ask you first. <code>update_agent_task</code> is marked as able to delete, because it can cancel someone else&#39;s task, but nothing on the slate is removed. <a href="/developers/slateboxapi/slates/#agent-tasks">Agent tasks</a> <code>undo_my_edit</code> and <code>redo_my_edit</code> are marked as able to delete too, because taking back an edit can remove the notes it added. <code>check_ai_connection</code> saves nothing but reaches the AI provider or address it tests.</p>
 <p><strong>AI settings on Slatebox Cloud.</strong> The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own model key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator&#39;s keys or your own turn them on. So <code>update_ai_settings</code> and <code>check_ai_connection</code> take levels <code>me</code> and <code>team</code> on Cloud too; there an address must be public <code>https</code>. <a href="/using-slatebox/choose-your-ai/#set-it-up-with-an-agent">Choose your AI</a></p>
-<p><strong>Needs</strong> is the permission the tool uses (<a href="#what-happens-when-you-connect">permissions</a>). An app that asks for nothing in particular gets <code>slates:read</code> and <code>slates:write</code>; a tool whose permission your connection lacks is refused at once with <code>insufficient_scope</code>, before anything waits for your confirmation. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for <code>slates:read</code> and <code>slates:write</code> only, so a new connection never carries more. The server&#39;s sign-in metadata lists every permission a tool can need: <code>slates:read</code>, <code>slates:write</code>, <code>slates:share</code>, <code>slates:delete</code>, <code>ai:settings</code>, <code>ai:admin</code>, <code>team:export</code>, <code>team:import</code> and <code>library:review</code>. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: <code>slates:delete</code> is never part of <code>slates:write</code>. A personal token gets the refusal in the tool&#39;s result. <code>exec</code> uses the permissions of the calls its script makes.</p>
+<p><strong>Needs</strong> is the permission the tool uses (<a href="#what-happens-when-you-connect">permissions</a>). An app that asks for nothing in particular is offered <code>slates:read</code>, <code>slates:write</code> and <code>slates:share</code>; a tool whose permission your connection lacks is refused at once with <code>insufficient_scope</code>, before anything is held. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for those three, and you can untick any of them on the consent page. The server&#39;s sign-in metadata lists every permission a tool can need: <code>slates:read</code>, <code>slates:write</code>, <code>slates:share</code>, <code>slates:delete</code>, <code>ai:settings</code>, <code>ai:admin</code>, <code>team:export</code>, <code>team:import</code> and <code>library:review</code>. A tool that needs one of the others is refused until you allow it. Deleting is its own permission: <code>slates:delete</code> is never part of <code>slates:write</code>. A personal token gets the refusal in the tool&#39;s result. <code>exec</code> uses the permissions of the calls its script makes.</p>
 <p><strong>Prompts.</strong> <code>mind_map</code>, <code>flowchart</code>, <code>project_plan</code> and <code>presentation</code> start the matching drawing from a topic, and <code>brainstorm</code> collects ideas on a topic as a mind map the team can add to live. <code>build_course</code> builds a public course on a topic with you, turn by turn, showing the draft and each change in the conversation. <code>install_slatebox</code> walks you through installing your own Slatebox on a machine you choose and ends with the <code>npx slatebox install</code> command to run there, which gives it a team address at <code>https://&lt;name&gt;.slatebox.team</code>; the local server offers it even before you have a token. <a href="/installation/self-hosting/">Run your own Slatebox</a></p>
 <p><strong>Resources.</strong> <code>slatebox://client/slatebox.d.ts</code> (the client&#39;s types), <code>slatebox://client/guide.md</code> (its rules, errors, limits and examples), and any slate you can open as <code>slatebox://slates/{shareId}</code> (JSON) or <code>slatebox://slates/{shareId}/mermaid</code>.</p>
 <h3 id="which-tools-are-listed">Which tools are listed</h3><p>On Slatebox Cloud and a self-hosted Slatebox, one setting picks the list, with three values: <code>core</code> (the default, the core tools above), <code>all</code> (every typed tool) and <code>off</code> (only <code>exec</code> and <code>describe</code>). <code>exec</code> and <code>describe</code> stay in every case, and every typed tool answers by name in every case.</p>
@@ -624,13 +624,13 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>submit_to_library</code></td>
 <td>Writes</td>
 <td><code>slates:share</code></td>
-<td>Send a component, slate or presentation for review. Waits for your confirmation</td>
+<td>Send a component, slate or presentation for review. Held until confirmed; the agent is told to ask you first</td>
 </tr>
 <tr>
 <td><code>library_set_audience</code></td>
 <td>Writes</td>
 <td><code>slates:share</code></td>
-<td>Keep a library item to yourself, share it with your team, or send it for review. Waits for your confirmation</td>
+<td>Keep a library item to yourself, share it with your team, or send it for review. Held until confirmed; the agent is told to ask you first</td>
 </tr>
 <tr>
 <td><code>withdraw_library_item</code></td>
@@ -678,7 +678,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>approve_library_item</code></td>
 <td>Writes</td>
 <td><code>library:review</code></td>
-<td>For administrators: publish the review copy as a new version. Waits for your confirmation</td>
+<td>For administrators: publish the review copy as a new version. Held until confirmed; the agent is told to ask you first</td>
 </tr>
 <tr>
 <td><code>request_library_changes</code></td>
@@ -735,7 +735,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Turn getting more from the Slatebox library on or off</td>
 </tr>
 </tbody></table>
-<p><code>submit_to_library</code> and <code>approve_library_item</code> wait for your confirmation: the first sends your work for review, the second publishes it for everyone. <code>refine_library_item</code> may use AI, from the connection chosen for <strong>Library review and refinement</strong>.</p>
+<p><code>submit_to_library</code> and <code>approve_library_item</code> are held until they are confirmed, and the agent is told to ask you first: the first sends your work for review, the second publishes it for everyone. <code>refine_library_item</code> may use AI, from the connection chosen for <strong>Library review and refinement</strong>.</p>
 <h3 id="more-typed-tools">More typed tools</h3><p>These tools cover classes, courses, projects, rooms, embeds, versions, exports and the rest of the client. They are listed with <code>?tools=all</code> or <code>--typed-tools all</code>, and each one answers by name in every case. The <strong>Does</strong> column is the tool&#39;s title; <code>describe</code> with the tool&#39;s area, such as <code>describe({ area: &quot;classes&quot; })</code>, gives its full types.</p>
 <p>Google Classroom rosters and grades work only on a self-hosted Slatebox whose admin turns Classroom on, not on Slatebox Cloud.</p>
 <table>
@@ -756,8 +756,8 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td><code>print_sign_in_cards</code></td>
 <td>Writes</td>
-<td><code>classes:write</code></td>
-<td>Print sign-in cards</td>
+<td>A person</td>
+<td>Refused for every app, agent and token (<code>person_required</code>): a class&#39;s teacher prints its sign-in cards, on the Classes page in Slatebox</td>
 </tr>
 <tr>
 <td><code>copy_class_forward</code></td>
@@ -769,7 +769,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>add_class</code></td>
 <td>Writes</td>
 <td><code>classes:write</code></td>
-<td>Add a class</td>
+<td>Add a class. The teacher makes its class code on the Classes page</td>
 </tr>
 <tr>
 <td><code>get_class</code></td>
@@ -798,8 +798,8 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td><code>new_class_code</code></td>
 <td>Writes</td>
-<td><code>classes:write</code></td>
-<td>Make a new class code</td>
+<td>A person</td>
+<td>Refused for every app, agent and token (<code>person_required</code>): a class&#39;s teacher makes its code, on the Classes page in Slatebox</td>
 </tr>
 <tr>
 <td><code>set_group_work</code></td>
@@ -1608,8 +1608,8 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td><code>delete_roster_student</code></td>
 <td>Writes</td>
-<td><code>classes:write</code></td>
-<td>Delete a student</td>
+<td>A person</td>
+<td>Refused for every app, agent and token (<code>person_required</code>): whoever oversees a school roster deletes a student for good, on the Classes page in Slatebox</td>
 </tr>
 <tr>
 <td><code>disconnect_roster</code></td>
@@ -1692,14 +1692,14 @@ If your client cannot fetch the documentation, read the same published file at h
 <tr>
 <td><code>delete_slate_for_good</code></td>
 <td>Writes</td>
-<td><code>slates:delete</code></td>
-<td>Delete a slate in the trash for good. It cannot be undone</td>
+<td>A person</td>
+<td>Refused for every app, agent and token (<code>person_required</code>): only a person can delete a slate for good, on the Trash page in Slatebox</td>
 </tr>
 <tr>
 <td><code>empty_trash</code></td>
 <td>Writes</td>
-<td><code>slates:delete</code></td>
-<td>Delete every slate in the trash for good. It cannot be undone</td>
+<td>A person</td>
+<td>Refused for every app, agent and token (<code>person_required</code>): only a person can delete every slate in the trash for good, on the Trash page in Slatebox</td>
 </tr>
 <tr>
 <td><code>restore_slate</code></td>
@@ -1967,11 +1967,11 @@ If your client cannot fetch the documentation, read the same published file at h
 <td><code>live:write</code></td>
 </tr>
 </tbody></table>
-<p>An app that asks for nothing in particular gets <strong>Read slates</strong> and <strong>Create and edit slates</strong>. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on <code>/mcp</code> only and never open <code>/api/v1</code>.</p>
-<p>The app acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation as they do for any script. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
+<p>An app that asks for nothing in particular is offered <strong>Read slates</strong>, <strong>Create and edit slates</strong> and <strong>Manage invitation links on slates I own</strong>; untick any you do not want. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on <code>/mcp</code> only and never open <code>/api/v1</code>.</p>
+<p>The app acts as you: it reaches only the slates you can open, and it is told to ask you before deletes, large rewrites and wider sharing, as any script is. <a href="/developers/slateboxapi/exec/#saves-that-wait-for-confirmation">Saves that wait for confirmation</a></p>
 <h2 id="disconnect-an-app">Disconnect an app</h2><p>Open <strong>Profile → Developer access</strong>. <strong>Connected apps</strong> lists each app with its permissions, when it connected and when it was last used. Choose <strong>Disconnect</strong>: the app&#39;s next request is refused, and it must ask you again.</p>
 <p>An account can have 25 connected apps; they do not count against your personal tokens.</p>
-<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.23.7</code> and <code>slatebox@0.8.9</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
+<h2 id="run-it-on-your-machine">Run it on your machine</h2><p>Install <code>slatebox-mcp</code> when you want the server on your own computer, and <code>slatebox</code> for the <code>slatebox</code> command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install <code>slatebox-mcp@0.23.7</code> and <code>slatebox@0.8.10</code> from npm, then point your client at the executable. <a href="/developers/slateboxapi/terminal-and-agents/#install-the-package">Install the package and CLI</a></p>
 <p>From <code>slatebox-mcp</code> 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (<code>GET /api/v1/client.json</code>). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn&#39;t answer, the package uses its own list. Earlier releases list only their own tools.</p>
 <p>To run Slatebox itself on your own machine, with its own address, use <code>npx slatebox install</code>. <a href="/installation/self-hosting/">Run your own Slatebox</a> · <a href="/developers/slateboxapi/terminal-and-agents/#the-slatebox-command">The <code>slatebox</code> command</a></p>
 <h2 id="guides-on-slateboxcom">Guides on slatebox.com</h2><p>Step-by-step pages for one client or one job: <a href="https://slatebox.com/how-to/whiteboard-for-claude/">a whiteboard for Claude</a>, <a href="https://slatebox.com/how-to/whiteboard-for-cursor/">a whiteboard for Cursor</a> and <a href="https://slatebox.com/how-to/presentation-with-claude/">a presentation with Claude</a>.</p>

@@ -42,7 +42,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 </tbody></table>
 <p>The card has <strong>Send</strong>, <strong>Edit</strong> (opens <strong>Send feedback</strong> with your words, to add a picture or your email), <strong>Dismiss</strong> and <strong>No, do it on the slate</strong> (your words go to the slate as a request instead). No agent call is made.</p>
-<h2 id="let-your-agent-send-it">Let your agent send it</h2><p>Connected agents have the <code>send_feedback</code> tool on the hosted server, <code>slatebox.feedback.send</code> in an exec script, and <code>POST /api/v1/feedback</code>. Every call waits for you to agree first. An agent sends text only: never a picture. <a href="/developers/slateboxapi/mcp/">Agents and MCP</a></p>
+<h2 id="let-your-agent-send-it">Let your agent send it</h2><p>Connected agents have the <code>send_feedback</code> tool on the hosted server, <code>slatebox.feedback.send</code> in an exec script, and <code>POST /api/v1/feedback</code>. Every call is held until it is confirmed, and the agent is told to ask you first. An agent sends text only: never a picture. <a href="/developers/slateboxapi/mcp/">Agents and MCP</a></p>
 <div class="code" data-label="Request"><div class="code-label">Request</div><pre><code class="language-json">{ &quot;text&quot;: &quot;A legend for the line colors&quot;, &quot;kind&quot;: &quot;idea&quot;, &quot;contactOk&quot;: false }</code></pre></div><h2 id="on-a-self-hosted-slatebox">On a self-hosted Slatebox</h2><p>You choose where it goes:</p>
 <table>
 <thead>

@@ -34,7 +34,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.8.9
+npm install slatebox-mcp@0.23.7 slatebox@0.8.10
 npx --no-install slatebox help
 ```
 
@@ -525,7 +525,7 @@ npx --no-install slatebox exec invite.js --intent "Invite an editor to the backf
 
 <!-- /tabs -->
 
-Granting access waits for you: the CLI asks `Save anyway? [y/N]`, and the other tabs return `confirmation_required` for you to confirm. You get the invitation `url` for the reviewer and an `inviteId` for your records. Issuing a different role changes the slate's single unlisted link for everyone using it.
+Granting access is held until it is confirmed: the CLI asks `Save anyway? [y/N]`, and the other tabs return `confirmation_required`. You get the invitation `url` for the reviewer and an `inviteId` for your records. Issuing a different role changes the slate's single unlisted link for everyone using it.
 
 When the review ends, withdraw the link with the `inviteId` you kept. Withdrawing also waits for confirmation, and the slate becomes private again; private team grants still apply.
 

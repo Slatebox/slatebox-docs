@@ -272,7 +272,7 @@ return { ok: check.ok, tools: check.tools, message: check.message }</code></pre>
 })
 const check = await slatebox.ai.check({ level: &quot;me&quot;, name: &quot;desk-model&quot; })
 const result: { ok: boolean; tools: string; message: string } = { ok: check.ok, tools: check.tools, message: check.message }
-return result</code></pre></div></div><p>Exec holds <code>ai.update</code> for your confirmation, because it changes where your slates are sent. <a href="/developers/slateboxapi/exec/">How exec works</a></p>
+return result</code></pre></div></div><p>Exec holds <code>ai.update</code> for confirmation, because it changes where your slates are sent. <a href="/developers/slateboxapi/exec/">How exec works</a></p>
 <p>Exec keeps a run&#39;s code, so send a key through <code>PUT /api/v1/ai</code> instead of writing it into a script. This adds a cloud provider and uses it for reading images:</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="Node.js"><div class="code-label">Node.js</div><pre><code class="language-js">const res = await fetch(`${process.env.SLATEBOX_BASE_URL}/api/v1/ai`, {
   method: &#39;PUT&#39;,

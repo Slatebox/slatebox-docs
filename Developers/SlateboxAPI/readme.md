@@ -96,7 +96,7 @@ The canvas, exec scripts and the HTTP API work on the same saved slate. Each cli
 | Create an invitation from **Share** | `slatebox.slates.issueInvite({ shareId, role })` | `POST /slates/{shareId}/invite` |
 | Withdraw that link | `slatebox.slates.revokeInvite({ shareId, inviteId })` | `DELETE /slates/{shareId}/invite/{inviteId}` |
 
-Preview against the current revision, then save with the same revision. In a script, issuing or withdrawing an invitation waits for your confirmation.
+Preview against the current revision, then save with the same revision. In a script, issuing or withdrawing an invitation is held until it is confirmed.
 
 An invitation link grants access to one slate. To add a named teammate, use **Manage team** in the app; to start a live session, use **Presentation options → Present to everyone here**. [Run the backfill review](../../Examples/review-a-backfill.md) · [Install the package and CLI](terminal-and-agents.md) · [Work with a team](../../Using-Slatebox/readme.md#work-with-a-team)
 

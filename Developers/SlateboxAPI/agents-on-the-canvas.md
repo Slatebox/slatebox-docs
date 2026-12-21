@@ -40,7 +40,7 @@ When an agent edits a slate's canvas, the edit is not saved: it appears live on 
 - Deciding needs edit access to the slate and `slates:write`.
 - Only people keep suggestions. An agent's `keep` answers `403 people_only`, for its own suggestions and for any other agent's.
 - An agent can `undo` only its own actions. Undoing another agent's action answers `403 people_only`.
-- In an exec script, a `keep` or `undo` is held for the person to confirm, because it can remove notes (`confirmation_required`). [Exec](exec.md)
+- In an exec script, a `keep` or `undo` is held until it is confirmed, because it can remove notes (`confirmation_required`). [Exec](exec.md)
 - A kept item that cannot land, such as a change to a note someone deleted, is refused with its reason; the rest are kept.
 - `undo` takes back only what that action changed, and only where nobody changed it since. `left[]` says what stayed and why.
 
