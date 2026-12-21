@@ -26,13 +26,17 @@ With no connection, **My slates** lists your slates under **On this device**. A 
 
 Only your own changes are sent. A teammate's notes, words and moves made while you were offline stay as they are. If the same note's words were changed on both sides, one version wins on everyone's screen.
 
+If the server is busy or has a fault when you come back, your changes stay on the slate and in this browser, and Slatebox keeps trying until they are saved. If you may no longer edit the slate, or it was deleted, the page says so and **Download** gives you a copy of what you wrote. A slate deleted for good stays deleted: nothing is saved at its address again.
+
 ## Installing is optional
 
 Slatebox never asks you to install it, and offline works the same without it. If you want Slatebox in its own window, from your dock, taskbar or Start menu, open **Help and support** in Chrome or Edge on a computer and choose **Install app**. It is listed only when your browser can install Slatebox. You can also install from the browser's address bar. On a phone, use the Slatebox mobile app.
 
 ## Privacy
 
-Slates kept for offline use stay in this browser, for the account that opened them. Signing out removes every kept slate and every change that waits. Nothing is kept inside another site's page, such as an embed.
+Slates kept for offline use stay in this browser, for the account that opened them. So that a recent slate shows its name at once, this browser also keeps the names of your last 12 slates, for at most 30 days.
+
+Signing out saves changes that still wait first. If they cannot be saved, Slatebox asks before it deletes them. Then every kept slate and name is removed, also with no connection. When someone else signs in on the same browser without a sign-out before, your kept slates and names go; changes not saved yet stay for you alone. On a shared computer, sign out. Nothing is kept inside another site's page, such as an embed.
 
 ## On a self-hosted Slatebox
 
