@@ -2820,13 +2820,17 @@ With no connection, **My slates** lists your slates under **On this device**. A 
 
 Only your own changes are sent. A teammate's notes, words and moves made while you were offline stay as they are. If the same note's words were changed on both sides, one version wins on everyone's screen.
 
+If the server is busy or has a fault when you come back, your changes stay on the slate and in this browser, and Slatebox keeps trying until they are saved. If you may no longer edit the slate, or it was deleted, the page says so and **Download** gives you a copy of what you wrote. A slate deleted for good stays deleted: nothing is saved at its address again.
+
 ## Installing is optional
 
 Slatebox never asks you to install it, and offline works the same without it. If you want Slatebox in its own window, from your dock, taskbar or Start menu, open **Help and support** in Chrome or Edge on a computer and choose **Install app**. It is listed only when your browser can install Slatebox. You can also install from the browser's address bar. On a phone, use the Slatebox mobile app.
 
 ## Privacy
 
-Slates kept for offline use stay in this browser, for the account that opened them. Signing out removes every kept slate and every change that waits. Nothing is kept inside another site's page, such as an embed.
+Slates kept for offline use stay in this browser, for the account that opened them. So that a recent slate shows its name at once, this browser also keeps the names of your last 12 slates, for at most 30 days.
+
+Signing out saves changes that still wait first. If they cannot be saved, Slatebox asks before it deletes them. Then every kept slate and name is removed, also with no connection. When someone else signs in on the same browser without a sign-out before, your kept slates and names go; changes not saved yet stay for you alone. On a shared computer, sign out. Nothing is kept inside another site's page, such as an embed.
 
 ## On a self-hosted Slatebox
 
@@ -4285,7 +4289,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.8.8` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.8.9` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
@@ -4456,7 +4460,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.8.8
+npm install slatebox-mcp@0.23.7 slatebox@0.8.9
 npx --no-install slatebox help
 ```
 
@@ -6373,8 +6377,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.66.0` | the Slatebox version installed or running |
-| `installerVersion` | `0.8.8` | the installer's version (not in `active`) |
+| `version` | `2.67.1` | the Slatebox version installed or running |
+| `installerVersion` | `0.8.9` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -6384,7 +6388,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.66.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.67.1","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
