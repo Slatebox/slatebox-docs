@@ -70,7 +70,7 @@ claude mcp add --transport http slatebox https://app.slatebox.com/mcp \
 
 Open the link and share the slate. Teammates edit it with Claude at the same time. Claude shows up as a named pointer with its plan as a checklist. When Claude changes a slate someone else has open, its changes arrive as suggestions that anyone who can edit keeps or discards. [Keep or discard what agents suggest](agent-suggestions.md)
 
-Claude acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation.
+Claude acts as you: it reaches only the slates you can open, and it is told to ask you before deletes, large rewrites and wider sharing.
 
 On your own Slatebox, use `/mcp` on its address instead, such as `https://boards.example.com/mcp`. <!-- feature:self-host -->[Self-host a whiteboard with single sign-on](../Installation/self-hosted-whiteboard-with-sso.md)<!-- /feature:self-host --><!-- feature:!self-host -->[Run your own Slatebox](../Installation/self-hosting.md)<!-- /feature:!self-host -->
 

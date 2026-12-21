@@ -356,3 +356,15 @@ test('the guides are not published before the exec packages are on npm', async t
   })
 
 })
+
+// A held change is saved when it is confirmed, so a page says that it is held, not that it waits for a person. Two things
+// do wait for one and may say so: the Slatebox agent's own tasks, and approval cards for changes outside Slatebox.
+test('an agent\'s delete, rewrite or wider sharing is said to be held until it is confirmed', async () => {
+  const { readFile, readdir } = await import('node:fs/promises')
+  const promise = /wait(s)? for (your|a person's|the person's) (confirmation|yes)|waits? for (you|the person|a person) to agree|(delet|remov)[^.|\n]{0,60}waits? for (you|your|a person|the person)\b/i
+  for (const old of ['deletes, large rewrites and wider sharing wait for your confirmation', 'Waits for your yes', 'A delete waits for the person to agree']) assert.match(old, promise)
+  const root = new URL('../', import.meta.url)
+  for (const folder of ['Using-Slatebox', 'Developers', 'Examples', 'Installation'])
+    for (const file of (await readdir(new URL(folder + '/', root), { recursive: true })).filter((name) => name.endsWith('.md')))
+      assert.doesNotMatch(await readFile(new URL(folder + '/' + file, root), 'utf8'), promise, folder + '/' + file)
+})

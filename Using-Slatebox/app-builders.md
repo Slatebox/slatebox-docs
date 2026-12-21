@@ -43,7 +43,7 @@ When the agent changes a slate someone else is on, its edits arrive as suggestio
 
 ## Good to know
 
-- The connection belongs to you: the agent reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation.
+- The connection belongs to you: the agent reaches only the slates you can open, and it is told to ask you before deletes, large rewrites and wider sharing.
 - The builders use Slatebox while you chat with their agent. The app you publish does not get your Slatebox connection.
 - To disconnect, remove Slatebox in the builder's connector settings, and choose **Disconnect** beside it in Slatebox under **Profile → Developer access → Connected apps**.
 

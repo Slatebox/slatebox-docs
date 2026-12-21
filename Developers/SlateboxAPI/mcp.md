@@ -15,7 +15,7 @@ Add `https://app.slatebox.com/mcp` to your assistant as a remote MCP server. It 
 
 `exec` and `describe` are always listed. `exec` runs a short script against the typed Slatebox client, so one call can read a slate, decide and save; `describe` explains the client: with no input, a short index of its areas and their method names, then the full types for the area or words you ask about. [How exec works](exec.md) · [Learn the client with describe](#learn-the-client-with-describe)
 
-There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons`, `start_course_build` and `show_course`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take about 103,000 tokens of your assistant's context before you type a word; the default list takes about 7,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
+There is one typed tool per client method, generated from the same contract as the client. Each typed tool is an exec script of one call, so it meets the same checks, holds and audit record as a script. By default the server lists about ten of them beside `exec` and `describe`, the core tools: `list_slates`, `get_slate`, `create_slate`, `edit_slate`, `show_slate`, `import_mermaid`, `create_presentation`, `list_components`, `search_icons`, `start_course_build` and `show_course`. Every tool in the tables below answers when your assistant calls it by name, listed or not, so nothing is out of reach: `exec` reaches every method and `describe` lists them. Listing every typed tool would take well over 100,000 tokens of your assistant's context before you type a word; the default list takes about 9,000. To list them all for one connection, add `?tools=all` to the address: `https://app.slatebox.com/mcp?tools=all`. [Which tools are listed](#which-tools-are-listed)
 
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `list_slates` | Reads | `slates:read` | List your slates, or your team's that you may open, newest first, with each one's link |
 | `get_slate` | Reads | `slates:read` | Read a slate's notes, lines, boards, comments and revision |
 | `edit_slate` | Writes | `slates:write` | Add, change, connect, lay out or remove notes and lines, and edit boards; `mode: "preview"` saves nothing |
-| `undo_my_edit` | Writes | `slates:write` | Take back your own newest canvas edit on a slate, never anyone else's; what someone changed since stays and is listed |
+| `undo_my_edit` | Writes | `slates:write` | On a self-hosted Slatebox whose admin turns on direct edits, and once a person lets the agent edit directly: take back your own newest canvas edit on a slate, never anyone else's; what someone changed since stays and is listed |
 | `redo_my_edit` | Writes | `slates:write` | Make again the edit you last undid, if you have made no edit on that slate since |
 | `decide_suggestions` | Writes | `slates:write` | Keep or discard what an agent suggested on a slate, or undo one agent action that was kept |
 | `add_media_note` | Writes | `slates:write` | Add a YouTube, Vimeo or Loom video to a slate as a note that plays in place when pressed |
@@ -51,7 +51,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `get_component` | Reads | `slates:read` | Read one board or starter in full |
 | `check_board_move` | Reads | `slates:read` | Check whether a card may move to a lane, and why not, without moving it |
 | `show_slate` | Reads | `slates:read` | Show a slate to you in the conversation, with a link that opens it in Slatebox |
-| `send_feedback` | Writes | Any token | Send your idea, problem or question to the Slatebox team (on a self-hosted server, to its admin). Waits for your confirmation |
+| `send_feedback` | Writes | Any token | Send your idea, problem or question to the Slatebox team (on a self-hosted server, to its admin). Held until confirmed; the agent is told to ask you first |
 | `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft` |
 | `list_signed_off_versions` | Reads | `slates:read` | List a slate's signed-off versions: who signed each off and when, and whether the slate as saved now is signed off |
 | `get_signed_off_version` | Reads | `slates:read` | Check one signed-off version: its hash, who signed it off and when, and whether its chain of sign-offs checks out |
@@ -70,7 +70,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `set_project_view` | Writes | `projects:write` | Choose grid, list or large pictures, the sort and the folder tree for one of your projects |
 | `propose_project_organization` | Writes | `projects:write` | Ask the agent to propose folders and moves for one of your projects. Nothing moves until a person keeps it |
 | `get_project_organization` | Reads | `projects:read` | Read a project's Auto-organize proposals, and whether a kept one can still be undone |
-| `apply_project_organization` | Writes | `projects:write` | Keep all or some of an Auto-organize proposal: make its folders and move its slates. Waits for your yes |
+| `apply_project_organization` | Writes | `projects:write` | Keep all or some of an Auto-organize proposal: make its folders and move its slates. Held until confirmed; the agent is told to ask you first |
 | `undo_project_organization` | Writes | `projects:write` | Put back the slates a kept Auto-organize moved, within 30 days, and remove the folders it made if empty |
 | `get_project_sharing` | Reads | `projects:share` | See who can open a project, with each person's, team's and the link's role |
 | `share_project` | Writes | `projects:share` | Share a project with a person, your team or anyone with the link, at a role, or take access away |
@@ -104,11 +104,11 @@ There is one typed tool per client method, generated from the same contract as t
 | `invite_team_import_person` | Writes | `team:import` | Email one person from a confirmed import whose address you have checked |
 | `discard_team_import` | Writes | `team:import` | Delete a pending imported team and everything the import wrote |
 
-Every tool has a title and says whether it reads, deletes, repeats safely and reaches outside Slatebox, so your client can ask you before a change. `delete_slate` and `remove_comment` wait for your confirmation, as any removal does. `update_agent_task` is marked as able to delete, because it can cancel someone else's task, but nothing on the slate is removed. [Agent tasks](slates.md#agent-tasks) `undo_my_edit` and `redo_my_edit` are marked as able to delete too, because taking back an edit can remove the notes it added. `check_ai_connection` saves nothing but reaches the AI provider or address it tests.
+Every tool has a title and says whether it reads, deletes, repeats safely and reaches outside Slatebox, so your client can ask you before a change. `delete_slate` and `remove_comment` are held until they are confirmed, as any removal is, and the agent is told to ask you first. `update_agent_task` is marked as able to delete, because it can cancel someone else's task, but nothing on the slate is removed. [Agent tasks](slates.md#agent-tasks) `undo_my_edit` and `redo_my_edit` are marked as able to delete too, because taking back an edit can remove the notes it added. `check_ai_connection` saves nothing but reaches the AI provider or address it tests.
 
 **AI settings on Slatebox Cloud.** The canvas is free. On Slatebox Cloud, everyone gets a few free agent requests a day; past them, agent features come with Slatebox Pro, or use your own model key and spend no Slatebox credits; on a self-hosted Slatebox, the administrator's keys or your own turn them on. So `update_ai_settings` and `check_ai_connection` take levels `me` and `team` on Cloud too; there an address must be public `https`. [Choose your AI](../../Using-Slatebox/choose-your-ai.md#set-it-up-with-an-agent)
 
-**Needs** is the permission the tool uses ([permissions](#what-happens-when-you-connect)). An app that asks for nothing in particular gets `slates:read` and `slates:write`; a tool whose permission your connection lacks is refused at once with `insufficient_scope`, before anything waits for your confirmation. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for `slates:read` and `slates:write` only, so a new connection never carries more. The server's sign-in metadata lists every permission a tool can need: `slates:read`, `slates:write`, `slates:share`, `slates:delete`, `ai:settings`, `ai:admin`, `team:export`, `team:import` and `library:review`. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: `slates:delete` is never part of `slates:write`. A personal token gets the refusal in the tool's result. `exec` uses the permissions of the calls its script makes.
+**Needs** is the permission the tool uses ([permissions](#what-happens-when-you-connect)). An app that asks for nothing in particular gets `slates:read` and `slates:write`; a tool whose permission your connection lacks is refused at once with `insufficient_scope`, before anything is held. A signed-in app gets that refusal as HTTP 403 naming the permission to ask for, so it can send you back to the consent page for it; the refusal text asks you to reconnect the app and allow that permission. The 401 that starts sign-in asks for `slates:read` and `slates:write` only, so a new connection never carries more. The server's sign-in metadata lists every permission a tool can need: `slates:read`, `slates:write`, `slates:share`, `slates:delete`, `ai:settings`, `ai:admin`, `team:export`, `team:import` and `library:review`. A tool that needs one of the others asks for it when you first use it. Deleting is its own permission: `slates:delete` is never part of `slates:write`. A personal token gets the refusal in the tool's result. `exec` uses the permissions of the calls its script makes.
 
 **Prompts.** `mind_map`, `flowchart`, `project_plan` and `presentation` start the matching drawing from a topic, and `brainstorm` collects ideas on a topic as a mind map the team can add to live. `build_course` builds a public course on a topic with you, turn by turn, showing the draft and each change in the conversation.<!-- feature:self-host --> `install_slatebox` walks you through installing your own Slatebox on a machine you choose and ends with the `npx slatebox install` command to run there, which gives it a team address at `https://<name>.slatebox.team`; the local server offers it even before you have a token. [Run your own Slatebox](../../Installation/self-hosting.md)<!-- /feature:self-host -->
 
@@ -154,8 +154,8 @@ The hosted server and the local package also list the shared library's tools, ge
 | `use_library_item` | Writes | `slates:write` | Copy a library slate or presentation, or add a component to a new slate or beside a slate's boards; `mode: "preview"` saves nothing |
 | `branch_library_component` | Writes | `slates:write` | Start your own component on a private builder slate, from scratch or from a copy of another |
 | `save_library_draft` | Writes | `slates:write` | Save the board on your builder slate as your own component |
-| `submit_to_library` | Writes | `slates:share` | Send a component, slate or presentation for review. Waits for your confirmation |
-| `library_set_audience` | Writes | `slates:share` | Keep a library item to yourself, share it with your team, or send it for review. Waits for your confirmation |
+| `submit_to_library` | Writes | `slates:share` | Send a component, slate or presentation for review. Held until confirmed; the agent is told to ask you first |
+| `library_set_audience` | Writes | `slates:share` | Keep a library item to yourself, share it with your team, or send it for review. Held until confirmed; the agent is told to ask you first |
 | `withdraw_library_item` | Writes | `slates:write` | Take back a submission, or take your published item out |
 | `discard_library_draft` | Writes | `slates:write` | Delete one of your own drafts |
 | `comment_on_library_item` | Writes | `slates:write` | Write in an item's review thread, as its author or a reviewer |
@@ -163,7 +163,7 @@ The hosted server and the local package also list the shared library's tools, ge
 | `open_library_review` | Writes | `library:review` | For administrators: make a private review copy of a submission |
 | `refine_library_item` | Writes | `library:review` | For administrators: ask for a change in plain words; `mode: "preview"` shows it first. May use AI |
 | `update_library_item` | Writes | `library:review` | For administrators: change an item's title, summary, description, category or search words |
-| `approve_library_item` | Writes | `library:review` | For administrators: publish the review copy as a new version. Waits for your confirmation |
+| `approve_library_item` | Writes | `library:review` | For administrators: publish the review copy as a new version. Held until confirmed; the agent is told to ask you first |
 | `request_library_changes` | Writes | `library:review` | For administrators: send a submission back to its author with a message |
 | `reject_library_item` | Writes | `library:review` | For administrators: turn a submission down with the reason |
 | `unpublish_library_item` | Writes | `library:review` | For administrators: take a published item out of the library, with a message |
@@ -174,7 +174,7 @@ The hosted server and the local package also list the shared library's tools, ge
 | `list_remote_library` | Reads | `slates:read` | Browse the Slatebox library from this server |
 | `set_library_sync` | Writes | `library:review` | Turn getting more from the Slatebox library on or off |
 
-`submit_to_library` and `approve_library_item` wait for your confirmation: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
+`submit_to_library` and `approve_library_item` are held until they are confirmed, and the agent is told to ask you first: the first sends your work for review, the second publishes it for everyone. `refine_library_item` may use AI, from the connection chosen for **Library review and refinement**.
 
 ### More typed tools
 
@@ -476,7 +476,7 @@ A client without sign-in sends a personal token instead. Create one in **Profile
 
 An app that asks for nothing in particular gets **Read slates** and **Create and edit slates**. Each access token lasts 1 hour and the app renews it itself; a connection unused for 30 days lapses, and the app asks you again. These sign-in tokens work on `/mcp` only and never open `/api/v1`.
 
-The app acts as you: it reaches only the slates you can open, and deletes, large rewrites and wider sharing wait for your confirmation as they do for any script. [Saves that wait for confirmation](exec.md#saves-that-wait-for-confirmation)
+The app acts as you: it reaches only the slates you can open, and it is told to ask you before deletes, large rewrites and wider sharing, as any script is. [Saves that wait for confirmation](exec.md#saves-that-wait-for-confirmation)
 
 ## Disconnect an app
 

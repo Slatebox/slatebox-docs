@@ -97,7 +97,7 @@ Each operation is one server method, so the app, the HTTP API, exec, the MCP ser
 | `POST /library/review/{itemId}/reject` | `slatebox.library.review.reject` | `reject_library_item` |
 | `POST /library/review/{itemId}/unpublish` | `slatebox.library.review.unpublish` | `unpublish_library_item` |
 
-`submit` and `approve` wait for a person's confirmation when a script or an agent calls them. In the terminal, run any of them through `slatebox exec`: [Terminal and agents](terminal-and-agents.md)
+`submit` and `approve` are held until they are confirmed when a script or an agent calls them. In the terminal, run any of them through `slatebox exec`: [Terminal and agents](terminal-and-agents.md)
 
 ```sh
 npx --no-install slatebox exec -e 'return slatebox.library.stats({})'
@@ -111,7 +111,7 @@ npx --no-install slatebox describe library
 1. `POST /library/new/branch` (or `/library/{itemId}/branch` to start from another component) answers the `shareId` of a private builder slate.
 2. Grow the board on that slate: chat in the app, or `slates.applyOperations` with `workshop_edits`.
 3. `POST /library/drafts` with `shareId`, `title`, `summary` and `category` saves it as your own component. You can add it to any slate at once.
-4. `POST /library/submissions` with `kind: "component"` and the `itemId` sends it for review. From a script, the person agrees first.
+4. `POST /library/submissions` with `kind: "component"` and the `itemId` sends it for review. From a script, it is held until it is confirmed.
 
 A slate or presentation is submitted with `kind: "slate"` or `kind: "presentation"` and its `shareId`. You must own the slate or administer its team. Sending a published item again proposes an update: the published version stays until the update is approved.
 

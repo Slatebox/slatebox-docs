@@ -241,7 +241,7 @@ return result
 
 <!-- /tabs -->
 
-Exec holds `ai.update` for your confirmation, because it changes where your slates are sent. [How exec works](../Developers/SlateboxAPI/exec.md)
+Exec holds `ai.update` for confirmation, because it changes where your slates are sent. [How exec works](../Developers/SlateboxAPI/exec.md)
 
 Exec keeps a run's code, so send a key through `PUT /api/v1/ai` instead of writing it into a script. This adds a cloud provider and uses it for reading images:
 

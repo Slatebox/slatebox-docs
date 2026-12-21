@@ -35,7 +35,7 @@ The card has **Send**, **Edit** (opens **Send feedback** with your words, to add
 
 ## Let your agent send it
 
-Connected agents have the `send_feedback` tool on the hosted server, `slatebox.feedback.send` in an exec script, and `POST /api/v1/feedback`. Every call waits for you to agree first. An agent sends text only: never a picture. [Agents and MCP](../Developers/SlateboxAPI/mcp.md)
+Connected agents have the `send_feedback` tool on the hosted server, `slatebox.feedback.send` in an exec script, and `POST /api/v1/feedback`. Every call is held until it is confirmed, and the agent is told to ask you first. An agent sends text only: never a picture. [Agents and MCP](../Developers/SlateboxAPI/mcp.md)
 
 ```json Request
 { "text": "A legend for the line colors", "kind": "idea", "contactOk": false }
