@@ -185,14 +185,14 @@ Google Classroom rosters and grades work only on a self-hosted Slatebox whose ad
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
 | `add_class_students` | Writes | `classes:write` | Add students to a class |
-| `print_sign_in_cards` | Writes | `classes:write` | Print sign-in cards |
+| `print_sign_in_cards` | Writes | A person | Refused for every app, agent and token (`person_required`): a class's teacher prints its sign-in cards, on the Classes page in Slatebox |
 | `copy_class_forward` | Writes | `classes:write` | Copy a class to a new term |
-| `add_class` | Writes | `classes:write` | Add a class |
+| `add_class` | Writes | `classes:write` | Add a class. The teacher makes its class code on the Classes page |
 | `get_class` | Reads | `classes:read` | Get a class |
 | `list_classes` | Reads | `classes:read` | List your classes |
 | `read_roster_photo` | Writes | `classes:write` | Read a roster picture |
 | `remove_class_student` | Writes | `classes:write` | Remove a student from a class |
-| `new_class_code` | Writes | `classes:write` | Make a new class code |
+| `new_class_code` | Writes | A person | Refused for every app, agent and token (`person_required`): a class's teacher makes its code, on the Classes page in Slatebox |
 | `set_group_work` | Writes | `classes:write` | Turn group work on or off |
 | `list_classroom_classes` | Reads | `slates:read` | List the person's Google Classroom classes |
 | `disconnect_classroom` | Writes | `slates:write` | Disconnect Google Classroom |
@@ -327,7 +327,7 @@ Google Classroom rosters and grades work only on a self-hosted Slatebox whose ad
 | `rotate_room_code` | Writes | `slates:write` | New room code |
 | `show_room_join_card` | Writes | `slates:write` | Show the join card |
 | `unlock_room` | Writes | `slates:write` | Unlock a room |
-| `delete_roster_student` | Writes | `classes:write` | Delete a student |
+| `delete_roster_student` | Writes | A person | Refused for every app, agent and token (`person_required`): whoever oversees a school roster deletes a student for good, on the Classes page in Slatebox |
 | `disconnect_roster` | Writes | `classes:write` | Disconnect a school roster |
 | `export_roster` | Reads | `classes:read` | Export a school roster |
 | `upload_roster_file` | Writes | `classes:write` | Upload a OneRoster file |
@@ -342,7 +342,7 @@ Google Classroom rosters and grades work only on a self-hosted Slatebox whose ad
 | `set_slate_parent` | Writes | `slates:write` | Set a slate's parent |
 | `list_trash` | Reads | `slates:read` | List the trash |
 | `delete_slate_for_good` | Writes | A person | Refused for every app, agent and token (`person_required`): only a person can delete a slate for good, on the Trash page in Slatebox |
-| `empty_trash` | Writes | A person | Refused for every app, agent and token (`person_required`): only a person can empty the trash, on the Trash page in Slatebox |
+| `empty_trash` | Writes | A person | Refused for every app, agent and token (`person_required`): only a person can delete every slate in the trash for good, on the Trash page in Slatebox |
 | `restore_slate` | Writes | `slates:delete` | Bring a slate back from the trash, with its sharing and comments |
 | `get_slate_version` | Reads | `slates:read` | Read an earlier version |
 | `list_slate_versions` | Reads | `slates:read` | List a slate's recent versions |
