@@ -35,6 +35,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - How do I connect Zapier or n8n? [Connect Zapier and n8n](https://docs.slatebox.com/Using-Slatebox/zapier-and-n8n.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/zapier-and-n8n.md)
 - How do I prove which version of a diagram was reviewed? [Signed-off diagram versions](https://docs.slatebox.com/Using-Slatebox/signed-off-versions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/signed-off-versions.md)
 - How do I keep a slate up to date from my team's tools? [Recipes that keep slates up to date](https://docs.slatebox.com/Using-Slatebox/recipes.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/recipes.md)
+- What happens to a class when my school roster changes? [Keep classes in step with your school roster](https://docs.slatebox.com/Using-Slatebox/school-rosters.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/school-rosters.md)
 - Does Slatebox work offline? [Work offline](https://docs.slatebox.com/Using-Slatebox/offline-and-install.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/offline-and-install.md)
 
 ## Using Slatebox
@@ -52,6 +53,7 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 - [Import draw.io or Visio into a shared canvas](https://docs.slatebox.com/Using-Slatebox/import-drawio-into-a-shared-canvas.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/import-drawio-into-a-shared-canvas.md)
 - [Import from draw.io, Visio, Lucidchart and more](https://docs.slatebox.com/Using-Slatebox/import-diagrams.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/import-diagrams.md)
 - [Invite an outside agent onto a slate](https://docs.slatebox.com/Using-Slatebox/invite-agents.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/invite-agents.md)
+- [Keep classes in step with your school roster](https://docs.slatebox.com/Using-Slatebox/school-rosters.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/school-rosters.md)
 - [Keep or discard what agents suggest](https://docs.slatebox.com/Using-Slatebox/agent-suggestions.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/agent-suggestions.md)
 - [Linear roadmap and cycle boards](https://docs.slatebox.com/Using-Slatebox/linear-boards.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/linear-boards.md)
 - [Recipes that keep slates up to date](https://docs.slatebox.com/Using-Slatebox/recipes.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/recipes.md)

@@ -54,6 +54,10 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 
 To keep an auditable record of a reviewed diagram, choose **Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
 
+## Teach a class
+
+In **Classes**, a teacher or a school connects its roster and each class gets its own place. Slatebox asks before a big change to the roster takes anyone out. [Keep classes in step with your school roster](school-rosters.md)
+
 ## Keep or discard what agents suggest
 
 When an agent edits your slate, such as Claude through Slatebox's MCP server or a script, its changes appear as ghost notes everyone on the slate sees. Choose **Keep** or **Discard** on each, or **Keep all** on the agent's chip, and undo any agent action. [Keep or discard what agents suggest](agent-suggestions.md)
