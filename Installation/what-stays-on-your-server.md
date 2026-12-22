@@ -36,6 +36,8 @@ Slatebox Cloud's part is only the address: running tunnels keep working when Sla
 
 The installer and your server also send an anonymous install count: versions, the operating system, a random id and, once a week, how many people have an account as a range. No email, name, address or slate. Turn it off with `--no-telemetry`. [Install count and privacy](install-count-and-privacy.md)
 
+You can separately choose to share a public HTTPS hostname with Slatebox administrators for internal adoption statistics. Press Enter to decline. To remove a report later, use `npx slatebox hostname --off` on the computer you installed from. [Share or remove a hostname](install-count-and-privacy.md#share-or-remove-a-hostname)
+
 ## Phones
 
 | What | Where |

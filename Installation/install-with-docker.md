@@ -33,6 +33,8 @@ You get the address with HTTPS and live collaboration, a Slatebox that starts on
 
 Would rather not run anything? [Use Slatebox Cloud](https://app.slatebox.com/start).
 
+The anonymous install count starts when the installer shows the plan. To skip it from the start, run `npx slatebox install --no-telemetry`. For your own public HTTPS domain, a separate question offers to share the hostname privately with Slatebox. Press Enter to decline. [Install count and privacy](install-count-and-privacy.md)
+
 ## Install with one command
 
 Pick where Slatebox runs. You need Node.js 22.13 or newer where you type the command, and Docker where Slatebox runs.
