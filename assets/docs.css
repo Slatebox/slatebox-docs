@@ -65,7 +65,7 @@
 .search-list span { font: 500 .78rem/1.4 ui-monospace, monospace; color: var(--muted); }
 .search-list p { margin-top: .3rem; color: var(--muted); }
 .search-help { margin-top: 1.6rem; }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .mast { flex-wrap: wrap; row-gap: .6rem; }
   .find { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
   .find kbd { display: none; }
@@ -76,3 +76,7 @@
 /* Vendor tiles beside a vendor's name in a table (scripts/build.mjs vendorTiles): its mark on a white tile, or the neutral initials tile. */
 .vendor-name{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}.vendor-tile{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #dfe3d6}.vendor-tile img{display:block;width:16px;height:16px}.vendor-tile.is-dark{background:#1d2420;box-shadow:none}.vendor-tile.is-brand[data-tile="#5318EB"]{background:#5318EB;box-shadow:none}.vendor-tile.is-plain{background:#eef1ea;color:#34433a;font:700 11px/1 system-ui,sans-serif;letter-spacing:.02em}
 .mast .star-count{font-variant-numeric:tabular-nums;margin-left:.4em;padding:.05em .45em;border:1px solid var(--line);border-radius:999px;font-size:.82em}
+/* Phones: the header row fits. What it leaves out is in the footer too. */
+@media (max-width: 440px) { .mast nav a[href*="getting-help"] { display: none; } }
+@media (max-width: 380px) { .mast .star-count { display: none; } }
+@media (max-width: 350px) { .mast nav a[href="/examples/"] { display: none; } }
