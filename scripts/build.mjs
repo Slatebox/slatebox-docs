@@ -90,6 +90,7 @@ const tasks = [
   ['Using-Slatebox/zapier-and-n8n.md', 'How do I connect Zapier or n8n?'],
   ['Using-Slatebox/signed-off-versions.md', 'How do I prove which version of a diagram was reviewed?'],
   ['Using-Slatebox/recipes.md', 'How do I keep a slate up to date from my team\'s tools?'],
+  ['Using-Slatebox/school-rosters.md', 'What happens to a class when my school roster changes?'],
   ['Using-Slatebox/offline-and-install.md', 'Does Slatebox work offline?'],
 ].map(([file, question]) => ({page: pages.find(p => p.file === file), question})).filter(t => t.page)
 const demos = {
