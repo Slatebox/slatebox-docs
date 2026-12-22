@@ -49,7 +49,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
 | `version` | `2.70.1` | the Slatebox version installed or running |
-| `installerVersion` | `0.8.13` | the installer's version (not in `active`) |
+| `installerVersion` | `0.9.0` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
