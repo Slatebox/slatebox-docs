@@ -4328,7 +4328,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.8.13` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.0` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
@@ -4499,7 +4499,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.8.13
+npm install slatebox-mcp@0.23.7 slatebox@0.9.0
 npx --no-install slatebox help
 ```
 
@@ -6391,7 +6391,7 @@ These stay with you in the app: connecting an integration, signing off a version
 
 Source: https://docs.slatebox.com/Installation/install-count-and-privacy.md · Page: https://docs.slatebox.com/installation/install-count-and-privacy/
 
-A self-hosted Slatebox sends an anonymous install count, so we can tell whether people install it, which versions run and where installs fail. It never sends an email, a name, a host name, an address or anything about your slates. Turn it off with `--no-telemetry`.
+A self-hosted Slatebox sends an anonymous install count, so we can tell whether people install it, which versions run and where installs fail. The count never includes an email, a name, a hostname, an address or anything about your slates. Turn it off with `--no-telemetry`.
 
 The installer's plan says so before anything is sent:
 
@@ -6399,7 +6399,21 @@ The installer's plan says so before anything is sent:
 
 A server started without the installer (`docker run`, or an install that updates itself to a release with the count) sees no plan. Its start log says `Install count: on`, and its first ping goes out an hour after it starts. Turn it off before then with `SLATEBOX_TELEMETRY=0`, or later in **Admin** › **Registration**.
 
-## When it is sent
+## Why the counts differ
+
+A server counts once if its random ID sent a weekly report in the past seven days. It could run on a laptop, on its own domain or at a [team address](team-addresses.md). A team address counts a name that Slatebox manages under `slatebox.team`. A server can appear in both counts. We cannot tell which one from the anonymous reports.
+
+## Share or remove a hostname
+
+Starting with installer 0.9.0, a separate question at the end of an interactive install offers to share your own public HTTPS hostname once. You can skip registration and still make this choice. The installer shows the exact name. **Enter means No.** Automated installs and installs with the count disabled skip this question.
+
+A hostname can identify your organization. Only Slatebox administrators can see the reports. We use them to understand adoption. We never list your site publicly or match it to the install count or your email. The installer checks DNS locally after you agree. Localhost, IP addresses, private or unresolved addresses, and managed team names are excluded. Only the hostname is reported, without a port, path, query string or account.
+
+To make the choice later, run `npx slatebox hostname` on the installing computer. To delete the report, run `npx slatebox hostname --off` there. Add `--name` followed by your install name if you chose one. Keep the removal key in `~/.slatebox/hostname-reports/` until then. Removing a report does not change your DNS or release a team address.
+
+Reports expire after 180 days. Slatebox keeps the hostname, time received and a hash of the random removal key. Upgrades do not send the hostname again. [Privacy policy](https://slatebox.com/privacy/#hostname-report)
+
+## When the anonymous count is sent
 
 | Event | Sent by | When |
 | --- | --- | --- |
@@ -6409,7 +6423,7 @@ A server started without the installer (`docker run`, or an install that updates
 | `upgrade_completed` | the installer | after `npx slatebox upgrade` changed something: `ok`, or `fail` with the step |
 | `active` | your server | once a week while it runs |
 
-## What is sent
+## What the anonymous count sends
 
 One small JSON object per event, to `https://app.slatebox.com/api/install-ping`. These fields and nothing else:
 
@@ -6417,11 +6431,13 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
 | `version` | `2.70.1` | the Slatebox version installed or running |
-| `installerVersion` | `0.8.13` | the installer's version (not in `active`) |
+| `installerVersion` | `0.9.0` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
 | `outcome`, `step` | `fail`, `health` | completed events only; `step` only when it failed |
+| `reason` | `pull_timeout` | Failure code, without error text |
+| `docker`, `disk` | `29.4`, `5-20` | Docker version and free disk space range in GB on failure, when available |
 | `seats` | `2-10` | `active` only: people with an account, as a range: `1`, `2-10`, `11-50` or `51+` |
 
 A server's weekly ping looks like this:
@@ -6443,8 +6459,8 @@ The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; dele
 
 | How | What stops |
 | --- | --- |
-| `npx slatebox install --no-telemetry`, or `telemetry: off` in an answers file | The installer sends nothing, and tells your server, which sends nothing either. Later runs and upgrades keep it off; `--telemetry` turns it back on. |
-| `SLATEBOX_TELEMETRY=0` | In the installer's environment or the container's: nothing is sent. |
+| `npx slatebox install --no-telemetry`, or `telemetry: off` in an answers file | The installer and server skip the anonymous count. Later runs and upgrades keep it off; `--telemetry` turns it back on. |
+| `SLATEBOX_TELEMETRY=0` | Stops the count in the installer or container where you set it. |
 | `DO_NOT_TRACK=1` | The same, in either environment. |
 | **Admin** › **Registration** › **Anonymous install count** | Your server's weekly ping. When `SLATEBOX_TELEMETRY` or `DO_NOT_TRACK` turned it off, the switch says so and stays off. |
 
@@ -6475,6 +6491,8 @@ Pick a team address and sign in; Slatebox runs at `https://<name>.slatebox.team`
 You get the address with HTTPS and live collaboration, a Slatebox that starts on boot, daily backups, and your key encryption key kept in one private place. The installer ends with a one-time setup link: open it to create the first account, the server administrator. Nobody can sign up before that. Your own Slatebox is free, and its AI is whatever you connect, or none. [Who pays for what on your own server](self-host-costs.md)
 
 Would rather not run anything? [Use Slatebox Cloud](https://app.slatebox.com/start).
+
+The anonymous install count starts when the installer shows the plan. To skip it from the start, run `npx slatebox install --no-telemetry`. For your own public HTTPS domain, a separate question offers to share the hostname privately with Slatebox. Press Enter to decline. [Install count and privacy](install-count-and-privacy.md)
 
 ## Install with one command
 
@@ -8112,6 +8130,8 @@ Everything your team makes in a self-hosted Slatebox stays on the machine that r
 Slatebox Cloud's part is only the address: running tunnels keep working when Slatebox Cloud is down.
 
 The installer and your server also send an anonymous install count: versions, the operating system, a random id and, once a week, how many people have an account as a range. No email, name, address or slate. Turn it off with `--no-telemetry`. [Install count and privacy](install-count-and-privacy.md)
+
+You can separately choose to share a public HTTPS hostname with Slatebox administrators for internal adoption statistics. Press Enter to decline. To remove a report later, use `npx slatebox hostname --off` on the computer you installed from. [Share or remove a hostname](install-count-and-privacy.md#share-or-remove-a-hostname)
 
 ## Phones
 
