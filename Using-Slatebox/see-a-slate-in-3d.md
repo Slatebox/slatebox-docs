@@ -59,6 +59,6 @@ An agent you connected can draw in layers, set a thickness, make a hole and give
 
 | You see | Do this |
 | --- | --- |
-| No **3D** beside the zoom control | On your own server, an administrator turns 3D on with `SLATEBOX_3D=1` |
+| No **3D** beside the zoom control | On your own server, an administrator turns 3D on by starting Slatebox with `SLATEBOX_SETTINGS='{"solids":{"on":true}}'` |
 | “This browser shows 3D as a picture, without the words.” | Turn on graphics acceleration in the browser, or open the link on another device. You can still download files |
 | “Nothing stands up here yet” | Give a note a fill color in 2D |
