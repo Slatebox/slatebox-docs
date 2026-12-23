@@ -204,6 +204,22 @@ npx --no-install slatebox describe --area comments
 
 <!-- /tabs -->
 
+<!-- feature:solids -->
+Check a slate in 3D and get a file, in one line each:
+
+<!-- tabs -->
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.solids.check({ shareId: "your-share-id", for: "print" })'
+npx --no-install slatebox exec -e 'return slatebox.solids.export({ shareId: "your-share-id", format: "3mf" })'
+npx --no-install slatebox describe --area solids
+```
+
+<!-- /tabs -->
+
+[3D for agents and code](3d.md)
+<!-- /feature:solids -->
+
 | Option | Effect |
 | --- | --- |
 | `--preview` | Preview every write and save nothing |

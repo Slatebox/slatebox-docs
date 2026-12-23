@@ -1,0 +1,64 @@
+---
+title: See a slate in 3D
+feature: solids
+description: Turn any slate into 3D and back, change it together in either view, and send a link that opens in 3D with no account.
+agentPrompt: >-
+  Help me show a slate of mine in 3D. Read it with slates.get, tell me which notes would say more with height or in layers,
+  and suggest the change with slates.applyOperations. Then give me the link that opens it in 3D.
+---
+
+# See a slate in 3D
+
+Every slate has two views: 2D and 3D. They are the same slate, so a note moved in one view moves in the other, for everyone on it.
+
+## Switch views
+
+1. Open a slate and choose **3D** beside the zoom control, or press Shift+3.
+2. Drag to turn it. Scroll or pinch to come closer. **Look from** gives you **Corner**, **Top**, **Front** and **Side**.
+3. Choose **2D**, or press Shift+2, to go back.
+
+Notes with a fill color stand up as solids. Pictures, boards and notes with no fill lie flat. Anyone who can open the slate can turn it, guests and readers included, and looking changes nothing.
+
+## Send a link that opens in 3D
+
+Share the slate, then add `?view=3d` to its link. It opens in 3D, no account needed when the slate is public or unlisted.
+
+<!-- tabs -->
+
+```text Link
+https://app.slatebox.com/canvas/your-share-id?view=3d
+```
+
+<!-- /tabs -->
+
+## Pull a system apart in layers
+
+A diagram drawn in frames, such as web, services and data, becomes a stack with one layer for each frame.
+
+1. Choose **3D**.
+2. Choose **Layers**. The layers separate, and every line still joins its two notes. Choose it again to put them together.
+
+It changes the view, not the slate. The button is there when the drawing has more than one layer.
+
+## Change it together
+
+One person can work in 2D while another is in 3D and an agent suggests a change. Everyone sees each move as it happens, and undo takes back only your own step.
+
+To give a note its own thickness or make a hole, select it in 3D. In 2D, open **More**, then **Thickness and holes**. [Files for makers](files-for-makers.md)
+
+## Ask for it
+
+An agent you connected can draw in layers, set a thickness, make a hole and give you the link or the file. [3D for agents and code](../Developers/SlateboxAPI/3d.md)
+
+## What it does not do yet
+
+- Every solid is a flat outline with a thickness. A drawing does not become a round model.
+- Words show on the slate in 3D. They are not in files yet.
+
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| No **3D** beside the zoom control | On your own server, an administrator turns 3D on with `SLATEBOX_3D=1` |
+| “This browser shows 3D as a picture, without the words.” | Turn on graphics acceleration in the browser, or open the link on another device. You can still download files |
+| “Nothing stands up here yet” | Give a note a fill color in 2D |

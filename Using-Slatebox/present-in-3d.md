@@ -1,0 +1,47 @@
+---
+title: Present in 3D
+feature: solids
+description: Start a talk flat, rise into 3D for the steps that matter, and settle flat again. Everyone watching sees it, from a link.
+agentPrompt: >-
+  Help me present one of my slates in 3D. Make a presentation with presentations.create and say "present it in 3D" in the brief,
+  or lift the one I have with presentations.setLift. Tell me which steps are in 3D and give me the link.
+---
+
+# Present in 3D
+
+A talk starts flat, lifts into 3D for the steps where depth says something, and settles flat again. It is the same slate all the way through.
+
+## While you present
+
+1. Choose **Present** on a slate.
+2. Press **3D** in the presenter's bar. The step on screen rises, and Slatebox picks the other steps that gain from it.
+3. Press **3D** again to settle that step flat.
+
+**More presenter options** has **Present in 3D** for the whole talk, and **Calm motion**, which fades to the 3D picture instead of moving.
+
+People who follow a live presentation, or open a published one, see the 3D steps too.
+
+## Ask for it
+
+| Say in the conversation | You get |
+| --- | --- |
+| “Present this in 3D.” | A talk with the right steps lifted |
+| “Show step 3 in 3D.” | That step only |
+| “Take the layers apart on step 4.” | The frames of the drawing separate |
+| “Follow the links on step 3.” | Light runs along the lines |
+| “Hold up the part on step 2.” | One part floats up to be seen |
+| “Darker 3D lighting.” | The same talk in a darker light |
+| “Make it flat again.” | The flat talk, with your choices kept |
+
+## Which steps rise
+
+A step rises when the camera comes in on it, its notes are joined by lines, its frames are layers, or it shows a part with a hole. The first and last steps stay flat, and so do steps that are mostly words, boards and charts. At most three steps in a row are in 3D, with at least two flat ones before the next.
+
+## Everyone can watch
+
+- With reduced motion on, nothing travels. The 3D picture fades in.
+- On a device that can't draw 3D, the talk plays flat with every step and every word.
+- Someone who follows along sees a change to the 3D steps the next time you start.
+- A PDF or PowerPoint you download from the browser shows the 3D picture of each lifted step. A file an agent exports shows those steps flat.
+
+[Present in 3D from code](../Developers/SlateboxAPI/3d.md#present-in-3d)

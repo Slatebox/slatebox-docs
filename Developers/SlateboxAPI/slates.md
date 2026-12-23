@@ -150,6 +150,10 @@ You get the slate as one JSON object. Treat it as private board data.
 | `access` | Your role and what you may do |
 | `workshop` | On a map or workshop only: lanes, cards, `presentationOrder` and the board's own `revision` |
 
+<!-- feature:solids -->
+A note in 3D also has `solid`, and `space3d` on the slate holds its real size. [3D for agents and code](3d.md)
+<!-- /feature:solids -->
+
 Narrow the notes with `fields`, `ids`, `within`, `groupId` or `q`, and page with `limit` and `cursor`. Add `?include=full` to get a `document` field with the slate as the engine loads it. A public slate reads without a token.
 
 ## Preview one change

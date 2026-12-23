@@ -21,6 +21,12 @@ Name your slate and keep its link. People opening a private link still need perm
 
 Copy a slate or presentation someone published, add a smart component to your slate, or branch off one and build your own by chatting with Slatebox. Publish yours for everyone after a review. Free. [The shared library](library.md)
 
+<!-- feature:solids -->
+## See it in 3D
+
+Choose **3D** beside the zoom control. It is the same slate, so your team can work in both views at once, and a link opens it in 3D with no account. [See a slate in 3D](see-a-slate-in-3d.md) · [Files for makers](files-for-makers.md)
+<!-- /feature:solids -->
+
 ## Export or import Mermaid
 
 Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
@@ -141,6 +147,12 @@ To rehearse alone, choose **Present**. [Try the three views](https://slatebox.co
 4. Use **Next** and **Previous**. **Leave presentation** returns the reviewer to the board; **End presentation** ends the session.
 
 To rehearse alone, choose **Present**.
+
+<!-- feature:solids -->
+### Present in 3D
+
+Press **3D** in the presenter's bar. The step on screen rises into 3D and settles flat again. [Present in 3D](present-in-3d.md)
+<!-- /feature:solids -->
 
 ### Send a presentation for later
 

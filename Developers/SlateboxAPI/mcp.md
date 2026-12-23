@@ -366,6 +366,18 @@ Google Classroom rosters and grades work only on a self-hosted Slatebox whose ad
 
 Agents can also build smart components from plain words, add and schedule recipes, import boards from other tools, read sign-offs and bring in past calls. [What else agents can do](agent-actions.md)
 
+<!-- feature:solids -->
+### 3D
+
+Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: they have no tool of their own in the list. Ask `describe({ area: "solids" })`, or read [3D for agents and code](3d.md).
+
+| Ask | Your assistant returns |
+| --- | --- |
+| “Draw our checkout in layers and show it in 3D.” | A link that opens the slate in 3D, no account needed once it is shared |
+| “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part, and a private download address that lasts 15 minutes |
+| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again |
+<!-- /feature:solids -->
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."

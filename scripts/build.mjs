@@ -80,6 +80,10 @@ const tasks = [
   ['Using-Slatebox/connect-claude-to-a-whiteboard.md', 'How do I connect Claude or Claude Code to a shared whiteboard?'],
   ['Developers/SlateboxAPI/mcp-diagram-server.md', 'Which MCP server draws editable diagrams for my agent?'],
   ['Using-Slatebox/import-drawio-into-a-shared-canvas.md', 'How do I import a draw.io, Visio or Lucidchart file into a collaborative canvas?'],
+  ['Using-Slatebox/see-a-slate-in-3d.md', 'How do I see a diagram in 3D and share it as a link?'],
+  ['Using-Slatebox/files-for-makers.md', 'How do I get a STEP, DXF, 3MF or STL file from a drawing?'],
+  ['Developers/SlateboxAPI/3d.md', 'How does my agent make a 3D part or diagram and return a file?'],
+  ['Using-Slatebox/present-in-3d.md', 'How do I present in 3D?'],
   ['Installation/self-hosted-whiteboard-with-sso.md', 'How do I self-host a whiteboard with single sign-on?'],
   ['Using-Slatebox/architecture-diagrams-from-github.md', 'How do I keep an architecture diagram up to date from GitHub?'],
   ['Using-Slatebox/architecture-from-infrastructure.md', 'How do I get an architecture diagram from Terraform or Kubernetes, with drift?'],
@@ -232,6 +236,7 @@ agentIndex.push('## Agents / MCP', '',
   '- Tools: exec, always listed, runs a short JavaScript or TypeScript script against the typed Slatebox client; describe returns its methods and types. There is one typed tool per client method, generated from the same contract; each is an exec script of one call, with the same checks. By default the server lists about ten core ones (create_slate, import_mermaid, get_slate, edit_slate, show_slate and more); every typed tool answers by name, and /mcp?tools=all lists them all.',
   '- [Connect an assistant: Agents and MCP]('+base+'/Developers/SlateboxAPI/mcp.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/mcp.md)',
   '- [Exec: how agents work with Slatebox]('+base+'/Developers/SlateboxAPI/exec.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/exec.md)',
+  ...(features.solids ? ['- 3D: solids.check, solids.picture and solids.export answer a real size, a picture and a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file; presentations.setLift puts a talk in 3D. Call them through exec, HTTP or the CLI; they are not in the tool list. Files come back as a private address that lasts 15 minutes. [3D]('+base+'/Developers/SlateboxAPI/3d.md)'] : []),
   '- Local server and CLI: the slatebox-mcp package. [Install it]('+base+'/Developers/SlateboxAPI/terminal-and-agents.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/terminal-and-agents.md)', '')
 agentIndex.push('## Common tasks', '', ...tasks.map(t => '- '+t.question+' ['+t.page.title+']('+base+'/'+t.page.file+') · [GitHub mirror]('+publishedFiles+'/'+t.page.file+')'), '')
 // Slatebox is free: what Slatebox Cloud sells (Slatebox Pro, Slatebox Business, top-ups) is listed last, under its own
