@@ -37,7 +37,7 @@ People who follow a live presentation, or open a published one, see the 3D steps
 
 ## Round and shiny
 
-For a talk, a note can stand up as more than a slab. Select it in 3D and choose its **Shape**, such as a ball, a dome or a drum, and its **Surface**: matte, glossy, glass, metal or glow. **Automatic** lets the outline decide.
+For a talk, a note can stand up as more than a slab. Select it in 3D and choose its **Shape**, such as a ball, a dome or a drum, and its **Surface**: matte, glossy, glass, metal or glowing. **Automatic** lets the outline decide.
 
 It is a look for presenting. A file you download has the flat outline with its thickness.
 

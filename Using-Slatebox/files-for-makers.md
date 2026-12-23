@@ -29,9 +29,13 @@ Draw a part from ordinary notes, set its real size, and download the file.
 
 **Ready to make?** looks the part over and says what would go wrong: a wall too thin, a hole that breaks an edge, two parts that do not touch. **Show me** takes you to the note, and most issues come with a fix you can choose.
 
+![The answer for the bracket: Ready. One solid piece, 60 by 47 by 3 mm, with a Download files button](/assets/3d/ready.webp)
+
 ## Choose a file
 
-Open **Export**, find **3D and fabrication**, and pick what you are doing.
+Choose **Download files** in that answer, or open **Export** and find **3D and fabrication**.
+
+![The list 3D and fabrication, in three groups: Make a part, 3D print it, Show it](/assets/3d/files.webp)
 
 | Under | Choose | For |
 | --- | --- | --- |
