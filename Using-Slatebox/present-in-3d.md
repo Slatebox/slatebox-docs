@@ -35,6 +35,12 @@ People who follow a live presentation, or open a published one, see the 3D steps
 | “Darker 3D lighting.” | The same talk in a darker light |
 | “Make it flat again.” | The flat talk, with your choices kept |
 
+## Round and shiny
+
+For a talk, a note can stand up as more than a slab. Select it in 3D and choose its **Shape**, such as a ball, a dome or a drum, and its **Surface**: matte, glossy, glass, metal or glow. **Automatic** lets the outline decide.
+
+It is a look for presenting. A file you download has the flat outline with its thickness.
+
 ## Which steps rise
 
 A step rises when the camera comes in on it, its notes are joined by lines, its frames are layers, or it shows a part with a hole. The first and last steps stay flat, and so do steps that are mostly words, boards and charts. At most three steps in a row are in 3D, with at least two flat ones before the next.
