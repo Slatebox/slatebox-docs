@@ -17,7 +17,8 @@ Mark a diagram as reviewed, and Slatebox freezes that version with a record of t
 1. Open the slate menu (the cog beside the slate's name) and choose **Mark as reviewed**.
 2. Write the review note: what you checked and why this version is right. It is required.
 3. Add source links if you have them: a commit, a pull request, a ticket. Commit links on the slate's notes are added for you.
-4. Choose **Sign off this version**.
+4. If Slatebox cannot tell whether you changed the slate yourself, it says so and offers a statement you may tick: "I made no changes since the last sign-off." It is optional.
+5. Choose **Sign off this version**.
 
 People who can edit the slate can sign off, and so can people in the slate's team who can open it, such as a security lead with view access. Guests, agents and tokens cannot: a sign-off is a person's review.
 
@@ -27,10 +28,24 @@ To sign off an imported diagram at once, choose **Mark as reviewed after the imp
 
 - the reviewer's name, the date and time, the note and the source links;
 - the slate's revision, and the SHA-256 hash of the version's canonical JSON;
-- who changed the slate since its last sign-off, and **Reviewed own change** when the reviewer changed it too;
+- who saved the slate since its last sign-off;
+- **Own change**: whether the reviewer also changed what is on the slate;
+- the reviewer's own statement that they made no changes, when they made one;
 - for an imported diagram, the file's name and its hash.
 
 Each record's hash covers the record before it, so a changed or removed record breaks the chain, and Versions and the check page say so. Each sign-off is also written to the activity log as `diagram.attested`, where your plan includes the activity log.
+
+### Did the reviewer change the slate?
+
+| Own change | What it means |
+| --- | --- |
+| **Yes**, shown as **Reviewed own change** | The save log names the reviewer or their own agent. An auditor may ask for a second reviewer. |
+| **No** | The save log leaves no doubt: nothing changed since the last sign-off, or every save was made by someone else's agent working on the slate itself, or by the server's own upkeep. |
+| **Could not be confirmed** | Everything else. When people edit together, one person's save can carry a change another person just made. An agent can also put something on the slate that a teammate made, such as a shape from your team's shape library. |
+
+Where it could not be confirmed, the record can hold the reviewer's own statement. It is shown as theirs: Slatebox did not check it, and it never turns the answer into No.
+
+Older sign-offs show only **Reviewed own change**, or nothing. On those, "Own change" and "Changed by" come from a save log that could miss a change, or credit it to the wrong person, when people edited together. If a record doesn't show **Reviewed own change**, that doesn't prove the reviewer made no changes.
 
 ## Versions and the evidence bundle
 

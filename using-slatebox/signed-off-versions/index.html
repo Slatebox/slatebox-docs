@@ -7,6 +7,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <li>Open the slate menu (the cog beside the slate&#39;s name) and choose <strong>Mark as reviewed</strong>.</li>
 <li>Write the review note: what you checked and why this version is right. It is required.</li>
 <li>Add source links if you have them: a commit, a pull request, a ticket. Commit links on the slate&#39;s notes are added for you.</li>
+<li>If Slatebox cannot tell whether you changed the slate yourself, it says so and offers a statement you may tick: &quot;I made no changes since the last sign-off.&quot; It is optional.</li>
 <li>Choose <strong>Sign off this version</strong>.</li>
 </ol>
 <p>People who can edit the slate can sign off, and so can people in the slate&#39;s team who can open it, such as a security lead with view access. Guests, agents and tokens cannot: a sign-off is a person&#39;s review.</p>
@@ -14,10 +15,34 @@ If your client cannot fetch the documentation, read the same published file at h
 <h2 id="what-the-record-holds">What the record holds</h2><ul>
 <li>the reviewer&#39;s name, the date and time, the note and the source links;</li>
 <li>the slate&#39;s revision, and the SHA-256 hash of the version&#39;s canonical JSON;</li>
-<li>who changed the slate since its last sign-off, and <strong>Reviewed own change</strong> when the reviewer changed it too;</li>
+<li>who saved the slate since its last sign-off;</li>
+<li><strong>Own change</strong>: whether the reviewer also changed what is on the slate;</li>
+<li>the reviewer&#39;s own statement that they made no changes, when they made one;</li>
 <li>for an imported diagram, the file&#39;s name and its hash.</li>
 </ul>
 <p>Each record&#39;s hash covers the record before it, so a changed or removed record breaks the chain, and Versions and the check page say so. Each sign-off is also written to the activity log as <code>diagram.attested</code>, where your plan includes the activity log.</p>
+<h3 id="did-the-reviewer-change-the-slate">Did the reviewer change the slate?</h3><table>
+<thead>
+<tr>
+<th>Own change</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Yes</strong>, shown as <strong>Reviewed own change</strong></td>
+<td>The save log names the reviewer or their own agent. An auditor may ask for a second reviewer.</td>
+</tr>
+<tr>
+<td><strong>No</strong></td>
+<td>The save log leaves no doubt: nothing changed since the last sign-off, or every save was made by someone else&#39;s agent working on the slate itself, or by the server&#39;s own upkeep.</td>
+</tr>
+<tr>
+<td><strong>Could not be confirmed</strong></td>
+<td>Everything else. When people edit together, one person&#39;s save can carry a change another person just made. An agent can also put something on the slate that a teammate made, such as a shape from your team&#39;s shape library.</td>
+</tr>
+</tbody></table>
+<p>Where it could not be confirmed, the record can hold the reviewer&#39;s own statement. It is shown as theirs: Slatebox did not check it, and it never turns the answer into No.</p>
+<p>Older sign-offs show only <strong>Reviewed own change</strong>, or nothing. On those, &quot;Own change&quot; and &quot;Changed by&quot; come from a save log that could miss a change, or credit it to the wrong person, when people edited together. If a record doesn&#39;t show <strong>Reviewed own change</strong>, that doesn&#39;t prove the reviewer made no changes.</p>
 <h2 id="versions-and-the-evidence-bundle">Versions and the evidence bundle</h2><p><strong>Versions</strong> in the slate menu lists the signed-off versions, newest first. For each one:</p>
 <table>
 <thead>
