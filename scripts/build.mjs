@@ -218,6 +218,8 @@ function render(p) {
   return '<div class="manual">'+sidebar(p)+'<article><div class="crumb">'+link('/','Docs')+' / '+(p.section==='Examples'?link('/examples/','Examples'):html(p.section))+'</div><h1'+titleId+'>'+html(p.title)+'</h1>'+agentTools(promptFor(p),'/'+p.file)+(p.section==='Examples' && p.desc?'<p class="intro">'+html(p.desc)+'</p>':'')+embed(p.demo)+'<div class="prose">'+body+'</div></article><nav class="on-page" aria-label="On this page">'+'<strong>On this page</strong>'+link('#agent-prompt','Agent prompt')+headings.map(h=>link('#'+h.id,h.text)).join('')+'</nav></div>'
 }
 await rm(out,{recursive:true,force:true}); await mkdir(out,{recursive:true}); await cp('assets',path.join(out,'assets'),{recursive:true})
+// The pictures of the held 3D pages have no address either until those pages do.
+if (!features.solids) await rm(path.join(out,'assets/3d'),{recursive:true,force:true})
 for (const p of pages) {
   await write(p.url,layout(p.title,p.desc,p.url,render(p),p.demo === 'canvas','/'+p.file,p))
   const markdown = path.join(out,p.file)

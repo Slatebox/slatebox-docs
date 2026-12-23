@@ -15,9 +15,13 @@ Draw a part from ordinary notes, set its real size, and download the file.
 ## Make the part
 
 1. Draw the outline from shapes. Select notes that touch and choose **Make one part**.
-2. In 3D, select a note. Set **In 3D it is** to **Solid**, **Hole** or **Flat**.
+2. In 3D, select a note. Choose **Solid**, **Hole** or **Flat**.
 3. Give a solid its **Thickness**. A hole goes **All the way through**, or has a **Depth**. **Raised by** lifts a note off what is under it.
-4. Choose **Set the real size** and answer “How wide is this in real life?”. Every length then shows in your unit.
+4. Choose **No real size yet**, at the top left, and answer “How wide is this in real life?”. Every length then shows in your unit.
+
+![A bracket in 3D with two holes, and the question: How wide is this in real life?](/assets/3d/how-wide.webp)
+
+![The same bracket, 60 by 47 by 3 mm, with its thickness set to 3 mm](/assets/3d/sized.webp)
 
 **Take apart** makes a part ordinary notes again.
 

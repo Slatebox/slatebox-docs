@@ -14,8 +14,10 @@ Every slate has two views: 2D and 3D. They are the same slate, so a note moved i
 ## Switch views
 
 1. Open a slate and choose **3D** beside the zoom control, or press Shift+3.
-2. Drag to turn it. Scroll or pinch to come closer. **Look from** gives you **Corner**, **Top**, **Front** and **Side**.
+2. Drag to turn it. Scroll or pinch to come closer. The cube menu beside **3D** looks from the **Corner**, **Top**, **Front** or **Side**.
 3. Choose **2D**, or press Shift+2, to go back.
+
+![A system map in 3D: three frames, People, Services and Data, with their notes standing on them and lines between](/assets/3d/map.webp)
 
 Notes with a fill color stand up as solids. Pictures, boards and notes with no fill lie flat. Anyone who can open the slate can turn it, guests and readers included, and looking changes nothing.
 
@@ -37,6 +39,8 @@ A diagram drawn in frames, such as web, services and data, becomes a stack with 
 
 1. Choose **3D**.
 2. Choose **Layers**. The layers separate, and every line still joins its two notes. Choose it again to put them together.
+
+![The same map with its three layers apart, one above another, still joined by their lines](/assets/3d/layers.webp)
 
 It changes the view, not the slate. The button is there when the drawing has more than one layer.
 

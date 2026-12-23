@@ -17,6 +17,8 @@ A talk starts flat, lifts into 3D for the steps where depth says something, and 
 2. Press **3D** in the presenter's bar. The step on screen rises, and Slatebox picks the other steps that gain from it.
 3. Press **3D** again to settle that step flat.
 
+![A step of a talk in 3D: one order lit from Shopper app to Checkout, Payments, Orders and Ledger, the other notes darker](/assets/3d/talk.webp)
+
 **More presenter options** has **Present in 3D** for the whole talk, and **Calm motion**, which fades to the 3D picture instead of moving.
 
 People who follow a live presentation, or open a published one, see the 3D steps too.
