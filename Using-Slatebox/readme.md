@@ -133,7 +133,7 @@ Open **My Slates → Recently joined** and choose the board. A board appears the
 The customer-file sample follows an upload through a fictional import service. Replace its retention note with your own policy before showing a customer. [Open the customer-file whiteboard](https://app.slatebox.com/new/customer-file)
 
 1. Choose **Share** and give your teammate a **read** link.
-2. Once your teammate has the slate open, choose **Presentation options → Present to everyone here** (the arrow beside **Present**). Your teammate chooses **Follow presentation**.
+2. Once your teammate has the slate open, choose **Presentation options → Present to everyone here** (on a computer, the arrow beside **Present**). Your teammate chooses **Follow presentation**.
 3. Use **Next** and **Previous** to move through the notes together.
 4. Your teammate can choose **Leave presentation** to explore alone. **End presentation** brings everyone back to the board.
 

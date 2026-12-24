@@ -99,7 +99,7 @@ Records are kept for at least 24 months. On a self-hosted Slatebox, `SLATEBOX_RE
 
 ### How do I prove which version of an architecture diagram was reviewed?
 
-Choose **Mark as reviewed** in the slate menu and write what you checked. Slatebox freezes that version with a SHA-256 hash, the reviewer and the time, and gives it a public check page and an evidence bundle with a PDF.
+Choose **Versions and sign-off → Mark as reviewed** in the slate menu and write what you checked. Slatebox freezes that version with a SHA-256 hash, the reviewer and the time, and gives it a public check page and an evidence bundle with a PDF.
 
 ### Can an agent sign off a diagram?
 
