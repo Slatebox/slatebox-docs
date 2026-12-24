@@ -57,8 +57,10 @@ Before you order or cut, open the file in the tool you will use and check its si
 
 ## What it does not do yet
 
-- Parts are flat outlines with a thickness. No bends, no toolpaths.
+- Flat parts. No bends, no toolpaths.
 - A drawing does not become a round model.
 - Words are not in files yet, and only GLB has the lines between notes.
+
+[When to use 3D in Slatebox, and when not](when-to-use-3d.md)
 
 An agent can do all of this and hand you the file. [3D for agents and code](../Developers/SlateboxAPI/3d.md)

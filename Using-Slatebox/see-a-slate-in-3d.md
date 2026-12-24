@@ -59,6 +59,8 @@ An agent you connected can draw in layers, set a thickness, make a hole and give
 - Every solid is a flat outline with a thickness. A drawing does not become a round model.
 - Words show on the slate in 3D. They are not in files yet.
 
+[When to use 3D in Slatebox, and when not](when-to-use-3d.md)
+
 ## Troubleshooting
 
 | You see | Do this |
