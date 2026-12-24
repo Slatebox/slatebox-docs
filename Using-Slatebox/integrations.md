@@ -54,7 +54,7 @@ Hyperproof, OneTrust, AuditBoard and Thoropass are built and are switched on onc
 
 ## Diagrams you can import
 
-Choose **Import a diagram** in the slate menu. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+In the slate menu, open **Import and export** and choose **Import a diagram**. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
 
 | Tool | File |
 | --- | --- |

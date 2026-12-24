@@ -13,7 +13,7 @@ Mark a diagram as reviewed, and Slatebox freezes that version with a record of t
 
 ## Sign off a version
 
-1. Open the slate menu (the cog beside the slate's name) and choose **Mark as reviewed**.
+1. Open the slate menu (the cog beside the slate's name), then **Versions and sign-off**, and choose **Mark as reviewed**.
 2. Write the review note: what you checked and why this version is right. It is required.
 3. Add source links if you have them: a commit, a pull request, a ticket. Commit links on the slate's notes are added for you.
 4. If Slatebox cannot tell whether you changed the slate yourself, it says so and offers a statement you may tick: "I made no changes since the last sign-off." It is optional.
@@ -48,7 +48,7 @@ Older sign-offs show only **Reviewed own change**, or nothing. On those, "Own ch
 
 ## Versions and the evidence bundle
 
-**Versions** in the slate menu lists the signed-off versions, newest first. For each one:
+**Versions**, under **Versions and sign-off** in the slate menu, lists the signed-off versions, newest first. For each one:
 
 | Download or action | What you get |
 | --- | --- |

@@ -23,7 +23,7 @@ Move a draw.io, Visio or Lucidchart diagram onto a slate your team edits togethe
 
 ## 2. Import it
 
-1. Open **Import a diagram** from the slate menu, the **+** menu, or **Create slate**.
+1. Open **Import a diagram** from the slate menu (under **Import and export**), the **+** menu, or **Create slate**.
 2. Drop the file on the dialog.
 3. Choose **New slate**, or **Add to this slate** on a slate you can edit.
 4. Choose **Import**. With **Mark as reviewed after the import** ticked, the button reads **Import and sign off**.
@@ -38,7 +38,7 @@ To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.sl
 
 ## 4. Keep a reviewed version
 
-Choose **Mark as reviewed after the import** in the import dialog, or later **Mark as reviewed** in the slate menu. The record names the reviewer, the time, the file's name and its SHA-256 hash. [Signed-off diagram versions](signed-off-versions.md)
+Choose **Mark as reviewed after the import** in the import dialog, or later **Versions and sign-off → Mark as reviewed** in the slate menu. The record names the reviewer, the time, the file's name and its SHA-256 hash. [Signed-off diagram versions](signed-off-versions.md)
 
 ## Import from an agent or a script
 
@@ -77,4 +77,4 @@ Editable. Every shape is a note, every connector is a line, and every picture in
 
 ### Can I export it back?
 
-A slate exports as Mermaid (**Mermaid** in the slate menu, or `export_mermaid`), and a signed-off version downloads as PNG, PDF and JSON. Slatebox does not write `.drawio` or `.vsdx` files. [Export and import Mermaid](mermaid.md)
+A slate exports as Mermaid (**Import and export → Mermaid** in the slate menu, or `export_mermaid`), and a signed-off version downloads as PNG, PDF and JSON. Slatebox does not write `.drawio` or `.vsdx` files. [Export and import Mermaid](mermaid.md)

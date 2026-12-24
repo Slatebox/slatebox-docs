@@ -27,7 +27,7 @@ The rest of the diagram still comes in, and the import names each picture it lef
 
 ## Import a file
 
-1. Open **Import a diagram**: from the slate menu, from the **+** menu, or from **Create slate** (choose **Import a diagram** under the ways to start).
+1. Open **Import a diagram**: from the slate menu (under **Import and export**), from the **+** menu, or from **Create slate** (choose **Import a diagram** under the ways to start).
 2. Drop a file on the dialog, or choose one. You can also paste the diagram's text (Mermaid, Graphviz, PlantUML, draw.io XML or an outline), or an excalidraw.com share link.
 3. In a slate you can edit, choose **Add to this slate** or **New slate**.
 4. Choose **Import**.

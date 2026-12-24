@@ -500,7 +500,7 @@ npx --no-install slatebox exec opening-scene.js --idempotency-key "$(uuidgen)"
 
 <!-- /tabs -->
 
-Read `order` in the preview, then save. On the saved slate, choose **Presentation options → Present to everyone here**; your reviewer follows through their read link. A published walkthrough gets the new order when its owner publishes again. [Run the team walkthrough](../../Examples/review-a-backfill.md#open-the-review-with-the-risk)
+Read `order` in the preview, then save. Once your reviewer has the saved slate open through their read link, choose **Presentation options → Present to everyone here**; they choose **Follow presentation**. A published walkthrough gets the new order when its owner publishes again. [Run the team walkthrough](../../Examples/review-a-backfill.md#open-the-review-with-the-risk)
 
 ## Invite a reviewer
 

@@ -9,7 +9,7 @@ Any slate you can open comes out as Mermaid text, and a Mermaid flowchart, mind 
 
 ## Export a slate
 
-1. In the slate, open the slate menu and choose **Mermaid**. The **Export** tab shows the slate as Mermaid.
+1. In the slate, open the slate menu, then **Import and export**, and choose **Mermaid**. If you only view the slate, **Mermaid** may be in the menu itself. The **Export** tab shows the slate as Mermaid.
 2. Pick a **Format** if you want another kind of diagram than the one chosen for you. Turn on **Include colors** to keep each note's colors.
 3. Choose **Copy Mermaid**, **Copy as Markdown**, **Download .mmd** or **Download .md**.
 
@@ -37,7 +37,7 @@ Add `?format=mindmap` (or `flowchart`, `gantt`) to choose the format. It needs n
 
 ## Import Mermaid
 
-1. In a slate you can edit, open the slate menu, choose **Mermaid**, then **Import**.
+1. In a slate you can edit, open the slate menu, then **Import and export**, choose **Mermaid**, then **Import**.
 2. Paste Mermaid, or choose **Open a file** for a `.mmd` file or a Markdown file with a Mermaid block. A line such as “Ready: a flowchart of 3 notes and 2 lines, in 1 frame.” says what will be drawn.
 3. Choose **Add to this slate** or **Open as a new slate**.
 
@@ -213,5 +213,5 @@ Mermaid → slate → Mermaid keeps the notes, labels, lines, arrowheads and sub
 | “This is a sequence diagram, which it can't draw as notes yet, so nothing was added.” | Only flowcharts, mind maps and Gantt charts are drawn. Export them from your source as one of those. |
 | `400 mermaid_invalid` naming a line | Fix that line. Write `A -- text --> B` with spaces around the label. |
 | `422 mermaid_too_large` | Split the diagram: one import takes up to 1,000 notes and 5,000 lines, frames up to 50 deep. |
-| **Mermaid** is missing from the slate menu | You can read this slate but not change it. A public slate's Mermaid is still at its `.mmd` address. |
+| You don't see **Mermaid** in the slate menu | Open **Import and export** in the menu. A public slate's Mermaid is also at its `.mmd` address. |
 | **Gantt chart** is not in the Format list | Gantt is offered for launch plans only. |

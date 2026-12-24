@@ -29,11 +29,11 @@ Choose **3D** beside the zoom control. It is the same slate, so your team can wo
 
 ## Export or import Mermaid
 
-Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
+Choose **Import and export → Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
 
 ## Import a diagram from another tool
 
-Choose **Import a diagram** in the slate menu or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+Choose **Import a diagram** in the slate menu (under **Import and export**) or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
 
 ## Keep slates up to date from your tools
 
@@ -48,7 +48,7 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 | A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |
 | Zapier or n8n | Slates your flows create and keep current, and your workflows run from a slate. [Connect Zapier and n8n](zapier-and-n8n.md) |
 
-To keep an auditable record of a reviewed diagram, choose **Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
+To keep an auditable record of a reviewed diagram, choose **Versions and sign-off → Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
 
 ## Teach a class
 
@@ -133,7 +133,7 @@ Open **My Slates → Recently joined** and choose the board. A board appears the
 The customer-file sample follows an upload through a fictional import service. Replace its retention note with your own policy before showing a customer. [Open the customer-file whiteboard](https://app.slatebox.com/new/customer-file)
 
 1. Choose **Share** and give your teammate a **read** link.
-2. Choose **Presentation options → Present to everyone here** (the arrow beside **Present**). Your teammate chooses **Follow presentation**.
+2. Once your teammate has the slate open, choose **Presentation options → Present to everyone here** (the arrow beside **Present**). Your teammate chooses **Follow presentation**.
 3. Use **Next** and **Previous** to move through the notes together.
 4. Your teammate can choose **Leave presentation** to explore alone. **End presentation** brings everyone back to the board.
 
@@ -143,7 +143,7 @@ To rehearse alone, choose **Present**. [Try the three views](https://slatebox.co
 
 1. In the conversation, set the order: **Present Repair missing rows first**, or **Present Approve cutover after Compare row counts**, using your scene names. Check the sequence and choose **Keep changes**. [Try the backfill review](../Examples/review-a-backfill.md)
 2. Choose **Share** and give your reviewer a **read** link.
-3. Choose **Presentation options → Present to everyone here**. The reviewer opens the slate and chooses **Follow presentation**.
+3. Once the reviewer has the slate open, choose **Presentation options → Present to everyone here**. The reviewer chooses **Follow presentation**.
 4. Use **Next** and **Previous**. **Leave presentation** returns the reviewer to the board; **End presentation** ends the session.
 
 To rehearse alone, choose **Present**.
