@@ -9,7 +9,7 @@ agentPrompt: >-
 
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)
 
-Agents can do what people do in these areas too. The tools come from the same contract.
+Agents can do what people do in these areas too. The tools come from the same contract. The recipes and Slatebox Live tools, with their `recipes:*` and `live:*` permissions, are there where those features are installed; both are free on a self-hosted server.
 
 | Tool | Reads or writes | Needs | Does |
 | --- | --- | --- | --- |
