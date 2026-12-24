@@ -13,9 +13,11 @@ A talk starts flat, lifts into 3D for the steps where depth says something, and 
 
 ## While you present
 
-1. Choose **Present** on a slate.
-2. Press **3D** in the presenter's bar. The step on screen rises, and Slatebox picks the other steps that gain from it.
+1. Choose **Present** on a slate. The talk opens flat, on its first step.
+2. Go to the step you want, then press **3D** in the presenter's bar. That step rises, and the first time, Slatebox also picks the others that gain from it.
 3. Press **3D** again to settle that step flat.
+
+The first step and title steps stay flat. Press **3D** on one of them, and Slatebox says which steps are in 3D.
 
 ![A step of a talk in 3D: one order lit from Shopper app to Checkout, Payments, Orders and Ledger, the other notes darker](/assets/3d/talk.webp)
 

@@ -151,7 +151,7 @@ To rehearse alone, choose **Present**.
 <!-- feature:solids -->
 ### Present in 3D
 
-Press **3D** in the presenter's bar. The step on screen rises into 3D and settles flat again. [Present in 3D](present-in-3d.md)
+While you present, go to the step you want and press **3D** in the presenter's bar. That step rises into 3D; press again and it settles flat. The first step stays flat. [Present in 3D](present-in-3d.md)
 <!-- /feature:solids -->
 
 ### Send a presentation for later
