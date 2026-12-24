@@ -481,7 +481,7 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_TELEMETRY` | `0` or `off`: the server never sends its weekly anonymous install count. `DO_NOT_TRACK=1` does the same. Default on. [Install count and privacy](install-count-and-privacy.md) |
 | `SLATEBOX_REPO_MAP` | `on`: people can open `/map/<owner>/<repo>` for an architecture map of a public GitHub repository, read from GitHub by your server. Default `off`. Needs 2.66.0 or later. |
 | `SLATEBOX_REPO_MAP_BLOCKED` | Repositories (`owner/repo`) or owners that get no map, separated by commas. |
-| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
+| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls.<!-- feature:solids --> `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object.<!-- /feature:solids --> |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
 
 <!-- feature:!phone-app-stores -->

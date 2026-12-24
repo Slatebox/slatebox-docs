@@ -19,7 +19,7 @@ A talk starts flat, lifts into 3D for the steps where depth says something, and 
 
 ![A step of a talk in 3D: one order lit from Shopper app to Checkout, Payments, Orders and Ledger, the other notes darker](/assets/3d/talk.webp)
 
-**More presenter options** has **Present in 3D** for the whole talk, and **Calm motion**, which fades to the 3D picture instead of moving.
+**More presenter options** has **Present in 3D** for the whole talk, and **Calm motion**, which fades to the 3D picture instead of moving. On a phone, start 3D there.
 
 People who follow a live presentation, or open a published one, see the 3D steps too.
 
@@ -43,7 +43,7 @@ It is a look for presenting. A file you download has the flat outline with its t
 
 ## Which steps rise
 
-A step rises when the camera comes in on it, its notes are joined by lines, its frames are layers, or it shows a part with a hole. The first and last steps stay flat, and so do steps that are mostly words, boards and charts. At most three steps in a row are in 3D, with at least two flat ones before the next.
+A step rises when the camera comes in on it, its notes are joined by lines, its frames are layers, or it shows a part with a hole. When Slatebox picks the steps, the first and the last stay flat, and so do steps that are mostly words, or on a smart component. It lifts at most three steps in a row, with at least two flat ones before the next.
 
 ## Everyone can watch
 

@@ -212,12 +212,12 @@ Check a slate in 3D and get a file, in one line each:
 ```sh CLI
 npx --no-install slatebox exec -e 'return slatebox.solids.check({ shareId: "your-share-id", for: "print" })'
 npx --no-install slatebox exec -e 'return slatebox.solids.export({ shareId: "your-share-id", format: "3mf" })'
-npx --no-install slatebox describe --area solids
+npx --no-install slatebox describe --area solids --served
 ```
 
 <!-- /tabs -->
 
-[3D for agents and code](3d.md)
+`--served` asks your Slatebox which methods it has, so `solids` is there when 3D is on. [3D for agents and code](3d.md)
 <!-- /feature:solids -->
 
 | Option | Effect |

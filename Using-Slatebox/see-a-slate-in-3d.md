@@ -19,7 +19,7 @@ Every slate has two views: 2D and 3D. They are the same slate, so a note moved i
 
 ![A system map in 3D: three frames, People, Services and Data, with their notes standing on them and lines between](/assets/3d/map.webp)
 
-Notes with a fill color stand up as solids. Pictures, boards and notes with no fill lie flat. Anyone who can open the slate can turn it, guests and readers included, and looking changes nothing.
+Notes with a fill color stand up as solids. Pictures and notes with no fill lie flat. A smart component lies as a plate with its name, and its lanes and cards show in 2D. Anyone who can open the slate can turn it, guests and readers included, and looking changes nothing.
 
 ## Send a link that opens in 3D
 
@@ -42,13 +42,13 @@ A diagram drawn in frames, such as web, services and data, becomes a stack with 
 
 ![The same map with its three layers apart, one above another, still joined by their lines](/assets/3d/layers.webp)
 
-It changes the view, not the slate. The button is there when the drawing has more than one layer.
+It changes the view, not the slate. The button is there when the drawing has two to five layers that can be told apart.
 
 ## Change it together
 
 One person can work in 2D while another is in 3D and an agent suggests a change. Everyone sees each move as it happens, and undo takes back only your own step.
 
-To give a note its own thickness or make a hole, select it in 3D. In 2D, open **More**, then **Thickness and holes**. [Files for makers](files-for-makers.md)
+In 3D, select a note to set its thickness or make it a hole. In 2D, the same card is under **More**, then **Thickness and holes**. Words, pictures and smart components are edited in 2D. [Files for makers](files-for-makers.md)
 
 ## Ask for it
 
@@ -58,6 +58,7 @@ An agent you connected can draw in layers, set a thickness, make a hole and give
 
 - Every solid is a flat outline with a thickness. A drawing does not become a round model.
 - Words show on the slate in 3D. They are not in files yet.
+- The lanes and cards of a smart component show in 2D only.
 
 [When to use 3D in Slatebox, and when not](when-to-use-3d.md)
 
