@@ -9246,7 +9246,7 @@ Try it with the [theatre cue sheet](/assets/examples/entrance-rehearsal.html): m
 2. Choose **Present** and step through the scenes.
 3. Choose **Publish presentation**, then **Copy embed code** for a handbook or **Copy URL** for the standalone player.
 
-To update the briefing, keep editing the slate and publish again. To present live while everyone follows along, use **Presentation options → Present to everyone here** instead. [Present a workshop together](../Using-Slatebox/readme.md#present-a-workshop-together)
+A published presentation shows the slate's notes as they were when you published it. To update the briefing, edit the slate and choose **Publish presentation** again. To present live while everyone follows along, use **Presentation options → Present to everyone here** instead. [Present a workshop together](../Using-Slatebox/readme.md#present-a-workshop-together)
 
 ## Check it as a reader
 
