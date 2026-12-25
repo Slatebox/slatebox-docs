@@ -5,7 +5,7 @@ description: Slatebox is open source and free, integrations included. On Slatebo
 
 # Pricing
 
-Slatebox is free. Open source and free, integrations included, for individuals and companies alike. [See pricing](https://slatebox.com/plans/)
+Slatebox is free. MIT-licensed and open source, free for individuals and companies alike, integrations included. [See pricing](https://slatebox.com/plans/)
 
 The app's `enterprise/` folder, which holds integrations such as outside agents, is under the Slatebox Enterprise License: it is source-available, and free to use in any Slatebox install, on Slatebox Cloud or on your own server, with no key or license from us. Everything else in the app, the SlateboxJS engine and the relay is MIT licensed. [Licenses](../Developers/readme.md#licenses)
 

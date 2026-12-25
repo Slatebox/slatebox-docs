@@ -54,7 +54,7 @@ test('the pricing pages exist, carry their titles and are in the built navigatio
 // The headline and subheading are the site's plans page's words, here too. Restated (owner, 2026-11-26: integrations are
 // free everywhere; the Slatebox Enterprise License allows free use of enterprise/ in any Slatebox install): there is no
 // carve-out any more, so the subheading says integrations are included.
-const HEADLINE = ['Slatebox is free', 'Open source and free, integrations included', 'for individuals and companies alike']
+const HEADLINE = ['Slatebox is free', 'MIT-licensed and open source', 'free for individuals and companies alike']
 // What Slatebox Pro costs and includes: one price for one person, plus tax, with Pro credits as the app meters them
 // (scripts/pro-figures.json): separate allowances of AI, voice and video, sized to what full use costs Slatebox. These are
 // stated on the central pricing page (the site's /plans/), never on a docs page.
@@ -160,9 +160,9 @@ test('Slatebox is free, Slatebox Pro and its credits are stated, and match the p
   // the site keeps its own copy of the figures: it must be the same file
   const siteFigures = join(site, 'site/pro-figures.json')
   assert.ok(existsSync(siteFigures), 'the site has no site/pro-figures.json')
-  // The site adds one site-only key, integrations (which vendor apps are registered for its "One click" gate, held by the
-  // site's tests/integrations.mjs); every figure the two share must be equal.
-  const { integrations: _siteOnly, ...shared } = JSON.parse(read(siteFigures))
+  // The site adds two site-only keys, held by its tests/integrations.mjs: integrations (which vendor apps are registered for
+  // its "One click" gate) and pendingVendorApproval (which wait for the vendor). Every figure the two share must be equal.
+  const { integrations: _registered, pendingVendorApproval: _pending, ...shared } = JSON.parse(read(siteFigures))
   assert.deepEqual(shared, FIGURES, 'the site\'s pro-figures.json differs from the docs\'')
   assert.ok(text.includes('plus 5%'), 'the site pricing page states the top-up margin ("plus 5%")')
   assert.ok(existsSync(join(site, '_redirects')) && /^\/pricing\/? \/plans\/ 301$/m.test(read(join(site, '_redirects'))), 'the site sends /pricing to /plans/, the page the docs link')
