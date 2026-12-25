@@ -52,7 +52,7 @@ This draws last night's import as four notes. How thick a note is shows how many
 1. Put two boxes of the same size in your page, one over the other, and hide the 3D one:
 
    ```html
-   <button id="toggle">Show in 3D</button>
+   <button id="toggle">2D or 3D</button>
    <div style="position: relative; height: 480px">
      <div id="flat" style="position: absolute; inset: 0"></div>
      <div id="solid" style="position: absolute; inset: 0" hidden></div>
@@ -161,6 +161,8 @@ document.querySelector<HTMLButtonElement>('#toggle')!.onclick = () => view ? sho
 
 <!-- /tabs -->
 
+If Vite's build stops at `await`, set its [`build.target`](#move-the-work-off-the-page).
+
 You get the four notes and their lines in 2D, and as blocks of four heights in 3D. Drag to turn it, drag a note to move it, or select one and pull its handle to make it thicker.
 
 - `slate` is read again at each `refresh()`, so give a getter. Give it the parsed JSON, not the `Slate` and not the text.
@@ -170,6 +172,8 @@ You get the four notes and their lines in 2D, and as blocks of four heights in 3
 
 | Call | Does |
 | --- | --- |
+| `view.refresh()` | Reads the slate again |
+| `view.fit()` | Frames the whole slate |
 | `view.view('corner')` | Looks from the `corner`, `top`, `front` or `side` |
 | `view.select(ids)` | Shows a selection made elsewhere |
 | `view.setLayers({ spread: 1 })` | Pulls the layers apart; `0` puts them together |
@@ -290,7 +294,17 @@ It prints `true`, the size `{ x: 60, y: 40, z: 3, unit: 'mm' }` and one warning,
 
 `slate.exportJSON()` keeps the heights, the holes and the real size with the notes. `await slate.loadJSON(saved)` brings them back. [Save and load](readme.md#save-and-load)
 
-If the 3D view is open while you load, close it and open it again, `show2d()` then `show3d()` above. It does not see a load by itself.
+An open 3D view does not see a load by itself. Tell it, then frame the new slate:
+
+<!-- tabs -->
+
+```js JavaScript
+await slate.loadJSON(saved)
+view?.refresh()
+view?.fit()
+```
+
+<!-- /tabs -->
 
 Slatebox has no call that takes that JSON. To put a drawing on a slate in Slatebox, keep the plan that drew it and send its `operations` with [`slates.applyOperations`](../SlateboxAPI/3d.md#make-a-part-and-return-the-file).
 
@@ -439,10 +453,12 @@ Measured with Vite, for the page in “Draw it, then open it in 3D”, after gzi
 
 | You see | Do this |
 | --- | --- |
-| An empty 3D view and `e.nodes is not iterable` in the console | Pass `JSON.parse(slate.exportJSON())` as `slate`, not the `Slate` or the text |
-| An empty 3D view and `load_failed` | Read the warning in the console. Often `manifold.wasm` is not at the address you gave `loadKernel` |
-| Only a dot in the 3D view | The box had no height when you mounted the view. Show it first, then mount |
-| The 3D view still shows the slate from before `loadJSON` | Destroy the view and mount it again |
+| An empty 3D view and `load_failed` | Read the warning in the console. Often `manifold.wasm` is not at the address you gave `loadKernel` |<!-- feature:!library-3d-npm -->
+| An empty 3D view and `e.nodes is not iterable` in the console | Pass `JSON.parse(slate.exportJSON())` as `slate`, not the `Slate` or the text |<!-- /feature:!library-3d-npm --><!-- feature:library-3d-npm -->
+| An empty 3D view and “This is not a saved slate” in the console | Pass `JSON.parse(slate.exportJSON())` as `slate`, not the `Slate` or the text |<!-- /feature:library-3d-npm --><!-- feature:!library-3d-npm -->
+| Only a dot in the 3D view | The box had no height when you mounted the view. Show it first, then mount |<!-- /feature:!library-3d-npm -->
+| The 3D view still shows the slate from before `loadJSON` | Call `view.refresh()` after it |
+| The build stops with “Top-level await is not available” | Set `build.target` to `'es2022'` |
 | A hole stands up as a solid | In `addNode`, write `solidKind: 'cut'` |
 | A file is refused with `scale_needed` | Set `space3d.mmPerUnit`. Ask for one real width; do not guess it |
 | Vite stops with “UMD and IIFE output formats are not supported” | Set `worker.format` to `'es'` |
