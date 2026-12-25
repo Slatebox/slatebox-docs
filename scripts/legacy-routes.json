@@ -58,6 +58,7 @@
     "canvaszoom",
     "canvasmove",
     "applytheme",
+    "grid-theme-and-teardown",
     "exportjson",
     "loadjson",
     "getorientation",
@@ -70,9 +71,6 @@
   "/developers/javascriptlibrary/slate-properties/": [
     "slate-properties",
     "slate-properties"
-  ],
-  "/developers/javascriptlibrary/themeexample/": [
-    "theme-example"
   ],
   "/developers/slateboxapi/": [
     "slatebox-api",
