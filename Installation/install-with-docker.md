@@ -482,7 +482,7 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_REPO_MAP` | `on`: people can open `/map/<owner>/<repo>` for an architecture map of a public GitHub repository, read from GitHub by your server. Default `off`. Needs 2.66.0 or later. |
 | `SLATEBOX_REPO_MAP_BLOCKED` | Repositories (`owner/repo`) or owners that get no map, separated by commas. |
 | `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls.<!-- feature:solids --> `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object.<!-- /feature:solids --> |
-| `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
+| `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. Give it an open-file limit of 64000, the number the bundled database gets: in Docker Compose, `ulimits: { nofile: 64000 }` on the MongoDB service. |
 
 <!-- feature:!phone-app-stores -->
 The phone app is coming to the App Store and Google Play; until then, open your address in the phone's browser.
@@ -651,6 +651,7 @@ docker compose exec slatebox slatebox version
 | "Slatebox is starting" for minutes | The last `[slatebox]` log lines name the part that did not come up. |
 | "Slatebox is set up for another address" | Set `SLATEBOX_URL` to the address you open and run the container again. This also happens when you publish a port other than 7070 without setting `SLATEBOX_URL`. |
 | The container restarts or exits | The log names the part on a line with `stopped unexpectedly`. |
+| `Too many open files` from your own MongoDB while Slatebox starts | Docker's usual limit of 1024 is too low for it. Put `ulimits: { nofile: 64000 }` on the MongoDB service in Docker Compose and start it again. |
 | `This processor cannot run MongoDB 8.0` | See [What you need](#what-you-need). Use another machine, pass the host CPU type to the virtual machine, or set `MONGO_URL`. |
 | `Unknown setting` | An option is misspelled. The message lists the valid names. |
 | `/data is not writable` | The log names the folder's owner. Run as that owner with `--user`, or use a Docker volume. |
