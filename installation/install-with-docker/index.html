@@ -446,7 +446,7 @@ volumes:
 </tr>
 <tr>
 <td><code>MONGO_URL</code></td>
-<td>A MongoDB replica set you run elsewhere. The bundled database then does not start. <code>MONGO_OPLOG_URL</code> is passed on too, when set.</td>
+<td>A MongoDB replica set you run elsewhere. The bundled database then does not start. <code>MONGO_OPLOG_URL</code> is passed on too, when set. Give it an open-file limit of 64000, the number the bundled database gets: in Docker Compose, <code>ulimits: { nofile: 64000 }</code> on the MongoDB service.</td>
 </tr>
 </tbody></table>
 <p>The phone app is coming to the App Store and Google Play; until then, open your address in the phone&#39;s browser.</p>
@@ -520,6 +520,10 @@ docker compose exec slatebox slatebox version</code></pre></div></div><p><code>h
 <tr>
 <td>The container restarts or exits</td>
 <td>The log names the part on a line with <code>stopped unexpectedly</code>.</td>
+</tr>
+<tr>
+<td><code>Too many open files</code> from your own MongoDB while Slatebox starts</td>
+<td>Docker&#39;s usual limit of 1024 is too low for it. Put <code>ulimits: { nofile: 64000 }</code> on the MongoDB service in Docker Compose and start it again.</td>
 </tr>
 <tr>
 <td><code>This processor cannot run MongoDB 8.0</code></td>
