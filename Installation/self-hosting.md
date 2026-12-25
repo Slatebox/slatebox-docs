@@ -68,7 +68,7 @@ Connect the Slatebox MCP server to your agent and say "install Slatebox on my se
 | --- | --- |
 | Where you run `npx slatebox install` | Node.js 22.13 or newer. On Windows, use WSL 2. |
 | Where Slatebox runs | Docker or Podman, all a team address needs. Or Kubernetes with kubectl. |
-| Machine | 1 GB of memory (2 GB for a team), 3 GB of disk plus your slates, and a processor with AVX or ARMv8.2-A. |
+| Machine | 2 GB of memory, 3 GB of disk plus your slates, and a processor with AVX or ARMv8.2-A. |
 | Your own domain | DNS pointed at the server and ports 80 and 443 open, or your own proxy. |
 
 [Troubleshooting](install-with-docker.md#troubleshooting) · Every option, upgrades and backups: [the full install guide](install-with-docker.md)

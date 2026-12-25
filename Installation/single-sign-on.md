@@ -264,7 +264,7 @@ Keycloak keeps its data in an embedded H2 file, so single sign-on needs no secon
 
 ## Memory
 
-Single sign-on adds about 0.5 GB of memory while idle and a few seconds to each start. Give the machine at least 1.5 GB of free memory, and 2.5 GB for a team.
+Single sign-on adds about 0.5 GB of memory while idle and a few seconds to each start. Give the machine at least 2.5 GB of free memory.
 
 ## Troubleshooting
 

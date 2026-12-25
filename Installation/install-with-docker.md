@@ -292,7 +292,7 @@ Nobody can sign up before that; until then the address says "This Slatebox isn't
 | Docker | Docker Engine on Linux, or Docker Desktop on macOS or Windows. The image runs on `linux/amd64` and `linux/arm64`. On a server the installer adds Docker only with `--install-docker`. |
 | Kubernetes | kubectl with access to the namespace, a default or named storage class, and for a route, an ingress class or Gateway and a cert-manager issuer. The installer checks each before applying. |
 | Processor | Intel or AMD with AVX (Sandy Bridge or Bulldozer and later), or ARMv8.2-A (Apple silicon, Raspberry Pi 5). A Raspberry Pi 4 cannot run it. In a virtual machine, give the guest the host's CPU type so AVX is passed through. |
-| Memory | 1 GB free, 2 GB for a team. [Single sign-on](single-sign-on.md) adds about 0.5 GB while it is on. |
+| Memory | 2 GB free. [Single sign-on](single-sign-on.md) adds about 0.5 GB while it is on. |
 | Disk | About 585 MB to download and 2.5 GB unpacked, plus your slates. |
 | Address | Nothing for a team address. For your own domain: DNS pointed at the server and ports 80 and 443 open, or your own proxy. |
 
