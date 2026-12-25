@@ -4,7 +4,7 @@ Read https://docs.slatebox.com/Using-Slatebox/mermaid.md first. Ask for the inpu
 
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/mermaid.md.</pre></details><span class="agent-status" role="status"></span></section><div class="prose"><p>Any slate you can open comes out as Mermaid text, and a Mermaid flowchart, mind map or Gantt chart goes in as real notes and lines. It is free, uses no AI, and works the same on Slatebox Cloud and on your own server.</p>
 <h2 id="export-a-slate">Export a slate</h2><ol>
-<li>In the slate, open the slate menu and choose <strong>Mermaid</strong>. The <strong>Export</strong> tab shows the slate as Mermaid.</li>
+<li>In the slate, open the slate menu, then <strong>Import and export</strong>, and choose <strong>Mermaid</strong>. If you only view the slate, <strong>Mermaid</strong> may be in the menu itself. The <strong>Export</strong> tab shows the slate as Mermaid.</li>
 <li>Pick a <strong>Format</strong> if you want another kind of diagram than the one chosen for you. Turn on <strong>Include colors</strong> to keep each note&#39;s colors.</li>
 <li>Choose <strong>Copy Mermaid</strong>, <strong>Copy as Markdown</strong>, <strong>Download .mmd</strong> or <strong>Download .md</strong>.</li>
 </ol>
@@ -53,7 +53,7 @@ If your client cannot fetch the documentation, read the same published file at h
 </tbody></table>
 <p>Add <code>?format=mindmap</code> (or <code>flowchart</code>, <code>gantt</code>) to choose the format. It needs no token. A private slate answers <code>404</code>.</p>
 <h2 id="import-mermaid">Import Mermaid</h2><ol>
-<li>In a slate you can edit, open the slate menu, choose <strong>Mermaid</strong>, then <strong>Import</strong>.</li>
+<li>In a slate you can edit, open the slate menu, then <strong>Import and export</strong>, choose <strong>Mermaid</strong>, then <strong>Import</strong>.</li>
 <li>Paste Mermaid, or choose <strong>Open a file</strong> for a <code>.mmd</code> file or a Markdown file with a Mermaid block. A line such as “Ready: a flowchart of 3 notes and 2 lines, in 1 frame.” says what will be drawn.</li>
 <li>Choose <strong>Add to this slate</strong> or <strong>Open as a new slate</strong>.</li>
 </ol>
@@ -210,8 +210,8 @@ print(res.status_code, res.json())</code></pre></div><div class="code" data-labe
 <td>Split the diagram: one import takes up to 1,000 notes and 5,000 lines, frames up to 50 deep.</td>
 </tr>
 <tr>
-<td><strong>Mermaid</strong> is missing from the slate menu</td>
-<td>You can read this slate but not change it. A public slate&#39;s Mermaid is still at its <code>.mmd</code> address.</td>
+<td>You don&#39;t see <strong>Mermaid</strong> in the slate menu</td>
+<td>Open <strong>Import and export</strong> in the menu. A public slate&#39;s Mermaid is also at its <code>.mmd</code> address.</td>
 </tr>
 <tr>
 <td><strong>Gantt chart</strong> is not in the Format list</td>

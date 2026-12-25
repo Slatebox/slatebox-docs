@@ -82,7 +82,7 @@ The person approving the cutover wants to see the recovery plan first.
 
 1. Send `Present Repair missing rows first` in the side conversation.
 2. Check the numbered sequence and choose **Keep changes**.
-3. Choose **Presentation options → Present to everyone here**. Everyone on the slate follows. The presentation opens on **Repair missing rows**; **Next** walks through the rest.
+3. Once the others have the slate open, choose **Presentation options → Present to everyone here**. They choose **Follow presentation**. The presentation opens on **Repair missing rows**; **Next** walks through the rest.
 4. **End presentation** returns everyone to the map. The token stays where you put it, and **Compare row counts** still offers both routes.
 
 [Set the scene order from your terminal](../Developers/SlateboxAPI/terminal-and-agents.md#choose-the-opening-scene)

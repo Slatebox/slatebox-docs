@@ -1006,7 +1006,7 @@ Any slate you can open comes out as Mermaid text, and a Mermaid flowchart, mind 
 
 ## Export a slate
 
-1. In the slate, open the slate menu and choose **Mermaid**. The **Export** tab shows the slate as Mermaid.
+1. In the slate, open the slate menu, then **Import and export**, and choose **Mermaid**. If you only view the slate, **Mermaid** may be in the menu itself. The **Export** tab shows the slate as Mermaid.
 2. Pick a **Format** if you want another kind of diagram than the one chosen for you. Turn on **Include colors** to keep each note's colors.
 3. Choose **Copy Mermaid**, **Copy as Markdown**, **Download .mmd** or **Download .md**.
 
@@ -1034,7 +1034,7 @@ Add `?format=mindmap` (or `flowchart`, `gantt`) to choose the format. It needs n
 
 ## Import Mermaid
 
-1. In a slate you can edit, open the slate menu, choose **Mermaid**, then **Import**.
+1. In a slate you can edit, open the slate menu, then **Import and export**, choose **Mermaid**, then **Import**.
 2. Paste Mermaid, or choose **Open a file** for a `.mmd` file or a Markdown file with a Mermaid block. A line such as “Ready: a flowchart of 3 notes and 2 lines, in 1 frame.” says what will be drawn.
 3. Choose **Add to this slate** or **Open as a new slate**.
 
@@ -1210,7 +1210,7 @@ Mermaid → slate → Mermaid keeps the notes, labels, lines, arrowheads and sub
 | “This is a sequence diagram, which it can't draw as notes yet, so nothing was added.” | Only flowcharts, mind maps and Gantt charts are drawn. Export them from your source as one of those. |
 | `400 mermaid_invalid` naming a line | Fix that line. Write `A -- text --> B` with spaces around the label. |
 | `422 mermaid_too_large` | Split the diagram: one import takes up to 1,000 notes and 5,000 lines, frames up to 50 deep. |
-| **Mermaid** is missing from the slate menu | You can read this slate but not change it. A public slate's Mermaid is still at its `.mmd` address. |
+| You don't see **Mermaid** in the slate menu | Open **Import and export** in the menu. A public slate's Mermaid is also at its `.mmd` address. |
 | **Gantt chart** is not in the Format list | Gantt is offered for launch plans only. |
 
 ---
@@ -1333,7 +1333,7 @@ Move a draw.io, Visio or Lucidchart diagram onto a slate your team edits togethe
 
 ## 2. Import it
 
-1. Open **Import a diagram** from the slate menu, the **+** menu, or **Create slate**.
+1. Open **Import a diagram** from the slate menu (under **Import and export**), the **+** menu, or **Create slate**.
 2. Drop the file on the dialog.
 3. Choose **New slate**, or **Add to this slate** on a slate you can edit.
 4. Choose **Import**. With **Mark as reviewed after the import** ticked, the button reads **Import and sign off**.
@@ -1348,7 +1348,7 @@ To let an agent work on it, connect Claude, ChatGPT or Cursor to `https://app.sl
 
 ## 4. Keep a reviewed version
 
-Choose **Mark as reviewed after the import** in the import dialog, or later **Mark as reviewed** in the slate menu. The record names the reviewer, the time, the file's name and its SHA-256 hash. [Signed-off diagram versions](signed-off-versions.md)
+Choose **Mark as reviewed after the import** in the import dialog, or later **Versions and sign-off → Mark as reviewed** in the slate menu. The record names the reviewer, the time, the file's name and its SHA-256 hash. [Signed-off diagram versions](signed-off-versions.md)
 
 ## Import from an agent or a script
 
@@ -1387,7 +1387,7 @@ Editable. Every shape is a note, every connector is a line, and every picture in
 
 ### Can I export it back?
 
-A slate exports as Mermaid (**Mermaid** in the slate menu, or `export_mermaid`), and a signed-off version downloads as PNG, PDF and JSON. Slatebox does not write `.drawio` or `.vsdx` files. [Export and import Mermaid](mermaid.md)
+A slate exports as Mermaid (**Import and export → Mermaid** in the slate menu, or `export_mermaid`), and a signed-off version downloads as PNG, PDF and JSON. Slatebox does not write `.drawio` or `.vsdx` files. [Export and import Mermaid](mermaid.md)
 
 ---
 
@@ -1417,7 +1417,7 @@ The rest of the diagram still comes in, and the import names each picture it lef
 
 ## Import a file
 
-1. Open **Import a diagram**: from the slate menu, from the **+** menu, or from **Create slate** (choose **Import a diagram** under the ways to start).
+1. Open **Import a diagram**: from the slate menu (under **Import and export**), from the **+** menu, or from **Create slate** (choose **Import a diagram** under the ways to start).
 2. Drop a file on the dialog, or choose one. You can also paste the diagram's text (Mermaid, Graphviz, PlantUML, draw.io XML or an outline), or an excalidraw.com share link.
 3. In a slate you can edit, choose **Add to this slate** or **New slate**.
 4. Choose **Import**.
@@ -2049,7 +2049,7 @@ Mark a diagram as reviewed, and Slatebox freezes that version with a record of t
 
 ## Sign off a version
 
-1. Open the slate menu (the cog beside the slate's name) and choose **Mark as reviewed**.
+1. Open the slate menu (the cog beside the slate's name), then **Versions and sign-off**, and choose **Mark as reviewed**.
 2. Write the review note: what you checked and why this version is right. It is required.
 3. Add source links if you have them: a commit, a pull request, a ticket. Commit links on the slate's notes are added for you.
 4. If Slatebox cannot tell whether you changed the slate yourself, it says so and offers a statement you may tick: "I made no changes since the last sign-off." It is optional.
@@ -2084,7 +2084,7 @@ Older sign-offs show only **Reviewed own change**, or nothing. On those, "Own ch
 
 ## Versions and the evidence bundle
 
-**Versions** in the slate menu lists the signed-off versions, newest first. For each one:
+**Versions**, under **Versions and sign-off** in the slate menu, lists the signed-off versions, newest first. For each one:
 
 | Download or action | What you get |
 | --- | --- |
@@ -2135,7 +2135,7 @@ Records are kept for at least 24 months. On a self-hosted Slatebox, `SLATEBOX_RE
 
 ### How do I prove which version of an architecture diagram was reviewed?
 
-Choose **Mark as reviewed** in the slate menu and write what you checked. Slatebox freezes that version with a SHA-256 hash, the reviewer and the time, and gives it a public check page and an evidence bundle with a PDF.
+Choose **Versions and sign-off → Mark as reviewed** in the slate menu and write what you checked. Slatebox freezes that version with a SHA-256 hash, the reviewer and the time, and gives it a public check page and an evidence bundle with a PDF.
 
 ### Can an agent sign off a diagram?
 
@@ -2441,11 +2441,11 @@ Choose **3D** beside the zoom control. It is the same slate, so your team can wo
 
 ## Export or import Mermaid
 
-Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
+Choose **Import and export → Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
 
 ## Import a diagram from another tool
 
-Choose **Import a diagram** in the slate menu or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+Choose **Import a diagram** in the slate menu (under **Import and export**) or the **+** menu to bring in a draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind or OPML file as notes, lines and frames you can edit. It is free and uses no AI. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
 
 ## Keep slates up to date from your tools
 
@@ -2460,7 +2460,7 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 | A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |
 | Zapier or n8n | Slates your flows create and keep current, and your workflows run from a slate. [Connect Zapier and n8n](zapier-and-n8n.md) |
 
-To keep an auditable record of a reviewed diagram, choose **Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
+To keep an auditable record of a reviewed diagram, choose **Versions and sign-off → Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
 
 ## Teach a class
 
@@ -2545,7 +2545,7 @@ Open **My Slates → Recently joined** and choose the board. A board appears the
 The customer-file sample follows an upload through a fictional import service. Replace its retention note with your own policy before showing a customer. [Open the customer-file whiteboard](https://app.slatebox.com/new/customer-file)
 
 1. Choose **Share** and give your teammate a **read** link.
-2. Choose **Presentation options → Present to everyone here** (the arrow beside **Present**). Your teammate chooses **Follow presentation**.
+2. Once your teammate has the slate open, choose **Presentation options → Present to everyone here** (on a computer, the arrow beside **Present**). Your teammate chooses **Follow presentation**.
 3. Use **Next** and **Previous** to move through the notes together.
 4. Your teammate can choose **Leave presentation** to explore alone. **End presentation** brings everyone back to the board.
 
@@ -2555,7 +2555,7 @@ To rehearse alone, choose **Present**. [Try the three views](https://slatebox.co
 
 1. In the conversation, set the order: **Present Repair missing rows first**, or **Present Approve cutover after Compare row counts**, using your scene names. Check the sequence and choose **Keep changes**. [Try the backfill review](../Examples/review-a-backfill.md)
 2. Choose **Share** and give your reviewer a **read** link.
-3. Choose **Presentation options → Present to everyone here**. The reviewer opens the slate and chooses **Follow presentation**.
+3. Once the reviewer has the slate open, choose **Presentation options → Present to everyone here**. The reviewer chooses **Follow presentation**.
 4. Use **Next** and **Previous**. **Leave presentation** returns the reviewer to the board; **End presentation** ends the session.
 
 To rehearse alone, choose **Present**.
@@ -2647,7 +2647,7 @@ Hyperproof, OneTrust, AuditBoard and Thoropass are built and are switched on onc
 
 ## Diagrams you can import
 
-Choose **Import a diagram** in the slate menu. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
+In the slate menu, open **Import and export** and choose **Import a diagram**. [Import from draw.io, Visio, Lucidchart and more](import-diagrams.md)
 
 | Tool | File |
 | --- | --- |
@@ -5450,7 +5450,7 @@ npx --no-install slatebox exec opening-scene.js --idempotency-key "$(uuidgen)"
 
 <!-- /tabs -->
 
-Read `order` in the preview, then save. On the saved slate, choose **Presentation options → Present to everyone here**; your reviewer follows through their read link. A published walkthrough gets the new order when its owner publishes again. [Run the team walkthrough](../../Examples/review-a-backfill.md#open-the-review-with-the-risk)
+Read `order` in the preview, then save. Once your reviewer has the saved slate open through their read link, choose **Presentation options → Present to everyone here**; they choose **Follow presentation**. A published walkthrough gets the new order when its owner publishes again. [Run the team walkthrough](../../Examples/review-a-backfill.md#open-the-review-with-the-risk)
 
 ## Invite a reviewer
 
@@ -6639,7 +6639,7 @@ The canvas, exec scripts and the HTTP API work on the same saved slate. Each cli
 
 Preview against the current revision, then save with the same revision. In a script, issuing or withdrawing an invitation is held until it is confirmed.
 
-An invitation link grants access to one slate. To add a named teammate, use **Manage team** in the app; to start a live session, use **Presentation options → Present to everyone here**. [Run the backfill review](../../Examples/review-a-backfill.md) · [Install the package and CLI](terminal-and-agents.md) · [Work with a team](../../Using-Slatebox/readme.md#work-with-a-team)
+An invitation link grants access to one slate. To add a named teammate, use **Manage team** in the app; to start a live session once somebody else has the slate open, use **Presentation options → Present to everyone here**. [Run the backfill review](../../Examples/review-a-backfill.md) · [Install the package and CLI](terminal-and-agents.md) · [Work with a team](../../Using-Slatebox/readme.md#work-with-a-team)
 
 ## Run agent scripts over HTTP
 
@@ -6946,7 +6946,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.71.1` | the Slatebox version installed or running |
+| `version` | `2.72.0` | the Slatebox version installed or running |
 | `installerVersion` | `0.9.13` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
@@ -6959,7 +6959,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.71.1","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.72.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -9071,7 +9071,7 @@ The person approving the cutover wants to see the recovery plan first.
 
 1. Send `Present Repair missing rows first` in the side conversation.
 2. Check the numbered sequence and choose **Keep changes**.
-3. Choose **Presentation options → Present to everyone here**. Everyone on the slate follows. The presentation opens on **Repair missing rows**; **Next** walks through the rest.
+3. Once the others have the slate open, choose **Presentation options → Present to everyone here**. They choose **Follow presentation**. The presentation opens on **Repair missing rows**; **Next** walks through the rest.
 4. **End presentation** returns everyone to the map. The token stays where you put it, and **Compare row counts** still offers both routes.
 
 [Set the scene order from your terminal](../Developers/SlateboxAPI/terminal-and-agents.md#choose-the-opening-scene)
@@ -9747,7 +9747,7 @@ Try it with the [theatre cue sheet](/assets/examples/entrance-rehearsal.html): m
 2. Choose **Present** and step through the scenes.
 3. Choose **Publish presentation**, then **Copy embed code** for a handbook or **Copy URL** for the standalone player.
 
-A published presentation shows the slate's notes as they were when you published it. To update the briefing, edit the slate and choose **Publish presentation** again. To present live while everyone follows along, use **Presentation options → Present to everyone here** instead. [Present a workshop together](../Using-Slatebox/readme.md#present-a-workshop-together)
+A published presentation shows the slate's notes as they were when you published it. To update the briefing, edit the slate and choose **Publish presentation** again. To present live while everyone follows along, use **Presentation options → Present to everyone here** instead, once they have the slate open. [Present a workshop together](../Using-Slatebox/readme.md#present-a-workshop-together)
 
 ## Check it as a reader
 
@@ -9995,7 +9995,7 @@ A customer on the phone can still see their workspace. A new customer can’t si
 1. Follow the arrows from the new customer to the sign-in problem. Find the separate path for someone who is already signed in.
 2. Move the support note beside the blocked customer; the connector follows. Choose **Write the fallback** and type what support should tell a caller. Open the diagram in Slatebox to keep both changes.
 3. Invite a teammate to edit. Ask engineering to add a connected note saying what would break existing sessions too.
-4. At your next review, reopen the slate and choose **Presentation options → Present to everyone here** so support follows along. Walk through the blocked path, then the signed-in one, and agree what to tell each group.
+4. At your next review, reopen the slate, and once support has it open too, choose **Presentation options → Present to everyone here** so they follow along. Walk through the blocked path, then the signed-in one, and agree what to tell each group.
 
 The diagram records what your team knows; you supply the dependencies and the fallback. Connections stay attached as the drawing changes.
 
