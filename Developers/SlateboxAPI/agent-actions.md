@@ -10,6 +10,12 @@ Read https://docs.slatebox.com/Developers/SlateboxAPI/agent-actions.md first. As
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/SlateboxAPI/agent-actions.md.
 ```
 
+| To | Read |
+| --- | --- |
+| Give a slate depth, check it and return a STEP, DXF, 3MF or GLB file | [3D for agents and code](3d.md) |
+| Lift a talk into 3D | [Present in 3D](3d.md#present-in-3d) |
+
+
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)
 
 Agents can do what people do in these areas too. The tools come from the same contract. The recipes and Slatebox Live tools, with their `recipes:*` and `live:*` permissions, are there where those features are installed; both are free on a self-hosted server.

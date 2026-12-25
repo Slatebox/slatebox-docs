@@ -839,6 +839,9 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 | “Make a mind map of our Q1 launch ideas.” | A mind map on a new private slate, and its link. |
 | “Draw a flowchart of our refund process: request, review, approve or decline.” | Connected notes, with the decision as a branch. |
 | “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart. |
+| “Draw our checkout as layers and give me the 3D link.” | A diagram that stacks in 3D, and a link that opens it there once you share it. [See a slate in 3D](see-a-slate-in-3d.md) |
+| “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part at its real size, and a private download address. [3D for agents and code](../Developers/SlateboxAPI/3d.md) |
+| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |
 | “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
 | “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
 
@@ -1209,6 +1212,67 @@ Mermaid → slate → Mermaid keeps the notes, labels, lines, arrowheads and sub
 | `422 mermaid_too_large` | Split the diagram: one import takes up to 1,000 notes and 5,000 lines, frames up to 50 deep. |
 | **Mermaid** is missing from the slate menu | You can read this slate but not change it. A public slate's Mermaid is still at its `.mmd` address. |
 | **Gantt chart** is not in the Format list | Gantt is offered for launch plans only. |
+
+---
+
+# Files for makers
+
+Source: https://docs.slatebox.com/Using-Slatebox/files-for-makers.md · Page: https://docs.slatebox.com/using-slatebox/files-for-makers/
+
+Draw a part from ordinary notes, set its real size, and download the file.
+
+## Make the part
+
+1. Draw the outline from shapes. Select notes that touch and choose **Make one part**.
+2. In 3D, select a note. Choose **Solid**, **Hole** or **Flat**.
+3. Give a solid its **Thickness**. A hole goes **All the way through**, or has a **Depth**. **Raised by** lifts a note off what is under it.
+4. Choose **No real size yet**, at the top left, and answer “How wide is this in real life?”. Every length then shows in your unit.
+
+![A bracket in 3D with two holes, and the question: How wide is this in real life?](/assets/3d/how-wide.webp)
+
+![The same bracket, 60 by 47 by 3 mm, with its thickness set to 3 mm](/assets/3d/sized.webp)
+
+**Take apart** makes a part ordinary notes again.
+
+## Check it before you send it
+
+**Ready to make?** looks the part over and says what would go wrong: a wall too thin, a hole that breaks an edge, two parts that do not touch. **Show me** takes you to the note, and most issues come with a fix you can choose.
+
+![The answer for the bracket: Ready. One solid piece, 60 by 47 by 3 mm, with a Download files button](/assets/3d/ready.webp)
+
+## Choose a file
+
+Choose **Download files** in that answer, or open **Export** and find **3D and fabrication**.
+
+![The list 3D and fabrication, in three groups: Make a part, 3D print it, Show it](/assets/3d/files.webp)
+
+| Under | Choose | For |
+| --- | --- | --- |
+| **Make a part** | **CAD solid (STEP)** | A CAD program, to keep working on the solid |
+| **Make a part** | **Cut a flat part (DXF)** | A laser, router or water jet |
+| **Make a part** | **Flat part with pockets (DXF)** | A workshop: every pocket on a layer named by its depth |
+| **Make a part** | **True-size drawing (SVG)** | A drawing at its real size, to print or cut |
+| **3D print it** | **Color 3D print (3MF)** | A printer with more than one color |
+| **3D print it** | **3D print, one color (STL)** | A printer with one color |
+| **Show it** | **Web or game (GLB)** | A web page or a game engine |
+| **Show it** | **iPhone and Mac (USDZ)** | The kind of 3D file iPhone and Mac use |
+| **Show it** | **Older 3D tools (OBJ)** | A tool that opens none of the others |
+
+STEP, DXF, SVG, 3MF and STL need the real size, and Slatebox asks for it. GLB, OBJ and USDZ work without it. A file that would come out wrong is not made: Slatebox names the note and says what to change.
+
+Files are for people who can edit the slate, with a free account. If you can only look, make your own copy first, where the owner allows copies.
+
+Before you order or cut, open the file in the tool you will use and check its size.
+
+## What it does not do yet
+
+- Flat parts. No bends, no toolpaths.
+- A drawing does not become a round model.
+- Words are not in files yet, and only GLB has the lines between notes.
+
+[When to use 3D in Slatebox, and when not](when-to-use-3d.md)
+
+An agent can do all of this and hand you the file. [3D for agents and code](../Developers/SlateboxAPI/3d.md)
 
 ---
 
@@ -1700,6 +1764,59 @@ Yes. The Linear recipes are free on Slatebox Cloud and on a self-hosted Slatebox
 
 ---
 
+# Present in 3D
+
+Source: https://docs.slatebox.com/Using-Slatebox/present-in-3d.md · Page: https://docs.slatebox.com/using-slatebox/present-in-3d/
+
+A talk starts flat, lifts into 3D for the steps where depth says something, and settles flat again. It is the same slate all the way through.
+
+## While you present
+
+1. Choose **Present** on a slate. The talk opens flat, on its first step.
+2. Go to the step you want, then press **3D** in the presenter's bar. That step rises, and the first time, Slatebox also picks the others that gain from it.
+3. Press **3D** again to settle that step flat.
+
+The first step and title steps stay flat. Press **3D** on one of them, and Slatebox says which steps are in 3D.
+
+![A step of a talk in 3D: one order lit from Shopper app to Checkout, Payments, Orders and Ledger, the other notes darker](/assets/3d/talk.webp)
+
+**More presenter options** has **Present in 3D** for the whole talk, and **Calm motion**, which fades to the 3D picture instead of moving. On a phone, start 3D there.
+
+People who follow a live presentation, or open a published one, see the 3D steps too.
+
+## Ask for it
+
+| Say in the conversation | You get |
+| --- | --- |
+| “Present this in 3D.” | A talk with the right steps lifted |
+| “Show step 3 in 3D.” | That step only |
+| “Take the layers apart on step 4.” | The frames of the drawing separate |
+| “Follow the links on step 3.” | Light runs along the lines |
+| “Hold up the part on step 2.” | One part floats up to be seen |
+| “Darker 3D lighting.” | The same talk in a darker light |
+| “Make it flat again.” | The flat talk, with your choices kept |
+
+## Round and shiny
+
+For a talk, a note can stand up as more than a slab. Select it in 3D and choose its **Shape**, such as a ball, a dome or a drum, and its **Surface**: matte, glossy, glass, metal or glowing. **Automatic** lets the outline decide.
+
+It is a look for presenting. A file you download has the flat outline with its thickness.
+
+## Which steps rise
+
+A step rises when the camera comes in on it, its notes are joined by lines, its frames are layers, or it shows a part with a hole. When Slatebox picks the steps, the first and the last stay flat, and so do steps that are mostly words, or on a smart component. It lifts at most three steps in a row, with at least two flat ones before the next.
+
+## Everyone can watch
+
+- With reduced motion on, nothing travels. The 3D picture fades in.
+- On a device that can't draw 3D, the talk plays flat with every step and every word.
+- Someone who follows along sees a change to the 3D steps the next time you start.
+- A PDF or PowerPoint you download from the browser shows the 3D picture of each lifted step. A file an agent exports shows those steps flat.
+
+[Present in 3D from code](../Developers/SlateboxAPI/3d.md#present-in-3d)
+
+---
+
 # Recipes that keep slates up to date
 
 Source: https://docs.slatebox.com/Using-Slatebox/recipes.md · Page: https://docs.slatebox.com/using-slatebox/recipes/
@@ -1784,6 +1901,73 @@ Only with a permission you grant for that recipe, yourself or through your agent
 ### What happens when someone edits a slate a recipe keeps?
 
 Their edit wins. The recipe works around notes people changed and never moves a note a person placed.
+
+---
+
+# See a slate in 3D
+
+Source: https://docs.slatebox.com/Using-Slatebox/see-a-slate-in-3d.md · Page: https://docs.slatebox.com/using-slatebox/see-a-slate-in-3d/
+
+Every slate has two views: 2D and 3D. They are the same slate, so a note moved in one view moves in the other, for everyone on it.
+
+## Switch views
+
+1. Open a slate and choose **3D** beside the zoom control, or press Shift+3.
+2. Drag to turn it. Scroll or pinch to come closer. The cube menu beside **3D** looks from the **Corner**, **Top**, **Front** or **Side**.
+3. Choose **2D**, or press Shift+2, to go back.
+
+![A system map in 3D: three frames, People, Services and Data, with their notes standing on them and lines between](/assets/3d/map.webp)
+
+Notes with a fill color stand up as solids. Pictures and notes with no fill lie flat. A smart component lies as a plate with its name, and its lanes and cards show in 2D. Anyone who can open the slate can turn it, guests and readers included, and looking changes nothing.
+
+## Send a link that opens in 3D
+
+Share the slate, then add `?view=3d` to its link. It opens in 3D, no account needed when the slate is public or unlisted.
+
+<!-- tabs -->
+
+```text Link
+https://app.slatebox.com/canvas/your-share-id?view=3d
+```
+
+<!-- /tabs -->
+
+## Pull a system apart in layers
+
+A diagram drawn in frames, such as web, services and data, becomes a stack with one layer for each frame.
+
+1. Choose **3D**.
+2. Choose **Layers**. The layers separate, and every line still joins its two notes. Choose it again to put them together.
+
+![The same map with its three layers apart, one above another, still joined by their lines](/assets/3d/layers.webp)
+
+It changes the view, not the slate. The button is there when the drawing has two to five layers that can be told apart.
+
+## Change it together
+
+One person can work in 2D while another is in 3D and an agent suggests a change. Everyone sees each move as it happens, and undo takes back only your own step.
+
+In 3D, select a note to set its thickness or make it a hole. In 2D, the same card is under **More**, then **Thickness and holes**. Words, pictures and smart components are edited in 2D. [Files for makers](files-for-makers.md)
+
+## Ask for it
+
+An agent you connected can draw in layers, set a thickness, make a hole and give you the link or the file. [3D for agents and code](../Developers/SlateboxAPI/3d.md)
+
+## What it does not do yet
+
+- Every solid is a flat outline with a thickness. A drawing does not become a round model.
+- Words show on the slate in 3D. They are not in files yet.
+- The lanes and cards of a smart component show in 2D only.
+
+[When to use 3D in Slatebox, and when not](when-to-use-3d.md)
+
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| No **3D** beside the zoom control | On your own server, an administrator turns 3D on by starting Slatebox with `SLATEBOX_SETTINGS='{"solids":{"on":true}}'` |
+| “This browser shows 3D as a picture, without the words.” | Turn on graphics acceleration in the browser, or open the link on another device. You can still download files |
+| “Nothing stands up here yet” | Give a note a fill color in 2D |
 
 ---
 
@@ -2249,6 +2433,12 @@ Name your slate and keep its link. People opening a private link still need perm
 
 Copy a slate or presentation someone published, add a smart component to your slate, or branch off one and build your own by chatting with Slatebox. Publish yours for everyone after a review. Free. [The shared library](library.md)
 
+
+## See it in 3D
+
+Choose **3D** beside the zoom control. It is the same slate, so your team can work in both views at once, and a link opens it in 3D with no account. [See a slate in 3D](see-a-slate-in-3d.md) · [Files for makers](files-for-makers.md)
+
+
 ## Export or import Mermaid
 
 Choose **Mermaid** in the slate menu to copy or download any slate as Mermaid, or to paste Mermaid in as real notes and lines. It is free and uses no AI. [Export and import Mermaid](mermaid.md)
@@ -2369,6 +2559,12 @@ To rehearse alone, choose **Present**. [Try the three views](https://slatebox.co
 4. Use **Next** and **Previous**. **Leave presentation** returns the reviewer to the board; **End presentation** ends the session.
 
 To rehearse alone, choose **Present**.
+
+
+### Present in 3D
+
+While you present, go to the step you want and press **3D** in the presenter's bar. That step rises into 3D; press again and it settles flat. The first step stays flat. [Present in 3D](present-in-3d.md)
+
 
 ### Send a presentation for later
 
@@ -2849,6 +3045,44 @@ Choose **Remove** beside the AI connection in **Profile → AI**. Slatebox stops
 
 ---
 
+# When to use 3D in Slatebox, and when not
+
+Source: https://docs.slatebox.com/Using-Slatebox/when-to-use-3d.md · Page: https://docs.slatebox.com/using-slatebox/when-to-use-3d/
+
+Slatebox suits a drawing that several people and their agents change together, in 2D or 3D, from one link. It is free and open source (MIT). For one person's precise CAD work or a sculpted model, use another tool.
+
+## Pick by the job
+
+| You want to | Use Slatebox when | Use something else when |
+| --- | --- | --- |
+| Turn a diagram into 3D | People and agents keep editing it, and height means something, such as a layer or an owner | You work alone and want one picture kept on your own computer |
+| Make a 3D presentation from a diagram | The talk should come from the slate your team edits, and play from a link | You present a finished 3D model: use a 3D viewer or a slide program that takes one |
+| Make a 3D model from a drawing | The part is flat, and people must agree on it first | The shape is round or sculpted, or you start from a photo |
+| Get a laser-cut file from a sketch | Several people settle the outline, the size and the holes | You already have a finished outline. Use a vector editor, or the cutter's own software for power, speed and the width of the cut |
+| Let an agent make CAD files over MCP | A team changes the same flat part by hand | You need gears, threads, fillets or a part driven by numbers. Use a CAD program with an MCP server |
+| Plan a room or a stand | You want a layout to discuss | You need construction documents |
+
+## Stay in 2D when
+
+- The drawing is a plain flowchart, a table diagram or a sequence of steps.
+- People need to read many names at once.
+- Nobody will turn it.
+
+It is one slate, so you can go back to 2D at any time and nothing changes.
+
+## Know the limits
+
+- Flat parts. No bends, no toolpaths.
+- A drawing does not become a round model.
+- Words are not in files yet, and only GLB has the lines between notes.
+- A layout to discuss, not construction documents.
+
+## Start
+
+[See a slate in 3D](see-a-slate-in-3d.md) · [Files for makers](files-for-makers.md) · [Present in 3D](present-in-3d.md) · [3D for agents and code](../Developers/SlateboxAPI/3d.md)
+
+---
+
 # Work offline
 
 Source: https://docs.slatebox.com/Using-Slatebox/offline-and-install.md · Page: https://docs.slatebox.com/using-slatebox/offline-and-install/
@@ -2967,6 +3201,7 @@ Pick the interface that owns the data you want to change.
 | Read a hosted slate or preview a repeatable edit | [HTTP API](SlateboxAPI/readme.md) |
 | Connect Claude, ChatGPT or another assistant to your slates | [Connect an assistant: Agents and MCP](SlateboxAPI/mcp.md) |
 | Let an agent read and edit your slates with one tool | [Exec: how agents work with Slatebox](SlateboxAPI/exec.md) |
+| Return a part, a layered drawing or a CAD file | [3D for agents and code](SlateboxAPI/3d.md) |
 | Run exec from a terminal or an MCP client | [Install the CLI and MCP server](SlateboxAPI/terminal-and-agents.md) |
 | Show a published board on another site | [Presentation embed](SlateboxAPI/readme.md#embed-a-published-board) |
 | Work on the app, engine or relay | [Development](development.md) |
@@ -3699,6 +3934,225 @@ To build a rehearsal monitor from the cards the presenter frames, [read the cues
 
 ---
 
+# 3D for agents and code
+
+Source: https://docs.slatebox.com/Developers/SlateboxAPI/3d.md · Page: https://docs.slatebox.com/developers/slateboxapi/3d/
+
+An agent sets heights, checks and returns a file. The team sees the same slate in 2D or 3D and changes it by hand.
+
+| Method | Request | Does |
+| --- | --- | --- |
+| `slates.applyOperations` | `POST /api/v1/slates/{shareId}/operations` | Sets `solid` on a note and `space3d` on the slate |
+| `solids.check` | `GET /api/v1/slates/{shareId}/solids` | The size, each part, and what would stop or spoil a file |
+| `solids.picture` | `GET /api/v1/slates/{shareId}/solids/picture` | A PNG of the slate in 3D |
+| `solids.export` | `GET /api/v1/slates/{shareId}/solids/export` | A file for CAD, cutting, printing, the web or a phone |
+| `presentations.setLift` | `POST /api/v1/slates/{shareId}/presentation/lift` | Puts steps of a talk in 3D, or makes them flat again |
+
+Reading and files need `slates:read`; edits need `slates:write`. Call the methods from [exec](exec.md) at `https://app.slatebox.com/mcp`, over HTTP, or from the terminal. They are not in the tool list: `describe` with `area: "solids"` gives their types.
+
+## Make a part and return the file
+
+This draws a bracket 60 × 40 mm and 3 mm thick with two 5 mm holes, checks it, and answers a STEP file.
+
+<!-- tabs -->
+
+```js JavaScript
+const shareId = 'your-share-id'
+const { revision } = await slatebox.slates.get({ shareId })
+await slatebox.slates.applyOperations({
+  shareId,
+  expectedRevision: revision,
+  userMessage: 'A bracket with two 5 mm holes, 3 mm thick',
+  plan: {
+    message: 'Draw the bracket at its real size',
+    operations: [
+      { kind: 'update_slate', changes: { space3d: { mmPerUnit: 0.1, unit: 'mm', thickness: 30 } } },
+      { kind: 'add_nodes', count: 1, ids: ['foot'], shape: 'rectangle', text: 'Bracket', x: 0, y: 300, width: 600, height: 100, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+      { kind: 'add_nodes', count: 1, ids: ['arm'], shape: 'rectangle', text: '', x: 0, y: 0, width: 100, height: 400, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+      { kind: 'add_nodes', count: 1, ids: ['hole-1'], shape: 'ellipse', text: '', x: 25, y: 50, width: 50, height: 50, style: { solid: { kind: 'cut' } } },
+      { kind: 'add_nodes', count: 1, ids: ['hole-2'], shape: 'ellipse', text: '', x: 500, y: 325, width: 50, height: 50, style: { solid: { kind: 'cut' } } },
+    ],
+  },
+})
+const check = await slatebox.solids.check({ shareId, for: 'cad' })
+if (!check.ok) return { fix: check.issues }
+const file = await slatebox.solids.export({ shareId, format: 'step' })
+return { size: check.size, file: file.fileName, download: file.url, seeIt: check.url }
+```
+
+```ts TypeScript
+const shareId = 'your-share-id'
+const { revision } = await slatebox.slates.get({ shareId })
+await slatebox.slates.applyOperations({
+  shareId,
+  expectedRevision: revision,
+  userMessage: 'A bracket with two 5 mm holes, 3 mm thick',
+  plan: {
+    message: 'Draw the bracket at its real size',
+    operations: [
+      { kind: 'update_slate', changes: { space3d: { mmPerUnit: 0.1, unit: 'mm', thickness: 30 } } },
+      { kind: 'add_nodes', count: 1, ids: ['foot'], shape: 'rectangle', text: 'Bracket', x: 0, y: 300, width: 600, height: 100, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+      { kind: 'add_nodes', count: 1, ids: ['arm'], shape: 'rectangle', text: '', x: 0, y: 0, width: 100, height: 400, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+      { kind: 'add_nodes', count: 1, ids: ['hole-1'], shape: 'ellipse', text: '', x: 25, y: 50, width: 50, height: 50, style: { solid: { kind: 'cut' } } },
+      { kind: 'add_nodes', count: 1, ids: ['hole-2'], shape: 'ellipse', text: '', x: 500, y: 325, width: 50, height: 50, style: { solid: { kind: 'cut' } } },
+    ],
+  },
+})
+const check = await slatebox.solids.check({ shareId, for: 'cad' })
+if (!check.ok) return { fix: check.issues }
+const file = await slatebox.solids.export({ shareId, format: 'step' })
+return { size: check.size, file: file.fileName, download: file.url, seeIt: check.url }
+```
+
+<!-- /tabs -->
+
+Canvas edits on a slate someone else has open are suggestions until a person keeps them. The check, picture and file count your own waiting suggestions, say so in `includesWaiting`, and the file's name ends in `-draft`. Send `saved: true` to leave them out.
+
+## Give notes depth
+
+Set `solid` in a note's `style` (with `add_nodes`) or `changes` (with `update_nodes`). Lengths are in slate units. `null` goes back to automatic.
+
+| Field | Values | Means |
+| --- | --- | --- |
+| `kind` | `add`, `cut`, `flat` | A solid, a hole, or a note that stays flat |
+| `thickness` | A length | How thick a solid is |
+| `depth` | A length | How deep a hole goes. Left out, it goes all the way through |
+| `base` | A length | How high the underside is. Left out, the note rests on what is under it |
+| `form` | At most one word of each: `slab`, `dome`, `ball`, `gem`, `drum`, `puff`, `paper`, `panel`, `relief`; `matte`, `glossy`, `glass`, `metal`, `glow`; `stands`, `lies` | Its look in a talk, such as `ball glass`. Files keep the flat outline |
+
+Set `space3d` once for the slate, with `update_slate`:
+
+| Field | Values | Means |
+| --- | --- | --- |
+| `mmPerUnit` | A number | The real size of one slate unit in millimeters |
+| `unit` | `mm`, `cm`, `m`, `in`, `ft` | The unit people read lengths in |
+| `thickness` | A length | The thickness of a note with none of its own |
+
+- Notes that share a `groupId` and touch are one part.
+- A diagram whose frames are its layers stacks by itself. You need no `solid` for that.
+- STEP, DXF, SVG, 3MF and STL need the real size. Ask the person for one width; do not guess it.
+
+## Check before you make a file
+
+`solids.check` takes `for`: `cut`, `cad`, `print`, `game` or `any`. It answers:
+
+| Field | Holds |
+| --- | --- |
+| `ok` | `false` when an issue stops a file |
+| `size` | `x`, `y`, `z` and `unit`; `null` with no real size |
+| `parts`, `partCount`, `bodies` | Each part with its size, how many there are, and how many separate pieces they make |
+| `issues` | Each with `code`, `level` (`stop` or `warn`), `noteIds`, `message` and often a `fix` |
+| `url` | The slate, opened in 3D |
+
+Send a fix's `operations` to `slates.applyOperations` as they are.
+
+## Choose a file
+
+<!-- tabs -->
+
+```js Node.js
+const res = await fetch(`${process.env.SLATEBOX_BASE_URL}/api/v1/slates/${process.env.SLATEBOX_SHARE_ID}/solids/export?format=step`, {
+  headers: { Authorization: `Bearer ${process.env.SLATEBOX_API_TOKEN}` },
+})
+console.log(res.status, await res.json())
+```
+
+```python Python
+import os, requests
+
+res = requests.get(
+    f"{os.environ['SLATEBOX_BASE_URL']}/api/v1/slates/{os.environ['SLATEBOX_SHARE_ID']}/solids/export",
+    params={"format": "step"},
+    headers={"Authorization": f"Bearer {os.environ['SLATEBOX_API_TOKEN']}"},
+)
+print(res.status_code, res.json())
+```
+
+```sh curl
+curl --fail-with-body --silent --show-error \
+  -H "Authorization: Bearer $SLATEBOX_API_TOKEN" \
+  "$SLATEBOX_BASE_URL/api/v1/slates/$SLATEBOX_SHARE_ID/solids/export?format=step"
+```
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.solids.export({ shareId: "your-share-id", format: "step" })'
+```
+
+<!-- /tabs -->
+
+| `format` | For | Options |
+| --- | --- | --- |
+| `step` | CAD: exact solids, to keep working on | |
+| `dxf` | A laser, router or water jet | `purpose`: `service` (one layer) or `workshop` (a layer for each depth); `inch` |
+| `svg` | A true-size outline | |
+| `3mf` | A color 3D print | |
+| `stl` | A 3D print in one color | |
+| `glb` | The web and games | `lines`: `false` leaves out the lines between notes |
+| `obj` | Modeling tools: a zip | |
+| `usdz` | iPhone and Mac use this kind | |
+
+The answer has `fileName`, `mimeType`, `bytes`, `url` and `warnings`, never the bytes. The `url` is a private address: it needs no token, works for 15 minutes, and anyone who has it can download the file until then. Give it to your person, or fetch it yourself.
+
+`ids` takes comma-separated note ids to make only those parts. `mmPerUnit` sets a real size for one call and saves nothing.
+
+## Look at it
+
+`solids.picture` answers a PNG address, also for 15 minutes. `view` is `corner`, `top`, `front` or `side`; `width` is 320 to 1600. Words are not in the picture, so read them with `slates.get`.
+
+![The picture solids.picture answers for a bracket with two holes](/assets/3d/agent-picture.webp)
+
+To show people, give them the slate's address with `?view=3d`.
+
+## Present in 3D
+
+Say “present it in 3D” in the `brief` of `presentations.create`, or change the talk a slate has:
+
+<!-- tabs -->
+
+```js JavaScript
+const talk = await slatebox.presentations.setLift({ shareId: 'your-share-id', want: 'on' })
+return { stepsIn3d: talk.in3d, said: talk.words, link: talk.link }
+```
+
+```ts TypeScript
+const talk = await slatebox.presentations.setLift({ shareId: 'your-share-id', want: 'on' })
+return { stepsIn3d: talk.in3d, said: talk.words, link: talk.link }
+```
+
+<!-- /tabs -->
+
+| Field | Values |
+| --- | --- |
+| `want` | `on`, `off`, `calm` (fades, nothing travels) or `look` (change the light) |
+| `step` | One step, counted from 0. Left out, the whole talk |
+| `move` | `rise`, `follow` (light along the lines), `layers` (frames come apart), `hold` (a part floats up). Left out, chosen from the step |
+| `look` | `day`, `dusk`, `night`, `paper` or `drafting` |
+
+`in3d` lists the steps in 3D, and `words` says what was done or why a talk stays flat. The slate does not change and no agent request is used. `presentations.get` does not list which steps are in 3D. A PDF or PowerPoint an agent exports shows those steps flat; one downloaded in the browser shows the 3D picture. [Present in 3D](../../Using-Slatebox/present-in-3d.md)
+
+## Limits
+
+- Flat parts. No bends, no toolpaths. A drawing does not become a round model.
+- For gears, threads, fillets or a photo of an object, use another tool. [When to use 3D in Slatebox, and when not](../../Using-Slatebox/when-to-use-3d.md)
+- Words are not in files or pictures yet. Only GLB has the lines between notes.
+- A smart component is a plate with its name in 3D. Its lanes and cards show in 2D, and a step on one stays flat in a talk.
+- 240 checks an hour for each person. Files and pictures count together with other exports: 60 an hour.
+- One question gets 20 seconds of work, and a file can be 12 MB. Past that, pass `ids` for some of the notes.
+- Ordering, paying and sending a file to someone stay with your person. Return the file and the link.
+
+## Troubleshooting
+
+| Answer | Do this |
+| --- | --- |
+| `422 solid_refused` | Read `error.details.issues`, send each `fix`, and check again |
+| An issue with `code: "scale_needed"` | Ask for one real width, then set `space3d.mmPerUnit` |
+| `501 solids_off` | This server has 3D off, so `solid` and `space3d` cannot be set. Leave them out, or ask its administrator to start Slatebox with `SLATEBOX_SETTINGS='{"solids":{"on":true}}'` |
+| `404 unknown_route` on a `/solids` or `/presentation/lift` address, or no `solids` in `describe` | The same: 3D is off on that server |
+| `503 busy` or `429 rate_limited` | Wait the seconds in `retryAfter`, then try again |
+| The Claude or ChatGPT directory connection has no `solids` | It lists a smaller set. Connect `https://app.slatebox.com/mcp`, or use the HTTP API or the command line |
+
+---
+
 # Agents on the canvas: suggestions, video notes and invited agents
 
 Source: https://docs.slatebox.com/Developers/SlateboxAPI/agents-on-the-canvas.md · Page: https://docs.slatebox.com/developers/slateboxapi/agents-on-the-canvas/
@@ -3912,7 +4366,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft` |
 | `list_signed_off_versions` | Reads | `slates:read` | List a slate's signed-off versions: who signed each off and when, and whether the slate as saved now is signed off |
 | `get_signed_off_version` | Reads | `slates:read` | Check one signed-off version: its hash, who signed it off and when, and whether its chain of sign-offs checks out |
-| `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them |
+| `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them. Watching a slate live needs the right to edit it while a board on it keeps notes hidden |
 | `draw_security_slate` | Writes | `slates:write` | Draw a threat model with STRIDE prompts, an EU Cyber Resilience Act Annex VII documentation slate, FDA premarket security architecture views, or a component architecture from a repository's model |
 | `get_slate_security` | Reads | `slates:read` | Read what each note and line on a slate is in security terms, with plain checks, STRIDE prompts and tables |
 | `set_slate_security` | Writes | `slates:write` | Say what notes and lines are in security terms: a service, data store or trust boundary, and what a line carries, its protocol, encryption and sign-in |
@@ -4223,6 +4677,18 @@ Google Classroom rosters and grades work only on a self-hosted Slatebox whose ad
 
 Agents can also build smart components from plain words, add and schedule recipes, import boards from other tools, read sign-offs and bring in past calls. [What else agents can do](agent-actions.md)
 
+
+### 3D
+
+Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: they have no tool of their own in the list. Ask `describe({ area: "solids" })`, or read [3D for agents and code](3d.md).
+
+| Ask | Your assistant returns |
+| --- | --- |
+| “Draw our checkout in layers and show it in 3D.” | A link that opens the slate in 3D, no account needed once it is shared |
+| “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part, and a private download address that lasts 15 minutes |
+| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again |
+
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."
@@ -4343,7 +4809,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.12` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.13` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
@@ -4472,6 +4938,12 @@ Yes. Slatebox's MCP server is free on Slatebox Cloud and on a self-hosted Slateb
 
 Flowcharts, mind maps, Gantt project plans, architecture diagrams and threat models, plus boards such as a retro or a triage board. It can also import draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind and OPML files.
 
+
+### Can an agent draw in 3D?
+
+Yes. A diagram drawn in frames stacks in layers, notes take heights and holes, and the same slate comes back as a link that opens in 3D or as a STEP, 3MF or GLB file. [3D for agents and code](3d.md)
+
+
 ### Are the diagrams editable?
 
 Yes. Every shape is a real note and every connector a real line on the canvas, not a picture. People and agents edit the same slate at the same time.
@@ -4514,7 +4986,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.9.12
+npm install slatebox-mcp@0.23.7 slatebox@0.9.13
 npx --no-install slatebox help
 ```
 
@@ -4681,6 +5153,22 @@ npx --no-install slatebox describe --area comments
 ```
 
 <!-- /tabs -->
+
+
+Check a slate in 3D and get a file, in one line each:
+
+<!-- tabs -->
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.solids.check({ shareId: "your-share-id", for: "print" })'
+npx --no-install slatebox exec -e 'return slatebox.solids.export({ shareId: "your-share-id", format: "3mf" })'
+npx --no-install slatebox describe --area solids --served
+```
+
+<!-- /tabs -->
+
+`--served` asks your Slatebox which methods it has, so `solids` is there when 3D is on. [3D for agents and code](3d.md)
+
 
 | Option | Effect |
 | --- | --- |
@@ -5646,6 +6134,10 @@ You get the slate as one JSON object. Treat it as private board data.
 | `access` | Your role and what you may do |
 | `workshop` | On a map or workshop only: lanes, cards, `presentationOrder` and the board's own `revision` |
 
+
+A note in 3D also has `solid`, and `space3d` on the slate holds its real size. [3D for agents and code](3d.md)
+
+
 Narrow the notes with `fields`, `ids`, `within`, `groupId` or `q`, and page with `limit` and `cursor`. Add `?include=full` to get a `document` field with the slate as the engine loads it. A public slate reads without a token.
 
 ## Preview one change
@@ -6064,12 +6556,15 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | --- | --- | --- |
 | `POST /api/v1/slates` | Create a private diagram or decision map | `slates:write` and an `Idempotency-Key` |
 | `GET /api/v1/slates/{shareId}` | Read a slate | `slates:read` and view access. A public slate reads without a token |
+| `GET /api/v1/slates/{shareId}/live` | Watch a slate live: a read-only seat in its live room, with a token that lasts 15 minutes | `slates:read` and view access, or edit access while a board on it keeps notes hidden |
 | `POST /api/v1/slates/{shareId}/operations` | Preview or save an edit. An agent's canvas edit is a live suggestion for people to keep ([Agents on the canvas](agents-on-the-canvas.md)) | `slates:write` and edit access |
 | `POST /api/v1/slates/{shareId}/suggestions/decide` | Keep, discard or undo what an agent suggested ([Agents on the canvas](agents-on-the-canvas.md)) | `slates:write` and edit access |
 | `POST /api/v1/media/lookup` | Read a YouTube, Vimeo or Loom video's title and poster | `slates:write` |
 | `POST /api/v1/slates/{shareId}/media` | Add a video note | `slates:write` and edit access |
 | `POST /api/v1/slates/{shareId}/invite` | Issue an unlisted invitation link, or change its role | Owner, `slates:share` and an `Idempotency-Key` |
 | `DELETE /api/v1/slates/{shareId}/invite/{inviteId}` | Withdraw that invitation | Owner, `slates:share` and an `Idempotency-Key` |
+| `GET /api/v1/slates/{shareId}/solids` | Check a slate in 3D: its real size, parts and what would spoil a file. `/solids/picture` answers a PNG and `/solids/export` a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file ([3D for agents and code](3d.md)) | `slates:read` |
+| `POST /api/v1/slates/{shareId}/presentation/lift` | Put steps of a talk in 3D, or make them flat again ([Present in 3D](3d.md#present-in-3d)) | `slates:write` |
 | `GET /api/v1/library` | Browse the shared library of smart components, slates and presentations; use, build, submit and review items ([The shared library](library.md)) | Nothing to browse; `slates:write` to use or build |
 | `POST /api/v1/smart-components/drafts` | Build a smart component from plain words, on a new builder slate ([What else agents can do](agent-actions.md)) | `slates:write` |
 | `GET /api/v1/projects/{projectId}/recipes` | List a project's recipes; `/api/v1/recipes/*` adds, schedules, pauses and runs them ([What else agents can do](agent-actions.md)) | `recipes:read`, `recipes:write` or `recipes:run` |
@@ -6349,6 +6844,12 @@ A slate moved from Community slates that its owner never sent again is published
 
 Source: https://docs.slatebox.com/Developers/SlateboxAPI/agent-actions.md · Page: https://docs.slatebox.com/developers/slateboxapi/agent-actions/
 
+| To | Read |
+| --- | --- |
+| Give a slate depth, check it and return a STEP, DXF, 3MF or GLB file | [3D for agents and code](3d.md) |
+| Lift a talk into 3D | [Present in 3D](3d.md#present-in-3d) |
+
+
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)
 
 Agents can do what people do in these areas too. The tools come from the same contract. The recipes and Slatebox Live tools, with their `recipes:*` and `live:*` permissions, are there where those features are installed; both are free on a self-hosted server.
@@ -6445,8 +6946,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.70.20` | the Slatebox version installed or running |
-| `installerVersion` | `0.9.12` | the installer's version (not in `active`) |
+| `version` | `2.71.1` | the Slatebox version installed or running |
+| `installerVersion` | `0.9.13` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -6458,7 +6959,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.70.20","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.71.1","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -6955,7 +7456,7 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_TELEMETRY` | `0` or `off`: the server never sends its weekly anonymous install count. `DO_NOT_TRACK=1` does the same. Default on. [Install count and privacy](install-count-and-privacy.md) |
 | `SLATEBOX_REPO_MAP` | `on`: people can open `/map/<owner>/<repo>` for an architecture map of a public GitHub repository, read from GitHub by your server. Default `off`. Needs 2.66.0 or later. |
 | `SLATEBOX_REPO_MAP_BLOCKED` | Repositories (`owner/repo`) or owners that get no map, separated by commas. |
-| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. |
+| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. |
 
 

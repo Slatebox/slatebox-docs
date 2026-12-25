@@ -123,6 +123,12 @@ Yes. Slatebox's MCP server is free on Slatebox Cloud and on a self-hosted Slateb
 
 Flowcharts, mind maps, Gantt project plans, architecture diagrams and threat models, plus boards such as a retro or a triage board. It can also import draw.io, Visio, Lucidchart, Excalidraw, tldraw, Graphviz, PlantUML, XMind, FreeMind and OPML files.
 
+
+### Can an agent draw in 3D?
+
+Yes. A diagram drawn in frames stacks in layers, notes take heights and holes, and the same slate comes back as a link that opens in 3D or as a STEP, 3MF or GLB file. [3D for agents and code](3d.md)
+
+
 ### Are the diagrams editable?
 
 Yes. Every shape is a real note and every connector a real line on the canvas, not a picture. People and agents edit the same slate at the same time.

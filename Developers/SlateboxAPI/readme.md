@@ -18,12 +18,15 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | --- | --- | --- |
 | `POST /api/v1/slates` | Create a private diagram or decision map | `slates:write` and an `Idempotency-Key` |
 | `GET /api/v1/slates/{shareId}` | Read a slate | `slates:read` and view access. A public slate reads without a token |
+| `GET /api/v1/slates/{shareId}/live` | Watch a slate live: a read-only seat in its live room, with a token that lasts 15 minutes | `slates:read` and view access, or edit access while a board on it keeps notes hidden |
 | `POST /api/v1/slates/{shareId}/operations` | Preview or save an edit. An agent's canvas edit is a live suggestion for people to keep ([Agents on the canvas](agents-on-the-canvas.md)) | `slates:write` and edit access |
 | `POST /api/v1/slates/{shareId}/suggestions/decide` | Keep, discard or undo what an agent suggested ([Agents on the canvas](agents-on-the-canvas.md)) | `slates:write` and edit access |
 | `POST /api/v1/media/lookup` | Read a YouTube, Vimeo or Loom video's title and poster | `slates:write` |
 | `POST /api/v1/slates/{shareId}/media` | Add a video note | `slates:write` and edit access |
 | `POST /api/v1/slates/{shareId}/invite` | Issue an unlisted invitation link, or change its role | Owner, `slates:share` and an `Idempotency-Key` |
 | `DELETE /api/v1/slates/{shareId}/invite/{inviteId}` | Withdraw that invitation | Owner, `slates:share` and an `Idempotency-Key` |
+| `GET /api/v1/slates/{shareId}/solids` | Check a slate in 3D: its real size, parts and what would spoil a file. `/solids/picture` answers a PNG and `/solids/export` a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file ([3D for agents and code](3d.md)) | `slates:read` |
+| `POST /api/v1/slates/{shareId}/presentation/lift` | Put steps of a talk in 3D, or make them flat again ([Present in 3D](3d.md#present-in-3d)) | `slates:write` |
 | `GET /api/v1/library` | Browse the shared library of smart components, slates and presentations; use, build, submit and review items ([The shared library](library.md)) | Nothing to browse; `slates:write` to use or build |
 | `POST /api/v1/smart-components/drafts` | Build a smart component from plain words, on a new builder slate ([What else agents can do](agent-actions.md)) | `slates:write` |
 | `GET /api/v1/projects/{projectId}/recipes` | List a project's recipes; `/api/v1/recipes/*` adds, schedules, pauses and runs them ([What else agents can do](agent-actions.md)) | `recipes:read`, `recipes:write` or `recipes:run` |

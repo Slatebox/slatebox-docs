@@ -56,7 +56,7 @@ There is one typed tool per client method, generated from the same contract as t
 | `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft` |
 | `list_signed_off_versions` | Reads | `slates:read` | List a slate's signed-off versions: who signed each off and when, and whether the slate as saved now is signed off |
 | `get_signed_off_version` | Reads | `slates:read` | Check one signed-off version: its hash, who signed it off and when, and whether its chain of sign-offs checks out |
-| `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them |
+| `watch_slate_live` | Reads | `slates:read` | Get a read-only seat in a slate's live room, with a short-lived token, to follow edits as people make them. Watching a slate live needs the right to edit it while a board on it keeps notes hidden |
 | `draw_security_slate` | Writes | `slates:write` | Draw a threat model with STRIDE prompts, an EU Cyber Resilience Act Annex VII documentation slate, FDA premarket security architecture views, or a component architecture from a repository's model |
 | `get_slate_security` | Reads | `slates:read` | Read what each note and line on a slate is in security terms, with plain checks, STRIDE prompts and tables |
 | `set_slate_security` | Writes | `slates:write` | Say what notes and lines are in security terms: a service, data store or trust boundary, and what a line carries, its protocol, encryption and sign-in |
@@ -367,6 +367,18 @@ Google Classroom rosters and grades work only on a self-hosted Slatebox whose ad
 
 Agents can also build smart components from plain words, add and schedule recipes, import boards from other tools, read sign-offs and bring in past calls. [What else agents can do](agent-actions.md)
 
+
+### 3D
+
+Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: they have no tool of their own in the list. Ask `describe({ area: "solids" })`, or read [3D for agents and code](3d.md).
+
+| Ask | Your assistant returns |
+| --- | --- |
+| “Draw our checkout in layers and show it in 3D.” | A link that opens the slate in 3D, no account needed once it is shared |
+| “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part, and a private download address that lasts 15 minutes |
+| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again |
+
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."
@@ -487,7 +499,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.12` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.13` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 

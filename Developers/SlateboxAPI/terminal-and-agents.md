@@ -34,7 +34,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.9.12
+npm install slatebox-mcp@0.23.7 slatebox@0.9.13
 npx --no-install slatebox help
 ```
 
@@ -201,6 +201,22 @@ npx --no-install slatebox describe --area comments
 ```
 
 <!-- /tabs -->
+
+
+Check a slate in 3D and get a file, in one line each:
+
+<!-- tabs -->
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.solids.check({ shareId: "your-share-id", for: "print" })'
+npx --no-install slatebox exec -e 'return slatebox.solids.export({ shareId: "your-share-id", format: "3mf" })'
+npx --no-install slatebox describe --area solids --served
+```
+
+<!-- /tabs -->
+
+`--served` asks your Slatebox which methods it has, so `solids` is there when 3D is on. [3D for agents and code](3d.md)
+
 
 | Option | Effect |
 | --- | --- |

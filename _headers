@@ -12,6 +12,8 @@
   Link: <https://docs.slatebox.com/using-slatebox/choose-your-ai/>; rel="canonical"
 /Using-Slatebox/connect-claude-to-a-whiteboard.md
   Link: <https://docs.slatebox.com/using-slatebox/connect-claude-to-a-whiteboard/>; rel="canonical"
+/Using-Slatebox/files-for-makers.md
+  Link: <https://docs.slatebox.com/using-slatebox/files-for-makers/>; rel="canonical"
 /Using-Slatebox/gamma.md
   Link: <https://docs.slatebox.com/using-slatebox/gamma/>; rel="canonical"
 /Using-Slatebox/getting-help.md
@@ -36,6 +38,8 @@
   Link: <https://docs.slatebox.com/using-slatebox/offline-and-install/>; rel="canonical"
 /Using-Slatebox/own-keys.md
   Link: <https://docs.slatebox.com/using-slatebox/own-keys/>; rel="canonical"
+/Using-Slatebox/present-in-3d.md
+  Link: <https://docs.slatebox.com/using-slatebox/present-in-3d/>; rel="canonical"
 /Using-Slatebox/pricing.md
   Link: <https://docs.slatebox.com/using-slatebox/pricing/>; rel="canonical"
 /Using-Slatebox/readme.md
@@ -44,6 +48,8 @@
   Link: <https://docs.slatebox.com/using-slatebox/recipes/>; rel="canonical"
 /Using-Slatebox/school-rosters.md
   Link: <https://docs.slatebox.com/using-slatebox/school-rosters/>; rel="canonical"
+/Using-Slatebox/see-a-slate-in-3d.md
+  Link: <https://docs.slatebox.com/using-slatebox/see-a-slate-in-3d/>; rel="canonical"
 /Using-Slatebox/send-feedback.md
   Link: <https://docs.slatebox.com/using-slatebox/send-feedback/>; rel="canonical"
 /Using-Slatebox/signed-off-versions.md
@@ -60,6 +66,8 @@
   Link: <https://docs.slatebox.com/using-slatebox/use-from-your-agent/>; rel="canonical"
 /Using-Slatebox/video-notes.md
   Link: <https://docs.slatebox.com/using-slatebox/video-notes/>; rel="canonical"
+/Using-Slatebox/when-to-use-3d.md
+  Link: <https://docs.slatebox.com/using-slatebox/when-to-use-3d/>; rel="canonical"
 /Using-Slatebox/zapier-and-n8n.md
   Link: <https://docs.slatebox.com/using-slatebox/zapier-and-n8n/>; rel="canonical"
 /Using-Slatebox/zoom.md
@@ -120,6 +128,8 @@
   Link: <https://docs.slatebox.com/developers/javascriptlibrary/slate-properties/>; rel="canonical"
 /Developers/JavascriptLibrary/themeExample.md
   Link: <https://docs.slatebox.com/developers/javascriptlibrary/themeexample/>; rel="canonical"
+/Developers/SlateboxAPI/3d.md
+  Link: <https://docs.slatebox.com/developers/slateboxapi/3d/>; rel="canonical"
 /Developers/SlateboxAPI/agent-actions.md
   Link: <https://docs.slatebox.com/developers/slateboxapi/agent-actions/>; rel="canonical"
 /Developers/SlateboxAPI/agents-on-the-canvas.md
@@ -168,6 +178,22 @@
   Link: <https://docs.slatebox.com/installation/versions-and-updates/>; rel="canonical"
 /Installation/what-stays-on-your-server.md
   Link: <https://docs.slatebox.com/installation/what-stays-on-your-server/>; rel="canonical"
+/assets/3d/agent-picture.5bfe55c3ba.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/files.90e1d7fd98.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/how-wide.861b13499f.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/layers.df8f2f2f2f.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/map.2e5d0b0718.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/ready.35f7aad17b.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/sized.28f1672b72.webp
+  Cache-Control: public, max-age=31536000, immutable
+/assets/3d/talk.2f7959e802.webp
+  Cache-Control: public, max-age=31536000, immutable
 /assets/ArchivoNarrow-Bold.ae9051970e.ttf
   Cache-Control: public, max-age=31536000, immutable
 /assets/canvas.c44efea46e.mjs
