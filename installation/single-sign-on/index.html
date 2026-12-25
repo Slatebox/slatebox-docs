@@ -191,7 +191,7 @@ volumes:
 </ul>
 <h2 id="your-data">Your data</h2><p>Keycloak&#39;s database is in <code>/data/keycloak</code> and its secrets in <code>/data/secrets</code>. <code>slatebox backup</code> includes both, so a restore at any address brings back the same people, providers and accounts. At a new address, give your providers the new redirect and SCIM addresses. With single sign-on off, Keycloak writes nothing to the volume.</p>
 <p>Keycloak keeps its data in an embedded H2 file, so single sign-on needs no second database. That suits a team-sized realm; in a very large organization the file grows with every person and event. Back up before every upgrade, because Keycloak updates its own tables when a new image starts.</p>
-<h2 id="memory">Memory</h2><p>Single sign-on adds about 0.5 GB of memory while idle and a few seconds to each start. Give the machine at least 1.5 GB of free memory, and 2.5 GB for a team.</p>
+<h2 id="memory">Memory</h2><p>Single sign-on adds about 0.5 GB of memory while idle and a few seconds to each start. Give the machine at least 2.5 GB of free memory.</p>
 <h2 id="troubleshooting">Troubleshooting</h2><table>
 <thead>
 <tr>
