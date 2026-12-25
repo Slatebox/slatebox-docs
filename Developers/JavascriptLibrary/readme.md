@@ -1,7 +1,9 @@
 # SlateboxJS
 
 SlateboxJS draws an editable SVG diagram inside a DOM element. Use it when your application owns the page, the storage and the access rules. To change a slate stored in Slatebox, use the [HTTP API](../SlateboxAPI/readme.md).
-
+<!-- feature:solids -->
+The same slate opens in 3D, in your page, and becomes a CAD, cutting or printing file. [2D and 3D slates from code](three-d.md)
+<!-- /feature:solids -->
 To build a playable board, pass a workshop model and an element. [Mount a map from plain JavaScript](creative-slates.md#mount-a-map-from-plain-javascript)
 
 ## Quick slate
@@ -72,6 +74,15 @@ You get two notes joined by an arrow, framed in the view. To add notes with the 
 
 ### Install the package
 
+<!-- feature:library-3d-npm -->
+1. In your browser project, install it from npm:
+
+   ```sh
+   npm install slateboxjs
+   ```
+
+2. Import the module and stylesheet, and create the slate in an element with a visible height:
+<!-- /feature:library-3d-npm --><!-- feature:!library-3d-npm -->
 1. In a clone of the [SlateboxJS repository](https://github.com/Slatebox/slateboxjs), build and pack the engine:
 
    ```sh
@@ -82,7 +93,7 @@ You get two notes joined by an arrow, framed in the view. To add notes with the 
 
 2. In your browser project, run `npm install` with the archive path that `npm pack` printed.
 3. Import the module and stylesheet, and create the slate in an element with a visible height:
-
+<!-- /feature:!library-3d-npm -->
 <!-- tabs -->
 
 ```js JavaScript

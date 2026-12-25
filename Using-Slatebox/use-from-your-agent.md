@@ -116,7 +116,7 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 | “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart. |<!-- feature:solids -->
 | “Draw our checkout as layers and give me the 3D link.” | A diagram that stacks in 3D, and a link that opens it there once you share it. [See a slate in 3D](see-a-slate-in-3d.md) |
 | “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part at its real size, and a private download address. [3D for agents and code](../Developers/SlateboxAPI/3d.md) |
-| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |<!-- /feature:solids -->
+| “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |<!-- /feature:solids -->
 | “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
 | “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
 

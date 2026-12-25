@@ -9,7 +9,8 @@ Pass options as the second argument to `new Slate(container, options)`. The cont
 | `viewPort.showGrid`, `viewPort.gridSize` | Shows a grid and sets its spacing |
 | `viewPort.snapToGrid` | Snaps moves to the grid |
 | `showbirdsEye`, `showZoom`, `showUndoRedo` | Shows the birds-eye view, zoom and undo controls |
-| `allowDrag` | Turns dragging on or off |
+| `allowDrag` | Turns dragging on or off |<!-- feature:solids -->
+| `space3d` | Sets the real size of one unit, for 3D and files ([2D and 3D slates from code](three-d.md#give-notes-height-and-holes)) |<!-- /feature:solids -->
 
 <!-- tabs -->
 
