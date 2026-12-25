@@ -82,7 +82,6 @@ For a self-hosted instance, read /api/v1/openapi.json on that instance to discov
 
 ## SlateboxJS
 
-- [Apply a canvas theme](https://docs.slatebox.com/Developers/JavascriptLibrary/themeExample.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/JavascriptLibrary/themeExample.md)
 - [Association properties](https://docs.slatebox.com/Developers/JavascriptLibrary/association-properties.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/JavascriptLibrary/association-properties.md)
 - [Build with Slatebox](https://docs.slatebox.com/Developers/readme.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/readme.md)
 - [Local development](https://docs.slatebox.com/Developers/development.md) · [GitHub mirror](https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Developers/development.md)

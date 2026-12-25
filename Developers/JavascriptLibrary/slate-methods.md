@@ -67,8 +67,7 @@ if (saved) await slate.loadJSON(saved)
 | `slate.fitToWidth({x, y, width, height}, padding, maxZoom)` | Frames one region, such as a group of notes |
 | `slate.getOrientation()` | Returns the content bounds and whether they are landscape or portrait |
 
-## Grid, theme and teardown
+## Grid and teardown
 
 - `slate.grid.show()` and `slate.grid.hide()` show and hide the grid.
-- `slate.applyTheme(theme)` restyles the board. [Apply a canvas theme](themeExample.md)
 - `slate.destroy()` removes the slate when you unmount the view.
