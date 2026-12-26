@@ -841,7 +841,7 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 | “Turn this Mermaid into a slate.” | Real notes and lines from a flowchart, mind map or Gantt chart. |
 | “Draw our checkout as layers and give me the 3D link.” | A diagram that stacks in 3D, and a link that opens it there once you share it. [See a slate in 3D](see-a-slate-in-3d.md) |
 | “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part at its real size, and a private download address. [3D for agents and code](../Developers/SlateboxAPI/3d.md) |
-| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |
+| “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |
 | “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
 | “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
 
@@ -1768,19 +1768,19 @@ Yes. The Linear recipes are free on Slatebox Cloud and on a self-hosted Slatebox
 
 Source: https://docs.slatebox.com/Using-Slatebox/present-in-3d.md · Page: https://docs.slatebox.com/using-slatebox/present-in-3d/
 
-A talk starts flat, lifts into 3D for the steps where depth says something, and settles flat again. It is the same slate all the way through.
+A presentation starts flat, lifts into 3D for the steps where depth says something, and settles flat again. It is the same slate all the way through.
 
 ## While you present
 
-1. Choose **Present** on a slate. The talk opens flat, on its first step.
+1. Choose **Present** on a slate. It opens flat, on its first step.
 2. Go to the step you want, then press **3D** in the presenter's bar. That step rises, and the first time, Slatebox also picks the others that gain from it.
 3. Press **3D** again to settle that step flat.
 
 The first step and title steps stay flat. Press **3D** on one of them, and Slatebox says which steps are in 3D.
 
-![A step of a talk in 3D: one order lit from Shopper app to Checkout, Payments, Orders and Ledger, the other notes darker](/assets/3d/talk.webp)
+![A step of a presentation in 3D: one order lit from Shopper app to Checkout, Payments, Orders and Ledger, the other notes darker](/assets/3d/talk.webp)
 
-**More presenter options** has **Present in 3D** for the whole talk, and **Calm motion**, which fades to the 3D picture instead of moving. On a phone, start 3D there.
+**More presenter options** has **Present in 3D** for the whole presentation, and **Calm motion**, which fades to the 3D picture instead of moving. On a phone, start 3D there.
 
 People who follow a live presentation, or open a published one, see the 3D steps too.
 
@@ -1788,17 +1788,17 @@ People who follow a live presentation, or open a published one, see the 3D steps
 
 | Say in the conversation | You get |
 | --- | --- |
-| “Present this in 3D.” | A talk with the right steps lifted |
+| “Present this in 3D.” | A presentation with the right steps lifted |
 | “Show step 3 in 3D.” | That step only |
 | “Take the layers apart on step 4.” | The frames of the drawing separate |
 | “Follow the links on step 3.” | Light runs along the lines |
 | “Hold up the part on step 2.” | One part floats up to be seen |
-| “Darker 3D lighting.” | The same talk in a darker light |
-| “Make it flat again.” | The flat talk, with your choices kept |
+| “Darker 3D lighting.” | The same presentation in a darker light |
+| “Make it flat again.” | The flat presentation, with your choices kept |
 
 ## Round and shiny
 
-For a talk, a note can stand up as more than a slab. Select it in 3D and choose its **Shape**, such as a ball, a dome or a drum, and its **Surface**: matte, glossy, glass, metal or glowing. **Automatic** lets the outline decide.
+In a presentation, a note can stand up as more than a slab. Select it in 3D and choose its **Shape**, such as a ball, a dome or a drum, and its **Surface**: matte, glossy, glass, metal or glowing. **Automatic** lets the outline decide.
 
 It is a look for presenting. A file you download has the flat outline with its thickness.
 
@@ -1809,7 +1809,7 @@ A step rises when the camera comes in on it, its notes are joined by lines, its 
 ## Everyone can watch
 
 - With reduced motion on, nothing travels. The 3D picture fades in.
-- On a device that can't draw 3D, the talk plays flat with every step and every word.
+- On a device that can't draw 3D, the presentation plays flat with every step and every word.
 - Someone who follows along sees a change to the 3D steps the next time you start.
 - A PDF or PowerPoint you download from the browser shows the 3D picture of each lifted step. A file an agent exports shows those steps flat.
 
@@ -3056,7 +3056,7 @@ Slatebox suits a drawing that several people and their agents change together, i
 | You want to | Use Slatebox when | Use something else when |
 | --- | --- | --- |
 | Turn a diagram into 3D | People and agents keep editing it, and height means something, such as a layer or an owner | You work alone and want one picture kept on your own computer |
-| Make a 3D presentation from a diagram | The talk should come from the slate your team edits, and play from a link | You present a finished 3D model: use a 3D viewer or a slide program that takes one |
+| Make a 3D presentation from a diagram | It should come from the slate your team edits, and play from a link | You present a finished 3D model: use a 3D viewer or a slide program that takes one |
 | Make a 3D model from a drawing | The part is flat, and people must agree on it first | The shape is round or sculpted, or you start from a photo |
 | Get a laser-cut file from a sketch | Several people settle the outline, the size and the holes | You already have a finished outline. Use a vector editor, or the cutter's own software for power, speed and the width of the cut |
 | Let an agent make CAD files over MCP | A team changes the same flat part by hand | You need gears, threads, fillets or a part driven by numbers. Use a CAD program with an MCP server |
@@ -3126,6 +3126,456 @@ Offline works with no setup. To turn it off, set `"offline": false` under `publi
 
 ---
 
+# 2D and 3D slates from code
+
+Source: https://docs.slatebox.com/Developers/JavascriptLibrary/three-d.md · Page: https://docs.slatebox.com/developers/javascriptlibrary/three-d/
+
+Draw a slate with SlateboxJS, show it in 2D or 3D in your page, and write a file from it. It is one slate: a note moved in 3D moves in 2D. It runs in your page or in Node.js, with no account and no server.
+
+## Library or API: which one
+
+| You want to | Use |
+| --- | --- |
+| Show a slate in 3D in your own page | The library, on this page |
+| Make a part or a file in Node.js with no account | The library, on this page |
+| Draw on a slate your team has open in Slatebox | [The API, exec or the command line](../SlateboxAPI/3d.md) |
+| Let an assistant such as Claude or ChatGPT draw in 3D | [The same methods, through MCP](../SlateboxAPI/3d.md) |
+
+Both read the same plan: the `operations` you give `applyPlanToJSON` here are the ones `slates.applyOperations` takes there.
+
+## Get the library
+
+
+3D is in the library's source, and not yet in the package on npm. [Build the package from the source](readme.md#install-the-package), three commands, then install the archive in your project.
+
+
+| Import | Gives you |
+| --- | --- |
+| `slateboxjs` | The slate in 2D |
+| `slateboxjs/solid/view` | The 3D view for a page |
+| `slateboxjs/solid` | Checks, files and pictures, in a page or in Node.js |
+| `slateboxjs/operations` | Plans, and a slate from a plan without a page |
+| `slateboxjs/solid/manifold.wasm` | The mesh kernel, a file some shapes need |
+
+## Draw it, then open it in 3D
+
+This draws last night's import as four notes. How thick a note is shows how many rows it handled. The button switches between 2D and 3D.
+
+1. Put two boxes of the same size in your page, one over the other, and hide the 3D one:
+
+   ```html
+   <button id="toggle">2D or 3D</button>
+   <div style="position: relative; height: 480px">
+     <div id="flat" style="position: absolute; inset: 0"></div>
+     <div id="solid" style="position: absolute; inset: 0" hidden></div>
+   </div>
+   ```
+
+2. Copy `node_modules/slateboxjs/dist/manifold.wasm` to the folder your page serves its files from.
+3. Draw the slate and mount the view:
+
+<!-- tabs -->
+
+```js JavaScript
+import { Slate, SlateOperations } from 'slateboxjs'
+import { loadKernel, solidEngine } from 'slateboxjs/solid'
+import 'slateboxjs/style.css'
+
+let view = null
+const slate = new Slate('#flat', {
+  name: 'Nightly import',
+  events: { onSlateChanged: () => view?.refresh() }
+})
+const step = (id, x, y, text, solidThickness) =>
+  slate.addNode({ id, x, y, width: 220, height: 100, text, solidThickness })
+const fetched = step('fetch', 0, 100, 'Fetch orders', 50)
+const checked = step('check', 320, 100, 'Check rows', 90)
+const loaded = step('load', 640, 0, 'Load warehouse', 130)
+const flagged = step('flag', 640, 200, '37 rows have no customer', 40)
+await Promise.all([fetched, checked, loaded, flagged].map(note => note.ready))
+fetched.relationships.addAssociation(checked, { showChildArrow: true })
+checked.relationships.addAssociation(loaded, { showChildArrow: true })
+checked.relationships.addAssociation(flagged, { showChildArrow: true })
+slate.fitToContent()
+
+const host = document.querySelector('#solid')
+const engine = solidEngine({ kernel: () => loadKernel('/manifold.wasm') })
+
+async function show3d() {
+  const { mountSolidView } = await import('slateboxjs/solid/view')
+  host.hidden = false
+  view = mountSolidView(host, {
+    get slate() { return JSON.parse(slate.exportJSON()) },
+    engine,
+    readOnly: false,
+    phone: matchMedia('(max-width: 640px)').matches,
+    onSelect: ids => console.log('Selected', ids),
+    onEdit: plan => { SlateOperations.applySlateOperations(slate, plan) },
+    onOpenIn2D: show2d,
+    onProblem: code => console.warn('3D:', code)
+  })
+}
+function show2d() {
+  view?.destroy()
+  view = null
+  host.hidden = true
+}
+document.querySelector('#toggle').onclick = () => view ? show2d() : show3d()
+```
+
+```ts TypeScript
+import { Slate, SlateOperations, type Node } from 'slateboxjs'
+import { loadKernel, solidEngine, type SolidEngine } from 'slateboxjs/solid'
+import type { SolidView } from 'slateboxjs/solid/view'
+import 'slateboxjs/style.css'
+
+let view: SolidView | null = null
+const slate: Slate = new Slate('#flat', {
+  name: 'Nightly import',
+  events: { onSlateChanged: () => view?.refresh() }
+})
+const step = (id: string, x: number, y: number, text: string, solidThickness: number): Node =>
+  slate.addNode({ id, x, y, width: 220, height: 100, text, solidThickness })
+const fetched = step('fetch', 0, 100, 'Fetch orders', 50)
+const checked = step('check', 320, 100, 'Check rows', 90)
+const loaded = step('load', 640, 0, 'Load warehouse', 130)
+const flagged = step('flag', 640, 200, '37 rows have no customer', 40)
+await Promise.all([fetched, checked, loaded, flagged].map(note => note.ready))
+fetched.relationships.addAssociation(checked, { showChildArrow: true })
+checked.relationships.addAssociation(loaded, { showChildArrow: true })
+checked.relationships.addAssociation(flagged, { showChildArrow: true })
+slate.fitToContent()
+
+const host = document.querySelector<HTMLElement>('#solid')!
+const engine: SolidEngine = solidEngine({ kernel: () => loadKernel('/manifold.wasm') })
+
+async function show3d(): Promise<void> {
+  const { mountSolidView } = await import('slateboxjs/solid/view')
+  host.hidden = false
+  view = mountSolidView(host, {
+    get slate() { return JSON.parse(slate.exportJSON()) },
+    engine,
+    readOnly: false,
+    phone: matchMedia('(max-width: 640px)').matches,
+    onSelect: ids => console.log('Selected', ids),
+    onEdit: plan => { SlateOperations.applySlateOperations(slate, plan) },
+    onOpenIn2D: show2d,
+    onProblem: code => console.warn('3D:', code)
+  })
+}
+function show2d(): void {
+  view?.destroy()
+  view = null
+  host.hidden = true
+}
+document.querySelector<HTMLButtonElement>('#toggle')!.onclick = () => view ? show2d() : show3d()
+```
+
+<!-- /tabs -->
+
+If Vite's build stops at `await`, set its [`build.target`](#move-the-work-off-the-page).
+
+You get the four notes and their lines in 2D, and as blocks of four heights in 3D. Drag to turn it, drag a note to move it, or select one and pull its handle to make it thicker.
+
+- `slate` is read again at each `refresh()`, so give a getter. Give it the parsed JSON, not the `Slate` and not the text.
+- `onEdit` hands you what a person changed in 3D, as a plan. The line above puts it on the 2D slate.
+- `readOnly: true` lets people turn the slate and change nothing.
+- Give the 3D box its size before you mount the view.
+
+| Call | Does |
+| --- | --- |
+| `view.refresh()` | Reads the slate again |
+| `view.fit()` | Frames the whole slate |
+| `view.view('corner')` | Looks from the `corner`, `top`, `front` or `side` |
+| `view.select(ids)` | Shows a selection made elsewhere |
+| `view.setLayers({ spread: 1 })` | Pulls the layers apart; `0` puts them together |
+| `view.setPeers(people)` | Shows other people's pointers |
+| `view.destroy()` | Removes the view. Call it when its element goes away |
+
+## Give notes height and holes
+
+Set these in `addNode`. Lengths are in slate units. A filled note with none of them stands up by itself.
+
+| Option | In a plan | Means |
+| --- | --- | --- |
+| `solidKind` | `solid.kind` | `'add'` is a solid, `'cut'` a hole, `'flat'` a note that stays flat |
+| `solidThickness` | `solid.thickness` | How thick a solid is |
+| `solidDepth` | `solid.depth` | How deep a hole goes. Left out, it goes all the way through |
+| `solidBase` | `solid.base` | How high the underside is. Left out, the note rests on what is under it |
+
+`addNode` takes the first column and a plan takes the second. `addNode({ solid: { kind: 'cut' } })` does nothing.
+
+- A frame with notes on it is a layer. A diagram drawn in frames stacks in layers by itself.
+- Notes that share a `groupId` and touch are one part.
+- For a real size, pass `space3d: { v: 1, mmPerUnit: 0.1, unit: 'mm' }` in the options of `new Slate`. One slate unit is then 0.1 mm.
+
+## Make a part and its file in Node.js
+
+This draws a bracket 60 × 40 mm and 3 mm thick with two 5 mm holes, checks it, and writes a STEP file. It needs no browser.
+
+<!-- tabs -->
+
+```js Node.js
+import { writeFile } from 'node:fs/promises'
+import { applyPlanToJSON } from 'slateboxjs/operations'
+import { solidEngine } from 'slateboxjs/solid'
+
+const { slate } = applyPlanToJSON({}, {
+  message: 'Draw the bracket at its real size',
+  operations: [
+    { kind: 'update_slate', changes: { name: 'Bracket', space3d: { mmPerUnit: 0.1, unit: 'mm', thickness: 30 } } },
+    { kind: 'add_nodes', count: 1, ids: ['foot'], shape: 'rectangle', text: 'Bracket', x: 0, y: 300, width: 600, height: 100, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+    { kind: 'add_nodes', count: 1, ids: ['arm'], shape: 'rectangle', text: '', x: 0, y: 0, width: 100, height: 400, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+    { kind: 'add_nodes', count: 1, ids: ['hole-1'], shape: 'ellipse', text: '', x: 25, y: 50, width: 50, height: 50, style: { solid: { kind: 'cut' } } },
+    { kind: 'add_nodes', count: 1, ids: ['hole-2'], shape: 'ellipse', text: '', x: 500, y: 325, width: 50, height: 50, style: { solid: { kind: 'cut' } } }
+  ]
+})
+
+const engine = solidEngine()
+const check = await engine.check({ slate, for: 'cad' })
+console.log(check.ok, check.size, check.issues.map(issue => issue.message))
+if (check.ok) {
+  const file = await engine.write({ slate, format: 'step', name: 'Bracket' })
+  await writeFile(`bracket.${file.extension}`, file.bytes)
+}
+await writeFile('bracket.json', JSON.stringify(slate))
+```
+
+```ts TypeScript
+import { writeFile } from 'node:fs/promises'
+import { applyPlanToJSON, type StoredSlate } from 'slateboxjs/operations'
+import { solidEngine, type CheckResult, type SolidEngine, type SolidFile } from 'slateboxjs/solid'
+
+const { slate }: { slate: StoredSlate } = applyPlanToJSON({}, {
+  message: 'Draw the bracket at its real size',
+  operations: [
+    { kind: 'update_slate', changes: { name: 'Bracket', space3d: { mmPerUnit: 0.1, unit: 'mm', thickness: 30 } } },
+    { kind: 'add_nodes', count: 1, ids: ['foot'], shape: 'rectangle', text: 'Bracket', x: 0, y: 300, width: 600, height: 100, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+    { kind: 'add_nodes', count: 1, ids: ['arm'], shape: 'rectangle', text: '', x: 0, y: 0, width: 100, height: 400, style: { solid: { kind: 'add' }, groupId: 'bracket' } },
+    { kind: 'add_nodes', count: 1, ids: ['hole-1'], shape: 'ellipse', text: '', x: 25, y: 50, width: 50, height: 50, style: { solid: { kind: 'cut' } } },
+    { kind: 'add_nodes', count: 1, ids: ['hole-2'], shape: 'ellipse', text: '', x: 500, y: 325, width: 50, height: 50, style: { solid: { kind: 'cut' } } }
+  ]
+})
+
+const engine: SolidEngine = solidEngine()
+const check: CheckResult = await engine.check({ slate, for: 'cad' })
+console.log(check.ok, check.size, check.issues.map(issue => issue.message))
+if (check.ok) {
+  const file: SolidFile = await engine.write({ slate, format: 'step', name: 'Bracket' })
+  await writeFile(`bracket.${file.extension}`, file.bytes)
+}
+await writeFile('bracket.json', JSON.stringify(slate))
+```
+
+<!-- /tabs -->
+
+It prints `true`, the size `{ x: 60, y: 40, z: 3, unit: 'mm' }` and one warning, that words are not in files yet. You get `bracket.step`, and `bracket.json`, which `slate.loadJSON` opens in a page.
+
+![The bracket in 3D: an L-shaped plate with a hole near each end](/assets/3d/agent-picture.webp)
+
+## Check it
+
+`engine.check({ slate, for })` takes `cut`, `cad`, `print`, `game` or `any`, and answers:
+
+| Field | Holds |
+| --- | --- |
+| `ok` | `false` when an issue stops a file |
+| `size` | `x`, `y`, `z` and `unit`; `null` with no real size |
+| `parts`, `bodies` | Each part with its size and volume, and how many separate pieces they make |
+| `issues` | Each with `code`, `level` (`stop` or `warn`), `noteIds`, `message` and often a `fix` with `operations` |
+| `cannot` | Each format that would be refused, and why |
+
+`engine.write` throws an error named `SolidRefusal` when a file would come out wrong. Its `issues` say what to change.
+
+## Choose a file or a picture
+
+| `format` | For | Needs a real size |
+| --- | --- | --- |
+| `step` | CAD: exact solids | Yes |
+| `dxf` | A laser, router or water jet. `purpose: 'workshop'` adds a layer for each depth; `inch: true` uses inches | Yes |
+| `svg` | A true-size outline | Yes |
+| `3mf` | A color 3D print | Yes |
+| `stl` | A 3D print in one color | Yes |
+| `glb` | The web and games, with the lines between notes | No |
+| `obj` | Modeling tools: a zip | No |
+| `usdz` | iPhone and Mac use this kind | No |
+
+`engine.write` answers `bytes`, `mimeType`, `extension`, `size`, `bodies` and `warnings`. `engine.picture({ slate, view: 'corner', width: 1200, height: 900 })` answers a PNG in `png`, in Node.js too. Words are not in files or in that picture.
+
+## Save it and open it again
+
+`slate.exportJSON()` keeps the heights, the holes and the real size with the notes. `await slate.loadJSON(saved)` brings them back. [Save and load](readme.md#save-and-load)
+
+An open 3D view does not see a load by itself. Tell it, then frame the new slate:
+
+<!-- tabs -->
+
+```js JavaScript
+await slate.loadJSON(saved)
+view?.refresh()
+view?.fit()
+```
+
+<!-- /tabs -->
+
+Slatebox has no call that takes that JSON. To put a drawing on a slate in Slatebox, keep the plan that drew it and send its `operations` with [`slates.applyOperations`](../SlateboxAPI/3d.md#make-a-part-and-return-the-file).
+
+## Move the work off the page
+
+Working out a small slate in the page is quick. For a large one, run the engine in a worker, so the page stays smooth. The worker does the work:
+
+<!-- tabs -->
+
+```js JavaScript
+import { loadKernel, solidEngine } from 'slateboxjs/solid'
+
+const engine = solidEngine({ kernel: () => loadKernel('/manifold.wasm') })
+
+self.onmessage = async ({ data: { id, op, request } }) => {
+  try {
+    self.postMessage({ id, answer: await engine[op](request) })
+  } catch (error) {
+    self.postMessage({ id, error: { name: error.name, message: error.message, issues: error.issues } })
+  }
+}
+```
+
+```ts TypeScript
+import { loadKernel, solidEngine } from 'slateboxjs/solid'
+
+const engine = solidEngine({ kernel: () => loadKernel('/manifold.wasm') })
+
+self.onmessage = async ({ data: { id, op, request } }: MessageEvent) => {
+  try {
+    self.postMessage({ id, answer: await (engine as any)[op](request) })
+  } catch (error: any) {
+    self.postMessage({ id, error: { name: error.name, message: error.message, issues: error.issues } })
+  }
+}
+```
+
+<!-- /tabs -->
+
+Save it as `solid.worker.js` or `solid.worker.ts`. In the page, this engine asks the worker. Pass it to `mountSolidView` in place of `solidEngine()`:
+
+<!-- tabs -->
+
+```js JavaScript
+export function workerEngine() {
+  const worker = new Worker(new URL('./solid.worker.js', import.meta.url), { type: 'module' })
+  const waiting = new Map()
+  let ids = 0
+  worker.onmessage = ({ data }) => {
+    const call = waiting.get(data.id)
+    waiting.delete(data.id)
+    if (data.error) call.reject(Object.assign(new Error(data.error.message), data.error))
+    else call.resolve(data.answer)
+  }
+  const ask = op => request => new Promise((resolve, reject) => {
+    const id = ++ids
+    waiting.set(id, { resolve, reject })
+    worker.postMessage({ id, op, request })
+  })
+  return { build: ask('build'), check: ask('check'), write: ask('write'), picture: ask('picture'), destroy: () => worker.terminate() }
+}
+```
+
+```ts TypeScript
+import type { SolidEngine } from 'slateboxjs/solid'
+
+export function workerEngine(): SolidEngine {
+  const worker = new Worker(new URL('./solid.worker.ts', import.meta.url), { type: 'module' })
+  const waiting = new Map<number, { resolve(answer: any): void, reject(error: Error): void }>()
+  let ids = 0
+  worker.onmessage = ({ data }) => {
+    const call = waiting.get(data.id)
+    waiting.delete(data.id)
+    if (data.error) call?.reject(Object.assign(new Error(data.error.message), data.error))
+    else call?.resolve(data.answer)
+  }
+  const ask = (op: string) => (request: any) => new Promise<any>((resolve, reject) => {
+    const id = ++ids
+    waiting.set(id, { resolve, reject })
+    worker.postMessage({ id, op, request })
+  })
+  return { build: ask('build'), check: ask('check'), write: ask('write'), picture: ask('picture'), destroy: () => worker.terminate() }
+}
+```
+
+<!-- /tabs -->
+
+With Vite, set three things in `vite.config.js`:
+
+<!-- tabs -->
+
+```js JavaScript
+export default {
+  worker: { format: 'es' },
+  build: { target: 'es2022' },
+  optimizeDeps: { include: ['slateboxjs/solid', 'slateboxjs/solid/view'] }
+}
+```
+
+<!-- /tabs -->
+
+The first lets the worker fetch the engine's parts, the second allows `await` at the top of a file, and the third stops the dev server from reloading the page when 3D is first opened.
+
+## The .wasm file
+
+Some shapes need the mesh kernel, `manifold.wasm`: a hole that runs over a note's edge, for example. `solidEngine` loads it only for those. In Node.js, pass its bytes:
+
+<!-- tabs -->
+
+```js Node.js
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { loadKernel, solidEngine } from 'slateboxjs/solid'
+
+const wasm = fileURLToPath(import.meta.resolve('slateboxjs/solid/manifold.wasm'))
+const engine = solidEngine({ kernel: async () => loadKernel(new Uint8Array(await readFile(wasm)).buffer) })
+```
+
+```ts TypeScript
+import { readFile } from 'node:fs/promises'
+import { fileURLToPath } from 'node:url'
+import { loadKernel, solidEngine, type SolidEngine } from 'slateboxjs/solid'
+
+const wasm: string = fileURLToPath(import.meta.resolve('slateboxjs/solid/manifold.wasm'))
+const engine: SolidEngine = solidEngine({ kernel: async () => loadKernel(new Uint8Array(await readFile(wasm)).buffer) })
+```
+
+<!-- /tabs -->
+
+## Size and browsers
+
+Measured with Vite, for the page in “Draw it, then open it in 3D”, after gzip:
+
+- The 3D code is about 230 KB. Nearly all of it loads when a person first opens 3D, not with the page.
+- `manifold.wasm` is about 226 KB. The page fetches it only when a solid needs it, such as a hole that crosses an edge.
+
+- The view needs WebGL2. Without it, `onProblem` gets `no_webgl`: keep the 2D slate on screen, or show `engine.picture`.
+- Tried in Chromium. Not yet tried in Safari and Firefox.
+
+## Limits
+
+- Every solid is a flat outline with a thickness. No bends, no toolpaths.
+- For gears, threads, fillets or a sculpted shape, use another tool. [When to use 3D, and when not](../../Using-Slatebox/when-to-use-3d.md)
+
+## Troubleshooting
+
+| You see | Do this |
+| --- | --- |
+| An empty 3D view and `load_failed` | Read the warning in the console. Often `manifold.wasm` is not at the address you gave `loadKernel` |
+| An empty 3D view and `e.nodes is not iterable` in the console | Pass `JSON.parse(slate.exportJSON())` as `slate`, not the `Slate` or the text |
+| Only a dot in the 3D view | The box had no height when you mounted the view. Show it first, then mount |
+| The 3D view still shows the slate from before `loadJSON` | Call `view.refresh()` after it |
+| The build stops with “Top-level await is not available” | Set `build.target` to `'es2022'` |
+| A hole stands up as a solid | In `addNode`, write `solidKind: 'cut'` |
+| A file is refused with `scale_needed` | Set `space3d.mmPerUnit`. Ask for one real width; do not guess it |
+| Vite stops with “UMD and IIFE output formats are not supported” | Set `worker.format` to `'es'` |
+
+---
+
 # Association properties
 
 Source: https://docs.slatebox.com/Developers/JavascriptLibrary/association-properties.md · Page: https://docs.slatebox.com/developers/javascriptlibrary/association-properties/
@@ -3158,7 +3608,8 @@ Pick the interface that owns the data you want to change.
 | Read a hosted slate or preview a repeatable edit | [HTTP API](SlateboxAPI/readme.md) |
 | Connect Claude, ChatGPT or another assistant to your slates | [Connect an assistant: Agents and MCP](SlateboxAPI/mcp.md) |
 | Let an agent read and edit your slates with one tool | [Exec: how agents work with Slatebox](SlateboxAPI/exec.md) |
-| Return a part, a layered drawing or a CAD file | [3D for agents and code](SlateboxAPI/3d.md) |
+| Draw in 2D and 3D from code, and write CAD and printing files, with no account | [2D and 3D slates from code](JavascriptLibrary/three-d.md) |
+| Return a part, a layered drawing or a CAD file from a slate in Slatebox | [3D for agents and code](SlateboxAPI/3d.md) |
 | Run exec from a terminal or an MCP client | [Install the CLI and MCP server](SlateboxAPI/terminal-and-agents.md) |
 | Show a published board on another site | [Presentation embed](SlateboxAPI/readme.md#embed-a-published-board) |
 | Work on the app, engine or relay | [Development](development.md) |
@@ -3351,6 +3802,7 @@ Pass these options to `slate.addNode(options)`. Give each note a unique ID when 
 | `vectorPath` | `'M0 0L80 0L40 60Z'` | Custom SVG path data |
 | `fontFamily`, `fontSize`, `fontColor` | `'sans-serif'`, `16`, `'#19271c'` | Label typography |
 | `backgroundColor`, `borderColor`, `borderWidth` | `'#dbe9d8'`, `'#394a39'`, `2` | Shape appearance |
+| `solidKind`, `solidThickness`, `solidDepth`, `solidBase` | `'cut'`, `30`, `10`, `0` | Height, or a hole, in 3D ([Give notes height and holes](three-d.md#give-notes-height-and-holes)) |
 
 To change a note after it is drawn, use its methods. They update the drawing and the saved model together. [Node methods](node-methods.md)
 
@@ -3481,6 +3933,7 @@ Pass options as the second argument to `new Slate(container, options)`. The cont
 | `viewPort.snapToGrid` | Snaps moves to the grid |
 | `showbirdsEye`, `showZoom`, `showUndoRedo` | Shows the birds-eye view, zoom and undo controls |
 | `allowDrag` | Turns dragging on or off |
+| `space3d` | Sets the real size of one unit, for 3D and files ([2D and 3D slates from code](three-d.md#give-notes-height-and-holes)) |
 
 <!-- tabs -->
 
@@ -3515,6 +3968,8 @@ You get a cream canvas with a 20-unit grid that notes snap to. These options do 
 Source: https://docs.slatebox.com/Developers/JavascriptLibrary/readme.md · Page: https://docs.slatebox.com/developers/javascriptlibrary/
 
 SlateboxJS draws an editable SVG diagram inside a DOM element. Use it when your application owns the page, the storage and the access rules. To change a slate stored in Slatebox, use the [HTTP API](../SlateboxAPI/readme.md).
+
+The same slate opens in 3D, in your page, and becomes a CAD, cutting or printing file. [2D and 3D slates from code](three-d.md)
 
 To build a playable board, pass a workshop model and an element. [Mount a map from plain JavaScript](creative-slates.md#mount-a-map-from-plain-javascript)
 
@@ -3585,6 +4040,7 @@ slate.fitToContent()
 You get two notes joined by an arrow, framed in the view. To add notes with the pointer or keyboard, try [connected notes](../../Examples/connected-notes.md). To make a move change what an audience sees, try the [entrance rehearsal](../../Examples/theatre-cues.md).
 
 ### Install the package
+
 
 1. In a clone of the [SlateboxJS repository](https://github.com/Slatebox/slateboxjs), build and pack the engine:
 
@@ -3902,9 +4358,16 @@ An agent sets heights, checks and returns a file. The team sees the same slate i
 | `solids.check` | `GET /api/v1/slates/{shareId}/solids` | The size, each part, and what would stop or spoil a file |
 | `solids.picture` | `GET /api/v1/slates/{shareId}/solids/picture` | A PNG of the slate in 3D |
 | `solids.export` | `GET /api/v1/slates/{shareId}/solids/export` | A file for CAD, cutting, printing, the web or a phone |
-| `presentations.setLift` | `POST /api/v1/slates/{shareId}/presentation/lift` | Puts steps of a talk in 3D, or makes them flat again |
+| `presentations.setLift` | `POST /api/v1/slates/{shareId}/presentation/lift` | Puts steps of a presentation in 3D, or makes them flat again |
 
 Reading and files need `slates:read`; edits need `slates:write`. Call the methods from [exec](exec.md) at `https://app.slatebox.com/mcp`, over HTTP, or from the terminal. They are not in the tool list: `describe` with `area: "solids"` gives their types.
+
+## Library or API: which one
+
+- **This page** changes a slate stored in Slatebox, where your team sees it live. It needs an account and a token.
+- **The library** draws, checks and writes files in your own page or in Node.js, with no account. [2D and 3D slates from code](../JavascriptLibrary/three-d.md)
+
+A plan's `operations` are the same in both.
 
 ## Make a part and return the file
 
@@ -3964,6 +4427,56 @@ return { size: check.size, file: file.fileName, download: file.url, seeIt: check
 
 Canvas edits on a slate someone else has open are suggestions until a person keeps them. The check, picture and file count your own waiting suggestions, say so in `includesWaiting`, and the file's name ends in `-draft`. Send `saved: true` to leave them out.
 
+No slate yet? `slates.create` with `kind: 'diagram'` and a `brief` draws one. It already holds a note for each step you named, and a filled note counts as a part. Read it with `slates.get`, then turn that note into one of your parts with `update_nodes`, or the check answers `solids_overlap`.
+
+## Draw a system in layers
+
+A diagram with a frame for each layer stacks by itself, with no `solid` set. In Mermaid, each `subgraph` becomes a frame:
+
+<!-- tabs -->
+
+```js JavaScript
+const slate = await slatebox.slates.importMermaid({
+  name: 'Shop',
+  mermaid: `flowchart TB
+    subgraph People
+      buyer[Shopper]
+    end
+    subgraph Services
+      cart[Cart] --> pay[Payments]
+    end
+    subgraph Data
+      orders[(Orders)]
+    end
+    buyer --> cart
+    pay --> orders`,
+})
+return { seeIt: `https://app.slatebox.com/canvas/${slate.shareId}?view=3d` }
+```
+
+```ts TypeScript
+const slate = await slatebox.slates.importMermaid({
+  name: 'Shop',
+  mermaid: `flowchart TB
+    subgraph People
+      buyer[Shopper]
+    end
+    subgraph Services
+      cart[Cart] --> pay[Payments]
+    end
+    subgraph Data
+      orders[(Orders)]
+    end
+    buyer --> cart
+    pay --> orders`,
+})
+return { seeIt: `https://app.slatebox.com/canvas/${slate.shareId}?view=3d` }
+```
+
+<!-- /tabs -->
+
+The link opens three layers, joined by their lines. An assistant that has only `import_mermaid` can do the same.
+
 ## Give notes depth
 
 Set `solid` in a note's `style` (with `add_nodes`) or `changes` (with `update_nodes`). Lengths are in slate units. `null` goes back to automatic.
@@ -3974,7 +4487,7 @@ Set `solid` in a note's `style` (with `add_nodes`) or `changes` (with `update_no
 | `thickness` | A length | How thick a solid is |
 | `depth` | A length | How deep a hole goes. Left out, it goes all the way through |
 | `base` | A length | How high the underside is. Left out, the note rests on what is under it |
-| `form` | At most one word of each: `slab`, `dome`, `ball`, `gem`, `drum`, `puff`, `paper`, `panel`, `relief`; `matte`, `glossy`, `glass`, `metal`, `glow`; `stands`, `lies` | Its look in a talk, such as `ball glass`. Files keep the flat outline |
+| `form` | At most one word of each: `slab`, `dome`, `ball`, `gem`, `drum`, `puff`, `paper`, `panel`, `relief`; `matte`, `glossy`, `glass`, `metal`, `glow`; `stands`, `lies` | Its look in a presentation, such as `ball glass`. Files keep the flat outline |
 
 Set `space3d` once for the slate, with `update_slate`:
 
@@ -4057,22 +4570,22 @@ The answer has `fileName`, `mimeType`, `bytes`, `url` and `warnings`, never the 
 
 ![The picture solids.picture answers for a bracket with two holes](/assets/3d/agent-picture.webp)
 
-To show people, give them the slate's address with `?view=3d`.
+To show people, give them the slate's address with `?view=3d`. An embedded slate shows 2D only. To put 3D in your own page, use [the library](../JavascriptLibrary/three-d.md), or a GLB file in a viewer your page has.
 
 ## Present in 3D
 
-Say “present it in 3D” in the `brief` of `presentations.create`, or change the talk a slate has:
+Say “present it in 3D” in the `brief` of `presentations.create`, or change the presentation a slate has:
 
 <!-- tabs -->
 
 ```js JavaScript
-const talk = await slatebox.presentations.setLift({ shareId: 'your-share-id', want: 'on' })
-return { stepsIn3d: talk.in3d, said: talk.words, link: talk.link }
+const lifted = await slatebox.presentations.setLift({ shareId: 'your-share-id', want: 'on' })
+return { stepsIn3d: lifted.in3d, said: lifted.words, link: lifted.link }
 ```
 
 ```ts TypeScript
-const talk = await slatebox.presentations.setLift({ shareId: 'your-share-id', want: 'on' })
-return { stepsIn3d: talk.in3d, said: talk.words, link: talk.link }
+const lifted = await slatebox.presentations.setLift({ shareId: 'your-share-id', want: 'on' })
+return { stepsIn3d: lifted.in3d, said: lifted.words, link: lifted.link }
 ```
 
 <!-- /tabs -->
@@ -4080,18 +4593,18 @@ return { stepsIn3d: talk.in3d, said: talk.words, link: talk.link }
 | Field | Values |
 | --- | --- |
 | `want` | `on`, `off`, `calm` (fades, nothing travels) or `look` (change the light) |
-| `step` | One step, counted from 0. Left out, the whole talk |
+| `step` | One step, counted from 0. Left out, the whole presentation |
 | `move` | `rise`, `follow` (light along the lines), `layers` (frames come apart), `hold` (a part floats up). Left out, chosen from the step |
 | `look` | `day`, `dusk`, `night`, `paper` or `drafting` |
 
-`in3d` lists the steps in 3D, and `words` says what was done or why a talk stays flat. The slate does not change and no agent request is used. `presentations.get` does not list which steps are in 3D. A PDF or PowerPoint an agent exports shows those steps flat; one downloaded in the browser shows the 3D picture. [Present in 3D](../../Using-Slatebox/present-in-3d.md)
+`in3d` lists the steps in 3D, and `words` says what was done or why a presentation stays flat. The slate does not change and no agent request is used. `presentations.get` does not list which steps are in 3D. A PDF or PowerPoint an agent exports shows those steps flat; one downloaded in the browser shows the 3D picture. [Present in 3D](../../Using-Slatebox/present-in-3d.md)
 
 ## Limits
 
 - Flat parts. No bends, no toolpaths. A drawing does not become a round model.
 - For gears, threads, fillets or a photo of an object, use another tool. [When to use 3D in Slatebox, and when not](../../Using-Slatebox/when-to-use-3d.md)
 - Words are not in files or pictures yet. Only GLB has the lines between notes.
-- A smart component is a plate with its name in 3D. Its lanes and cards show in 2D, and a step on one stays flat in a talk.
+- A smart component is a plate with its name in 3D. Its lanes and cards show in 2D, and a step on one stays flat in a presentation.
 - 240 checks an hour for each person. Files and pictures count together with other exports: 60 an hour.
 - One question gets 20 seconds of work, and a file can be 12 MB. Past that, pass `ids` for some of the notes.
 - Ordering, paying and sending a file to someone stay with your person. Return the file and the link.
@@ -4642,7 +5155,7 @@ Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: the
 | --- | --- |
 | “Draw our checkout in layers and show it in 3D.” | A link that opens the slate in 3D, no account needed once it is shared |
 | “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part, and a private download address that lasts 15 minutes |
-| “Present this in 3D.” | A talk that starts flat, lifts into 3D and settles again |
+| “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again |
 
 
 ## See the slate in the conversation
@@ -6520,7 +7033,7 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | `POST /api/v1/slates/{shareId}/invite` | Issue an unlisted invitation link, or change its role | Owner, `slates:share` and an `Idempotency-Key` |
 | `DELETE /api/v1/slates/{shareId}/invite/{inviteId}` | Withdraw that invitation | Owner, `slates:share` and an `Idempotency-Key` |
 | `GET /api/v1/slates/{shareId}/solids` | Check a slate in 3D: its real size, parts and what would spoil a file. `/solids/picture` answers a PNG and `/solids/export` a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file ([3D for agents and code](3d.md)) | `slates:read` |
-| `POST /api/v1/slates/{shareId}/presentation/lift` | Put steps of a talk in 3D, or make them flat again ([Present in 3D](3d.md#present-in-3d)) | `slates:write` |
+| `POST /api/v1/slates/{shareId}/presentation/lift` | Put steps of a presentation in 3D, or make them flat again ([Present in 3D](3d.md#present-in-3d)) | `slates:write` |
 | `GET /api/v1/library` | Browse the shared library of smart components, slates and presentations; use, build, submit and review items ([The shared library](library.md)) | Nothing to browse; `slates:write` to use or build |
 | `POST /api/v1/smart-components/drafts` | Build a smart component from plain words, on a new builder slate ([What else agents can do](agent-actions.md)) | `slates:write` |
 | `GET /api/v1/projects/{projectId}/recipes` | List a project's recipes; `/api/v1/recipes/*` adds, schedules, pauses and runs them ([What else agents can do](agent-actions.md)) | `recipes:read`, `recipes:write` or `recipes:run` |
@@ -6803,7 +7316,7 @@ Source: https://docs.slatebox.com/Developers/SlateboxAPI/agent-actions.md · Pag
 | To | Read |
 | --- | --- |
 | Give a slate depth, check it and return a STEP, DXF, 3MF or GLB file | [3D for agents and code](3d.md) |
-| Lift a talk into 3D | [Present in 3D](3d.md#present-in-3d) |
+| Lift a presentation into 3D | [Present in 3D](3d.md#present-in-3d) |
 
 
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)

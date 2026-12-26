@@ -13,7 +13,7 @@ If your client cannot fetch the documentation, read the same published file at h
 | To | Read |
 | --- | --- |
 | Give a slate depth, check it and return a STEP, DXF, 3MF or GLB file | [3D for agents and code](3d.md) |
-| Lift a talk into 3D | [Present in 3D](3d.md#present-in-3d) |
+| Lift a presentation into 3D | [Present in 3D](3d.md#present-in-3d) |
 
 
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)

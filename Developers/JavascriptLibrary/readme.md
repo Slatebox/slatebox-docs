@@ -12,6 +12,8 @@ If your client cannot fetch the documentation, read the same published file at h
 
 SlateboxJS draws an editable SVG diagram inside a DOM element. Use it when your application owns the page, the storage and the access rules. To change a slate stored in Slatebox, use the [HTTP API](../SlateboxAPI/readme.md).
 
+The same slate opens in 3D, in your page, and becomes a CAD, cutting or printing file. [2D and 3D slates from code](three-d.md)
+
 To build a playable board, pass a workshop model and an element. [Mount a map from plain JavaScript](creative-slates.md#mount-a-map-from-plain-javascript)
 
 ## Quick slate
@@ -81,6 +83,7 @@ slate.fitToContent()
 You get two notes joined by an arrow, framed in the view. To add notes with the pointer or keyboard, try [connected notes](../../Examples/connected-notes.md). To make a move change what an audience sees, try the [entrance rehearsal](../../Examples/theatre-cues.md).
 
 ### Install the package
+
 
 1. In a clone of the [SlateboxJS repository](https://github.com/Slatebox/slateboxjs), build and pack the engine:
 

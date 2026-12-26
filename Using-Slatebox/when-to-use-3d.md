@@ -17,7 +17,7 @@ Slatebox suits a drawing that several people and their agents change together, i
 | You want to | Use Slatebox when | Use something else when |
 | --- | --- | --- |
 | Turn a diagram into 3D | People and agents keep editing it, and height means something, such as a layer or an owner | You work alone and want one picture kept on your own computer |
-| Make a 3D presentation from a diagram | The talk should come from the slate your team edits, and play from a link | You present a finished 3D model: use a 3D viewer or a slide program that takes one |
+| Make a 3D presentation from a diagram | It should come from the slate your team edits, and play from a link | You present a finished 3D model: use a 3D viewer or a slide program that takes one |
 | Make a 3D model from a drawing | The part is flat, and people must agree on it first | The shape is round or sculpted, or you start from a photo |
 | Get a laser-cut file from a sketch | Several people settle the outline, the size and the holes | You already have a finished outline. Use a vector editor, or the cutter's own software for power, speed and the width of the cut |
 | Let an agent make CAD files over MCP | A team changes the same flat part by hand | You need gears, threads, fillets or a part driven by numbers. Use a CAD program with an MCP server |
