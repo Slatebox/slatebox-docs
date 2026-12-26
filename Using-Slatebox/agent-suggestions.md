@@ -9,7 +9,7 @@ When an agent edits a slate, its changes appear on the slate as it works: see-th
 
 This covers every agent that edits through Slatebox: an assistant such as Claude or ChatGPT connected to [Slatebox's MCP server](../Developers/SlateboxAPI/mcp.md), a script run with [exec](../Developers/SlateboxAPI/exec.md), an API call, and an agent someone invited onto the slate. The Slatebox agent, which works on tasks a person gave it, saves its work directly.
 
-Cards on a board don't wait for Keep: when an agent moves one, the board's rules check the move and it is saved at once, and to take it back you move the card back yourself, or ask that agent to undo it before anything else on the board changes.
+Cards on a board don't wait for Keep: when an agent moves, adds or removes one, the board's rules check the change and it is saved at once. Everyone who may edit the slate and has it open sees one line at the bottom that says who did what, for example "Claude moved 'Book the hill' to Done", with Undo. Undo works while nobody has changed the board since; after that, it says so, and you move the card back yourself. The agent's changes of the day also stay in its Activity, under Agents, each with its own Undo.
 
 ## Keep or discard one change
 
