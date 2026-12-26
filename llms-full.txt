@@ -1338,7 +1338,7 @@ Move a draw.io, Visio or Lucidchart diagram onto a slate your team edits togethe
 3. Choose **New slate**, or **Add to this slate** on a slate you can edit.
 4. Choose **Import**. With **Mark as reviewed after the import** ticked, the button reads **Import and sign off**.
 
-You get a slate with every page side by side, each shape a note with its words and colors, and each connector a line with its label, arrows and dashes. Pictures come in as photo notes where they were drawn. An SVG picture is left out, and the dialog says how many. One file can be up to 5 MB and hold up to 1,000 shapes.
+You get a slate with every page side by side, each shape a note with its words and colors, and each connector a line with its label, arrows and dashes. Pictures come in as photo notes where they were drawn. An SVG picture is left out, and the dialog says how many. One file can be up to 20 MB and hold up to 1,000 shapes.
 
 ## 3. Edit it together
 
@@ -1443,14 +1443,15 @@ Slatebox finds the format from the file's name, or from what the file holds.
 | OPML | `.opml` | The outline as a mind map. MindNode, OmniOutliner and most outliners export it |
 | Markdown or text | `.md`, `.txt` | Bullets, indentation and `#` headings as a mind map |
 
-One import takes a file of up to 5 MB, and up to 1,000 notes and 5,000 lines (a slate's own limits). A larger diagram is refused before anything is drawn: split it, or import one page or frame at a time.
+One import takes a file of up to 20 MB, and up to 1,000 notes and 5,000 lines (a slate's own limits). A photo can be up to 80 MB: your browser makes one over 5 MB smaller before it is sent, and small handwriting stays readable. A PDF the agent reads can have up to 100 pages. A larger diagram, a longer PDF, or a screenshot more than ten times as long as it is wide is refused before anything is drawn or charged: split it, crop it, or import the pages that matter. An agent or a script sends a file of up to 5 MB as `data`, or a link to a picture or document of up to 20 MB as `url`.
 
 Whimsical and FigJam have no diagram file export. Copy their text and paste it as an outline.
 
 | Refusal | Why |
 | --- | --- |
 | `415 diagram_unsupported` | Another kind of file. An older Visio file (`.vsd`, `.vdx`): open it in Visio and save it as `.vsdx` |
-| `413 diagram_too_large` | Over 5 MB, or more than a slate holds |
+| `413 diagram_too_large` | Over 20 MB (over 5 MB as `data`), a PDF of more than 100 pages, a picture too long to read in one piece, or more than a slate holds. The answer says the file's size or its pages |
+| `503 busy` | Many large files, or many links of yours, are being read right now. Try again in a moment |
 | `422 diagram_invalid` | A damaged file, or one that is not the format its name says |
 | `422 diagram_empty` | Nothing to draw |
 
@@ -7838,7 +7839,7 @@ volumes:
 
 ### Behind your own proxy
 
-If your proxy already terminates HTTPS, add `SLATEBOX_HTTPS=off` and forward the host name to port 7070, including WebSocket upgrades and the original `Host` header. The app and live editing share that one port.
+If your proxy already terminates HTTPS, add `SLATEBOX_HTTPS=off` and forward the host name to port 7070, including WebSocket upgrades and the original `Host` header. The app and live editing share that one port. Let the proxy pass a request of 20 MB (nginx: `client_max_body_size 20m;`), or Import a diagram takes files up to 5 MB only.
 
 <!-- tabs -->
 

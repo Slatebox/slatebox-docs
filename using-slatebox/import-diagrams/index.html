@@ -113,7 +113,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <td>Bullets, indentation and <code>#</code> headings as a mind map</td>
 </tr>
 </tbody></table>
-<p>One import takes a file of up to 5 MB, and up to 1,000 notes and 5,000 lines (a slate&#39;s own limits). A larger diagram is refused before anything is drawn: split it, or import one page or frame at a time.</p>
+<p>One import takes a file of up to 20 MB, and up to 1,000 notes and 5,000 lines (a slate&#39;s own limits). A photo can be up to 80 MB: your browser makes one over 5 MB smaller before it is sent, and small handwriting stays readable. A PDF the agent reads can have up to 100 pages. A larger diagram, a longer PDF, or a screenshot more than ten times as long as it is wide is refused before anything is drawn or charged: split it, crop it, or import the pages that matter. An agent or a script sends a file of up to 5 MB as <code>data</code>, or a link to a picture or document of up to 20 MB as <code>url</code>.</p>
 <p>Whimsical and FigJam have no diagram file export. Copy their text and paste it as an outline.</p>
 <table>
 <thead>
@@ -128,7 +128,11 @@ If your client cannot fetch the documentation, read the same published file at h
 </tr>
 <tr>
 <td><code>413 diagram_too_large</code></td>
-<td>Over 5 MB, or more than a slate holds</td>
+<td>Over 20 MB (over 5 MB as <code>data</code>), a PDF of more than 100 pages, a picture too long to read in one piece, or more than a slate holds. The answer says the file&#39;s size or its pages</td>
+</tr>
+<tr>
+<td><code>503 busy</code></td>
+<td>Many large files, or many links of yours, are being read right now. Try again in a moment</td>
 </tr>
 <tr>
 <td><code>422 diagram_invalid</code></td>

@@ -387,7 +387,7 @@ volumes:
 
 ### Behind your own proxy
 
-If your proxy already terminates HTTPS, add `SLATEBOX_HTTPS=off` and forward the host name to port 7070, including WebSocket upgrades and the original `Host` header. The app and live editing share that one port.
+If your proxy already terminates HTTPS, add `SLATEBOX_HTTPS=off` and forward the host name to port 7070, including WebSocket upgrades and the original `Host` header. The app and live editing share that one port. Let the proxy pass a request of 20 MB (nginx: `client_max_body_size 20m;`), or Import a diagram takes files up to 5 MB only.
 
 <!-- tabs -->
 

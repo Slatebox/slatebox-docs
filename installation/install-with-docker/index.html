@@ -314,7 +314,7 @@ volumes:
 <li><code>unless-stopped</code> starts Slatebox again after a reboot or a failure.</li>
 <li>Every link, invitation and live-editing connection is built from <code>SLATEBOX_URL</code>. Open Slatebox at any other address and it shows which address it expects.</li>
 </ul>
-<h3 id="behind-your-own-proxy">Behind your own proxy</h3><p>If your proxy already terminates HTTPS, add <code>SLATEBOX_HTTPS=off</code> and forward the host name to port 7070, including WebSocket upgrades and the original <code>Host</code> header. The app and live editing share that one port.</p>
+<h3 id="behind-your-own-proxy">Behind your own proxy</h3><p>If your proxy already terminates HTTPS, add <code>SLATEBOX_HTTPS=off</code> and forward the host name to port 7070, including WebSocket upgrades and the original <code>Host</code> header. The app and live editing share that one port. Let the proxy pass a request of 20 MB (nginx: <code>client_max_body_size 20m;</code>), or Import a diagram takes files up to 5 MB only.</p>
 <div class="code-tabs" data-tabs><div class="code" data-label="Docker"><div class="code-label">Docker</div><pre><code class="language-sh">docker run -d --name slatebox --restart unless-stopped \
   -p 127.0.0.1:7070:7070 \
   -e SLATEBOX_URL=https://boards.example.com -e SLATEBOX_HTTPS=off \
