@@ -20,6 +20,7 @@ When an agent edits a slate's canvas, the edit is not saved: it appears live on 
 
 - People who can edit the slate keep or discard each item, or all of an agent's at once. Each kept action can be undone on its own.
 - Slate settings (`update_slate`) are not suggested: the call answers `409 needs_direct_edit`.
+- Moving a card on a board (`workshop_edits`) is not suggested either: the board's own rules check the move, and it is saved at once with a `receiptId`, which `undo_workshop_edit` takes back as long as nothing on the board has changed since.
 - When people pause the slate's agents, an agent's edit answers `423 agents_paused`.
 - The Slatebox agent, working on a task a person gave it, saves directly. [Agent tasks](slates.md#agent-tasks)
 

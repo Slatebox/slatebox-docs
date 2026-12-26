@@ -9,6 +9,8 @@ When an agent edits a slate, its changes appear on the slate as it works: see-th
 
 This covers every agent that edits through Slatebox: an assistant such as Claude or ChatGPT connected to [Slatebox's MCP server](../Developers/SlateboxAPI/mcp.md), a script run with [exec](../Developers/SlateboxAPI/exec.md), an API call, and an agent someone invited onto the slate. The Slatebox agent, which works on tasks a person gave it, saves its work directly.
 
+Cards on a board don't wait for Keep: when an agent moves one, the board's rules check the move and it is saved at once, and to take it back you move the card back yourself, or ask that agent to undo it before anything else on the board changes.
+
 ## Keep or discard one change
 
 1. Watch the agent's named cursor. It moves to each ghost as it appears and says what it suggests, such as "Suggesting 2 new notes and 1 change".
