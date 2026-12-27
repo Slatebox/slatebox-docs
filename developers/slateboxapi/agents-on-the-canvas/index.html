@@ -31,7 +31,7 @@ If your client cannot fetch the documentation, read the same published file at h
 <ul>
 <li>People who can edit the slate keep or discard each item, or all of an agent&#39;s at once. Each kept action can be undone on its own.</li>
 <li>Slate settings (<code>update_slate</code>) are not suggested: the call answers <code>409 needs_direct_edit</code>.</li>
-<li>Moving a card on a board (<code>workshop_edits</code>) is not suggested either: the board&#39;s own rules check the move, and it is saved at once with a <code>receiptId</code>, which <code>undo_workshop_edit</code> takes back as long as nothing on the board has changed since.</li>
+<li>Moving a card on a board (<code>workshop_edits</code>) is not suggested either: the board&#39;s own rules check the move, and it is saved at once with a <code>receiptId</code>, which <code>undo_workshop_edit</code> takes back as long as nothing on the board has changed since. The people on the slate who may edit it are shown the change with the agent&#39;s name and can take back the same receipt themselves, under the same rule.</li>
 <li>When people pause the slate&#39;s agents, an agent&#39;s edit answers <code>423 agents_paused</code>.</li>
 <li>The Slatebox agent, working on a task a person gave it, saves directly. <a href="/developers/slateboxapi/slates/#agent-tasks">Agent tasks</a></li>
 </ul>

@@ -1649,7 +1649,7 @@ When an agent edits a slate, its changes appear on the slate as it works: see-th
 
 This covers every agent that edits through Slatebox: an assistant such as Claude or ChatGPT connected to [Slatebox's MCP server](../Developers/SlateboxAPI/mcp.md), a script run with [exec](../Developers/SlateboxAPI/exec.md), an API call, and an agent someone invited onto the slate. The Slatebox agent, which works on tasks a person gave it, saves its work directly.
 
-Cards on a board don't wait for Keep: when an agent moves one, the board's rules check the move and it is saved at once, and to take it back you move the card back yourself, or ask that agent to undo it before anything else on the board changes.
+Cards on a board don't wait for Keep: when an agent moves, adds or removes one, the board's rules check the change and it is saved at once. Everyone who may edit the slate and has it open sees one line at the bottom that says who did what, for example "Claude moved 'Book the hill' to Done", with Undo. Undo works while nobody has changed the board since; after that, it says so, and you move the card back yourself. The agent's changes of the day also stay in its Activity, under Agents, each with its own Undo.
 
 ## Keep or discard one change
 
@@ -4644,7 +4644,7 @@ When an agent edits a slate's canvas, the edit is not saved: it appears live on 
 
 - People who can edit the slate keep or discard each item, or all of an agent's at once. Each kept action can be undone on its own.
 - Slate settings (`update_slate`) are not suggested: the call answers `409 needs_direct_edit`.
-- Moving a card on a board (`workshop_edits`) is not suggested either: the board's own rules check the move, and it is saved at once with a `receiptId`, which `undo_workshop_edit` takes back as long as nothing on the board has changed since.
+- Moving a card on a board (`workshop_edits`) is not suggested either: the board's own rules check the move, and it is saved at once with a `receiptId`, which `undo_workshop_edit` takes back as long as nothing on the board has changed since. The people on the slate who may edit it are shown the change with the agent's name and can take back the same receipt themselves, under the same rule.
 - When people pause the slate's agents, an agent's edit answers `423 agents_paused`.
 - The Slatebox agent, working on a task a person gave it, saves directly. [Agent tasks](slates.md#agent-tasks)
 
