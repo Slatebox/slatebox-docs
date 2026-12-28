@@ -49,7 +49,7 @@ Each row is its own amount for the month: what you do not use of one does not ad
 - Pro credits are for the calendar month (UTC). They start again on the 1st and do not carry over. The daily count resets at 00:00 UTC.
 - In the month you start Pro, and the month it ends, you get the share of that month's Pro credits for the days Pro covers.
 - **Credits**, in your profile, shows drafts left today and call hours left this month.
-- Pro needs an account with a confirmed email address.
+- Pro needs an account. You can pay before you confirm your email address.
 - Cancel any time. Pro stays on until the end of the month or year you paid for.
 - Need more? Top up, with or without Pro. [Top-ups and refunds](top-ups.md)
 

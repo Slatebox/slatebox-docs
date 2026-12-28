@@ -24,7 +24,7 @@ Open **Team settings** › **Sign-in & security** as the team's owner or an admi
 1. **Connect an identity provider.** Choose your provider and follow the steps shown. Give your provider the redirect URI the card shows (`https://boards.example.com/sso/callback` for OpenID Connect; a SAML provider gets its own entity ID and ACS URL). Then use **Test sign-in**.
 2. **Verify your email domains.** Add each domain and publish the TXT record shown (`_slatebox-challenge.<domain>`). The connection signs people in only at verified domains.
 3. **Choose who joins.** Anyone at a verified domain becomes a member at first sign-in, or only people invited to the team.
-4. **Require single sign-on** if you want it. Members at a verified domain then sign in only through the connection: no password, passkey, sign-in link or password reset. The team owner always keeps a password sign-in, so the team is never locked out when the provider is down, and you may name up to two admins more.
+4. **Require single sign-on** if you want it. Members at a verified domain then sign in only through the connection: no password, passkey, sign-in link or password reset. The team owner always keeps a password or passkey sign-in, so the team is never locked out when the provider is down, and you may name up to two admins more. On a server that allows only single sign-on (`SLATEBOX_SSO_ONLY=true`), nobody signs in with a password or passkey, the owner included.
 
 ## Activity log
 

@@ -5282,7 +5282,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.29` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.30` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
@@ -5459,7 +5459,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.9.29
+npm install slatebox-mcp@0.23.7 slatebox@0.9.30
 npx --no-install slatebox help
 ```
 
@@ -7332,7 +7332,7 @@ Agents can do what people do in these areas too. The tools come from the same co
 | `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft`. Uses your agent allowance and is refused first when today's smart components are used up; one draft a minute, shared with your own board builder |
 | `refine_smart_component` | Writes | `slates:write` | Change a smart component or another board you can edit in plain words ("add a Blocked lane that holds three"). The board answers and its change is saved by the board's own rules. It removes nothing: anything it would remove comes back in `held`, unsaved. Maps are changed with `edit_slate` |
 | `update_slate_settings` | Writes | `slates:write` | Turn a slate's agent conversation on or off, or set the files attached to it. Who can open the slate changes through sharing, not here |
-| `list_slate_versions`, `get_slate_version` | Reads | `slates:read` | List a slate's recent versions and read one. Slatebox keeps a version for three days when the slate's owner or a manager of its project undoes or redoes an edit and enough has changed. Workshop slates keep none. You see the versions your person sees: the slate's owner, or a manager of its project |
+| `list_slate_versions`, `get_slate_version` | Reads | `slates:read` | List a slate's recent versions and read one. Slatebox keeps a version for three days when the slate's owner or a manager of its project undoes or redoes an edit and enough has changed, and whenever all or most of a slate's notes are removed at once, whoever removes them. A workshop slate keeps one only when the notes beside its board are removed at once, and its board stays as it is. You see the versions your person sees: the slate's owner, or a manager of its project |
 | `restore_slate_version` | Writes | `slates:write` | Put an earlier version back as one edit. It replaces the notes there now, so a script is held until it is confirmed. The slate keeps its owner, sharing and visibility |
 | `start_live_presentation`, `move_live_presentation`, `end_live_presentation`, `get_live_presentation` | Writes, Reads | `slates:write`, `slates:read` | Present a slate's presentation live to everyone who has it open, move them from step to step, and end it. Only someone who can edit the slate presents it |
 | `recipes_draft` | Drafts (saves nothing) | `recipes:write` | Turn plain words into a recipe: what it reads, what it keeps up to date, and when it runs |
@@ -7419,8 +7419,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.86.0` | the Slatebox version installed or running |
-| `installerVersion` | `0.9.29` | the installer's version (not in `active`) |
+| `version` | `2.87.3` | the Slatebox version installed or running |
+| `installerVersion` | `0.9.30` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -7432,7 +7432,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.86.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.87.3","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -8692,7 +8692,7 @@ Open **Team settings** › **Sign-in & security** as the team's owner or an admi
 1. **Connect an identity provider.** Choose your provider and follow the steps shown. Give your provider the redirect URI the card shows (`https://boards.example.com/sso/callback` for OpenID Connect; a SAML provider gets its own entity ID and ACS URL). Then use **Test sign-in**.
 2. **Verify your email domains.** Add each domain and publish the TXT record shown (`_slatebox-challenge.<domain>`). The connection signs people in only at verified domains.
 3. **Choose who joins.** Anyone at a verified domain becomes a member at first sign-in, or only people invited to the team.
-4. **Require single sign-on** if you want it. Members at a verified domain then sign in only through the connection: no password, passkey, sign-in link or password reset. The team owner always keeps a password sign-in, so the team is never locked out when the provider is down, and you may name up to two admins more.
+4. **Require single sign-on** if you want it. Members at a verified domain then sign in only through the connection: no password, passkey, sign-in link or password reset. The team owner always keeps a password or passkey sign-in, so the team is never locked out when the provider is down, and you may name up to two admins more. On a server that allows only single sign-on (`SLATEBOX_SSO_ONLY=true`), nobody signs in with a password or passkey, the owner included.
 
 ## Activity log
 
@@ -10589,7 +10589,7 @@ Each row is its own amount for the month: what you do not use of one does not ad
 - Pro credits are for the calendar month (UTC). They start again on the 1st and do not carry over. The daily count resets at 00:00 UTC.
 - In the month you start Pro, and the month it ends, you get the share of that month's Pro credits for the days Pro covers.
 - **Credits**, in your profile, shows drafts left today and call hours left this month.
-- Pro needs an account with a confirmed email address.
+- Pro needs an account. You can pay before you confirm your email address.
 - Cancel any time. Pro stays on until the end of the month or year you paid for.
 - Need more? Top up, with or without Pro. [Top-ups and refunds](top-ups.md)
 
