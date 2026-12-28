@@ -51,10 +51,12 @@ test('the pricing pages exist, carry their titles and are in the built navigatio
   }
 })
 
-// The headline and subheading are the site's plans page's words, here too. Restated (owner, 2026-11-26: integrations are
+// The headline and subheading of the docs' pricing page. Restated (owner, 2026-11-26: integrations are
 // free everywhere; the Slatebox Enterprise License allows free use of enterprise/ in any Slatebox install): there is no
 // carve-out any more, so the subheading says integrations are included.
 const HEADLINE = ['Slatebox is free', 'MIT-licensed and open source', 'free for individuals and companies alike']
+// The plans page says the same in its own words: its heading, what a self-hosted Slatebox costs, and the license.
+const SITE_HEADLINE = ['Slatebox is free', 'A self-hosted Slatebox is free, with no limits from us', 'Slatebox uses the MIT license']
 // What Slatebox Pro costs and includes: one price for one person, plus tax, with Pro credits as the app meters them
 // (scripts/pro-figures.json): separate allowances of AI, voice and video, sized to what full use costs Slatebox. These are
 // stated on the central pricing page (the site's /plans/), never on a docs page.
@@ -156,7 +158,7 @@ test('Slatebox is free, Slatebox Pro and its credits are stated, and match the p
   }
   // The central pricing page holds the amounts the docs leave out: Pro, its credits, Business and the top-up margin.
   const text = read(join(site, 'plans/index.html')).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').toLowerCase()
-  for (const words of [...HEADLINE, ...PRO, ...BUSINESS]) assert.ok(text.includes(words.toLowerCase()), 'the site pricing page at ' + site + ' does not say ' + words)
+  for (const words of [...SITE_HEADLINE, ...PRO, ...BUSINESS]) assert.ok(text.includes(words.toLowerCase()), 'the site pricing page at ' + site + ' does not say ' + words)
   // the site keeps its own copy of the figures: it must be the same file
   const siteFigures = join(site, 'site/pro-figures.json')
   assert.ok(existsSync(siteFigures), 'the site has no site/pro-figures.json')
