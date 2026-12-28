@@ -378,6 +378,17 @@ Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: the
 | “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again |
 <!-- /feature:solids -->
 
+<!-- feature:design-studio -->
+### Designs
+
+Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`. They are in no tool list, `?tools=all` included. Ask `describe({ area: "designs" })`, or read [Designs for agents and code](designs.md).
+
+| Ask | Your assistant returns |
+| --- | --- |
+| “Make a wedding invitation for Wren and Otis, June 6, in the orchard.” | A finished design with those words on a new private slate, its link, and what is missing |
+| “Is anything wrong with this flyer?” | Words that are too long, too faint or cut off, and how to put them right |
+<!-- /feature:design-studio -->
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."

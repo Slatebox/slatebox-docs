@@ -9,7 +9,8 @@ Pick the interface that owns the data you want to change.
 | Connect Claude, ChatGPT or another assistant to your slates | [Connect an assistant: Agents and MCP](SlateboxAPI/mcp.md) |
 | Let an agent read and edit your slates with one tool | [Exec: how agents work with Slatebox](SlateboxAPI/exec.md) |<!-- feature:solids -->
 | Draw in 2D and 3D from code, and write CAD and printing files, with no account | [2D and 3D slates from code](JavascriptLibrary/three-d.md) |
-| Return a part, a layered drawing or a CAD file from a slate in Slatebox | [3D for agents and code](SlateboxAPI/3d.md) |<!-- /feature:solids -->
+| Return a part, a layered drawing or a CAD file from a slate in Slatebox | [3D for agents and code](SlateboxAPI/3d.md) |<!-- /feature:solids --><!-- feature:design-studio -->
+| Start an invitation, flyer, menu, card or post from a finished design | [Designs for agents and code](SlateboxAPI/designs.md) |<!-- /feature:design-studio -->
 | Run exec from a terminal or an MCP client | [Install the CLI and MCP server](SlateboxAPI/terminal-and-agents.md) |
 | Show a published board on another site | [Presentation embed](SlateboxAPI/readme.md#embed-a-published-board) |
 | Work on the app, engine or relay | [Development](development.md) |

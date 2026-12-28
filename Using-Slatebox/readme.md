@@ -21,6 +21,12 @@ Name your slate and keep its link. People opening a private link still need perm
 
 Copy a slate or presentation someone published, add a smart component to your slate, or branch off one and build your own by chatting with Slatebox. Publish yours for everyone after a review. Free. [The shared library](library.md)
 
+<!-- feature:design-studio -->
+## Make a design
+
+Say "a wedding invitation for Wren and Otis, September 18, in the orchard" and see it on finished designs. Change one by hand or by asking, and download it as a PNG, JPEG or PDF, with no account. [Make a design](make-a-design.md) · [What you may use a design for](design-rights.md)
+<!-- /feature:design-studio -->
+
 <!-- feature:solids -->
 ## See it in 3D
 

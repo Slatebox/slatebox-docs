@@ -103,7 +103,7 @@ test('the limits table carries every published number', () => {
 })
 
 test('every script, JSON and TypeScript example on the agent pages parses', () => {
-  const pages = [EXEC_PAGE, 'Developers/SlateboxAPI/terminal-and-agents.md', 'Examples/agent-spend-cap.md', 'Examples/refund-approval.md', 'Examples/review-a-backfill.md']
+  const pages = [EXEC_PAGE, 'Developers/SlateboxAPI/terminal-and-agents.md', 'Developers/SlateboxAPI/designs.md', 'Examples/agent-spend-cap.md', 'Examples/refund-approval.md', 'Examples/review-a-backfill.md']
   let scripts = 0
   for (const file of pages) {
     for (const block of codeBlocks(text[file])) {
@@ -119,7 +119,7 @@ test('every script, JSON and TypeScript example on the agent pages parses', () =
 })
 
 test('a script never passes a second argument or an idempotency key to a client method', () => {
-  for (const file of [EXEC_PAGE, 'Developers/SlateboxAPI/terminal-and-agents.md', 'Examples/refund-approval.md', 'Examples/review-a-backfill.md', 'Examples/agent-spend-cap.md']) {
+  for (const file of [EXEC_PAGE, 'Developers/SlateboxAPI/terminal-and-agents.md', 'Developers/SlateboxAPI/designs.md', 'Examples/refund-approval.md', 'Examples/review-a-backfill.md', 'Examples/agent-spend-cap.md']) {
     for (const block of codeBlocks(text[file]).filter(isScript)) {
       assert.doesNotMatch(block.text, /idempotencyKey/, file + ': keys inside scripts are derived by Slatebox')
       for (const m of block.text.matchAll(/slatebox\.\w+\.\w+\(\{/g)) {

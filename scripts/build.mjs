@@ -86,6 +86,8 @@ const tasks = [
   ['Developers/JavascriptLibrary/three-d.md', 'How do I create a 2D or 3D slate from code, with no account?'],
   ['Using-Slatebox/present-in-3d.md', 'How do I make a 3D presentation from a diagram?'],
   ['Using-Slatebox/when-to-use-3d.md', 'When is Slatebox the right tool for 3D, and when is another one better?'],
+  ['Using-Slatebox/make-a-design.md', 'How do I make an invitation, flyer or post and download it, with no account?'],
+  ['Developers/SlateboxAPI/designs.md', 'How does my agent make an invitation, flyer or post people can edit?'],
   ['Installation/self-hosted-whiteboard-with-sso.md', 'How do I self-host a whiteboard with single sign-on?'],
   ['Using-Slatebox/architecture-diagrams-from-github.md', 'How do I keep an architecture diagram up to date from GitHub?'],
   ['Using-Slatebox/architecture-from-infrastructure.md', 'How do I get an architecture diagram from Terraform or Kubernetes, with drift?'],
@@ -220,8 +222,9 @@ function render(p) {
   return '<div class="manual">'+sidebar(p)+'<article><div class="crumb">'+link('/','Docs')+' / '+(p.section==='Examples'?link('/examples/','Examples'):html(p.section))+'</div><h1'+titleId+'>'+html(p.title)+'</h1>'+agentTools(promptFor(p),'/'+p.file)+(p.section==='Examples' && p.desc?'<p class="intro">'+html(p.desc)+'</p>':'')+embed(p.demo)+'<div class="prose">'+body+'</div></article><nav class="on-page" aria-label="On this page">'+'<strong>On this page</strong>'+link('#agent-prompt','Agent prompt')+headings.map(h=>link('#'+h.id,h.text)).join('')+'</nav></div>'
 }
 await rm(out,{recursive:true,force:true}); await mkdir(out,{recursive:true}); await cp('assets',path.join(out,'assets'),{recursive:true})
-// The pictures of the held 3D pages have no address either until those pages do.
+// The pictures of held pages have no address either until those pages do.
 if (!features.solids) await rm(path.join(out,'assets/3d'),{recursive:true,force:true})
+if (!features['design-studio']) await rm(path.join(out,'assets/design'),{recursive:true,force:true})
 for (const p of pages) {
   await write(p.url,layout(p.title,p.desc,p.url,render(p),p.demo === 'canvas','/'+p.file,p))
   const markdown = path.join(out,p.file)
@@ -242,6 +245,7 @@ agentIndex.push('## Agents / MCP', '',
   '- [Exec: how agents work with Slatebox]('+base+'/Developers/SlateboxAPI/exec.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/exec.md)',
   ...(features.solids ? ['- 3D: solids.check, solids.picture and solids.export answer a real size, a picture and a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file; presentations.setLift puts a presentation in 3D. Call them through exec, HTTP or the CLI; they are not in the tool list. Files come back as a private address that lasts 15 minutes. Flat parts. No bends, no toolpaths. [3D]('+base+'/Developers/SlateboxAPI/3d.md) · [When to use it, and when not]('+base+'/Using-Slatebox/when-to-use-3d.md)',
     '- 2D and 3D slates in code, with no account: SlateboxJS draws them in a page or in Node.js, checks them and writes the same files. '+(features['library-3d-npm'] ? 'npm install slateboxjs.' : '3D is in its source on GitHub, not yet in the npm package.')+' ['+'2D and 3D slates from code]('+base+'/Developers/JavascriptLibrary/three-d.md)'] : []),
+  ...(features['design-studio'] ? ['- Designs: designs.starters, designs.start and designs.check start an invitation, flyer, poster, menu, card, post or story from a finished design in the person\'s words, on a slate people go on editing. A finished post or story opens with example words: change them with slates.applyOperations. Call them through exec, HTTP or the CLI; they are in no tool list. The person downloads the PNG, JPEG or PDF from the slate. [Designs for agents and code]('+base+'/Developers/SlateboxAPI/designs.md)'] : []),
   '- Local server and CLI: the slatebox-mcp package. [Install it]('+base+'/Developers/SlateboxAPI/terminal-and-agents.md) · [GitHub mirror]('+publishedFiles+'/Developers/SlateboxAPI/terminal-and-agents.md)', '')
 agentIndex.push('## Common tasks', '', ...tasks.map(t => '- '+t.question+' ['+t.page.title+']('+base+'/'+t.page.file+') · [GitHub mirror]('+publishedFiles+'/'+t.page.file+')'), '')
 // Slatebox is free: what Slatebox Cloud sells (Slatebox Pro, Slatebox Business, top-ups) is listed last, under its own

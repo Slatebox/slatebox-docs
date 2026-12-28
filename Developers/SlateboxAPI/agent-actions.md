@@ -14,6 +14,10 @@ agentPrompt: >-
 | Lift a presentation into 3D | [Present in 3D](3d.md#present-in-3d) |
 <!-- /feature:solids -->
 
+<!-- feature:design-studio -->
+Your agent can also start an invitation, flyer, menu, card or post from a finished design. [Designs for agents and code](designs.md)
+<!-- /feature:design-studio -->
+
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)
 
 Agents can do what people do in these areas too. The tools come from the same contract. The recipes and Slatebox Live tools, with their `recipes:*` and `live:*` permissions, are there where those features are installed; both are free on a self-hosted server.

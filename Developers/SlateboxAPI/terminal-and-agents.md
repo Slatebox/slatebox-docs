@@ -220,6 +220,18 @@ npx --no-install slatebox describe --area solids --served
 `--served` asks your Slatebox which methods it has, so `solids` is there when 3D is on. [3D for agents and code](3d.md)
 <!-- /feature:solids -->
 
+<!-- feature:design-studio -->
+Start a finished design in your words, in one line. [Designs for agents and code](designs.md)
+
+<!-- tabs -->
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.designs.start({ kind: "invitation", words: "Wren and Otis, June 6, 3 pm, in the orchard" })'
+```
+
+<!-- /tabs -->
+<!-- /feature:design-studio -->
+
 | Option | Effect |
 | --- | --- |
 | `--preview` | Preview every write and save nothing |
