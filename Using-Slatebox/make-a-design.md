@@ -27,7 +27,7 @@ What you did not say is left off the page, and Slatebox tells you what is missin
 
 Go straight to a kind: [invitation](https://app.slatebox.com/new?make=invitation) · [flyer](https://app.slatebox.com/new?make=flyer) · [post](https://app.slatebox.com/new?make=post) · [story](https://app.slatebox.com/new?make=story) · [poster](https://app.slatebox.com/new?make=poster) · [card](https://app.slatebox.com/new?make=card) · [menu](https://app.slatebox.com/new?make=menu) · [business card](https://app.slatebox.com/new?make=business-card)
 
-All 28 finished designs are in the [library](https://app.slatebox.com/library).
+Every finished design is in the [library](https://app.slatebox.com/library?category=make), under **Make & print**.
 
 ## Change it by hand
 
@@ -86,7 +86,7 @@ Files are free and nothing is added to them.
 | Invitation, 5 x 7 in | 1500 x 2100 pixels | 5 x 7 in |
 | Flyer, Letter | 2550 x 3300 pixels | 8.5 x 11 in |
 
-A PDF holds the page as a picture, so its words cannot be selected. Look over names, dates and prices yourself before you send or print.
+The words in a PDF can be selected, searched and read aloud, and links open. A word that could be partly covered is only in the picture, and the download says so. Look over names, dates and prices yourself before you send or print.
 
 ## Work on it with others
 

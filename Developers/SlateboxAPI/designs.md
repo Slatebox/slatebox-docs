@@ -224,7 +224,8 @@ return { outcome: added.outcome }
 Give your person the slate's `url`. The file is made in their browser: they press the page, then **Download**, and choose PNG, JPEG or PDF. `designs.export` answers that link and what to press, with `file: null`, so do not promise a file. A page that waits is downloaded once it is kept.
 
 - Say what `unchecked` names when `designs.check` could not look at something. Never call it fine.
-- A PDF is the page as a picture, at its real size.
+- A PDF has each page at its real size, and its words can be selected and searched.
+- For a file you can fetch yourself, call `exports.slate` with `format: 'pdf'` and leave out `layout` and `paper`: a page for each page of the design at its real size, at an address that works for 15 minutes. Photos and shadows are not in it. Pass on what `warnings` says.
 - The slate is private to your person. `links.share` makes one link anyone can open, with the slate as a PNG and a PDF. It always waits for your person's yes, and shows the whole slate, not one page at its exact size.
 
 ## Troubleshooting
