@@ -451,7 +451,7 @@ volumes:
 
 <!-- /tabs -->
 
-Browsers allow the microphone and camera only on HTTPS pages and on `localhost`.
+Browsers allow the microphone and camera only on HTTPS pages and on `localhost`. The same goes for **Export** › **Video**: a presentation downloads as an MP4 at an HTTPS address or on `localhost`, and not at a plain `http://` address.
 
 ## Options
 
