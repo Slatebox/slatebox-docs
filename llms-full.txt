@@ -842,6 +842,7 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 | “Draw our checkout as layers and give me the 3D link.” | A diagram that stacks in 3D, and a link that opens it there once you share it. [See a slate in 3D](see-a-slate-in-3d.md) |
 | “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part at its real size, and a private download address. [3D for agents and code](../Developers/SlateboxAPI/3d.md) |
 | “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |
+| “Make a flyer for our open day, October 3, 10 to 4, 12 Dock Street.” | A finished design with your words on it, on a new private slate, and what you did not say. [Designs for agents and code](../Developers/SlateboxAPI/designs.md) |
 | “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
 | “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
 
@@ -1767,6 +1768,115 @@ Yes. The Linear recipes are free on Slatebox Cloud and on a self-hosted Slatebox
 
 ---
 
+# Make a design
+
+Source: https://docs.slatebox.com/Using-Slatebox/make-a-design.md · Page: https://docs.slatebox.com/using-slatebox/make-a-design/
+
+Pick a finished invitation, flyer, post, menu or card, put your words on it and download it, with no account.
+
+**[Start a design](https://app.slatebox.com/new?group=designs)**
+
+## Start one
+
+1. Open [a new slate](https://app.slatebox.com/new). It asks **What should we make?**
+2. Press a kind, such as **Invitation**, and type: "A wedding invitation for Wren and Otis, September 18 at 4 pm, in the orchard at Hill Farm".
+3. Press the design you like. It opens on a slate of its own, with your words on it.
+
+![One sentence about a wedding, shown on three finished invitations as it is typed](/assets/design/your-words.webp)
+
+What you did not say is left off the page, and Slatebox tells you what is missing.
+
+**For a post or a story,** pick a finished design without typing first. Then double-click its words and type yours.
+
+Go straight to a kind: [invitation](https://app.slatebox.com/new?make=invitation) · [flyer](https://app.slatebox.com/new?make=flyer) · [post](https://app.slatebox.com/new?make=post) · [story](https://app.slatebox.com/new?make=story) · [poster](https://app.slatebox.com/new?make=poster) · [card](https://app.slatebox.com/new?make=card) · [menu](https://app.slatebox.com/new?make=menu) · [business card](https://app.slatebox.com/new?make=business-card)
+
+Every finished design is in the [library](https://app.slatebox.com/library?category=make), under **Make & print**.
+
+## Change it by hand
+
+| To change | Do this |
+| --- | --- |
+| Words | Double-click them and type. Longer words get smaller to fit their place |
+| The same words on another size | Change a name on one page, and Slatebox offers to change it on the others |
+| One line's color, size or font | Press the line and use its bar |
+| All the colors | Press the page, then **Look**. Pick a set of colors or a page color of your own. Every size of the design changes |
+| The fonts | Press the page, then **Look → Fonts**. The page you pressed changes |
+| A photo | Paste one or drop it on the slate. Press it, then **Crop** for a circle, an arch, a heart, rounded corners or torn edges, and to straighten or mirror it. **Swap** puts another in its place |
+| A drawing | Press it, then **Swap**, and pick another drawing or a photo of yours |
+| The last thing you did | **Undo**, in the lower left corner, takes it back |
+
+![An invitation with its bar below it and the sets of colors open](/assets/design/look.webp)
+
+## Change it by asking
+
+Open **Ask Slatebox** and say it. These use no agent request.
+
+| Say | What you get |
+| --- | --- |
+| "change the date to September 25" | Done at once, on the other pages too |
+| "put it on dark green" | Done at once on every size, with **Undo** |
+| "add “Dinner to follow”" | The line, on the other pages too |
+| "make it warmer" | Three sets of colors on your own design. Yours stays as it is until you press **Use this one** |
+| "another font" | Three fonts to choose from |
+| "put the photo in a circle" | Done at once, with the photo pressed |
+| "is it ready to print?" | What to look at before you print |
+| "undo that" | It is back as it was |
+
+![“make it warmer” in Ask Slatebox, with the same invitation in three sets of colors](/assets/design/warmer.webp)
+
+## Get it in other sizes
+
+Say "a post and a poster of this". The same design comes at those sizes, with your words, beside yours. Press **Keep** to have them.
+
+![One invitation at four sizes: 5 x 7 in, a story, a post and a poster](/assets/design/sizes.webp)
+
+By hand, press the page, then its size on the bar. Pick from 25 sizes, or type your own in pixels, inches or millimeters. **Add page** adds an empty one.
+
+## Download it
+
+1. Press the page, then **Download**.
+2. Choose **PNG**, **JPEG** or **PDF**. With several pages, choose all of them or this one.
+3. Read what Slatebox says about the page, then download.
+
+![The Download panel with PNG, JPEG and PDF, and the page's real size](/assets/design/download.webp)
+
+Files are free and nothing is added to them.
+
+| Page | PNG or JPEG | PDF |
+| --- | --- | --- |
+| Post | 1080 x 1350 pixels, or twice as sharp | One page |
+| Story | 1080 x 1920 pixels, or twice as sharp | One page |
+| Invitation, 5 x 7 in | 1500 x 2100 pixels | 5 x 7 in |
+| Flyer, Letter | 2550 x 3300 pixels | 8.5 x 11 in |
+
+The words in a PDF can be selected, searched and read aloud, and links open. A word that could be partly covered is only in the picture, and the download says so. Look over names, dates and prices yourself before you send or print.
+
+## Work on it with others
+
+1. Press **Share**, then **Create edit link**, and send the link.
+2. Whoever opens it can change the design by hand with you, live, with no account.
+
+You can give the link a password or an end date. Anyone who has it can edit, so send it only to people you want on the design.
+
+**To show it to anyone,** sign in and choose **Share**, then **Link for anyone**. It opens the design as it is now, with picture files, and no account is needed. The PDF there leaves out photos you added; the one from **Download** has them. Turn the link off whenever you like.
+
+## Have the agent draft one
+
+If no finished design fits, press **One of your own**. The agent draws from your words, and nothing is on your slate until you keep it. Say what should be different, such as "a larger title", and the preview changes. Every word and shape on it is yours to change.
+
+A draft is one agent request. Slatebox Cloud gives everyone a few free ones a day. [See pricing](https://slatebox.com/plans/)
+
+## Keep it
+
+Without an account, your design stays in this browser. Press **Save your work** to make a free account and open the design elsewhere. With an account you can also describe a drawing and have it added.
+
+[What you may use a design for](design-rights.md) · [Designs for agents and code](../Developers/SlateboxAPI/designs.md)
+
+
+On your own server, an administrator turns this on. [Turn on the design studio](../Installation/design-studio.md)
+
+---
+
 # Present in 3D
 
 Source: https://docs.slatebox.com/Using-Slatebox/present-in-3d.md · Page: https://docs.slatebox.com/using-slatebox/present-in-3d/
@@ -2437,6 +2547,12 @@ Name your slate and keep its link. People opening a private link still need perm
 Copy a slate or presentation someone published, add a smart component to your slate, or branch off one and build your own by chatting with Slatebox. Publish yours for everyone after a review. Free. [The shared library](library.md)
 
 
+## Make a design
+
+Say "a wedding invitation for Wren and Otis, September 18, in the orchard" and see it on finished designs. Change one by hand or by asking, and download it as a PNG, JPEG or PDF, with no account. [Make a design](make-a-design.md) · [What you may use a design for](design-rights.md)
+
+
+
 ## See it in 3D
 
 Choose **3D** beside the zoom control. It is the same slate, so your team can work in both views at once, and a link opens it in 3D with no account. [See a slate in 3D](see-a-slate-in-3d.md) · [Files for makers](files-for-makers.md)
@@ -2703,6 +2819,10 @@ Open **Library** in the menu, or go to [app.slatebox.com/library](https://app.sl
 | See what people use most | Sort by **Most used**. |
 
 Each item's page shows a live picture of it, who made it, what it was branched or forked from, its version and its license. A component also lists phrases to say in chat on any slate. The same library is public at [slatebox.com/gallery](https://slatebox.com/gallery/).
+
+
+Twenty-eight finished designs are among the slates: invitations, flyers, a menu, cards and posts. [Make a design](make-a-design.md)
+
 
 ## Use something from the library
 
@@ -3045,6 +3165,41 @@ Your own connections are free, and nobody needs Slatebox Pro for them. Image sea
 ## Remove a key
 
 Choose **Remove** beside the AI connection in **Profile → AI**. Slatebox stops using it and deletes it at once.
+
+---
+
+# What you may use a design for
+
+Source: https://docs.slatebox.com/Using-Slatebox/design-rights.md · Page: https://docs.slatebox.com/using-slatebox/design-rights/
+
+Use a design for your business, print it, sell what it is printed on and post it anywhere. The finished designs and the fonts Slatebox serves need no credit.
+
+## Free to use, no credit needed
+
+| Part of a design | Why |
+| --- | --- |
+| The finished designs and their drawings | Drawn by Slatebox. A design you make from them needs no notice |
+| The fonts Slatebox serves | Under the SIL Open Font License 1.1 or the Apache License 2.0. What you make with them is yours to use. You may not sell the font files on their own |
+| Museum pictures you find in Ask Slatebox | From the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art, under CC0. The note keeps who made it and where it is from |
+| Shapes, lines and colors | Slatebox's own |
+
+Names, places and events on the finished designs are invented. Put yours in their place.
+
+## Clear these first
+
+| Part of a design | What to do |
+| --- | --- |
+| A photo or file you add | Have its owner's permission, and that of the people in it |
+| What a museum picture shows | The work is free. A person or a brand in it may have rights of their own |
+| A picture from Google, in **More → Picture** | It can come from any website and carries no license here. Use it only when you know its owner allows it |
+| Icons from The Noun Project | Each has its creator's license, and some need the credit wherever the design is used. No finished design has one. [Icon credits](icon-credits.md) |
+| AWS, Azure, Google Cloud and Kubernetes icons | They are for diagrams of those services, not for a flyer or a product |
+| Words or a drawing the agent made | Slatebox asks for no credit. Nobody has checked whether it looks like someone else's work, so ask a lawyer before you register a logo or a name |
+| Arial, Times New Roman, Georgia, emoji, and letters no font here has | Your own device draws them, under their makers' terms |
+
+This page says what the licenses say. It is not legal advice. Each font's license is in [the app's source](https://github.com/Slatebox/slatebox/tree/main/web/app/public/fonts).
+
+[Make a design](make-a-design.md)
 
 ---
 
@@ -3613,6 +3768,7 @@ Pick the interface that owns the data you want to change.
 | Let an agent read and edit your slates with one tool | [Exec: how agents work with Slatebox](SlateboxAPI/exec.md) |
 | Draw in 2D and 3D from code, and write CAD and printing files, with no account | [2D and 3D slates from code](JavascriptLibrary/three-d.md) |
 | Return a part, a layered drawing or a CAD file from a slate in Slatebox | [3D for agents and code](SlateboxAPI/3d.md) |
+| Start an invitation, flyer, menu, card or post from a finished design | [Designs for agents and code](SlateboxAPI/designs.md) |
 | Run exec from a terminal or an MCP client | [Install the CLI and MCP server](SlateboxAPI/terminal-and-agents.md) |
 | Show a published board on another site | [Presentation embed](SlateboxAPI/readme.md#embed-a-published-board) |
 | Work on the app, engine or relay | [Development](development.md) |
@@ -5162,6 +5318,17 @@ Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: the
 | “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again |
 
 
+
+### Designs
+
+Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`. They are in no tool list, `?tools=all` included. Ask `describe({ area: "designs" })`, or read [Designs for agents and code](designs.md).
+
+| Ask | Your assistant returns |
+| --- | --- |
+| “Make a wedding invitation for Wren and Otis, June 6, in the orchard.” | A finished design with those words on a new private slate, its link, and what is missing |
+| “Is anything wrong with this flyer?” | Words that are too long, too faint or cut off, and how to put them right |
+
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."
@@ -5282,7 +5449,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.30` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.31` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 
@@ -5291,6 +5458,243 @@ To run Slatebox itself on your own machine, with its own address, use `npx slate
 ## Guides on slatebox.com
 
 Step-by-step pages for one client or one job: [a whiteboard for Claude](https://slatebox.com/how-to/whiteboard-for-claude/), [a whiteboard for Cursor](https://slatebox.com/how-to/whiteboard-for-cursor/) and [a presentation with Claude](https://slatebox.com/how-to/presentation-with-claude/).
+
+---
+
+# Designs for agents and code
+
+Source: https://docs.slatebox.com/Developers/SlateboxAPI/designs.md · Page: https://docs.slatebox.com/developers/slateboxapi/designs/
+
+An agent starts a finished design in its person's words and hands over a slate. Every page on it has a real size, and everything on a page is a note people can go on changing.
+
+## Make one
+
+<!-- tabs -->
+
+```js JavaScript
+const words = 'Wren and Otis are getting married, June 6 2027, 3 pm, in the orchard at Hollow Farm'
+const { starters } = await slatebox.designs.starters({ kind: 'invitation', words })
+const made = await slatebox.designs.start({ kind: 'invitation', starter: starters[0].starter, words })
+const { ok, pages } = await slatebox.designs.check({ shareId: made.shareId })
+return { say: made.message, missing: made.missing, open: made.url, ok, problems: pages.flatMap((page) => page.issues.map((issue) => issue.message)) }
+```
+
+```ts TypeScript
+const words = 'Wren and Otis are getting married, June 6 2027, 3 pm, in the orchard at Hollow Farm'
+const { starters } = await slatebox.designs.starters({ kind: 'invitation', words })
+const made = await slatebox.designs.start({ kind: 'invitation', starter: starters[0].starter, words })
+const { ok, pages } = await slatebox.designs.check({ shareId: made.shareId })
+const problems: string[] = pages.flatMap((page) => page.issues.map((issue) => issue.message))
+return { say: made.message, missing: made.missing, open: made.url, ok, problems }
+```
+
+<!-- /tabs -->
+
+The person gets a new private slate with the design at each of its sizes. Here `missing` holds `who to reply to, and by when`: nobody said it, so it is not on the page.
+
+**Posts and stories work the other way round.** Call `designs.starters` with the `kind` and no `words` to see the finished ones, start one by its `starter`, then change its example words with `slates.applyOperations`. With `words`, you get a plain look made of those words.
+
+## Which way in
+
+| Way | What works |
+| --- | --- |
+| [exec](exec.md) at `https://app.slatebox.com/mcp`, over HTTP or from the terminal | Every method below |
+| `describe` | `describe({ area: "designs" })` gives the types. Plain words work too: `describe({ q: "wedding invitation" })` |
+| By tool name on the same server | `list_design_starters`, `start_design`, `check_design`, `export_design`, `list_fonts` and `add_photo` answer when your client can call a tool by name |
+| Tool lists | None of these is in a tool list, `?tools=all` included. If your client calls only what is listed, use `exec` |
+| The Claude or ChatGPT directory connection | It serves a smaller set, without designs. Connect `https://app.slatebox.com/mcp` |
+
+## The methods
+
+| Method | Request | Does |
+| --- | --- | --- |
+| `designs.starters` | `GET /api/v1/designs/starters` | Finished designs for a `kind`, best match first: their pages, the words each takes, and every page size |
+| `designs.start` | `POST /api/v1/designs` | Starts one in the words you give. A finished post or story opens with its example words |
+| `designs.check` | `GET /api/v1/slates/{shareId}/design-check` | Looks for words that are too long, too faint, over something or cut off, and pictures too small for their size |
+| `designs.export` | `GET /api/v1/slates/{shareId}/design-file` | The link where a person downloads the page |
+| `slates.applyOperations` | `POST /api/v1/slates/{shareId}/operations` | Changes words, colors, sizes and notes |
+| `slates.addPhoto` | `POST /api/v1/slates/{shareId}/photos` | Adds a photo from a public https address, or puts it in a note that is there |
+| `fonts.list` | `GET /api/v1/fonts` | Finds a font by use, feeling or script |
+
+Reading needs `slates:read`. Starting and changing need `slates:write`. No agent request is used by any of them.
+
+## Start one over HTTP
+
+<!-- tabs -->
+
+```js Node.js
+const res = await fetch(`${process.env.SLATEBOX_BASE_URL}/api/v1/designs`, {
+  method: 'POST',
+  headers: {
+    Authorization: `Bearer ${process.env.SLATEBOX_API_TOKEN}`,
+    'Content-Type': 'application/json',
+    'Idempotency-Key': crypto.randomUUID(),
+  },
+  body: JSON.stringify({ kind: 'flyer', words: 'Open day at Harbor Makers, October 3, 10 to 4, 12 Dock Street' }),
+})
+console.log(res.status, await res.json())
+```
+
+```python Python
+import os, uuid, requests
+
+res = requests.post(
+    f"{os.environ['SLATEBOX_BASE_URL']}/api/v1/designs",
+    headers={
+        "Authorization": f"Bearer {os.environ['SLATEBOX_API_TOKEN']}",
+        "Idempotency-Key": str(uuid.uuid4()),
+    },
+    json={"kind": "flyer", "words": "Open day at Harbor Makers, October 3, 10 to 4, 12 Dock Street"},
+)
+print(res.status_code, res.json())
+```
+
+```sh curl
+curl --fail-with-body --silent --show-error \
+  -X POST "$SLATEBOX_BASE_URL/api/v1/designs" \
+  -H "Authorization: Bearer $SLATEBOX_API_TOKEN" \
+  -H "Content-Type: application/json" \
+  -H "Idempotency-Key: $(uuidgen)" \
+  -d '{"kind":"flyer","words":"Open day at Harbor Makers, October 3, 10 to 4, 12 Dock Street"}'
+```
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.designs.start({ kind: "flyer", words: "Open day at Harbor Makers, October 3, 10 to 4, 12 Dock Street" })'
+```
+
+<!-- /tabs -->
+
+A new slate answers `201` with `shareId`, `url`, `pages`, `missing`, `left`, `ours` and `message`.
+
+| Field you send | Values |
+| --- | --- |
+| `kind` | `invitation`, `flyer`, `poster`, `menu`, `card`, `business-card`, `post` or `story` |
+| `starter` | A name from `designs.starters`. Left out, the best match for the words |
+| `words` | Everything that goes on it, as somebody would say it, up to 1,200 characters. A finished post or story does not take them: change its words with `slates.applyOperations` |
+| `parts` | The words by part, such as `{ "names": ["Wren", "Otis"], "day": "Sunday, June 6" }`. They win over `words` |
+| `shareId` | Puts the pages beside what a slate holds. Left out, a new private slate |
+| `pages` | `asked` (one size) or `all` |
+| `mode` | `preview` answers the operations and saves nothing |
+
+| Field you get | Tell your person |
+| --- | --- |
+| `message` | As it is: what is missing, and a weekday that does not match its date |
+| `missing` | What was not said. Ask for it; never fill it in |
+| `left` | Words you gave that had no place on the design |
+| `ours` | Sample words of Slatebox's own that are still on it |
+
+For a finished post or story, `missing`, `left` and `ours` are empty although every word on it is still an example. Say so, and change them.
+
+## Change it
+
+A page is a note with `page`. Everything on it names that page in `design.page`, and says what it is in `design.part`, such as `Time` or `Place`. This sets the hours on every size of a flyer at once:
+
+<!-- tabs -->
+
+```js JavaScript
+const shareId = 'your-share-id'
+const { revision, nodes } = await slatebox.slates.get({ shareId })
+const times = nodes.filter((node) => node.design?.part === 'Time')
+const changed = await slatebox.slates.applyOperations({
+  shareId,
+  expectedRevision: revision,
+  plan: {
+    message: 'Open until 5',
+    operations: [{ kind: 'update_nodes', target: { ids: times.map((node) => node.id) }, changes: { text: '10 to 5' } }],
+  },
+})
+return { outcome: changed.outcome, onPages: times.map((node) => node.design.page) }
+```
+
+```ts TypeScript
+const shareId = 'your-share-id'
+const { revision, nodes } = await slatebox.slates.get({ shareId })
+const times = nodes.filter((node) => node.design?.part === 'Time')
+const changed = await slatebox.slates.applyOperations({
+  shareId,
+  expectedRevision: revision,
+  plan: {
+    message: 'Open until 5',
+    operations: [{ kind: 'update_nodes', target: { ids: times.map((node) => node.id) }, changes: { text: '10 to 5' } }],
+  },
+})
+return { outcome: changed.outcome, onPages: times.map((node) => node.design.page) }
+```
+
+<!-- /tabs -->
+
+**Your change waits for a person.** `outcome` is `suggested` and the slate is unchanged until someone who can edit it presses **Keep**. A design you start on a new slate is saved at once; one you put beside other notes with `shareId` waits too. [How an agent's edit lands](agents-on-the-canvas.md#how-an-agents-edit-lands)
+
+`designs.check` looks at your own changes while they wait, and `includesWaiting` counts them. Check first, put right what it finds, then ask your person to press **Keep**. Each issue names its notes; where it has a `fix`, the `label` says what would help. You make the change with `slates.applyOperations`.
+
+## Draw a page of your own
+
+<!-- tabs -->
+
+```js JavaScript
+const shareId = 'your-share-id'
+const { revision } = await slatebox.slates.get({ shareId })
+const added = await slatebox.slates.applyOperations({
+  shareId,
+  expectedRevision: revision,
+  plan: {
+    message: 'A page for the notice board',
+    operations: [
+      { kind: 'add_nodes', count: 1, shape: 'rectangle', ids: ['notice'], x: 6000, y: 0, width: 816, height: 1056,
+        style: { page: { w: 8.5, h: 11, unit: 'in', name: 'Notice' }, backgroundColor: '#ffffff' } },
+      { kind: 'add_nodes', count: 1, shape: 'rectangle', ids: ['notice-title'], x: 6080, y: 120, width: 656, height: 200, text: 'Open day',
+        style: { design: { page: 'notice' }, fontFamily: 'Abril Fatface', fontSize: 96, foregroundColor: '#1f2933', backgroundColor: 'transparent' } },
+    ],
+  },
+})
+return { outcome: added.outcome }
+```
+
+```ts TypeScript
+const shareId = 'your-share-id'
+const { revision } = await slatebox.slates.get({ shareId })
+const added = await slatebox.slates.applyOperations({
+  shareId,
+  expectedRevision: revision,
+  plan: {
+    message: 'A page for the notice board',
+    operations: [
+      { kind: 'add_nodes', count: 1, shape: 'rectangle', ids: ['notice'], x: 6000, y: 0, width: 816, height: 1056,
+        style: { page: { w: 8.5, h: 11, unit: 'in', name: 'Notice' }, backgroundColor: '#ffffff' } },
+      { kind: 'add_nodes', count: 1, shape: 'rectangle', ids: ['notice-title'], x: 6080, y: 120, width: 656, height: 200, text: 'Open day',
+        style: { design: { page: 'notice' }, fontFamily: 'Abril Fatface', fontSize: 96, foregroundColor: '#1f2933', backgroundColor: 'transparent' } },
+    ],
+  },
+})
+return { outcome: added.outcome }
+```
+
+<!-- /tabs -->
+
+- 96 units are one inch, and one unit is one pixel on a page for a screen. `designs.starters` lists every size in `sizes`.
+- `fonts.list({ q: 'a wedding card' })` answers fonts and what goes with each. Two families on a design are enough.
+- `drawings.create` makes a drawing from words and `drawings.place` puts it on a page. It uses one agent request.
+
+## Hand it over
+
+Give your person the slate's `url`. The file is made in their browser: they press the page, then **Download**, and choose PNG, JPEG or PDF. `designs.export` answers that link and what to press, with `file: null`, so do not promise a file. A page that waits is downloaded once it is kept.
+
+- Say what `unchecked` names when `designs.check` could not look at something. Never call it fine.
+- A PDF has each page at its real size, and its words can be selected and searched.
+- For a file you can fetch yourself, call `exports.slate` with `format: 'pdf'` and leave out `layout` and `paper`: a page for each page of the design at its real size, at an address that works for 15 minutes. Photos and shadows are not in it. Pass on what `warnings` says.
+- The slate is private to your person. `links.share` makes one link anyone can open, with the slate as a PNG and a PDF. It always waits for your person's yes, and shows the whole slate, not one page at its exact size.
+
+## Troubleshooting
+
+| Answer | Do this |
+| --- | --- |
+| `501 not_available` | This server has designs off. Its administrator can [turn on the design studio](../../Installation/design-studio.md) |
+| `409 no_page` or `404 page_not_found` | The slate has no such page. The message names the pages there are |
+| `202` on a design you started before | It is on the slate already and waits. No second one was made |
+| `400 invalid_request` on `starter` or `parts` | The message lists the names there are |
+| `423 agents_paused` | People paused agents on this slate. Ask them, or start a new slate |
+
+[Make a design](../../Using-Slatebox/make-a-design.md) · [What you may use a design for](../../Using-Slatebox/design-rights.md)
 
 ---
 
@@ -5459,7 +5863,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.9.30
+npm install slatebox-mcp@0.23.7 slatebox@0.9.31
 npx --no-install slatebox help
 ```
 
@@ -5641,6 +6045,18 @@ npx --no-install slatebox describe --area solids --served
 <!-- /tabs -->
 
 `--served` asks your Slatebox which methods it has, so `solids` is there when 3D is on. [3D for agents and code](3d.md)
+
+
+
+Start a finished design in your words, in one line. [Designs for agents and code](designs.md)
+
+<!-- tabs -->
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.designs.start({ kind: "invitation", words: "Wren and Otis, June 6, 3 pm, in the orchard" })'
+```
+
+<!-- /tabs -->
 
 
 | Option | Effect |
@@ -7038,6 +7454,7 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | `DELETE /api/v1/slates/{shareId}/invite/{inviteId}` | Withdraw that invitation | Owner, `slates:share` and an `Idempotency-Key` |
 | `GET /api/v1/slates/{shareId}/solids` | Check a slate in 3D: its real size, parts and what would spoil a file. `/solids/picture` answers a PNG and `/solids/export` a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file ([3D for agents and code](3d.md)) | `slates:read` |
 | `POST /api/v1/slates/{shareId}/presentation/lift` | Put steps of a presentation in 3D, or make them flat again ([Present in 3D](3d.md#present-in-3d)) | `slates:write` |
+| `POST /api/v1/designs` | Start a finished design in your words. `GET /api/v1/designs/starters` lists them, and `/slates/{shareId}/design-check` looks one over ([Designs for agents and code](designs.md)) | `slates:write`; `slates:read` to list and check |
 | `GET /api/v1/library` | Browse the shared library of smart components, slates and presentations; use, build, submit and review items ([The shared library](library.md)) | Nothing to browse; `slates:write` to use or build |
 | `POST /api/v1/smart-components/drafts` | Build a smart component from plain words, on a new builder slate ([What else agents can do](agent-actions.md)) | `slates:write` |
 | `GET /api/v1/projects/{projectId}/recipes` | List a project's recipes; `/api/v1/recipes/*` adds, schedules, pauses and runs them ([What else agents can do](agent-actions.md)) | `recipes:read`, `recipes:write` or `recipes:run` |
@@ -7323,6 +7740,10 @@ Source: https://docs.slatebox.com/Developers/SlateboxAPI/agent-actions.md · Pag
 | Lift a presentation into 3D | [Present in 3D](3d.md#present-in-3d) |
 
 
+
+Your agent can also start an invitation, flyer, menu, card or post from a finished design. [Designs for agents and code](designs.md)
+
+
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)
 
 Agents can do what people do in these areas too. The tools come from the same contract. The recipes and Slatebox Live tools, with their `recipes:*` and `live:*` permissions, are there where those features are installed; both are free on a self-hosted server.
@@ -7419,8 +7840,8 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.87.3` | the Slatebox version installed or running |
-| `installerVersion` | `0.9.30` | the installer's version (not in `active`) |
+| `version` | `2.92.0` | the Slatebox version installed or running |
+| `installerVersion` | `0.9.31` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
 | `installId` | a UUID | random, made where it is sent from, never derived from your computer |
@@ -7432,7 +7853,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.87.3","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.92.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -7899,7 +8320,7 @@ volumes:
 
 <!-- /tabs -->
 
-Browsers allow the microphone and camera only on HTTPS pages and on `localhost`.
+Browsers allow the microphone and camera only on HTTPS pages and on `localhost`. The same goes for **Export** › **Video**: a presentation downloads as an MP4 at an HTTPS address or on `localhost`, and not at a plain `http://` address.
 
 ## Options
 
@@ -7929,7 +8350,7 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_TELEMETRY` | `0` or `off`: the server never sends its weekly anonymous install count. `DO_NOT_TRACK=1` does the same. Default on. [Install count and privacy](install-count-and-privacy.md) |
 | `SLATEBOX_REPO_MAP` | `on`: people can open `/map/<owner>/<repo>` for an architecture map of a public GitHub repository, read from GitHub by your server. Default `off`. Needs 2.66.0 or later. |
 | `SLATEBOX_REPO_MAP_BLOCKED` | Repositories (`owner/repo`) or owners that get no map, separated by commas. |
-| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object. |
+| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object. `{"design":{"on":true}}` turns on [the design studio](design-studio.md), which is off until you do. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. Give it an open-file limit of 64000, the number the bundled database gets: in Docker Compose, `ulimits: { nofile: 64000 }` on the MongoDB service. |
 
 
@@ -9011,6 +9432,57 @@ Report abuse of a team address to abuse@slatebox.com.
 
 - `npx slatebox install --domain boards.example.com` moves the install to your own domain, with HTTPS certificates renewed automatically or your own proxy. [Your own domain](install-with-docker.md#your-own-domain)
 - A tunnel in your own Cloudflare account works the same way. [Your own tunnel](install-with-docker.md#your-own-tunnel)
+
+---
+
+# Turn on the design studio
+
+Source: https://docs.slatebox.com/Installation/design-studio.md · Page: https://docs.slatebox.com/installation/design-studio/
+
+People on your server can then [make a design](../Using-Slatebox/make-a-design.md): invitations, flyers, posts, menus and cards, changed by hand or by asking. It comes with the image and is off until you turn it on.
+
+## Turn it on
+
+Start Slatebox with this setting:
+
+<!-- tabs -->
+
+```sh Shell
+SLATEBOX_SETTINGS='{"design":{"on":true}}'
+```
+
+<!-- /tabs -->
+
+Open `/new` at your Slatebox address. It asks **What should we make?**
+
+- `SLATEBOX_SETTINGS` is one JSON object. If you have settings in it, add `design` beside them, such as `{"solids":{"on":true},"design":{"on":true}}`.
+- A change needs the container to run again with the new value. [Options](install-with-docker.md#options)
+
+## Leave a part out
+
+Both parts are on with the studio. Set one to `false` to leave it out.
+
+| Setting | What is left out |
+| --- | --- |
+| `{"design":{"on":true,"starters":{"on":false}}}` | The finished designs in your library. The start page still offers them |
+| `{"design":{"on":true,"drawings":{"on":false}}}` | Describing a drawing in words, in the shape pane, in Ask Slatebox and for agents |
+
+## Add museum pictures
+
+Set `SLATEBOX_PICTURE_SEARCH=on` as well. Signed-in people then find pictures from the Art Institute of Chicago, the Cleveland Museum of Art and The Metropolitan Museum of Art: **More → Picture** on a note, or "find a picture of a lighthouse" in Ask Slatebox. They are public domain or CC0, and the credit stays on the note.
+
+- Your server asks the museums, over outbound https, only when someone searches or picks a picture. It sends the search words and nothing about the person.
+- A picked picture is copied to your server.
+- Student accounts cannot search them. Agents cannot until you allow it.
+- `SLATEBOX_PICTURE_SEARCH=off` turns every picture search off.
+
+## The agent's drafts
+
+Finished designs, changes by hand, sharing and downloads need no model. When the agent drafts a design, it uses the model you set, and guests sign in first. [Connect AI](install-with-docker.md#connect-ai)
+
+## Turn it off
+
+Take `design` out of the settings and restart. Designs people made stay on their slates as ordinary notes you can open, change and share. The page's bar with its sizes and downloads is gone until you turn the studio on again.
 
 ---
 

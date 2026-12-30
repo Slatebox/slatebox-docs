@@ -379,6 +379,17 @@ Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`: the
 | “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again |
 
 
+
+### Designs
+
+Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`. They are in no tool list, `?tools=all` included. Ask `describe({ area: "designs" })`, or read [Designs for agents and code](designs.md).
+
+| Ask | Your assistant returns |
+| --- | --- |
+| “Make a wedding invitation for Wren and Otis, June 6, in the orchard.” | A finished design with those words on a new private slate, its link, and what is missing |
+| “Is anything wrong with this flyer?” | Words that are too long, too faint or cut off, and how to put them right |
+
+
 ## See the slate in the conversation
 
 In Claude, ChatGPT, VS Code and other assistants that show apps, `show_slate` draws the slate right in the conversation. Ask "Make a mind map of our Q1 launch ideas and show it to me."
@@ -499,7 +510,7 @@ An account can have 25 connected apps; they do not count against your personal t
 
 ## Run it on your machine
 
-Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.30` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
+Install `slatebox-mcp` when you want the server on your own computer, and `slatebox` for the `slatebox` command. It lists the same tools, prompts and resources, but scripts run in your own process with your rights and no sandbox. Install `slatebox-mcp@0.23.7` and `slatebox@0.9.31` from npm, then point your client at the executable. [Install the package and CLI](terminal-and-agents.md#install-the-package)
 
 From `slatebox-mcp` 0.6.0, with a token set, the local server reads which methods your Slatebox serves when it starts (`GET /api/v1/client.json`). So it lists the recipe, board import, sign-off and Live tools wherever your Slatebox runs them, not only the tools its own release knew. If your Slatebox doesn't answer, the package uses its own list. Earlier releases list only their own tools.
 

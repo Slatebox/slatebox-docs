@@ -25,6 +25,10 @@ Open **Library** in the menu, or go to [app.slatebox.com/library](https://app.sl
 
 Each item's page shows a live picture of it, who made it, what it was branched or forked from, its version and its license. A component also lists phrases to say in chat on any slate. The same library is public at [slatebox.com/gallery](https://slatebox.com/gallery/).
 
+
+Twenty-eight finished designs are among the slates: invitations, flyers, a menu, cards and posts. [Make a design](make-a-design.md)
+
+
 ## Use something from the library
 
 | Item | Choose | You get |

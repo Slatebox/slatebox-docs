@@ -34,7 +34,7 @@ Use Node.js 22.13 or later. Install both executables (`slatebox-mcp`, the MCP se
 <!-- tabs -->
 
 ```sh Shell
-npm install slatebox-mcp@0.23.7 slatebox@0.9.30
+npm install slatebox-mcp@0.23.7 slatebox@0.9.31
 npx --no-install slatebox help
 ```
 
@@ -216,6 +216,18 @@ npx --no-install slatebox describe --area solids --served
 <!-- /tabs -->
 
 `--served` asks your Slatebox which methods it has, so `solids` is there when 3D is on. [3D for agents and code](3d.md)
+
+
+
+Start a finished design in your words, in one line. [Designs for agents and code](designs.md)
+
+<!-- tabs -->
+
+```sh CLI
+npx --no-install slatebox exec -e 'return slatebox.designs.start({ kind: "invitation", words: "Wren and Otis, June 6, 3 pm, in the orchard" })'
+```
+
+<!-- /tabs -->
 
 
 | Option | Effect |

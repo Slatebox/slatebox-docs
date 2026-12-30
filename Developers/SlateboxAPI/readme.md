@@ -27,6 +27,7 @@ Create, read and edit slates from your own code. The API is served under `/api/v
 | `DELETE /api/v1/slates/{shareId}/invite/{inviteId}` | Withdraw that invitation | Owner, `slates:share` and an `Idempotency-Key` |
 | `GET /api/v1/slates/{shareId}/solids` | Check a slate in 3D: its real size, parts and what would spoil a file. `/solids/picture` answers a PNG and `/solids/export` a STEP, DXF, SVG, 3MF, STL, GLB, OBJ or USDZ file ([3D for agents and code](3d.md)) | `slates:read` |
 | `POST /api/v1/slates/{shareId}/presentation/lift` | Put steps of a presentation in 3D, or make them flat again ([Present in 3D](3d.md#present-in-3d)) | `slates:write` |
+| `POST /api/v1/designs` | Start a finished design in your words. `GET /api/v1/designs/starters` lists them, and `/slates/{shareId}/design-check` looks one over ([Designs for agents and code](designs.md)) | `slates:write`; `slates:read` to list and check |
 | `GET /api/v1/library` | Browse the shared library of smart components, slates and presentations; use, build, submit and review items ([The shared library](library.md)) | Nothing to browse; `slates:write` to use or build |
 | `POST /api/v1/smart-components/drafts` | Build a smart component from plain words, on a new builder slate ([What else agents can do](agent-actions.md)) | `slates:write` |
 | `GET /api/v1/projects/{projectId}/recipes` | List a project's recipes; `/api/v1/recipes/*` adds, schedules, pauses and runs them ([What else agents can do](agent-actions.md)) | `recipes:read`, `recipes:write` or `recipes:run` |

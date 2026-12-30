@@ -444,7 +444,7 @@ volumes:
 
 <!-- /tabs -->
 
-Browsers allow the microphone and camera only on HTTPS pages and on `localhost`.
+Browsers allow the microphone and camera only on HTTPS pages and on `localhost`. The same goes for **Export** › **Video**: a presentation downloads as an MP4 at an HTTPS address or on `localhost`, and not at a plain `http://` address.
 
 ## Options
 
@@ -474,7 +474,7 @@ Every option is optional. Add it with `-e NAME=value`, or under `environment:` i
 | `SLATEBOX_TELEMETRY` | `0` or `off`: the server never sends its weekly anonymous install count. `DO_NOT_TRACK=1` does the same. Default on. [Install count and privacy](install-count-and-privacy.md) |
 | `SLATEBOX_REPO_MAP` | `on`: people can open `/map/<owner>/<repo>` for an architecture map of a public GitHub repository, read from GitHub by your server. Default `off`. Needs 2.66.0 or later. |
 | `SLATEBOX_REPO_MAP_BLOCKED` | Repositories (`owner/repo`) or owners that get no map, separated by commas. |
-| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object. |
+| `SLATEBOX_SETTINGS` | A JSON object of further app settings. `{"daily":{"apiKey":"your-daily-key"}}` turns on audio and video calls. `{"solids":{"on":true}}` turns on [3D](../Using-Slatebox/see-a-slate-in-3d.md), which is off until you do. For both, put both in one object. `{"design":{"on":true}}` turns on [the design studio](design-studio.md), which is off until you do. |
 | `MONGO_URL` | A MongoDB replica set you run elsewhere. The bundled database then does not start. `MONGO_OPLOG_URL` is passed on too, when set. Give it an open-file limit of 64000, the number the bundled database gets: in Docker Compose, `ulimits: { nofile: 64000 }` on the MongoDB service. |
 
 
