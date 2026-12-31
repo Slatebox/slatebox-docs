@@ -78,6 +78,25 @@ A release Slatebox withdraws is never installed, and a server on it is told to m
 The list of releases (the update feed) and each release's manifest are signed with the Slatebox release key and published with the [GitHub releases](https://github.com/Slatebox/slatebox/releases). The updater refuses anything they do not name.
 <!-- /feature:auto-updates -->
 
+## Versions of slates
+
+From 2.100.0, your server saves earlier versions of each slate while people work on it, and before someone restores one. Each stays for three days, so a version can hold deleted words that long. [Earlier versions of a slate](../Using-Slatebox/earlier-versions.md)
+
+To turn this off, start Slatebox with this setting:
+
+<!-- tabs -->
+
+```sh Shell
+SLATEBOX_SETTINGS='{"slateVersions":false}'
+```
+
+<!-- /tabs -->
+
+- `SLATEBOX_SETTINGS` is one JSON object. If you have settings in it, add `slateVersions` beside them, such as `{"daily":{"apiKey":"your-daily-key"},"slateVersions":false}`.
+- A change needs the container to run again with the new value. [Options](install-with-docker.md#options)
+- `{"slateVersions":{"on":false}}` does the same.
+- With it off, a version is still saved when all or most of a slate's notes are removed at once, and when its owner or a manager of its project undoes or redoes.
+
 ## Security fixes
 
 Security fixes go into the newest release of each part. Staying on the newest image is how you get them. Report a problem privately, as described in the [security policy](https://github.com/Slatebox/slatebox/blob/main/SECURITY.md).

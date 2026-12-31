@@ -61,6 +61,8 @@ Older sign-offs show only **Reviewed own change**, or nothing. On those, "Own ch
 
 Download links work for an hour; open Versions again for new ones.
 
+**Recent**, in the same window, has the versions Slatebox saves by itself for three days. [Earlier versions of a slate](earlier-versions.md)
+
 ## Send to your compliance tool
 
 Send a signed-off version's PDF report straight to the control it is evidence for. Connect the tool once under **Integrations › Compliance tools**: paste a key you make in the tool. Slatebox checks it with the tool where the tool allows, keeps it encrypted on the server, and never shows it again. Then, under a version, choose **Send to compliance tool**, pick the tool and the control, and choose **Send**.

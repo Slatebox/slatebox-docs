@@ -96,6 +96,7 @@ const tasks = [
   ['Using-Slatebox/call-to-slate.md', 'How do I turn a Zoom, Meet or Teams call into a mind map?'],
   ['Using-Slatebox/zoom.md', 'How do I add, use or remove the Slatebox app for Zoom?'],
   ['Using-Slatebox/zapier-and-n8n.md', 'How do I connect Zapier or n8n?'],
+  ['Using-Slatebox/earlier-versions.md', 'How do I get an earlier version of a slate back?'],
   ['Using-Slatebox/signed-off-versions.md', 'How do I prove which version of a diagram was reviewed?'],
   ['Using-Slatebox/recipes.md', 'How do I keep a slate up to date from my team\'s tools?'],
   ['Using-Slatebox/school-rosters.md', 'What happens to a class when my school roster changes?'],
