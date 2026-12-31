@@ -82,6 +82,8 @@ The list of releases (the update feed) and each release's manifest are signed wi
 
 From 2.100.0, your server saves earlier versions of each slate while people work on it, and before someone restores one. Each stays for three days, so a version can hold deleted words that long. [Earlier versions of a slate](../Using-Slatebox/earlier-versions.md)
 
+In our test, three days of versions of 20 busy slates with 60 notes each took about 16 MB more on the disk and about 6 MB more in each of the 14 daily backups. Slates with large drawings take more.
+
 To turn this off, start Slatebox with this setting:
 
 <!-- tabs -->
