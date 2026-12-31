@@ -999,6 +999,70 @@ Yes. Use your own Slatebox's address instead of `https://app.slatebox.com`. An a
 
 ---
 
+# Earlier versions of a slate
+
+Source: https://docs.slatebox.com/Using-Slatebox/earlier-versions.md · Page: https://docs.slatebox.com/using-slatebox/earlier-versions/
+
+Get a slate back as it was, up to three days ago. Slatebox saves the versions by itself while people and agents work.
+
+## Restore a version
+
+1. Open the slate menu (the cog beside the slate's name), then **Versions and sign-off**, choose **Versions**, and then **Recent**.
+2. Choose a version, by its picture and its time. It opens large.
+3. Read the line beside the button: it says who has changed the slate since then.
+4. Choose **Restore this version**. Everyone who has the slate open sees it.
+
+The slate keeps its owner, its sharing and who can see it.
+
+## Take a restore back
+
+What was on the slate is saved first. It stands in **Recent** as **Before the restore**, for whoever restored, for three days. Restore that one to go back. If it can't be saved, nothing is restored.
+
+Up to three of them stay for each person on a slate. Your first and your newest are among them.
+
+## When a version is saved
+
+| When | What is kept |
+| --- | --- |
+| While the slate is worked on | The slate as it was before the first save in every ten minutes |
+| Someone removes all or most of the notes at once | The slate as it was just before. It says how many notes come back, and restoring it adds only those |
+| The owner, or a manager of its project, undoes or redoes on a slate without a board | The slate at that moment, if enough has changed |
+
+All versions of the last three hours stay, then one an hour. Each is gone three days after it was saved. A very large slate keeps fewer.
+
+To keep a version longer, [sign it off](signed-off-versions.md).
+
+## Who sees them
+
+- The slate's owner, and the owner and managers of its project.
+- For a student's slate in a class, the teacher. The student doesn't see the versions Slatebox saves by itself.
+- Whoever takes a slate over sees the ones saved from then on.
+
+## On a slate with a board
+
+The notes beside the board become what they were. The board, with its lanes and cards, stays as it is now. To see who moved what on it, open **Changes** in the same window.
+
+## With an agent
+
+Tell Ask Slatebox "show the versions" or "restore yesterday's version". It restores after you confirm.
+
+An agent you connected reads the versions you see. It can restore one where it may edit directly: on a self-hosted Slatebox whose admin turns it on, not on Slatebox Cloud. Elsewhere it is told to ask a person.
+
+- `versions.list` lists the recent versions, newest first.
+- `versions.get` reads one, to compare it with the slate now.
+- `versions.restore` puts one back as one edit. In an exec script it is held until it is confirmed.
+- `slates.undo` takes the agent's own restore back, for three days.
+
+[What agents can do](../Developers/SlateboxAPI/agent-actions.md)
+
+## Deleted words
+
+Something you delete can stay in an earlier version for up to three days, where the people above can still read it. When a slate is deleted for good, its versions go with it. What people sent from their phones in a room, once removed, comes back with no version.
+
+On your own server, you can turn the automatic versions off. [Versions of slates](../Installation/versions-and-updates.md#versions-of-slates)
+
+---
+
 # Export and import Mermaid
 
 Source: https://docs.slatebox.com/Using-Slatebox/mermaid.md · Page: https://docs.slatebox.com/using-slatebox/mermaid/
@@ -2210,6 +2274,8 @@ Older sign-offs show only **Reviewed own change**, or nothing. On those, "Own ch
 
 Download links work for an hour; open Versions again for new ones.
 
+**Recent**, in the same window, has the versions Slatebox saves by itself for three days. [Earlier versions of a slate](earlier-versions.md)
+
 ## Send to your compliance tool
 
 Send a signed-off version's PDF report straight to the control it is evidence for. Connect the tool once under **Integrations › Compliance tools**: paste a key you make in the tool. Slatebox checks it with the tool where the tool allows, keeps it encrypted on the server, and never shows it again. Then, under a version, choose **Send to compliance tool**, pick the tool and the control, and choose **Send**.
@@ -2578,6 +2644,8 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 | Linear | A live roadmap, a dependencies map and a cycle board. [Linear roadmap and cycle boards](linear-boards.md) |
 | A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |
 | Zapier or n8n | Slates your flows create and keep current, and your workflows run from a slate. [Connect Zapier and n8n](zapier-and-n8n.md) |
+
+To get a slate back as it was, choose **Versions and sign-off → Versions → Recent** in the slate menu. [Earlier versions of a slate](earlier-versions.md)
 
 To keep an auditable record of a reviewed diagram, choose **Versions and sign-off → Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
 
@@ -7753,8 +7821,8 @@ Agents can do what people do in these areas too. The tools come from the same co
 | `draft_smart_component` | Writes | `slates:write` | Build a custom smart component (lanes, cards and drag rules) or a printable page from plain words, on a new private builder slate. Then change it with `edit_slate` and keep it with `save_library_draft`. Uses your agent allowance and is refused first when today's smart components are used up; one draft a minute, shared with your own board builder |
 | `refine_smart_component` | Writes | `slates:write` | Change a smart component or another board you can edit in plain words ("add a Blocked lane that holds three"). The board answers and its change is saved by the board's own rules. It removes nothing: anything it would remove comes back in `held`, unsaved. Maps are changed with `edit_slate` |
 | `update_slate_settings` | Writes | `slates:write` | Turn a slate's agent conversation on or off, or set the files attached to it. Who can open the slate changes through sharing, not here |
-| `list_slate_versions`, `get_slate_version` | Reads | `slates:read` | List a slate's recent versions and read one. Slatebox keeps a version for three days when the slate's owner or a manager of its project undoes or redoes an edit and enough has changed, and whenever all or most of a slate's notes are removed at once, whoever removes them. A workshop slate keeps one only when the notes beside its board are removed at once, and its board stays as it is. You see the versions your person sees: the slate's owner, or a manager of its project |
-| `restore_slate_version` | Writes | `slates:write` | Put an earlier version back as one edit. It replaces the notes there now, so a script is held until it is confirmed. The slate keeps its owner, sharing and visibility |
+| `list_slate_versions`, `get_slate_version` | Reads | `slates:read` | List a slate's recent versions and read one. Slatebox keeps versions for three days: as the slate was before the first save in every ten minutes of work, before a restore, when the slate's owner or a manager of its project undoes or redoes an edit on a slate without a board and enough has changed, and whenever all or most of the notes are removed at once. On a slate with a board, a version holds the notes beside it. You see the versions your person sees: the slate's owner, or a manager of its project |
+| `restore_slate_version` | Writes | `slates:write` | Put an earlier version back as one edit. It replaces the notes there now, so a script is held until it is confirmed. The slate keeps its owner, sharing and visibility, and a board on it stays as it is. An agent can restore only where it may edit directly: on a self-hosted Slatebox whose admin turns it on, not on Slatebox Cloud. It takes its own restore back with `undo_my_edit` (`slates.undo`) for three days. [Earlier versions of a slate](../../Using-Slatebox/earlier-versions.md) |
 | `start_live_presentation`, `move_live_presentation`, `end_live_presentation`, `get_live_presentation` | Writes, Reads | `slates:write`, `slates:read` | Present a slate's presentation live to everyone who has it open, move them from step to step, and end it. Only someone who can edit the slate presents it |
 | `recipes_draft` | Drafts (saves nothing) | `recipes:write` | Turn plain words into a recipe: what it reads, what it keeps up to date, and when it runs |
 | `recipes_create` | Writes | `recipes:write` | Add a recipe to a project you edit, as a draft |
@@ -9556,6 +9624,25 @@ A release Slatebox withdraws is never installed, and a server on it is told to m
 
 The list of releases (the update feed) and each release's manifest are signed with the Slatebox release key and published with the [GitHub releases](https://github.com/Slatebox/slatebox/releases). The updater refuses anything they do not name.
 
+
+## Versions of slates
+
+From 2.100.0, your server saves earlier versions of each slate while people work on it, and before someone restores one. Each stays for three days, so a version can hold deleted words that long. [Earlier versions of a slate](../Using-Slatebox/earlier-versions.md)
+
+To turn this off, start Slatebox with this setting:
+
+<!-- tabs -->
+
+```sh Shell
+SLATEBOX_SETTINGS='{"slateVersions":false}'
+```
+
+<!-- /tabs -->
+
+- `SLATEBOX_SETTINGS` is one JSON object. If you have settings in it, add `slateVersions` beside them, such as `{"daily":{"apiKey":"your-daily-key"},"slateVersions":false}`.
+- A change needs the container to run again with the new value. [Options](install-with-docker.md#options)
+- `{"slateVersions":{"on":false}}` does the same.
+- With it off, a version is still saved when all or most of a slate's notes are removed at once, and when its owner or a manager of its project undoes or redoes.
 
 ## Security fixes
 

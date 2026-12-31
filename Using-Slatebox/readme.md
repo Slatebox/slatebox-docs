@@ -64,6 +64,8 @@ Turn on a recipe in a project and a small agent keeps a slate current from your 
 | A call | A mind map, decision log and action items as people talk, on Zoom, Meet or Teams. [Turn a call into a slate](call-to-slate.md) |
 | Zapier or n8n | Slates your flows create and keep current, and your workflows run from a slate. [Connect Zapier and n8n](zapier-and-n8n.md) |
 
+To get a slate back as it was, choose **Versions and sign-off → Versions → Recent** in the slate menu. [Earlier versions of a slate](earlier-versions.md)
+
 To keep an auditable record of a reviewed diagram, choose **Versions and sign-off → Mark as reviewed** in the slate menu. [Signed-off diagram versions](signed-off-versions.md)
 
 ## Teach a class
