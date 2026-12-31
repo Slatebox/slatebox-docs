@@ -39,7 +39,9 @@
 .prose .code{margin:.78rem 0 1.1rem}.prose .code pre{margin:0}.prose .code-label{font:600 .74rem system-ui;letter-spacing:.02em;color:#f5f1e6;background:#1a262c;padding:.35rem 1rem;border-radius:4px 4px 0 0}.prose .code .code-label+pre{border-radius:0 0 4px 4px}.prose .code-tabs{margin:.78rem 0 1.1rem}.prose .code-tabs.ready .code-label{display:none}.prose .code-tabs.ready .code pre{border-radius:0 0 4px 4px}.prose .code-tabs .code{margin:0}.prose .code-tabs [role=tablist]{display:flex;flex-wrap:wrap;gap:2px;background:#1a262c;border-radius:4px 4px 0 0;padding:.3rem .4rem 0}.prose .code-tabs [role=tab]{border:0;border-radius:3px 3px 0 0;background:transparent;color:#b9c2bd;font:600 .78rem system-ui;padding:.4rem .8rem;cursor:pointer}.prose .code-tabs [role=tab][aria-selected=true]{background:#233139;color:#f7f1dc}.prose .code-tabs [role=tab]:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
 
 /* Search: the box in the header of every page (results drop below it) and the /search/ page. */
-.find { position: relative; flex: 1 1 16rem; max-width: 26rem; margin-inline: clamp(12px, 3vw, 40px) auto; }
+.find { position: relative; flex: 1 1 16rem; max-width: 26rem; margin-inline: clamp(12px, 3vw, 40px) clamp(20px, 2.4vw, 40px); }
+/* (the links stay at the right edge, and never closer to the box than to each other) */
+.mast nav { margin-left: auto; }
 .find label, .search-form label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .find input { width: 100%; padding: .5rem 2.4rem .5rem .8rem; border: 1px solid #8a9a8f; border-radius: 4px; background: #fff; font-size: .95rem; }
 .find input::-webkit-search-cancel-button { display: none; }
@@ -65,14 +67,13 @@
 .search-list span { font: 500 .78rem/1.4 ui-monospace, monospace; color: var(--muted); }
 .search-list p { margin-top: .3rem; color: var(--muted); }
 .search-help { margin-top: 1.6rem; }
-@media (max-width: 900px) {
+/* Narrower screens: shorter links leave the box room for its words, then it has a row of its own. */
+@media (max-width: 1140px) { .mast .star-long, .find kbd { display: none; } .find input { padding-right: .8rem; } }
+@media (max-width: 1000px) {
   .mast { flex-wrap: wrap; row-gap: .6rem; }
   .find { order: 3; flex-basis: 100%; max-width: none; margin: 0; }
-  .find kbd { display: none; }
 }
 
-/* Header GitHub link: "Star on GitHub" on wide screens, "GitHub" on phones. */
-@media (max-width: 540px) { .mast .star-long { display: none; } }
 /* Vendor tiles beside a vendor's name in a table (scripts/build.mjs vendorTiles): its mark on a white tile, or the neutral initials tile. */
 .vendor-name{display:inline-flex;align-items:center;gap:.45rem;white-space:nowrap}.vendor-tile{display:inline-grid;place-items:center;flex:none;width:24px;height:24px;border-radius:6px;background:#fff;box-shadow:inset 0 0 0 1px #dfe3d6}.vendor-tile img{display:block;width:16px;height:16px}.vendor-tile.is-dark{background:#1d2420;box-shadow:none}.vendor-tile.is-brand[data-tile="#5318EB"]{background:#5318EB;box-shadow:none}.vendor-tile.is-plain{background:#eef1ea;color:#34433a;font:700 11px/1 system-ui,sans-serif;letter-spacing:.02em}
 .mast .star-count{font-variant-numeric:tabular-nums;margin-left:.4em;padding:.05em .45em;border:1px solid var(--line);border-radius:999px;font-size:.82em}
