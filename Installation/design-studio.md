@@ -10,7 +10,7 @@ Read the official guide at https://docs.slatebox.com/Installation/design-studio.
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Installation/design-studio.md.
 ```
 
-People on your server can then [make a design](../Using-Slatebox/make-a-design.md): invitations, flyers, posts, menus and cards, changed by hand or by asking. It comes with the image and is off until you turn it on.
+People on your server can then [make a design](../Using-Slatebox/make-a-design.md): newsletters, resumes, certificates, invitations, flyers, posts, menus and cards, changed by hand or by asking. It comes with the image and is off until you turn it on.
 
 ## Turn it on
 

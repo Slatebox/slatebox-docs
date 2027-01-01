@@ -119,6 +119,8 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 | “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part at its real size, and a private download address. [3D for agents and code](../Developers/SlateboxAPI/3d.md) |
 | “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |
 | “Make a flyer for our open day, October 3, 10 to 4, 12 Dock Street.” | A finished design with your words on it, on a new private slate, and what you did not say. [Designs for agents and code](../Developers/SlateboxAPI/designs.md) |
+| “Here is my resume. Lay it out on one page.” | Your own jobs, schools and skills on a finished page you can go on editing. |
+| “A forklift safety certificate for Omar Haddad, March 12, 2027, Harbor Logistics.” | A certificate on Letter or A4, with a line to sign on. |
 | “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
 | “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
 

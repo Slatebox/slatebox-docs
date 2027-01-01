@@ -843,6 +843,8 @@ Each client opens Slatebox in your browser. Sign in, check the permissions and c
 | “Make a bracket with two 5 mm holes and give me a STEP file.” | A checked part at its real size, and a private download address. [3D for agents and code](../Developers/SlateboxAPI/3d.md) |
 | “Present this in 3D.” | A presentation that starts flat, lifts into 3D and settles again. [Present in 3D](present-in-3d.md) |
 | “Make a flyer for our open day, October 3, 10 to 4, 12 Dock Street.” | A finished design with your words on it, on a new private slate, and what you did not say. [Designs for agents and code](../Developers/SlateboxAPI/designs.md) |
+| “Here is my resume. Lay it out on one page.” | Your own jobs, schools and skills on a finished page you can go on editing. |
+| “A forklift safety certificate for Omar Haddad, March 12, 2027, Harbor Logistics.” | A certificate on Letter or A4, with a line to sign on. |
 | “Plan a launch as a Gantt chart.” | A project plan you can move and present. |
 | “Add a retro board to this slate.” | Lanes for Went well, Change and Try. |
 
@@ -1836,7 +1838,7 @@ Yes. The Linear recipes are free on Slatebox Cloud and on a self-hosted Slatebox
 
 Source: https://docs.slatebox.com/Using-Slatebox/make-a-design.md · Page: https://docs.slatebox.com/using-slatebox/make-a-design/
 
-Pick a finished invitation, flyer, post, menu or card, put your words on it and download it, with no account.
+Pick a finished invitation, flyer, newsletter, resume, menu or card, put your words on it and download it, with no account.
 
 **[Start a design](https://app.slatebox.com/new?group=designs)**
 
@@ -1852,9 +1854,22 @@ What you did not say is left off the page, and Slatebox tells you what is missin
 
 **For a post or a story,** pick a finished design without typing first. Then double-click its words and type yours.
 
+**To see them all first,** press **Look through finished pages** on a new slate: newsletters, flyers, invitations, posts, menus, covers, cards, business cards, resumes and certificates. Press one and it opens. Every word on it is a sample that says what goes there, so type over it.
+
 Go straight to a kind: [invitation](https://app.slatebox.com/new?make=invitation) · [flyer](https://app.slatebox.com/new?make=flyer) · [post](https://app.slatebox.com/new?make=post) · [story](https://app.slatebox.com/new?make=story) · [poster](https://app.slatebox.com/new?make=poster) · [card](https://app.slatebox.com/new?make=card) · [menu](https://app.slatebox.com/new?make=menu) · [business card](https://app.slatebox.com/new?make=business-card)
 
 Every finished design is in the [library](https://app.slatebox.com/library?category=make), under **Make & print**.
+
+## Have your resume laid out
+
+1. Open **Ask Slatebox** and paste your whole resume with "make me a resume".
+2. Pick one of the three designs.
+
+Your jobs stand newest first with your own years and words, beside your schools and skills. A long resume goes on over as many pages as it needs. Nothing is made up, and the reply names anything it had no place for. This uses no agent request.
+
+## Make a certificate
+
+Ask for "a certificate for Maya Okonkwo, beginner welding, 40 hours" and pick one of three looks. It has a line to sign on and a line for the date, on Letter or A4. The date is on it only when you give one.
 
 ## Change it by hand
 
@@ -3836,7 +3851,7 @@ Pick the interface that owns the data you want to change.
 | Let an agent read and edit your slates with one tool | [Exec: how agents work with Slatebox](SlateboxAPI/exec.md) |
 | Draw in 2D and 3D from code, and write CAD and printing files, with no account | [2D and 3D slates from code](JavascriptLibrary/three-d.md) |
 | Return a part, a layered drawing or a CAD file from a slate in Slatebox | [3D for agents and code](SlateboxAPI/3d.md) |
-| Start an invitation, flyer, menu, card or post from a finished design | [Designs for agents and code](SlateboxAPI/designs.md) |
+| Start a newsletter, resume, certificate, flyer, invitation, menu or post from a finished design | [Designs for agents and code](SlateboxAPI/designs.md) |
 | Run exec from a terminal or an MCP client | [Install the CLI and MCP server](SlateboxAPI/terminal-and-agents.md) |
 | Show a published board on another site | [Presentation embed](SlateboxAPI/readme.md#embed-a-published-board) |
 | Work on the app, engine or relay | [Development](development.md) |
@@ -5394,6 +5409,8 @@ Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`. The
 | Ask | Your assistant returns |
 | --- | --- |
 | “Make a wedding invitation for Wren and Otis, June 6, in the orchard.” | A finished design with those words on a new private slate, its link, and what is missing |
+| “Here is my resume. Lay it out on one page.” | Your jobs, schools and skills on a finished page, in your own words, and what is still a sample |
+| “Make the June newsletter for Mill Lane from these two stories.” | A finished newsletter on Letter or A4, with both stories on it |
 | “Is anything wrong with this flyer?” | Words that are too long, too faint or cut off, and how to put them right |
 
 
@@ -5562,12 +5579,71 @@ The person gets a new private slate with the design at each of its sizes. Here `
 
 **Posts and stories work the other way round.** Call `designs.starters` with the `kind` and no `words` to see the finished ones, start one by its `starter`, then change its example words with `slates.applyOperations`. With `words`, you get a plain look made of those words.
 
+## Fill a finished page, part by part
+
+Newsletters, resumes, covers and certificates are finished pages with a named place for every word. Flyers, invitations, posters, menus, cards, business cards, posts and stories have them too. Use one when your person hands you the words, such as a resume they paste.
+
+1. Call `designs.starters` with the `kind`. Each row in `templates` has its `template` name, what it looks like, its sizes, and its `parts` by id. `needed` marks the ones it makes no sense without.
+2. Call `designs.start` with that `template` and your person's words in `parts`.
+3. Read `missing`. Those places still show a sample, such as "Degree or training". Ask for the words, or take the sample off.
+
+<!-- tabs -->
+
+```js JavaScript
+const { templates } = await slatebox.designs.starters({ kind: 'resume' })
+const parts = {
+  name: 'Ana Ruiz', role: 'Charge nurse', email: 'ana@ruiz.example',
+  'jobs.0.title': 'Charge nurse', 'jobs.0.at': 'Mercy Hospital',
+  'jobs.0.when': 'since 2019',
+  'jobs.0.did': ['Plan the night shifts', 'Train new nurses'],
+  'school.0.what': 'Bachelor of Nursing', 'school.0.when': '2015',
+  skills: ['Triage', 'Wound care'],
+}
+const { template } = templates[0]
+const made = await slatebox.designs.start({ kind: 'resume', template, size: 'letter', parts })
+return { open: made.url, say: made.message, samples: made.missing, left: made.left }
+```
+
+```ts TypeScript
+const { templates } = await slatebox.designs.starters({ kind: 'resume' })
+const parts: Record<string, string | string[]> = {
+  name: 'Ana Ruiz', role: 'Charge nurse', email: 'ana@ruiz.example',
+  'jobs.0.title': 'Charge nurse', 'jobs.0.at': 'Mercy Hospital',
+  'jobs.0.when': 'since 2019',
+  'jobs.0.did': ['Plan the night shifts', 'Train new nurses'],
+  'school.0.what': 'Bachelor of Nursing', 'school.0.when': '2015',
+  skills: ['Triage', 'Wound care'],
+}
+const { template } = templates[0]
+const made = await slatebox.designs.start({ kind: 'resume', template, size: 'letter', parts })
+return { open: made.url, say: made.message, samples: made.missing, left: made.left }
+```
+
+<!-- /tabs -->
+
+Parts to start with, and the sizes of each kind:
+
+- **`newsletter`**: `name`, `from`, `lead.title`, `lead.body`, `stories.0.title` and `stories.0.body`. Sizes `letter`, `a4`, `post` and `story`.
+- **`resume`**: `name`, `role`, `jobs.0.title`, `jobs.0.at`, `jobs.0.when`, `jobs.0.did` and `skills`. Sizes `letter` and `a4`.
+- **`certificate`**: `title`, `who`, `why`, `day` and `host`. Sizes `wide11` (Letter on its side) and `a4wide`.
+- **`cover`**, for a presentation or a report: `title`, `line`, `who` and `day`. Size `wide`.
+- **`business-card`**, front and back: `who`, `role`, `phone`, `email` and `offers`. Sizes `business-card-us` and `business-card-eu`.
+- **`menu`**: `host` and `dishes`, such as `["Tomato soup 7", "Flatbread 4.50"]`. Sizes `letter`, `a4` and `booklet`.
+
+Good to know:
+
+- A list goes on by its place: `jobs.0.title`, then `jobs.1.title`. `skills`, `offers`, `dishes` and `jobs.0.did` take a whole list.
+- One sentence in `words` works too: "Forklift safety training, completed by Omar Haddad on March 12, 2027, Harbor Logistics" with `kind: 'certificate'`.
+- A part that is too long is refused, and the message says how many letters fit.
+- With no words at all, the page opens with a sample in every place, for your person to type over.
+- `describe({ area: "designs" })` lists the kinds your server has.
+
 ## Which way in
 
 | Way | What works |
 | --- | --- |
 | [exec](exec.md) at `https://app.slatebox.com/mcp`, over HTTP or from the terminal | Every method below |
-| `describe` | `describe({ area: "designs" })` gives the types. Plain words work too: `describe({ q: "wedding invitation" })` |
+| `describe` | `describe({ area: "designs" })` gives the types. Plain words work too: `describe({ q: "wedding invitation" })` or `describe({ q: "resume" })` |
 | By tool name on the same server | `list_design_starters`, `start_design`, `check_design`, `export_design`, `list_fonts` and `add_photo` answer when your client can call a tool by name |
 | Tool lists | None of these is in a tool list, `?tools=all` included. If your client calls only what is listed, use `exec` |
 | The Claude or ChatGPT directory connection | It serves a smaller set, without designs. Connect `https://app.slatebox.com/mcp` |
@@ -5576,8 +5652,8 @@ The person gets a new private slate with the design at each of its sizes. Here `
 
 | Method | Request | Does |
 | --- | --- | --- |
-| `designs.starters` | `GET /api/v1/designs/starters` | Finished designs for a `kind`, best match first: their pages, the words each takes, and every page size |
-| `designs.start` | `POST /api/v1/designs` | Starts one in the words you give. A finished post or story opens with its example words |
+| `designs.starters` | `GET /api/v1/designs/starters` | Finished designs for a `kind`, best match first: `starters` with their pages, `templates` with a part for every word, and every page size |
+| `designs.start` | `POST /api/v1/designs` | Starts a starter or a template in the words you give. A finished post or story opens with its example words |
 | `designs.check` | `GET /api/v1/slates/{shareId}/design-check` | Looks for words that are too long, too faint, over something or cut off, and pictures too small for their size |
 | `designs.export` | `GET /api/v1/slates/{shareId}/design-file` | The link where a person downloads the page |
 | `slates.applyOperations` | `POST /api/v1/slates/{shareId}/operations` | Changes words, colors, sizes and notes |
@@ -5636,10 +5712,12 @@ A new slate answers `201` with `shareId`, `url`, `pages`, `missing`, `left`, `ou
 
 | Field you send | Values |
 | --- | --- |
-| `kind` | `invitation`, `flyer`, `poster`, `menu`, `card`, `business-card`, `post` or `story` |
-| `starter` | A name from `designs.starters`. Left out, the best match for the words |
-| `words` | Everything that goes on it, as somebody would say it, up to 1,200 characters. A finished post or story does not take them: change its words with `slates.applyOperations` |
-| `parts` | The words by part, such as `{ "names": ["Wren", "Otis"], "day": "Sunday, June 6" }`. They win over `words` |
+| `kind` | `invitation`, `flyer`, `poster`, `menu`, `card`, `business-card`, `post`, `story`, `newsletter`, `cover`, `resume` or `certificate` |
+| `starter` | A name from `starters`. Left out, the best match for the words |
+| `template` | A name from `templates`, such as `news/hillside`, in place of a starter. For a newsletter, cover, resume or certificate, left out is the best match |
+| `size` | With a template, one of its sizes by id, such as `a4`. Left out, its first |
+| `words` | Everything that goes on it, as somebody would say it, up to 6,000 characters. A finished post or story from `starters` does not take them: change its words with `slates.applyOperations` |
+| `parts` | The words by part, such as `{ "names": ["Wren", "Otis"], "day": "Sunday, June 6" }`. They win over `words`. Each design lists its own |
 | `shareId` | Puts the pages beside what a slate holds. Left out, a new private slate |
 | `pages` | `asked` (one size) or `all` |
 | `mode` | `preview` answers the operations and saves nothing |
@@ -5647,11 +5725,11 @@ A new slate answers `201` with `shareId`, `url`, `pages`, `missing`, `left`, `ou
 | Field you get | Tell your person |
 | --- | --- |
 | `message` | As it is: what is missing, and a weekday that does not match its date |
-| `missing` | What was not said. Ask for it; never fill it in |
+| `missing` | What was not said. A starter leaves it off; a template keeps a sample in its place. Ask for it; never fill it in |
 | `left` | Words you gave that had no place on the design |
 | `ours` | Sample words of Slatebox's own that are still on it |
 
-For a finished post or story, `missing`, `left` and `ours` are empty although every word on it is still an example. Say so, and change them.
+For a finished post or story from `starters`, `missing`, `left` and `ours` are empty although every word on it is still an example. Say so, and change them.
 
 ## Change it
 
@@ -5759,7 +5837,8 @@ Give your person the slate's `url`. The file is made in their browser: they pres
 | `501 not_available` | This server has designs off. Its administrator can [turn on the design studio](../../Installation/design-studio.md) |
 | `409 no_page` or `404 page_not_found` | The slate has no such page. The message names the pages there are |
 | `202` on a design you started before | It is on the slate already and waits. No second one was made |
-| `400 invalid_request` on `starter` or `parts` | The message lists the names there are |
+| `400 invalid_request` on `starter`, `template`, `size` or `parts` | The message lists the names there are, or how many letters fit |
+| `designs.check` names samples | Those places still say what goes there. Ask your person for the words, or take them off |
 | `423 agents_paused` | People paused agents on this slate. Ask them, or start a new slate |
 
 [Make a design](../../Using-Slatebox/make-a-design.md) · [What you may use a design for](../../Using-Slatebox/design-rights.md)
@@ -7809,7 +7888,7 @@ Source: https://docs.slatebox.com/Developers/SlateboxAPI/agent-actions.md · Pag
 
 
 
-Your agent can also start an invitation, flyer, menu, card or post from a finished design. [Designs for agents and code](designs.md)
+Your agent can also start a newsletter, resume, certificate, flyer, invitation, menu or post from a finished design. [Designs for agents and code](designs.md)
 
 
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)
@@ -7908,7 +7987,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 | Field | Example | What it is |
 | --- | --- | --- |
 | `event` | `install_started` | one of the five events above |
-| `version` | `2.101.1` | the Slatebox version installed or running |
+| `version` | `2.102.0` | the Slatebox version installed or running |
 | `installerVersion` | `0.9.35` | the installer's version (not in `active`) |
 | `method` | `npx` | how it was installed: `npx`, `docker` or `compose` |
 | `os`, `arch` | `linux`, `x64` | the operating system and processor type |
@@ -7921,7 +8000,7 @@ One small JSON object per event, to `https://app.slatebox.com/api/install-ping`.
 A server's weekly ping looks like this:
 
 ```json
-{"event":"active","version":"2.101.1","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
+{"event":"active","version":"2.102.0","method":"npx","os":"linux","arch":"x64","installId":"1c8a4d5f-3e2b-4d6c-af90-2b3c4d5e6f70","seats":"2-10"}
 ```
 
 The installer keeps its id in `~/.slatebox/installs/<name>/telemetry.json`; delete the file for a new one. Your server makes its own id and keeps it in its database.
@@ -9507,7 +9586,7 @@ Report abuse of a team address to abuse@slatebox.com.
 
 Source: https://docs.slatebox.com/Installation/design-studio.md · Page: https://docs.slatebox.com/installation/design-studio/
 
-People on your server can then [make a design](../Using-Slatebox/make-a-design.md): invitations, flyers, posts, menus and cards, changed by hand or by asking. It comes with the image and is off until you turn it on.
+People on your server can then [make a design](../Using-Slatebox/make-a-design.md): newsletters, resumes, certificates, invitations, flyers, posts, menus and cards, changed by hand or by asking. It comes with the image and is off until you turn it on.
 
 ## Turn it on
 

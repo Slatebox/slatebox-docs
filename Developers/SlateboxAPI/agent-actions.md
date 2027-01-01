@@ -17,7 +17,7 @@ If your client cannot fetch the documentation, read the same published file at h
 
 
 
-Your agent can also start an invitation, flyer, menu, card or post from a finished design. [Designs for agents and code](designs.md)
+Your agent can also start a newsletter, resume, certificate, flyer, invitation, menu or post from a finished design. [Designs for agents and code](designs.md)
 
 
 Every action is declared once, so the API, the MCP server and `slatebox exec` get it together. This page lists the tools for smart components, recipes, imports, sign-offs and Slatebox Live. [Connect an assistant](mcp.md) · [How exec works](exec.md)

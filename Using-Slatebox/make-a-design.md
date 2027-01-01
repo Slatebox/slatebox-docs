@@ -10,7 +10,7 @@ Read https://docs.slatebox.com/Using-Slatebox/make-a-design.md first. Ask for th
 If your client cannot fetch the documentation, read the same published file at https://raw.githubusercontent.com/Slatebox/slatebox-docs/retype/Using-Slatebox/make-a-design.md.
 ```
 
-Pick a finished invitation, flyer, post, menu or card, put your words on it and download it, with no account.
+Pick a finished invitation, flyer, newsletter, resume, menu or card, put your words on it and download it, with no account.
 
 **[Start a design](https://app.slatebox.com/new?group=designs)**
 
@@ -26,9 +26,22 @@ What you did not say is left off the page, and Slatebox tells you what is missin
 
 **For a post or a story,** pick a finished design without typing first. Then double-click its words and type yours.
 
+**To see them all first,** press **Look through finished pages** on a new slate: newsletters, flyers, invitations, posts, menus, covers, cards, business cards, resumes and certificates. Press one and it opens. Every word on it is a sample that says what goes there, so type over it.
+
 Go straight to a kind: [invitation](https://app.slatebox.com/new?make=invitation) · [flyer](https://app.slatebox.com/new?make=flyer) · [post](https://app.slatebox.com/new?make=post) · [story](https://app.slatebox.com/new?make=story) · [poster](https://app.slatebox.com/new?make=poster) · [card](https://app.slatebox.com/new?make=card) · [menu](https://app.slatebox.com/new?make=menu) · [business card](https://app.slatebox.com/new?make=business-card)
 
 Every finished design is in the [library](https://app.slatebox.com/library?category=make), under **Make & print**.
+
+## Have your resume laid out
+
+1. Open **Ask Slatebox** and paste your whole resume with "make me a resume".
+2. Pick one of the three designs.
+
+Your jobs stand newest first with your own years and words, beside your schools and skills. A long resume goes on over as many pages as it needs. Nothing is made up, and the reply names anything it had no place for. This uses no agent request.
+
+## Make a certificate
+
+Ask for "a certificate for Maya Okonkwo, beginner welding, 40 hours" and pick one of three looks. It has a line to sign on and a line for the date, on Letter or A4. The date is on it only when you give one.
 
 ## Change it by hand
 
