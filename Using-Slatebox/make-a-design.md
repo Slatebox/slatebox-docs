@@ -1,7 +1,7 @@
 ---
 title: Make a design
 feature: design-studio
-description: Make an invitation, flyer, post, menu or card with your words on it, change it by hand or by asking, and download it as a PNG, JPEG or PDF. Free, no account needed.
+description: Make an invitation, flyer, newsletter, resume, certificate, menu or card with your words on it, change it by hand or by asking, and download it as a PNG, JPEG or PDF. Free, no account needed.
 agentPrompt: >-
   Help me make a design in Slatebox. Ask what it is for, who it is for, the day and the place, then start it from a finished design in my own words
   and give me the slate's link. Tell me what I did not say. Never fill in a date, a price or a name for me.
@@ -9,7 +9,7 @@ agentPrompt: >-
 
 # Make a design
 
-Pick a finished invitation, flyer, post, menu or card, put your words on it and download it, with no account.
+Pick a finished invitation, flyer, newsletter, resume, menu or card, put your words on it and download it, with no account.
 
 **[Start a design](https://app.slatebox.com/new?group=designs)**
 
@@ -25,9 +25,22 @@ What you did not say is left off the page, and Slatebox tells you what is missin
 
 **For a post or a story,** pick a finished design without typing first. Then double-click its words and type yours.
 
+**To see them all first,** press **Look through finished pages** on a new slate: newsletters, flyers, invitations, posts, menus, covers, cards, business cards, resumes and certificates. Press one and it opens. Every word on it is a sample that says what goes there, so type over it.
+
 Go straight to a kind: [invitation](https://app.slatebox.com/new?make=invitation) · [flyer](https://app.slatebox.com/new?make=flyer) · [post](https://app.slatebox.com/new?make=post) · [story](https://app.slatebox.com/new?make=story) · [poster](https://app.slatebox.com/new?make=poster) · [card](https://app.slatebox.com/new?make=card) · [menu](https://app.slatebox.com/new?make=menu) · [business card](https://app.slatebox.com/new?make=business-card)
 
 Every finished design is in the [library](https://app.slatebox.com/library?category=make), under **Make & print**.
+
+## Have your resume laid out
+
+1. Open **Ask Slatebox** and paste your whole resume with "make me a resume".
+2. Pick one of the three designs.
+
+Your jobs stand newest first with your own years and words, beside your schools and skills. A long resume goes on over as many pages as it needs. Nothing is made up, and the reply names anything it had no place for. This uses no agent request.
+
+## Make a certificate
+
+Ask for "a certificate for Maya Okonkwo, beginner welding, 40 hours" and pick one of three looks. It has a line to sign on and a line for the date, on Letter or A4. The date is on it only when you give one.
 
 ## Change it by hand
 

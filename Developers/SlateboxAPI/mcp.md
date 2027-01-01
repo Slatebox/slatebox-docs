@@ -386,6 +386,8 @@ Your assistant calls these through `exec` on `https://app.slatebox.com/mcp`. The
 | Ask | Your assistant returns |
 | --- | --- |
 | “Make a wedding invitation for Wren and Otis, June 6, in the orchard.” | A finished design with those words on a new private slate, its link, and what is missing |
+| “Here is my resume. Lay it out on one page.” | Your jobs, schools and skills on a finished page, in your own words, and what is still a sample |
+| “Make the June newsletter for Mill Lane from these two stories.” | A finished newsletter on Letter or A4, with both stories on it |
 | “Is anything wrong with this flyer?” | Words that are too long, too faint or cut off, and how to put them right |
 <!-- /feature:design-studio -->
 
